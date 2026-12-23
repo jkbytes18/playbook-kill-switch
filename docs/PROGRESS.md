@@ -54,6 +54,7 @@ Milestone 5 (milestone 4 approved on 23 December 2026):
 - [x] `/notificacoes`: clocks, 7 legal duties and 13 good practices, kept apart (PB-5)
 - [x] `/comunicacao-clientes`: 5 situations in 6 formats, with fields, limits and approval list (CC). The build checks SMS length with the longest field values, and refuses banned wording
 - [x] `/modelos`: 13 templates in both languages, to copy or download in Word, with SHA-256 for every file (PB-6). The regulator ones follow the numbering of the official forms
+- [x] The scan now opens every Excel and Word file. Until this milestone it could not see inside them, because they are compressed; a planted name proved the fix (TST-2)
 - [x] Law rechecked on 23 December 2026: see C-9 in `RESEARCH.md`
 
 Nothing has been pushed or deployed.

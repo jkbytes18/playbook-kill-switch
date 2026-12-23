@@ -5,6 +5,8 @@ import { parseTerms, secretsIn, termMatchers } from '../../scripts/lib/scan.ts';
 import { headersFor, withoutUpgrade } from '../../scripts/lib/secure-server.ts';
 import { en } from '../../src/i18n/en.ts';
 import { pt } from '../../src/i18n/pt.ts';
+import { officeText } from '../../scripts/lib/unzip.ts';
+import { wordDocument } from '../../src/tools/docx.ts';
 
 test('LANG-3 parity check catches missing, empty and extra text', () => {
   expect(compareStrings(pt, en)).toEqual([]);
@@ -56,4 +58,11 @@ test('SEC-3 every address gets exactly one value of each header', () => {
     expect(names, path).toContain('Content-Security-Policy');
     expect(names, path).toContain('Cross-Origin-Resource-Policy');
   }
+});
+
+test('TST-2 the scan sees words inside a Word file, even when formatting splits them', () => {
+  const file = wordDocument('T', [{ kind: 'text', text: 'Nome [CAMPO] Exemplo' }], 'f', 'pt', '2026-01-01');
+  const [match] = termMatchers(['Nome [CAMPO] Exemplo']);
+  expect(match?.(file.toString('latin1'))).toBe(false);
+  expect(officeText(file).split('\n').some((line) => match?.(line))).toBe(true);
 });

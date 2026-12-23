@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { listFiles, report, root } from './lib/files.ts';
 import { parseTerms, secretsIn, termMatchers } from './lib/scan.ts';
+import { officeText } from './lib/unzip.ts';
 
 const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 29 });
 const termFile = join(root, '.neutrality-terms');
@@ -26,13 +27,16 @@ for (const f of tracked) scan(f, `${f}\n${readFileSync(join(root, f), 'utf8')}`)
 const dist = join(root, 'dist');
 const built = existsSync(dist) ? listFiles(dist) : [];
 for (const f of built) scan(`dist/${f}`, `${f}\n${readFileSync(join(dist, f), 'latin1')}\n${readFileSync(join(dist, f), 'utf8')}`);
+// Office files are compressed, so their contents are invisible until opened.
+const office = built.filter((f) => /\.(?:docx|xlsx)$/.test(f));
+for (const f of office) scan(`dist/${f} (inside)`, officeText(readFileSync(join(dist, f))));
 const commits = git('rev-list', '--all').split('\n').filter(Boolean);
 if (commits.length) scan('git history', git('log', '--all', '-p', '--no-color', '--no-ext-diff', '--format=%H%n%an <%ae>%n%cn <%ce>%n%B'));
 
 if (terms.length === 0) names.push('.neutrality-terms is missing or empty, so nothing was checked');
 if (built.length === 0) secrets.push('dist/ is missing: run the build first');
 if (git('ls-files', '.neutrality-terms').trim()) names.push('.neutrality-terms is tracked by git');
-const scope = `${tracked.length} files, ${built.length} built files, ${commits.length} commits`;
+const scope = `${tracked.length} files, ${built.length} built files, ${office.length} office files opened, ${commits.length} commits`;
 report('Secrets', secrets, scope);
 report('Neutrality', names, `${terms.length} terms, ${scope}`);
 

@@ -8,7 +8,7 @@ import { legalNotifications, practiceNotifications } from '../../src/data/notifi
 import { templateIds, templates } from '../../src/data/templates/index.ts';
 import { wordDocument } from '../../src/tools/docx.ts';
 import { sha256 } from '../../src/tools/package.ts';
-import { unzip } from '../unzip.ts';
+import { unzip } from '../../scripts/lib/unzip.ts';
 
 test('CC-3 CC-4 CC-5 CC-6 CC-8 CC-9 every client message follows the rules', () => {
   expect(messageProblems(situations)).toEqual([]);

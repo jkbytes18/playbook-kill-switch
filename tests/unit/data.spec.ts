@@ -17,7 +17,7 @@ import { threats } from '../../src/data/threats.ts';
 import type { Endpoint, Example } from '../../src/data/types.ts';
 import { sha256 } from '../../src/tools/package.ts';
 import { columnName, workbook } from '../../src/tools/xlsx.ts';
-import { unzip } from '../unzip.ts';
+import { unzip } from '../../scripts/lib/unzip.ts';
 
 const good: Data = { endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, channels, citations, deadlines, notifications: { legal: legalNotifications, practice: practiceNotifications } };
 /** The real data with one endpoint changed. */

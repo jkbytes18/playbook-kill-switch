@@ -15,3 +15,7 @@ export function unzip(zip: Buffer): Map<string, string> {
   }
   return files;
 }
+
+/** Everything a scan must see in an office file: names and XML of each part, then its words without tags, one paragraph or cell per line. */
+export const officeText = (zip: Buffer): string =>
+  [...unzip(zip)].map(([name, xml]) => `${name}\n${xml}\n${xml.replace(/<\/(?:w:p|si|is|c|row)>/g, '\n').replace(/<[^>]*>/g, '')}`).join('\n');
