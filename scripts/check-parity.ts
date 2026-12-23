@@ -5,10 +5,11 @@ import { pageIds, routes } from '../src/data/routes.ts';
 import { en } from '../src/i18n/en.ts';
 import { pt } from '../src/i18n/pt.ts';
 import { words } from '../src/tools/reportar/words.ts';
+import { mapWords } from '../src/tools/mindmap/words.ts';
 import { listFiles, report, root } from './lib/files.ts';
 import { compareLists, compareStrings } from './lib/parity.ts';
 
-const problems = [...compareStrings(pt, en), ...compareStrings(words.pt, words.en)];
+const problems = [...compareStrings(pt, en), ...compareStrings(words.pt, words.en), ...compareStrings(mapWords.pt, mapWords.en)];
 const content = (lang: string) => listFiles(join(root, 'src/content', lang)).filter((f) => f.endsWith('.mdx'));
 problems.push(...compareLists('content file', content('pt'), content('en')));
 

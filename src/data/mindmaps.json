@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "lastChecked": "2026-12-23",
   "statuses": {
     "in-force": {
@@ -1128,17 +1128,17 @@
                   "en": "Personal data protection"
                 },
                 "description": {
-                  "pt": "Aprovada pelo parlamento em Dezembro de 2026. Publicação e entrada em vigor por confirmar.",
-                  "en": "Passed by parliament in December 2026. Publication and start date to be confirmed."
+                  "pt": "O Parlamento aprovou a proposta na especialidade em 18 de Dezembro de 2026. Não foi encontrada a votação final nem a publicação: ainda não está em vigor.",
+                  "en": "Parliament approved the bill in detail on 18 December 2026. No final vote or publication was found: it is not in force yet."
                 },
                 "status": "pending",
                 "links": [
                   {
                     "label": {
-                      "pt": "INTIC",
-                      "en": "INTIC"
+                      "pt": "Notícia do INTIC",
+                      "en": "INTIC news"
                     },
-                    "url": "https://intic.gov.mz/",
+                    "url": "https://intic.gov.mz/parlamento-aprova-na-especialidade-proposta-de-lei-de-proteccao-de-dados-pessoais/",
                     "official": true
                   }
                 ],
@@ -1161,8 +1161,16 @@
             "links": [
               {
                 "label": {
-                  "pt": "Artigo 79 (texto não oficial)",
-                  "en": "Article 79 (unofficial text)"
+                  "pt": "Artigo 79: Boletim da República (PDF, página 14)",
+                  "en": "Article 79: official gazette (PDF, page 14)"
+                },
+                "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=14",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 79: texto não oficial",
+                  "en": "Article 79: unofficial text"
                 },
                 "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-79",
                 "official": false
@@ -1177,15 +1185,23 @@
                   "en": "Critical infrastructure"
                 },
                 "description": {
-                  "pt": "Regulamento em preparação.",
-                  "en": "Regulation in preparation."
+                  "pt": "A lei remete as medidas de segurança para regulamento específico. Ainda não foi encontrado nenhum.",
+                  "en": "The law leaves the security measures to a specific regulation. None has been found yet."
                 },
                 "status": "pending",
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 51 (texto não oficial)",
-                      "en": "Article 51 (unofficial text)"
+                      "pt": "Artigo 51: Boletim da República (PDF, página 9)",
+                      "en": "Article 51: official gazette (PDF, page 9)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=9",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 51: texto não oficial",
+                      "en": "Article 51: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-51",
                     "official": false
@@ -1201,17 +1217,41 @@
                   "en": "Notification deadlines"
                 },
                 "description": {
-                  "pt": "A definir pela Autoridade Nacional ou por regulamento.",
-                  "en": "To be set by the National Authority or by regulation."
+                  "pt": "A definir pela Autoridade Nacional de Segurança Cibernética. Não foi encontrado nenhum prazo publicado.",
+                  "en": "To be set by the National Cybersecurity Authority. No published deadline was found."
                 },
                 "status": "pending",
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 58 (texto não oficial)",
-                      "en": "Article 58 (unofficial text)"
+                      "pt": "Artigo 58: Boletim da República (PDF, página 10)",
+                      "en": "Article 58: official gazette (PDF, page 10)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=10",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 58: texto não oficial",
+                      "en": "Article 58: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-58",
+                    "official": false
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 60: Boletim da República (PDF, página 10)",
+                      "en": "Article 60: official gazette (PDF, page 10)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=10",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 60: texto não oficial",
+                      "en": "Article 60: unofficial text"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-60",
                     "official": false
                   }
                 ],
@@ -1232,8 +1272,16 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 57 (texto não oficial)",
-                      "en": "Article 57 (unofficial text)"
+                      "pt": "Artigo 57: Boletim da República (PDF, página 10)",
+                      "en": "Article 57: official gazette (PDF, page 10)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=10",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 57: texto não oficial",
+                      "en": "Article 57: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-57",
                     "official": false
@@ -1256,16 +1304,32 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 47 (texto não oficial)",
-                      "en": "Article 47 (unofficial text)"
+                      "pt": "Artigo 47: Boletim da República (PDF, página 8)",
+                      "en": "Article 47: official gazette (PDF, page 8)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=8",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 47: texto não oficial",
+                      "en": "Article 47: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-47",
                     "official": false
                   },
                   {
                     "label": {
-                      "pt": "Artigo 48 (texto não oficial)",
-                      "en": "Article 48 (unofficial text)"
+                      "pt": "Artigo 48: Boletim da República (PDF, página 8)",
+                      "en": "Article 48: official gazette (PDF, page 8)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=8",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 48: texto não oficial",
+                      "en": "Article 48: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-48",
                     "official": false
@@ -1288,8 +1352,16 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 74 (texto não oficial)",
-                      "en": "Article 74 (unofficial text)"
+                      "pt": "Artigo 74: Boletim da República (PDF, página 13)",
+                      "en": "Article 74: official gazette (PDF, page 13)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=13",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 74: texto não oficial",
+                      "en": "Article 74: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-74",
                     "official": false
@@ -1305,15 +1377,23 @@
                   "en": "Cybersecurity fund"
                 },
                 "description": {
-                  "pt": "Regras de funcionamento e beneficiários.",
-                  "en": "Operating rules and beneficiaries."
+                  "pt": "A lei cria o fundo. As regras de funcionamento seguem em regulamento.",
+                  "en": "The law creates the fund. Its operating rules are left to regulation."
                 },
                 "status": "pending",
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 67 (texto não oficial)",
-                      "en": "Article 67 (unofficial text)"
+                      "pt": "Artigo 67: Boletim da República (PDF, página 12)",
+                      "en": "Article 67: official gazette (PDF, page 12)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=12",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 67: texto não oficial",
+                      "en": "Article 67: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-67",
                     "official": false
@@ -1361,8 +1441,16 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 50 (texto não oficial)",
-                      "en": "Article 50 (unofficial text)"
+                      "pt": "Artigo 50: Boletim da República (PDF, página 9)",
+                      "en": "Article 50: official gazette (PDF, page 9)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=9",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 50: texto não oficial",
+                      "en": "Article 50: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-50",
                     "official": false
@@ -1385,10 +1473,34 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 36 (texto não oficial)",
-                      "en": "Article 36 (unofficial text)"
+                      "pt": "Artigo 36: Boletim da República (PDF, página 7)",
+                      "en": "Article 36: official gazette (PDF, page 7)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=7",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 36: texto não oficial",
+                      "en": "Article 36: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
+                    "official": false
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 50: Boletim da República (PDF, página 9)",
+                      "en": "Article 50: official gazette (PDF, page 9)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=9",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 50: texto não oficial",
+                      "en": "Article 50: unofficial text"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-50",
                     "official": false
                   }
                 ],
@@ -1402,17 +1514,41 @@
                   "en": "Notify incidents"
                 },
                 "description": {
-                  "pt": "Em regra, ao CSIRT sectorial e ao CSIRT Nacional.",
-                  "en": "Usually to the sector CSIRT and the National CSIRT."
+                  "pt": "Obriga entidades privadas, infra-estruturas críticas e serviços essenciais, como as instituições de crédito. Notifica-se o CSIRT sectorial e o CSIRT Nacional.",
+                  "en": "Binds private entities, critical infrastructure and essential services, such as credit institutions. Notify the sector CSIRT and the National CSIRT."
                 },
                 "status": "in-force",
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 59 (texto não oficial)",
-                      "en": "Article 59 (unofficial text)"
+                      "pt": "Artigo 58: Boletim da República (PDF, página 10)",
+                      "en": "Article 58: official gazette (PDF, page 10)"
                     },
-                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-59",
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=10",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 58: texto não oficial",
+                      "en": "Article 58: unofficial text"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-58",
+                    "official": false
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 60: Boletim da República (PDF, página 10)",
+                      "en": "Article 60: official gazette (PDF, page 10)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=10",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 60: texto não oficial",
+                      "en": "Article 60: unofficial text"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-60",
                     "official": false
                   },
                   {
@@ -1434,15 +1570,23 @@
                   "en": "Accept audits"
                 },
                 "description": {
-                  "pt": "Recusar uma auditoria é uma infracção.",
-                  "en": "Refusing an audit is an offence."
+                  "pt": "Recusar uma auditoria a uma infra-estrutura de informação crítica é uma contravenção para quem é responsável por ela.",
+                  "en": "Refusing an audit of critical information infrastructure is an offence for whoever is responsible for it."
                 },
                 "status": "in-force",
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 75 (texto não oficial)",
-                      "en": "Article 75 (unofficial text)"
+                      "pt": "Artigo 75: Boletim da República (PDF, página 13)",
+                      "en": "Article 75: official gazette (PDF, page 13)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=13",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 75: texto não oficial",
+                      "en": "Article 75: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-75",
                     "official": false
@@ -1458,15 +1602,23 @@
                   "en": "Keep traffic data"
                 },
                 "description": {
-                  "pt": "Em regra, durante um ano. Confirmar a que prestadores se aplica.",
-                  "en": "Generally for one year. Check which providers this covers."
+                  "pt": "Quem processa ou controla dados guardados em redes de comunicações electrónicas deve preservá-los durante pelo menos 1 ano.",
+                  "en": "Whoever processes or controls data stored in electronic communications networks must keep it for at least 1 year."
                 },
-                "status": "to-confirm",
+                "status": "in-force",
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 37 (texto não oficial)",
-                      "en": "Article 37 (unofficial text)"
+                      "pt": "Artigo 37: Boletim da República (PDF, página 7)",
+                      "en": "Article 37: official gazette (PDF, page 7)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=7",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 37: texto não oficial",
+                      "en": "Article 37: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-37",
                     "official": false
@@ -1645,7 +1797,7 @@
                   "pt": "Normativos do Banco de Moçambique",
                   "en": "Banco de Moçambique rules"
                 },
-                "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                "url": "https://www.bancomoc.mz/pt/o-banco/normativos/",
                 "official": true
               }
             ],
@@ -1668,7 +1820,7 @@
                       "pt": "Documento (PDF)",
                       "en": "Document (PDF)"
                     },
-                    "url": "https://bancomoc.mz/media/53rfngce/aviso-n-º-02-gbm-2024-directrizes-de-gestão-do-risco-e-resilência-cibernética.pdf",
+                    "url": "https://www.bancomoc.mz/media/53rfngce/aviso-n-º-02-gbm-2024-directrizes-de-gestão-do-risco-e-resilência-cibernética.pdf",
                     "official": true
                   }
                 ],
@@ -1682,25 +1834,25 @@
                   "en": "Aviso 8/GBM/2025"
                 },
                 "description": {
-                  "pt": "Directrizes para o reporte de incidentes tecnológicos e cibernéticos. Prazos a confirmar no texto oficial.",
-                  "en": "Guidelines for reporting technological and cyber incidents. Deadlines to be confirmed in the official text."
+                  "pt": "Directrizes para o reporte de incidentes tecnológicos e cibernéticos: relatórios preliminar, intermédio e final.",
+                  "en": "Guidelines for reporting technological and cyber incidents: preliminary, interim and final reports."
                 },
-                "status": "to-confirm",
+                "status": "in-force",
                 "links": [
                   {
                     "label": {
-                      "pt": "Resumo oficial (inglês)",
-                      "en": "Official summary"
+                      "pt": "Documento oficial (PDF)",
+                      "en": "Official document (PDF)"
                     },
-                    "url": "https://bancomoc.mz/en/media/highlights/notice-no-8-gbm-2025-of-9-december-guidelines-for-the-reporting-of-technological-and-cyber-incidents/",
+                    "url": "https://www.bancomoc.mz/media/ztwd33tl/aviso-n-8-gbm-2025-de-09-de-dezembro-directrizes-de-reporte-de-incidentes-tecnolo-gicos-e-ciberne-ticos.pdf",
                     "official": true
                   },
                   {
                     "label": {
-                      "pt": "Normativos do Banco de Moçambique",
-                      "en": "Banco de Moçambique rules"
+                      "pt": "Resumo oficial em inglês",
+                      "en": "Official summary"
                     },
-                    "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                    "url": "https://www.bancomoc.mz/en/media/highlights/notice-no-8-gbm-2025-of-9-december-guidelines-for-the-reporting-of-technological-and-cyber-incidents/",
                     "official": true
                   }
                 ],
@@ -1714,17 +1866,89 @@
                   "en": "Circular 01/EFI/2026"
                 },
                 "description": {
-                  "pt": "Modelos de reporte preliminar, intermédio e final.",
-                  "en": "Preliminary, interim and final report models."
+                  "pt": "Modelos dos relatórios preliminar, intermédio e final, e canal de envio.",
+                  "en": "Forms for the preliminary, interim and final reports, and the channel for sending them."
                 },
-                "status": "to-confirm",
+                "status": "in-force",
                 "links": [
                   {
                     "label": {
-                      "pt": "Normativos do Banco de Moçambique",
-                      "en": "Banco de Moçambique rules"
+                      "pt": "Documento oficial (PDF)",
+                      "en": "Official document (PDF)"
                     },
-                    "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                    "url": "https://www.bancomoc.mz/media/fjdnqd0a/circular-n-º-1-efi-2026-de-14-de-janeiro-modelo-de-reporte-de-incidentes-tecnológicos-e-cibernéticos.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "fin-1",
+                "label": {
+                  "pt": "Aviso 1/GBM/2026",
+                  "en": "Aviso 1/GBM/2026"
+                },
+                "description": {
+                  "pt": "Sistema de Pagamentos Instantâneos. Uma indisponibilidade imprevista superior a 30 minutos comunica-se à entidade gestora e aos clientes.",
+                  "en": "Instant Payment System. An unplanned outage longer than 30 minutes is reported to the managing entity and to clients."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento oficial (PDF)",
+                      "en": "Official document (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/1bwihts1/aviso-1-gbm-2026.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "fin-22",
+                "label": {
+                  "pt": "Aviso 2/GBM/2026",
+                  "en": "Aviso 2/GBM/2026"
+                },
+                "description": {
+                  "pt": "Regras de ligação à Rede Única Nacional de pagamentos electrónicos.",
+                  "en": "Rules for connecting to the single national electronic payments network."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento oficial (PDF)",
+                      "en": "Official document (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/wztpx2vc/aviso-2-gbm-2026-de-2-de-junho-regras-de-ligação-à-rede-única-de-pagamentos.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "fin-c2",
+                "label": {
+                  "pt": "Circular de 2 de Novembro de 2026",
+                  "en": "Circular of 2 November 2026"
+                },
+                "description": {
+                  "pt": "Reporte de indisponibilidade e de incidentes nos pagamentos electrónicos. Fixa os prazos em minutos.",
+                  "en": "Reporting of outages and incidents in electronic payments. Sets the deadlines in minutes."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento oficial (PDF)",
+                      "en": "Official document (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/ropptqij/circular-02oef2026-reporte-sobre-indisponibilidade-e-incidentes-no-âmbito-da-rede-única-nacional.pdf",
                     "official": true
                   }
                 ],
@@ -1810,17 +2034,17 @@
                   "en": "Strategy 2026-2030"
                 },
                 "description": {
-                  "pt": "Nova estratégia nacional em preparação.",
-                  "en": "New national strategy in preparation."
+                  "pt": "A actualização da estratégia nacional está em curso, segundo o INTIC.",
+                  "en": "The national strategy is being updated, according to INTIC."
                 },
                 "status": "pending",
                 "links": [
                   {
                     "label": {
-                      "pt": "INTIC",
-                      "en": "INTIC"
+                      "pt": "Notícia do INTIC",
+                      "en": "INTIC news"
                     },
-                    "url": "https://intic.gov.mz/",
+                    "url": "https://intic.gov.mz/mocambique-reforca-seguranca-cibernetica-com-entrada-em-vigor-de-duas-leis-e-apela-a-responsabilidade-colectiva/",
                     "official": true
                   }
                 ],
@@ -1858,12 +2082,22 @@
                   "en": "UN cybercrime convention"
                 },
                 "description": {
-                  "pt": "Convenção contra o cibercrime, assinada em Hanói. Ratificação por confirmar.",
-                  "en": "Convention against cybercrime, signed in Hanoi. Ratification to be confirmed."
+                  "pt": "Convenção das Nações Unidas contra o Cibercrime. O INTIC refere esforços para a ratificar; a ratificação não foi confirmada.",
+                  "en": "United Nations Convention against Cybercrime. INTIC mentions work towards ratifying it; ratification has not been confirmed."
                 },
-                "status": "to-confirm",
+                "status": "pending",
                 "lastChecked": "2026-12-23",
-                "children": []
+                "children": [],
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Notícia do INTIC",
+                      "en": "INTIC news"
+                    },
+                    "url": "https://intic.gov.mz/mocambique-participa-no-mecanismo-global-das-nacoes-unidas-sobre-seguranca-cibernetica/",
+                    "official": true
+                  }
+                ]
               }
             ]
           }
@@ -1899,23 +2133,39 @@
               "en": "National Council (CNSC)"
             },
             "description": {
-              "pt": "Coordenação política, presidida pelo Primeiro-Ministro. A sua entrada em funcionamento está em curso.",
-              "en": "Policy coordination, chaired by the Prime Minister. Work to make it operational is under way."
+              "pt": "Coordenação e governação, sob presidência do Primeiro-Ministro. A lei cria-o; não foi confirmado se já funciona.",
+              "en": "Coordination and governance, chaired by the Prime Minister. The law creates it; whether it is working yet has not been confirmed."
             },
             "status": "to-confirm",
             "links": [
               {
                 "label": {
-                  "pt": "Artigo 7 (texto não oficial)",
-                  "en": "Article 7 (unofficial text)"
+                  "pt": "Artigo 7: Boletim da República (PDF, página 2)",
+                  "en": "Article 7: official gazette (PDF, page 2)"
+                },
+                "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=2",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 7: texto não oficial",
+                  "en": "Article 7: unofficial text"
                 },
                 "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-7",
                 "official": false
               },
               {
                 "label": {
-                  "pt": "Artigo 8 (texto não oficial)",
-                  "en": "Article 8 (unofficial text)"
+                  "pt": "Artigo 8: Boletim da República (PDF, página 2)",
+                  "en": "Article 8: official gazette (PDF, page 2)"
+                },
+                "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=2",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 8: texto não oficial",
+                  "en": "Article 8: unofficial text"
                 },
                 "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-8",
                 "official": false
@@ -1931,17 +2181,17 @@
               "en": "Ministry (MCTD)"
             },
             "description": {
-              "pt": "Ministério das Comunicações e Transformação Digital. O ministro que superintende as TIC tutela o INTIC.",
-              "en": "Ministry of Communications and Digital Transformation. The minister responsible for ICT oversees INTIC."
+              "pt": "Ministério das Comunicações e Transformação Digital, com a área das tecnologias de informação e comunicação.",
+              "en": "Ministry of Communications and Digital Transformation, in charge of information and communication technology."
             },
-            "status": "in-force",
+            "status": "active",
             "links": [
               {
                 "label": {
-                  "pt": "Ministério",
-                  "en": "Ministry"
+                  "pt": "Notícia do INTIC sobre a reforma do sector",
+                  "en": "INTIC news on the reform of the sector"
                 },
-                "url": "https://digital.gov.mz/",
+                "url": "https://intic.gov.mz/intic-e-itu-avaliam-progressos-do-projecto-de-sandbox-regulatorio-de-inteligencia-artificial/",
                 "official": true
               }
             ],
@@ -1957,7 +2207,7 @@
                   "pt": "Regulador das TIC e Autoridade Nacional de Segurança Cibernética. Regula, supervisiona, licencia e sanciona.",
                   "en": "ICT regulator and National Cybersecurity Authority. Regulates, supervises, licenses and sanctions."
                 },
-                "status": "in-force",
+                "status": "active",
                 "links": [
                   {
                     "label": {
@@ -1969,16 +2219,32 @@
                   },
                   {
                     "label": {
-                      "pt": "Artigo 10 (texto não oficial)",
-                      "en": "Article 10 (unofficial text)"
+                      "pt": "Artigo 10: Boletim da República (PDF, página 3)",
+                      "en": "Article 10: official gazette (PDF, page 3)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=3",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 10: texto não oficial",
+                      "en": "Article 10: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-10",
                     "official": false
                   },
                   {
                     "label": {
-                      "pt": "Artigo 11 (texto não oficial)",
-                      "en": "Article 11 (unofficial text)"
+                      "pt": "Artigo 11: Boletim da República (PDF, página 3)",
+                      "en": "Article 11: official gazette (PDF, page 3)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=3",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 11: texto não oficial",
+                      "en": "Article 11: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-11",
                     "official": false
@@ -2099,8 +2365,8 @@
                       "en": "Government CSIRT"
                     },
                     "description": {
-                      "pt": "Protege os sistemas da administração pública.",
-                      "en": "Protects public administration systems."
+                      "pt": "Protege os sistemas da administração pública. Está sob tutela da ATDI, segundo o INTIC.",
+                      "en": "Protects public administration systems. It is overseen by ATDI, according to INTIC."
                     },
                     "status": "active",
                     "links": [
@@ -2110,6 +2376,14 @@
                           "en": "CSIRT.GOV"
                         },
                         "url": "https://csirt.gov.mz/",
+                        "official": true
+                      },
+                      {
+                        "label": {
+                          "pt": "Notícia do INTIC",
+                          "en": "INTIC news"
+                        },
+                        "url": "https://intic.gov.mz/mocambique-reforca-presenca-internacional-na-seguranca-cibernetica-com-adesao-do-ncsirt-mz-ao-first/",
                         "official": true
                       }
                     ],
@@ -2127,10 +2401,10 @@
               "en": "Banco de Moçambique"
             },
             "description": {
-              "pt": "Banco central e regulador do sector financeiro. Não depende do MCTD.",
-              "en": "Central bank and financial sector regulator. Not part of the MCTD."
+              "pt": "Banco central e regulador do sector financeiro. Não depende do ministério.",
+              "en": "Central bank and financial sector regulator. Not part of the ministry."
             },
-            "status": "in-force",
+            "status": "active",
             "links": [
               {
                 "label": {
@@ -2145,7 +2419,7 @@
                   "pt": "Normativos do Banco de Moçambique",
                   "en": "Banco de Moçambique rules"
                 },
-                "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                "url": "https://www.bancomoc.mz/pt/o-banco/normativos/",
                 "official": true
               }
             ],
@@ -2158,8 +2432,8 @@
                   "en": "Financial CSIRT"
                 },
                 "description": {
-                  "pt": "O CSIRT Nacional indica um CSIRT do Banco de Moçambique em criação.",
-                  "en": "The National CSIRT lists a Banco de Moçambique CSIRT as being created."
+                  "pt": "Em criação, segundo o CSIRT Nacional: uma equipa do Banco de Moçambique e, em separado, uma dos sectores das telecomunicações, energia e financeiro.",
+                  "en": "Being created, according to the National CSIRT: a Banco de Moçambique team and, separately, one for the telecommunications, energy and financial sectors."
                 },
                 "status": "being-created",
                 "links": [
@@ -2198,9 +2472,27 @@
                   "pt": "Serviço Nacional de Investigação Criminal. Tem assento no Conselho Nacional.",
                   "en": "National Criminal Investigation Service. Sits on the National Council."
                 },
-                "status": "in-force",
+                "status": "active",
                 "lastChecked": "2026-12-23",
-                "children": []
+                "children": [],
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 8: Boletim da República (PDF, página 2)",
+                      "en": "Article 8: official gazette (PDF, page 2)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=2",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 8: texto não oficial",
+                      "en": "Article 8: unofficial text"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-8",
+                    "official": false
+                  }
+                ]
               },
               {
                 "id": "pgr",
@@ -2212,15 +2504,31 @@
                   "pt": "Procuradoria-Geral da República. Tem assento no Conselho Nacional.",
                   "en": "Attorney General's Office. Sits on the National Council."
                 },
-                "status": "in-force",
+                "status": "active",
                 "links": [
                   {
                     "label": {
-                      "pt": "Denúncias à PGR",
-                      "en": "PGR reports"
+                      "pt": "Contactos da PGR",
+                      "en": "PGR contacts"
                     },
-                    "url": "https://www.pgr.gov.mz/por/Denuncias",
+                    "url": "https://www.pgr.gov.mz/contactos/",
                     "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 8: Boletim da República (PDF, página 2)",
+                      "en": "Article 8: official gazette (PDF, page 2)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=2",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 8: texto não oficial",
+                      "en": "Article 8: unofficial text"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-8",
+                    "official": false
                   }
                 ],
                 "lastChecked": "2026-12-23",
@@ -2242,8 +2550,16 @@
             "links": [
               {
                 "label": {
-                  "pt": "Artigo 15 (texto não oficial)",
-                  "en": "Article 15 (unofficial text)"
+                  "pt": "Artigo 15: Boletim da República (PDF, página 4)",
+                  "en": "Article 15: official gazette (PDF, page 4)"
+                },
+                "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=4",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 15: texto não oficial",
+                  "en": "Article 15: unofficial text"
                 },
                 "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-15",
                 "official": false
@@ -2281,8 +2597,16 @@
                   },
                   {
                     "label": {
-                      "pt": "Artigo 36 (texto não oficial)",
-                      "en": "Article 36 (unofficial text)"
+                      "pt": "Artigo 36: Boletim da República (PDF, página 7)",
+                      "en": "Article 36: official gazette (PDF, page 7)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=7",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 36: texto não oficial",
+                      "en": "Article 36: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
                     "official": false
@@ -2329,8 +2653,16 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 36 (texto não oficial)",
-                      "en": "Article 36 (unofficial text)"
+                      "pt": "Artigo 36: Boletim da República (PDF, página 7)",
+                      "en": "Article 36: official gazette (PDF, page 7)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=7",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 36: texto não oficial",
+                      "en": "Article 36: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
                     "official": false
@@ -2379,8 +2711,16 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 50 (texto não oficial)",
-                      "en": "Article 50 (unofficial text)"
+                      "pt": "Artigo 50: Boletim da República (PDF, página 9)",
+                      "en": "Article 50: official gazette (PDF, page 9)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=9",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 50: texto não oficial",
+                      "en": "Article 50: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-50",
                     "official": false
@@ -2403,8 +2743,16 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 36 (texto não oficial)",
-                      "en": "Article 36 (unofficial text)"
+                      "pt": "Artigo 36: Boletim da República (PDF, página 7)",
+                      "en": "Article 36: official gazette (PDF, page 7)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=7",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 36: texto não oficial",
+                      "en": "Article 36: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
                     "official": false
@@ -2427,8 +2775,16 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "Artigo 50 (texto não oficial)",
-                      "en": "Article 50 (unofficial text)"
+                      "pt": "Artigo 50: Boletim da República (PDF, página 9)",
+                      "en": "Article 50: official gazette (PDF, page 9)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=9",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 50: texto não oficial",
+                      "en": "Article 50: unofficial text"
                     },
                     "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-50",
                     "official": false
@@ -2464,10 +2820,10 @@
                 "links": [
                   {
                     "label": {
-                      "pt": "INTIC",
-                      "en": "INTIC"
+                      "pt": "Notícia do INTIC",
+                      "en": "INTIC news"
                     },
-                    "url": "https://intic.gov.mz/",
+                    "url": "https://intic.gov.mz/mocambique-consolida-mecanismos-de-cooperacao-para-reforcar-a-seguranca-cibernetica-em-africa/",
                     "official": true
                   }
                 ],
@@ -2546,10 +2902,21 @@
                   "en": "Record the time"
                 },
                 "description": {
-                  "pt": "O prazo do regulador pode contar a partir da ocorrência.",
-                  "en": "The regulator's deadline may count from the time of occurrence."
+                  "pt": "O prazo do Banco de Moçambique conta desde a ocorrência, não desde a detecção.",
+                  "en": "The Banco de Moçambique deadline counts from the occurrence, not from its detection."
                 },
-                "children": []
+                "children": [],
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento oficial (PDF)",
+                      "en": "Official document (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/ztwd33tl/aviso-n-8-gbm-2025-de-09-de-dezembro-directrizes-de-reporte-de-incidentes-tecnolo-gicos-e-ciberne-ticos.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23"
               }
             ]
           },
@@ -2560,65 +2927,181 @@
               "en": "Banco de Moçambique"
             },
             "description": {
-              "pt": "Reporte preliminar, intermédio e final.",
-              "en": "Preliminary, interim and final reports."
+              "pt": "Dois relógios: um para pagamentos parados, contado em minutos, e outro para incidentes de nível médio, alto ou crítico.",
+              "en": "Two clocks: one for payment outages, counted in minutes, and one for incidents at medium, high or critical level."
             },
-            "status": "to-confirm",
+            "status": "in-force",
             "links": [
               {
                 "label": {
                   "pt": "Normativos do Banco de Moçambique",
                   "en": "Banco de Moçambique rules"
                 },
-                "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                "url": "https://www.bancomoc.mz/pt/o-banco/normativos/",
                 "official": true
               }
             ],
             "lastChecked": "2026-12-23",
             "children": [
               {
-                "id": "inc-reg1",
+                "id": "inc-pag1",
                 "label": {
-                  "pt": "Preliminar",
-                  "en": "Preliminary"
+                  "pt": "Pagamentos parados: preliminar",
+                  "en": "Payment outage: preliminary"
                 },
                 "description": {
-                  "pt": "Indicação recolhida: 24 horas após a ocorrência. Confirmar no texto oficial.",
-                  "en": "Lead: 24 hours after occurrence. Confirm in the official text."
+                  "pt": "Pagamentos indisponíveis por mais de 10 minutos. Prazo: 15 minutos, contados do início da indisponibilidade.",
+                  "en": "Payments unavailable for more than 10 minutes. Deadline: 15 minutes, counted from the start of the outage."
                 },
-                "status": "to-confirm",
+                "status": "in-force",
+                "page": "/notificacoes",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento oficial (PDF)",
+                      "en": "Official document (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/ropptqij/circular-02oef2026-reporte-sobre-indisponibilidade-e-incidentes-no-âmbito-da-rede-única-nacional.pdf",
+                    "official": true
+                  }
+                ],
                 "lastChecked": "2026-12-23",
                 "children": []
+              },
+              {
+                "id": "inc-pag2",
+                "label": {
+                  "pt": "Pagamentos parados: intermédio",
+                  "en": "Payment outage: interim"
+                },
+                "description": {
+                  "pt": "Pagamentos indisponíveis por mais de 10 minutos. Prazo: 60 minutos, contados do início da indisponibilidade.",
+                  "en": "Payments unavailable for more than 10 minutes. Deadline: 60 minutes, counted from the start of the outage."
+                },
+                "status": "in-force",
+                "page": "/notificacoes",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Aviso 2/GBM/2026 (PDF)",
+                      "en": "Aviso 2/GBM/2026 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/wztpx2vc/aviso-2-gbm-2026-de-2-de-junho-regras-de-ligação-à-rede-única-de-pagamentos.pdf",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Circular de 2 de Novembro de 2026 (PDF)",
+                      "en": "Circular of 2 November 2026 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/ropptqij/circular-02oef2026-reporte-sobre-indisponibilidade-e-incidentes-no-âmbito-da-rede-única-nacional.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "inc-reg1",
+                "label": {
+                  "pt": "Incidente: preliminar",
+                  "en": "Incident: preliminary"
+                },
+                "description": {
+                  "pt": "Prazo: 24 horas, contadas da ocorrência do incidente, não da detecção.",
+                  "en": "Deadline: 24 hours, counted from the occurrence of the incident, not from its detection."
+                },
+                "status": "in-force",
+                "lastChecked": "2026-12-23",
+                "children": [],
+                "page": "/notificacoes",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Aviso 8/GBM/2025 (PDF)",
+                      "en": "Aviso 8/GBM/2025 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/ztwd33tl/aviso-n-8-gbm-2025-de-09-de-dezembro-directrizes-de-reporte-de-incidentes-tecnolo-gicos-e-ciberne-ticos.pdf",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Circular 01/EFI/2026 (PDF)",
+                      "en": "Circular 01/EFI/2026 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/fjdnqd0a/circular-n-º-1-efi-2026-de-14-de-janeiro-modelo-de-reporte-de-incidentes-tecnológicos-e-cibernéticos.pdf",
+                    "official": true
+                  }
+                ]
               },
               {
                 "id": "inc-reg2",
                 "label": {
-                  "pt": "Intermédio",
-                  "en": "Interim"
+                  "pt": "Incidente: intermédio",
+                  "en": "Incident: interim"
                 },
                 "description": {
-                  "pt": "Indicação recolhida: 10 dias úteis após o preliminar. Confirmar no texto oficial.",
-                  "en": "Lead: 10 business days after the preliminary report. Confirm in the official text."
+                  "pt": "Prazo: 10 dias úteis, contados do envio do relatório preliminar.",
+                  "en": "Deadline: 10 working days, counted from the submission of the preliminary report."
                 },
-                "status": "to-confirm",
+                "status": "in-force",
                 "lastChecked": "2026-12-23",
-                "children": []
+                "children": [],
+                "page": "/notificacoes",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Aviso 8/GBM/2025 (PDF)",
+                      "en": "Aviso 8/GBM/2025 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/ztwd33tl/aviso-n-8-gbm-2025-de-09-de-dezembro-directrizes-de-reporte-de-incidentes-tecnolo-gicos-e-ciberne-ticos.pdf",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Circular 01/EFI/2026 (PDF)",
+                      "en": "Circular 01/EFI/2026 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/fjdnqd0a/circular-n-º-1-efi-2026-de-14-de-janeiro-modelo-de-reporte-de-incidentes-tecnológicos-e-cibernéticos.pdf",
+                    "official": true
+                  }
+                ]
               },
               {
                 "id": "inc-reg3",
                 "label": {
-                  "pt": "Final",
-                  "en": "Final"
+                  "pt": "Incidente: final",
+                  "en": "Incident: final"
                 },
                 "description": {
-                  "pt": "Indicação recolhida: 30 dias úteis após o intermédio. Confirmar no texto oficial.",
-                  "en": "Lead: 30 business days after the interim report. Confirm in the official text."
+                  "pt": "Prazo: 30 dias úteis. O Aviso conta desde o relatório intermédio e o modelo da Circular desde o preliminar. Cumpra a data mais próxima.",
+                  "en": "Deadline: 30 working days. The notice counts from the interim report, and the form in the circular from the preliminary one. Meet the earlier date."
                 },
                 "status": "to-confirm",
                 "lastChecked": "2026-12-23",
-                "children": []
+                "children": [],
+                "page": "/notificacoes",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Aviso 8/GBM/2025 (PDF)",
+                      "en": "Aviso 8/GBM/2025 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/ztwd33tl/aviso-n-8-gbm-2025-de-09-de-dezembro-directrizes-de-reporte-de-incidentes-tecnolo-gicos-e-ciberne-ticos.pdf",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Circular 01/EFI/2026 (PDF)",
+                      "en": "Circular 01/EFI/2026 (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/fjdnqd0a/circular-n-º-1-efi-2026-de-14-de-janeiro-modelo-de-reporte-de-incidentes-tecnológicos-e-cibernéticos.pdf",
+                    "official": true
+                  }
+                ]
               }
-            ]
+            ],
+            "page": "/notificacoes"
           },
           {
             "id": "inc-sect",
@@ -2627,8 +3110,8 @@
               "en": "Sector CSIRT"
             },
             "description": {
-              "pt": "Notificar incidentes significativos. O CSIRT financeiro está em criação: confirmar o canal actual.",
-              "en": "Notify significant incidents. The financial CSIRT is being created: confirm the current channel."
+              "pt": "Notificar incidentes com impacto significativo. O CSIRT financeiro consta como em criação e sem contacto publicado: use o CSIRT Nacional.",
+              "en": "Notify incidents with a significant impact. The financial CSIRT is listed as being created, with no published contact: use the National CSIRT."
             },
             "status": "being-created",
             "links": [
@@ -2642,15 +3125,24 @@
               },
               {
                 "label": {
-                  "pt": "Artigo 36 (texto não oficial)",
-                  "en": "Article 36 (unofficial text)"
+                  "pt": "Artigo 36: Boletim da República (PDF, página 7)",
+                  "en": "Article 36: official gazette (PDF, page 7)"
+                },
+                "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=7",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 36: texto não oficial",
+                  "en": "Article 36: unofficial text"
                 },
                 "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
                 "official": false
               }
             ],
             "lastChecked": "2026-12-23",
-            "children": []
+            "children": [],
+            "page": "/notificacoes"
           },
           {
             "id": "inc-nac",
@@ -2659,10 +3151,10 @@
               "en": "National CSIRT"
             },
             "description": {
-              "pt": "Notificar incidentes significativos. O prazo aguarda definição.",
-              "en": "Notify significant incidents. The deadline is still to be set."
+              "pt": "Notificar incidentes com impacto significativo. O dever está em vigor; o prazo ainda não foi publicado.",
+              "en": "Notify incidents with a significant impact. The duty is in force; the deadline has not been published yet."
             },
-            "status": "pending",
+            "status": "in-force",
             "links": [
               {
                 "label": {
@@ -2679,10 +3171,27 @@
                 },
                 "url": "https://ncsirt.mz/",
                 "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 60: Boletim da República (PDF, página 10)",
+                  "en": "Article 60: official gazette (PDF, page 10)"
+                },
+                "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf#page=10",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 60: texto não oficial",
+                  "en": "Article 60: unofficial text"
+                },
+                "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-60",
+                "official": false
               }
             ],
             "lastChecked": "2026-12-23",
-            "children": []
+            "children": [],
+            "page": "/notificacoes"
           },
           {
             "id": "inc-just",
@@ -2691,16 +3200,24 @@
               "en": "SERNIC or PGR"
             },
             "description": {
-              "pt": "Se houver suspeita de crime. Envolver a área jurídica.",
-              "en": "If a crime is suspected. Involve legal advisers."
+              "pt": "Se houver suspeita de crime. Envolver a área jurídica. Notificar o CSIRT Nacional não substitui a participação às autoridades.",
+              "en": "If a crime is suspected. Involve legal advisers. Notifying the National CSIRT does not replace reporting to the authorities."
             },
             "links": [
               {
                 "label": {
-                  "pt": "Denúncias à PGR",
-                  "en": "PGR reports"
+                  "pt": "Contactos da PGR",
+                  "en": "PGR contacts"
                 },
-                "url": "https://www.pgr.gov.mz/por/Denuncias",
+                "url": "https://www.pgr.gov.mz/contactos/",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Descrição do CSIRT Nacional (PDF)",
+                  "en": "National CSIRT description (PDF)"
+                },
+                "url": "https://ncsirt.mz/wp-content/uploads/2026/08/RFC_2350_nCSIRT_Mz.pdf",
                 "official": true
               }
             ],

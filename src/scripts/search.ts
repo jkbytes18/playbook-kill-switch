@@ -33,6 +33,15 @@ function show(): void {
   else say('found', ` ${hits.length}.${hits.length > most ? ` ${box?.dataset['more'] ?? ''}` : ''}`);
 }
 
+/** The maps open this page with the id of a node. Only an id that exists is used, and the words come from the data, not the address. */
+async function fromMap(): Promise<string> {
+  const id = /^#mapa=([a-z0-9-]{1,40})$/.exec(location.hash)?.[1];
+  if (!id) return '';
+  const { indexMap, maps } = await import('../tools/mindmap/data.ts');
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'pt';
+  return maps.map((m) => indexMap(m).byId.get(id)).find(Boolean)?.node.label[lang] ?? '';
+}
+
 async function load(): Promise<void> {
   say('loading');
   try {
@@ -50,7 +59,7 @@ if (box && input) {
   box.hidden = false;
   input.addEventListener('input', show);
   // Browsers may put the old words back when the reader returns to the page.
-  addEventListener('pageshow', () => { input.value = ''; show(); });
+  addEventListener('pageshow', () => { input.value = ''; show(); void fromMap().then((words) => { if (words && !input.value) { input.value = words; show(); } }); });
   addEventListener('online', () => { if (!index) void load(); });
   void load();
 }

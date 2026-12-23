@@ -22,4 +22,20 @@ Write down the phone model, system version and browser: ______
 | 14 | Start typing the institution's name | The phone does not suggest an earlier value from this site | | |
 | 15 | Repeat steps 2 to 4 at `/en/share-alert` | Same result in English | | |
 
-Delete the test images and messages afterwards. Offline tests are added in milestone 6.
+Delete the test images and messages afterwards.
+
+## Mind maps
+
+| # | Do this | Expected | iPhone | Android |
+|---|---|---|---|---|
+| 16 | Open "Mapas" from the menu | The map opens in 3D within a few seconds | | |
+| 17 | Scroll the page with one finger on the map | The page scrolls and the map stays still | | |
+| 18 | Tap a point | The camera flies to it; the details open below; the point stays visible | | |
+| 19 | Drag the details up and down by the handle, then close them | They grow, shrink and close | | |
+| 20 | Tap "Explorar em 3D", drag with one finger, pinch with two | The map turns and zooms smoothly; the exit button stays visible | | |
+| 21 | Hold a point for one second | A ring fills, and the branch opens or closes | | |
+| 22 | Open all four maps, then 2D and Lista | Same content; the chosen point stays selected | | |
+| 23 | Copy the link of a point and open it in another browser | The same point opens | | |
+| 24 | Turn on "reduce motion" in the phone and reload | The map opens in 2D and says why | | |
+| 25 | Turn on flight mode and open "Mapas" again | The maps still work | | |
+| 26 | Use the 3D map for two minutes | The phone does not get hot and the browser does not reload the page | | |

@@ -26,9 +26,11 @@ import { threats } from '../src/data/threats.ts';
 import { listFiles, report, root } from './lib/files.ts';
 import { writtenDeadlines } from './lib/deadlines.ts';
 import { messageProblems } from './lib/messages.ts';
+import { mindmapProblems, deadlineProblems, oldNodes } from './lib/mindmaps.ts';
 import { pageProblems } from './lib/pages.ts';
 import { templateProblems } from './lib/templates.ts';
 import { validateData } from './lib/validate.ts';
+import { indexMap, maps, mindmaps } from '../src/tools/mindmap/data.ts';
 
 const problems: string[] = [];
 const seen = new Set<string>();
@@ -58,3 +60,8 @@ report('Deadlines in the text', listFiles(content).flatMap((f) => writtenDeadlin
 
 report('Glossary, roles, exercises and threats', pageProblems({ glossary, roles, raci: [...raci], scenarios, calendar, plan, selfAssessment, results, openPoints, phases, incidentFlow, severity, tools, furtherReading, threats, cardIds: cards.map((c) => c.id) }),
   `${glossary.length} terms, ${Object.keys(roles).length} roles, ${scenarios.length} scenarios, ${openPoints.length} open points`);
+
+const mapProblems = mindmapProblems(mindmaps);
+report('Mind maps', mapProblems.length > 0 ? mapProblems : deadlineProblems(mindmaps), `${maps.length} maps, ${maps.reduce((n, m) => n + indexMap(m).items.length, 0)} nodes`);
+const old = oldNodes(mindmaps);
+if (old.length > 0) console.warn(`Warning: check these map nodes again, last checked more than 60 days ago: ${old.join(', ')}`);

@@ -174,3 +174,14 @@ Read only. It was not changed or run. The owner has approved reuse of its code.
 ## 8. What this model does not cover
 
 Physical access to a user's device, the security of WhatsApp, the host's internal security, and each institution's own implementation of a kill switch.
+
+## 9. Mind maps
+
+| Threat | Control | Test |
+|---|---|---|
+| Text or code placed after `#` in a shared link | Only values that exist in the data are accepted, and what is shown comes from the data. The search page takes an id, never words | `mindmaps.spec.ts`, `maps.spec.ts` |
+| A harmful or false link in the data file | The build accepts only HTTPS and hosts on the list, and "official" only for known official sites | `mindmaps.spec.ts` |
+| `three`, the first package that runs in the reader's browser | Exact version, no install scripts, signature checked, no known vulnerability, in the bill of materials. The policy did not change: no `eval`, workers or WebAssembly | `security.spec.ts`, `npm run scan` |
+| Tracking or storage | None. The chosen view is not remembered, and nothing is requested from outside | `maps.spec.ts` |
+| A wrong deadline on the map | The build compares it with `deadlines.ts`, and warns about facts more than 60 days old | `mindmaps.spec.ts` |
+| A slow device or a lost graphics context | 2D view with the same node selected. Nothing is drawn while nothing moves | `maps.spec.ts` |

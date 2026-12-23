@@ -98,6 +98,7 @@ Every page opens with a two-line summary and "Nesta página" links. Every sectio
 | `/comunicacao-clientes` | `/en/client-communication` | Principles and messages for clients |
 | `/modelos` | `/en/templates` | Templates to copy or download |
 | `/reportar` | `/en/share-alert` | WhatsApp alert tool |
+| `/mapas` | `/en/maps` | Four interactive mind maps, in 3D, 2D and list. See `SPEC-MINDMAPS.md` |
 | `/exercicios` | `/en/exercises` | Drill calendar and three AI-attack scenarios |
 | `/implementar` | `/en/implement` | 30/60/90-day plan and self-assessment |
 | `/recursos` | `/en/resources` | Glossary, sources, laws, official links, versions, `[A CONFIRMAR]` list |

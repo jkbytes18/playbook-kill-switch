@@ -1,0 +1,110 @@
+---
+import { getEntry } from 'astro:content';
+import { formatDate, pathOf, strings, type Lang } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+import '../styles/maps.css';
+import { indexMap, maps, mindmaps, statusIds } from '../tools/mindmap/data.ts';
+import { levelSizes } from '../tools/mindmap/layout.ts';
+import { statusPaths } from '../tools/mindmap/status.ts';
+import { mapWords } from '../tools/mindmap/words.ts';
+import MapBranch from './MapBranch.astro';
+import PrevNext from './PrevNext.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).maps;
+const w = mapWords[lang];
+const entry = await getEntry(lang, 'maps');
+if (!entry) throw new Error(`Missing content: ${lang}/maps`);
+const deepest = Math.max(...maps.flatMap((m) => indexMap(m).items.map((i) => i.level)));
+const levels = Array.from({ length: deepest }, (_, i) => i + 1);
+const controls = [
+  ['in', t.zoomIn, 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5l5 5M7.5 10.5h6M10.5 7.5v6'],
+  ['out', t.zoomOut, 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5l5 5M7.5 10.5h6'],
+  ['expand', t.expandAll, 'M12 12h.01M12 9V3M12 15v6M9 12H3M15 12h6M9.5 5.5 12 3l2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5'],
+  ['collapse', t.collapseAll, 'M12 3v6M12 21v-6M3 12h6M21 12h-6M9.5 6.5 12 9l2.5-2.5M9.5 17.5 12 15l2.5 2.5M6.5 9.5 9 12l-2.5 2.5M17.5 9.5 15 12l2.5 2.5'],
+  ['rotate', w.play, 'M20 12a8 3.4 0 1 1-4-2.95M20 5v4.6h-4.6'],
+  ['full', w.fullOn, 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'],
+  ['link', t.copyLink, 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1'],
+] as const;
+---
+
+<Base lang={lang} page="maps" title={entry.data.title} description={entry.data.summary} wide>
+  <h1>{entry.data.title}</h1>
+  <p class="summary">{entry.data.summary}</p>
+  <div class="mm" id="mm" data-lang={lang} data-search={pathOf('search', lang)}>
+    <div class="mm-top">
+      <nav class="mm-maps" aria-label={t.choose}>
+        <ul>{maps.map((m) => <li><a href={`#${m.slug[lang]}`} data-map={m.id}>{m.button[lang]}</a></li>)}</ul>
+      </nav>
+      <div class="mm-views" data-script hidden>
+        <div class="mm-group" role="group" aria-label={t.view}>
+          <button type="button" data-view-name="3d" aria-pressed="false">3D</button>
+          <button type="button" data-view-name="2d" aria-pressed="false">2D</button>
+          <button type="button" data-view-name="list" aria-pressed="false">{t.list}</button>
+        </div>
+        <button type="button" class="mm-reset" data-do="reset">{t.reset}</button>
+      </div>
+    </div>
+    <p class="mm-why" id="mm-why" hidden><span id="mm-why-text"></span> <button type="button" data-do="try3d">{w.try3d}</button></p>
+    <a class="mm-aslist" href="#lista" data-do="list" data-script hidden>{t.asList}</a>
+    <div class="mm-body">
+      <div class="mm-frame">
+        <div class="mm-stage" id="mm-stage" tabindex="0" role="application" aria-label={t.canvas} aria-describedby="mm-hint" hidden>
+          <div class="mm-scene" id="mm-scene"></div>
+          <p class="mm-loading">{w.loading}</p>
+        </div>
+        <details class="mm-legend" id="mm-legend" hidden>
+          <summary>{t.levels}</summary>
+          <p class="mm-size">{t.nodeSize}</p>
+          <ul>
+            {levels.map((l) => (
+              <li><button type="button" data-level={l} aria-pressed="false"><span class={`mm-dot mm-l${l}`} aria-hidden="true"></span><span>{w.level} {l}: {w.levels[l - 1]}</span><span class="mm-px">{levelSizes[l - 1]}</span></button></li>
+            ))}
+          </ul>
+          <p class="mm-size">{t.statusKey}</p>
+          <ul class="mm-keys">
+            {statusIds.map((s) => (
+              <li><span class={`mm-status mm-${s}`}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d={statusPaths[s]}></path></svg><span>{mindmaps.statuses[s][lang]}</span></span></li>
+            ))}
+          </ul>
+          <p class="mm-dashed">{t.dashed}</p>
+        </details>
+        <button type="button" class="button mm-explore" id="mm-explore" data-do="explore" hidden>{w.explore}</button>
+        <div class="mm-controls" role="group" aria-label={t.controls} data-script hidden>
+          {controls.map(([name, label, d]) => (
+            <button type="button" data-do={name} aria-label={label} title={label}><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={d}></path></svg></button>
+          ))}
+        </div>
+        <aside class="mm-panel" id="mm-panel" aria-labelledby="mm-title" hidden>
+          <div class="mm-panel-top">
+            <button type="button" class="mm-handle" data-do="tall" aria-label={w.handle}><span></span></button>
+            <button type="button" class="mm-close" data-do="close" aria-label={w.close}><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+          <div class="mm-panel-body" id="mm-panel-body"><h2 id="mm-title">{t.details}</h2></div>
+        </aside>
+      </div>
+      <div class="mm-list" id="lista">
+        {maps.map((m) => (
+          <section id={m.slug.pt} aria-labelledby={`${m.id}-t`} data-map={m.id}>
+            {m.slug[lang] !== m.slug.pt && <span id={m.slug[lang]}></span>}
+            <h2 id={`${m.id}-t`}>{m.button[lang]}</h2>
+            <ul class="mm-tree" data-name={`${m.id}-t`}><MapBranch node={m.root} level={1} slug={m.slug[lang]} lang={lang} /></ul>
+          </section>
+        ))}
+      </div>
+    </div>
+    <div class="mm-foot" data-script hidden>
+      <p class="mm-path"><span class="sr">{w.path}: </span><span id="mm-path"></span></p>
+      <p class="mm-hint" id="mm-hint"></p>
+    </div>
+    <p class="sr" id="mm-live" role="status"></p>
+    <div class="mm-print" id="mm-print" hidden></div>
+  </div>
+  <p class="mm-note"><strong>{t.checkedOn} {formatDate(mindmaps.lastChecked, lang)}.</strong> {t.guide} <a href="/licencas/three.txt">{t.licence}</a></p>
+  <PrevNext slot="after" lang={lang} path={pathOf('maps', lang)} />
+</Base>
+<script>
+  import '../tools/mindmap/app.ts';
+</script>

@@ -85,27 +85,34 @@ Milestone 8:
 
 **How to roll back.** In Vercel: project, Deployments, open an earlier production deployment, "Instant Rollback". The first release has no earlier version. To take the site down, delete or pause the project; to clear the copies on devices first, use the off switch in section 6 of `THREAT-MODEL.md`.
 
-Mind maps (`SPEC-MINDMAPS.md`), preparation only:
+Mind maps (`SPEC-MINDMAPS.md`). **Built and committed on this computer, not published.** The live site is still `a046088`:
 
-- [x] Data file at `src/data/mindmaps.json`; visual references in `docs/reference/`, ignored by git
-- [x] "Corrections to SPEC.md" applied: `SPEC.md` 1.2, `/notificacoes`, `/modelos`, and through the shared channel list `/reportar` and `/recursos`. Article 36 read in the official text
-- [ ] M1 to M5 start after milestone 8, as the owner asked on 23 December 2026. Later than section 12 of that file says, so the security tests of milestone 7 must be run again for the maps
+- [x] CSIRT corrections merged: `SPEC.md` 1.2, `/notificacoes`, `/modelos`, `/reportar`, `/recursos`. Article 36 read in the official text
+- [x] M1: data checked on every build (MAP-34), list view, details panel, page in both languages, menu and home card
+- [x] M2 and M3: four maps, 174 nodes, in 3D, 2D and list, with every action of section 6 and shareable links. The owner asked for all of it at once, so the stops after M1 to M4 were joined into one review at the end
+- [x] M4: phone layout, fallbacks, keyboard and axe. Tests in `tests/unit/mindmaps.spec.ts` and `tests/browser/maps.spec.ts`
+- [x] M5: facts and the 37 links checked on 23 December 2026, differences below settled
+- [x] Full test run: 1,382 passed, 0 failed, 143 skipped (tests that need another browser). The licence link of `three` was added afterwards, and the map, page and security tests were run again
+- [ ] The owner's review, including "it feels like the reference" (M2) and the phone test
+- [ ] Release gate and approval to publish
 
-Differences between the map data and official texts or the site, to fix in M1:
+Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
 
-| Node | Difference |
+How the differences between the first data file and the official texts were settled:
+
+| Node | Now |
 |---|---|
-| `inc-reg` | The payment outage reports to Banco de Moçambique (L-04, L-05) are missing. `/notificacoes` and `/emergencia` have them (MAP-40) |
-| `inc-reg1` to `inc-reg3`, `inc-hora`, `fin-8`, `fin-c1` | Marked "Por confirmar", but the official texts were read (L-02, L-03). Only the start of the final report count is open (C-1) |
-| `inc-nac` | "Pendente", but the duty is in force. Only the deadline is pending |
-| `dev-not` | Cites article 59, for critical infrastructure. Article 60 covers essential service operators, which include credit institutions |
-| `dev-aud` | Article 75 c) speaks of whoever is responsible for critical infrastructure, not every institution |
-| `lei-dados` | Says approved by parliament. Research found approval in detail on 18 December 2026, but no final vote (C-9) |
-| `csirt-fin`, `inc-sect` | The National CSIRT lists the Banco de Moçambique team and the financial-sector team separately (L-14) |
-| `fin` | Missing: Aviso 1/GBM/2026, Aviso 2/GBM/2026 and the circular of 2 November 2026 |
-| 24 links | To `leiciber.co.mz`, an unofficial copy of the law. The official text is L-07 |
-| `pgr`, `inc-just` | The PGR complaints link answers "not found" (404) |
-| `mctd` | `digital.gov.mz` did not answer in 25 seconds. Try again before publishing |
+| `inc-reg`, `inc-pag1`, `inc-pag2` | The payment outage reports, 15 and 60 minutes, were added. The build compares every deadline of the map with `deadlines.ts` (MAP-40) |
+| `inc-reg1`, `inc-reg2`, `inc-hora`, `fin-8`, `fin-c1` | In force, with the official PDFs. `inc-reg3` stays "Por confirmar" because of C-1 |
+| `inc-nac` | The duty is in force. Its deadline is not set yet |
+| `dev-not` | Articles 58 and 60 |
+| `dev-aud` | Only for whoever is responsible for critical infrastructure, article 75 c) |
+| `lei-dados` | Approved in detail on 18 December 2026. No final vote or publication found |
+| `csirt-fin`, `inc-sect` | Follow what the National CSIRT lists (L-14) |
+| `fin` | `fin-1`, `fin-22` and `fin-c2` added |
+| Links to `leiciber.co.mz` | Kept, marked "Não oficial", after a link to the official text |
+| `pgr`, `inc-just` | Link now goes to the PGR contacts page |
+| `mctd` | `digital.gov.mz` did not answer in three tries, so the link goes to INTIC |
 
 ## Decisions
 
@@ -157,6 +164,10 @@ Differences between the map data and official texts or the site, to fix in M1:
 | 2026-12-23 | The PDF is not part of the offline copy, because of its size (about 4 MB). The offline copy has the pages, search, Word and Excel files |
 | 2026-12-23 | Added to the site map: `/pesquisa` and `/en/search` |
 | 2026-12-23 | The mind maps are the final scope, after milestone 8 |
+| 2026-12-23 | The owner asked to merge the CSIRT corrections and build all the maps for the next release |
+| 2026-12-23 | `three` 0.187.0, exact (MAP-41). 0.188.0 was two days old. Our own short type file is used, because `@types/three` would bring more packages |
+| 2026-12-23 | On a phone the 2D view is one indented column, because a two-sided tree is too wide |
+| 2026-12-23 | A click acts at once. A second click on the same spot opens the search, so nobody waits for the difference (MAP-23) |
 
 ## Conditions for milestone 1
 
@@ -193,6 +204,9 @@ Differences between the map data and official texts or the site, to fix in M1:
 | 16 | Circular n.º 03/EFI/2025, of 19 November, on cyber risk self-assessment: the regulator's page was read, but not the full text or the submission dates | Banco de Moçambique |
 | 17 | Payment service companies: what a "severe" incident is, and which channel to use (L-12 art. 26) | Banco de Moçambique |
 | 18 | Roles, RACI matrix, calendar, scenarios and 90-day plan are proposals | Someone with operational experience |
+| 19 | Who oversees INCM and ATDI. Shown as "Por confirmar" on the map | MCTD, INTIC |
+| 20 | Whether the Conselho Nacional de Segurança Cibernética already works. The law creates it | INTIC |
+| 21 | Whether Mozambique has ratified the UN convention against cybercrime. INTIC mentions efforts to do so | INTIC, Boletim da República |
 
 ## Not done, stated plainly
 
@@ -203,6 +217,6 @@ Differences between the map data and official texts or the site, to fix in M1:
 - The Excel templates were not opened in Excel, which is not installed here. Their structure was checked and they open in the macOS preview
 - The 26 Word files were not opened in Word. Their structure and XML were checked, and a few were opened with macOS tools
 - The PDFs were checked page by page by script and a few pages by eye, not in Adobe Reader or with a screen reader
-- Lighthouse (TEC-7) has not been run; it needs a tool that is not installed
+- Lighthouse (TEC-7) has not been run; it needs a tool that is not installed, so MAP-50 is also open
 - Not tested on a real phone, with a screen reader, or on the real host
 - One `astro check` run during milestone 1 had telemetry on by mistake, so anonymous usage data may have been sent to Astro. The npm scripts turn it off

@@ -4,6 +4,14 @@ export const externalDomains: readonly string[] = [
   'www.bancomoc.mz',
   'www.incm.gov.mz',
   'ncsirt.mz',
+  // Mind maps (MAP-47)
+  'intic.gov.mz',
+  'www.intic.gov.mz',
+  'atdi.gov.mz',
+  'csirt.gov.mz',
+  'www.pgr.gov.mz',
+  // Not official: shown as such next to every link
+  'leiciber.co.mz',
   'www.first.org',
   'csrc.nist.gov',
   'www.nist.gov',

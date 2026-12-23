@@ -38,6 +38,7 @@ export const routes = {
   clientCommunication: { pt: '/comunicacao-clientes', en: '/en/client-communication', status: 'ready' },
   templates: { pt: '/modelos', en: '/en/templates', status: 'ready' },
   shareAlert: { pt: '/reportar', en: '/en/share-alert', status: 'ready' },
+  maps: { pt: '/mapas', en: '/en/maps', status: 'ready' },
   exercises: { pt: '/exercicios', en: '/en/exercises', status: 'ready' },
   implement: { pt: '/implementar', en: '/en/implement', status: 'ready' },
   resources: { pt: '/recursos', en: '/en/resources', status: 'ready' },

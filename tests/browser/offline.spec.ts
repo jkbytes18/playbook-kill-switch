@@ -57,6 +57,11 @@ test('NAV-6 after one visit the whole site works with no connection', async ({ p
   expect(word[0]).toBe(200);
   expect(word[1]).toBeGreaterThan(5000);
 
+  // The maps too, 3D code included (MAP-49).
+  await page.goto(`${own.url}/mapas#leis/lei-13`);
+  await expect(page.locator('#mm')).toHaveAttribute('data-focus', 'lei-13');
+  await expect(page.locator('#mm-scene canvas')).toHaveCount(1, { timeout: 15000 });
+
   // The alert tool works too, still under its own strict policy.
   await page.goto(`${own.url}/reportar`);
   await expect(page.locator('#offline-alert')).toBeHidden();

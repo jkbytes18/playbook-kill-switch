@@ -190,7 +190,11 @@ Steps 1 and 6 come from the research and are new.
 
 Wireframe text has no accents only because it is a sketch.
 
-## 8. Decisions
+## 8. Mind maps
+
+The only page with glow, stars and camera flight (MAP-14). The map area is always dark; the page around it follows the reader's mode. Colour shows the level; status always has an icon and a word, and a dashed ring when not settled. The drawing, shaders and layout are our own. Labels are SVG over the scene, so they stay sharp. Wide screens get a wide layout and phones a tall one.
+
+## 9. Decisions
 
 1. Green-black base: chosen by the owner.
 2. Theme follows the device, and the wordmark is a line with an open gap: proposed, and no objection raised.

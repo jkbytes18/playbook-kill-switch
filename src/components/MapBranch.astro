@@ -1,0 +1,39 @@
+---
+import { mindmaps, pageAddress, type Lang, type MapNode } from '../tools/mindmap/data.ts';
+import { statusPaths } from '../tools/mindmap/status.ts';
+import { mapWords } from '../tools/mindmap/words.ts';
+interface Props {
+  node: MapNode;
+  level: number;
+  /** Address of the map in this language, before the id of a node. */
+  slug: string;
+  lang: Lang;
+}
+const { node, level, slug, lang } = Astro.props;
+const w = mapWords[lang];
+const page = node.page ? pageAddress(node.page, lang) : null;
+---
+
+<li id={`${slug}/${node.id}`} data-node={node.id}>
+  <div class="mm-row">
+    <span class={`mm-twist${node.children.length ? '' : ' is-leaf'}`} aria-hidden="true"></span>
+    <span class={`mm-dot mm-l${level}`} aria-hidden="true"></span>
+    <span class="mm-line"><span class="mm-name">{node.label[lang]}</span>
+    {node.status && (
+      <span class={`mm-status mm-${node.status}`}>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d={statusPaths[node.status]}></path></svg>
+        <span>{mindmaps.statuses[node.status][lang]}</span>
+      </span>
+    )}</span>
+  </div>
+  {node.description && <p class="mm-desc" id={`d-${node.id}`}>{node.description[lang]}</p>}
+  {(page || node.links) && (
+    <ul class="mm-links">
+      {page && <li><a href={page}>{w.more}<span class="sr">: {node.label[lang]}</span></a></li>}
+      {node.links?.map((l) => (
+        <li><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label[lang]}<span class="sr"> ({w.newTab})</span></a> <span class="mm-dest">{l.official ? w.official : w.unofficial}: {new URL(l.url).hostname}</span></li>
+      ))}
+    </ul>
+  )}
+  {node.children.length > 0 && <ul class="mm-branch">{node.children.map((c) => <Astro.self node={c} level={level + 1} slug={slug} lang={lang} />)}</ul>}
+</li>

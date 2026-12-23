@@ -76,3 +76,25 @@ Totals of the full run after the fixes: 1,309 passed, 0 failed, 129 skipped (tes
 - Lighthouse, which is not installed
 - Whether an official text really says what the site claims was checked during research, not again here
 - The security of WhatsApp, of the host and of the reader's device
+
+## 6. Mind maps, tested on this computer only
+
+Date: 23 December 2026. Not published yet, so section 4 does not cover them.
+
+| Check | Result |
+|---|---|
+| Security headers and policy | `vercel.json` unchanged. No violation on `/mapas` and `/en/maps` |
+| New package | `three` 0.187.0, exact, MIT licence, no install scripts, registry signature valid, 0 known vulnerabilities |
+| Hostile values after `#`, on the maps and on the search page | Ignored. They never reach the page |
+| Links in the data | HTTPS only, hosts on the list, new tab, `noopener noreferrer`, unofficial sites marked |
+| Privacy | No storage, cookie or outside request |
+| Offline | Works after one visit, 3D code included |
+
+Found and fixed while testing:
+
+| ID | Severity | What could happen | Fix |
+|---|---|---|---|
+| L-5 | Low | On a phone, a tap on the map also pressed whatever then opened under the finger, a link included | The map keeps its own taps. Touch test repeated 25 times |
+| I-9 | Info | Turning the map ran at half the screen's speed | The saving now applies only to the resting ring |
+
+Not tested: real phones, a screen reader, Firefox, and Lighthouse for this page (MAP-50).

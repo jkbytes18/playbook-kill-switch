@@ -19,6 +19,8 @@ interface Props {
   page?: PageId;
   /** Addresses of a page that is not in the route list, such as a shutdown card. */
   paths?: { pt: string; en: string };
+  /** Uses more of a large screen. */
+  wide?: boolean;
 }
 const { lang, title, description, page } = Astro.props;
 const paths = Astro.props.paths ?? (page && routes[page]);
@@ -70,7 +72,7 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
     <Header lang={lang} page={page} alternate={alternate} />
     {/* The alert tool connects to nothing. Its notice only asks the browser if there is a connection. */}
     {site.offline && (page === 'shareAlert' ? <OfflineAlertNote lang={lang} /> : <OfflineNote lang={lang} />)}
-    <main id="conteudo" class="wrap" tabindex="-1">
+    <main id="conteudo" class={Astro.props.wide ? 'wrap wide' : 'wrap'} tabindex="-1">
       {status === 'draft' && <p class="notice" role="note">{t.draftNotice}</p>}
       <slot />
       {paths && !(page && notShared.includes(page)) && <PageTools lang={lang} title={title} address={absolute(paths[lang])} />}
