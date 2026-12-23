@@ -1,0 +1,10 @@
+---
+import { downloads } from '../data/downloads.ts';
+import type { Lang } from '../i18n/index.ts';
+import { sha256 } from '../tools/package.ts';
+interface Props {
+  lang: Lang;
+}
+---
+
+<dl class="kpis">{downloads.filter((d) => d.lang === Astro.props.lang).map((d) => <div><dt>{d.file}</dt><dd><code class="hash">{sha256(d.content())}</code></dd></div>)}</dl>

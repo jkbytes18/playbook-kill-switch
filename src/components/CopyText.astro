@@ -1,0 +1,16 @@
+---
+import { strings, type Lang } from '../i18n/index.ts';
+import Filled from './Filled.astro';
+interface Props {
+  id: string;
+  text: string;
+  /** Says what is copied, for screen readers. */
+  name: string;
+  lang: Lang;
+}
+const { id, text, name, lang } = Astro.props;
+const t = strings(lang).copy;
+---
+
+<pre class="copy-text" id={id} tabindex="0" role="region" aria-label={name}><Filled text={text} /></pre>
+<p class="copy-row"><button class="button" type="button" data-copy={id} data-done={t.done} data-failed={t.failed} hidden>{t.button}<span class="sr">: {name}</span></button> <span class="copy-state" role="status"></span></p>

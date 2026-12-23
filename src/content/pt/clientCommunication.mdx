@@ -1,0 +1,91 @@
+---
+title: Comunicação com clientes
+summary: >-
+  Mensagens curtas, calmas e sempre verdadeiras, prontas para cinco situações.
+  Preencha os campos, confirme a lista de aprovação e envie.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Situation from '../../components/Situation.astro';
+import MessageHelp from '../../components/MessageHelp.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="principios" title="O que cada mensagem tem de dizer">
+
+<Label kind="recommendation" lang="pt" />
+
+1. **Que serviço** está afectado.
+2. **O que continua a funcionar.**
+3. **O que o cliente deve fazer**, se tiver de fazer algo.
+4. **A que horas** há nova informação. Cumpra-a, mesmo sem novidades.
+
+Deixe sempre de fora o tipo de ataque, os sistemas, os fornecedores, as causas, os números e os culpados.
+
+</Section>
+<Section id="honestidade" title="Limites que não se passam">
+
+Acalmar nunca pode ser enganar.
+
+- Não negue um incidente. Não lhe chame "manutenção" nem "falha técnica" se não for verdade.
+- Não prometa que os dados ou o dinheiro estão a salvo antes de isso estar confirmado.
+- Se o cliente tem de agir, ou se foi afectado, diga-o cedo e com clareza.
+- Diga aos clientes o mesmo que disse ao regulador.
+- Cumpra os avisos obrigatórios. Veja as [notificações](/notificacoes).
+
+</Section>
+<Section id="suspensao" title="Suspensão por precaução">
+
+<Situation id="suspensao" lang="pt" />
+
+</Section>
+<Section id="parcial" title="Disponibilidade parcial">
+
+<Situation id="parcial" lang="pt" />
+
+</Section>
+<Section id="sem-novidades" title="Actualização sem novidades">
+
+<Situation id="sem-novidades" lang="pt" />
+
+</Section>
+<Section id="reposto" title="Serviço reposto">
+
+<Situation id="reposto" lang="pt" />
+
+</Section>
+<Section id="clientes-afectados" title="Dados ou dinheiro de clientes afectados">
+
+<Situation id="clientes-afectados" lang="pt" />
+
+</Section>
+<Section id="campos" title="Campos a preencher">
+
+Se um campo for mais comprido do que o máximo, o SMS pode ocupar mais do que uma mensagem. Nunca ponha ligações num SMS: ensina os clientes a confiar em mensagens falsas.
+
+<MessageHelp part="fields" lang="pt" />
+
+</Section>
+<Section id="diga-isto" title="Diga isto, não aquilo">
+
+<MessageHelp part="say" lang="pt" />
+
+</Section>
+<Section id="aprovacao" title="Lista de aprovação">
+
+<Label kind="recommendation" lang="pt" />
+
+Aprove os textos **antes** de um incidente. No dia, estas equipas confirmam só os campos preenchidos, e a primeira mensagem sai depressa.
+
+<MessageHelp part="approval" lang="pt" />
+
+Todas as mensagens estão também num [ficheiro Word](/modelos#m-client-messages). As equipas jurídica e de conformidade devem validá-las antes de as adoptar.
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+As instituições têm de ter uma estratégia de comunicação com os clientes afectados, com as alternativas disponíveis. O Aviso dá como exemplo excluir ligações clicáveis das comunicações. Os textos desta página são uma proposta.
+
+<PageSources page="clientCommunication" />
+
+</Section>

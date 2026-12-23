@@ -4,6 +4,7 @@ import type { PageId } from '../data/routes.ts';
 import { strings, type Lang } from '../i18n/index.ts';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import CopyScript from './CopyScript.astro';
 import OnThisPage from './OnThisPage.astro';
 import RegisterScript from './RegisterScript.astro';
 
@@ -24,4 +25,5 @@ const { Content } = await render(entry);
   <p class="summary">{entry.data.summary}</p>
   <OnThisPage lang={lang}><Content /></OnThisPage>
   {(page === 'registerExternal' || page === 'registerInternal') && <RegisterScript />}
+  {(page === 'clientCommunication' || page === 'templates') && <CopyScript />}
 </Base>

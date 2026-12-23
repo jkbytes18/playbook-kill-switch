@@ -1,0 +1,90 @@
+---
+title: Who to notify, when and how
+summary: >-
+  A shutdown can start a deadline of minutes.
+  First see which clock is already running. Then follow the list by recipient.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Deadlines from '../../components/Deadlines.astro';
+import Notifications from '../../components/Notifications.astro';
+import Channels from '../../components/Channels.astro';
+import Sources from '../../components/Sources.astro';
+
+<Section id="relogios" title="Which clock is already running">
+
+<Label kind="legalDuty" lang="en" />
+
+Write down two times now: **when it occurred** and **when you cut**. The deadlines count from different moments.
+
+- **Has a payment service stopped?** The clock counts from the start of the outage, even if the Institution made the cut. The official text makes no exception for a deliberate shutdown.
+- **Is there an incident?** The clock counts from when it occurred, not from when it was detected. If you detected it late, you have already lost time.
+
+<Deadlines lang="en" />
+
+<Label kind="recommendation" lang="en" />
+
+Start the preliminary report in the minute you cut a payment service. Do not wait to see if the outage passes the threshold: very little time is left after that.
+
+This page keeps the official Portuguese names of laws and bodies: an *Aviso* is a notice from the central bank, and a *Lei* is a law. The Portuguese texts prevail.
+
+</Section>
+<Section id="deveres-legais" title="Legal duties">
+
+The deadlines come from the law and the regulator. Who prepares and who approves is a recommendation: adapt it to the Institution.
+
+<Notifications kind="legal" lang="en" />
+
+</Section>
+<Section id="boas-praticas" title="Good practice">
+
+No timing in this list comes from the law. Contracts may set others: check them before an incident.
+
+<Notifications kind="practice" lang="en" />
+
+</Section>
+<Section id="csirts" title="Three different CSIRTs">
+
+- **National CSIRT, nCSIRT.Mz.** Part of INTIC, the Instituto Nacional de Tecnologias de Informação e Comunicação (National Institute of Information and Communication Technologies). This is the one a financial institution notifies.
+- **Government CSIRT, CSIRT.GOV.** Serves the public administration. It is not the channel for a private institution.
+- **Financial-sector CSIRT.** The law provides for notifying the sector CSIRT. <Label kind="toConfirm" lang="en" /> Whether it already operates, and its contact, are still to be confirmed.
+
+<Sources ids={['L-07', 'L-08']} />
+
+</Section>
+<Section id="canais" title="Official channels">
+
+<Channels lang="en" />
+
+</Section>
+<Section id="preparar" title="Prepare before an incident">
+
+<Label kind="recommendation" lang="en" />
+
+<div class="checklist">
+
+- Access to the BSA portal is tested, with two people per shift.
+- The preliminary report can be sent at night and at weekends, without waiting for approvals.
+- Contacts are also kept outside the Institution's systems.
+- Deadlines from contracts, the insurer and card schemes are in a single list.
+- Legal and compliance have validated this page for the Institution.
+- The completed list is internal and does not leave the Institution.
+
+</div>
+
+Use the [templates](/en/templates) to prepare each notification, and the [client communication](/en/client-communication) page for the messages.
+
+</Section>
+<Section id="pode-mudar" title="What may change soon">
+
+<Label kind="toConfirm" lang="en" />
+
+Position checked on 23 December 2026:
+
+- **Deadline for notifying the CSIRTs.** The regulation of Lei n.º 13/2026 was not found.
+- **Personal data protection.** The law is not in force yet. The final vote and publication are still pending. It may create a duty to notify clients.
+
+Check the Boletim da República (official gazette) before using these deadlines.
+
+</Section>

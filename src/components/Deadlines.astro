@@ -1,0 +1,26 @@
+---
+import { deadlines } from '../data/deadlines.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).notice;
+---
+
+<ol class="deadlines">
+  {
+    Object.values(deadlines).map((d) => (
+      <li>
+        <p class="limit">{d.limit[lang]}</p>
+        <div>
+          <h3>{d.report[lang]}</h3>
+          <p>{t.to}: {d.recipient[lang]}</p>
+          <p>{t.from}: <strong>{d.from[lang]}</strong></p>
+          {d.toConfirm && <p><Label kind="toConfirm" lang={lang} /> {d.toConfirm[lang]}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ol>

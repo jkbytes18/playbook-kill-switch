@@ -1,9 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { template, templateFile } from '../../data/downloads.ts';
-import type { Lang } from '../../i18n/index.ts';
+import { downloads, type Download } from '../../data/downloads.ts';
 
-// Written once at build time as a plain file. Nothing runs on the host.
-export const getStaticPaths = (() =>
-  (['pt', 'en'] as const).map((lang) => ({ params: { file: templateFile[lang] }, props: { lang } }))) satisfies GetStaticPaths;
+// Written once at build time as plain files. Nothing runs on the host.
+export const getStaticPaths = (() => downloads.map((d) => ({ params: { file: d.file }, props: { ...d } }))) satisfies GetStaticPaths;
 
-export const GET: APIRoute<{ lang: Lang }> = ({ props }) => new Response(new Uint8Array(template(props.lang)));
+export const GET: APIRoute<Download> = ({ props }) => new Response(new Uint8Array(props.content()));

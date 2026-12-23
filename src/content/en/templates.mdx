@@ -1,0 +1,78 @@
+---
+title: Templates
+summary: >-
+  Copy the text or download the file, fill in the [FIELDS] and send.
+  Prepare them before an incident and keep a copy outside the network.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Templates from '../../components/Templates.astro';
+import TemplateDownload from '../../components/TemplateDownload.astro';
+import FileHashes from '../../components/FileHashes.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="como-usar" title="How to use them">
+
+<Label kind="recommendation" lang="en" />
+
+1. Adapt each template to the Institution and have legal and compliance validate it.
+2. Keep one copy that opens without the network and one on paper.
+3. During the incident, fill in all the [FIELDS] and delete the ones you do not use.
+4. Once filled in, the document is internal. Handle it under the TLP shown.
+
+Never write passwords, keys, codes or full card numbers.
+
+</Section>
+<Section id="regulador" title="Regulator">
+
+The fields follow the order and numbering of the official Banco de Moçambique forms. **They do not replace the official forms,** which are in Portuguese and prevail: they help you prepare the content quickly.
+
+<Templates group="regulador" lang="en" />
+
+<PageSources page="templates" />
+
+</Section>
+<Section id="csirts" title="National and sector CSIRT">
+
+<Templates group="csirts" lang="en" />
+
+To warn other CSIRTs quickly, use the [Share alert](/en/share-alert) tool.
+
+</Section>
+<Section id="clientes" title="Clients">
+
+See each message, with a copy button, under [Client communication](/en/client-communication).
+
+<Templates group="clientes" lang="en" />
+
+</Section>
+<Section id="colaboradores" title="Staff">
+
+<Templates group="colaboradores" lang="en" />
+
+</Section>
+<Section id="administracao" title="Executives, group, risk and compliance">
+
+<Templates group="administracao" lang="en" />
+
+</Section>
+<Section id="kill-switch" title="Kill switch">
+
+<Templates group="kill-switch" lang="en" />
+
+</Section>
+<Section id="registos" title="Endpoint registers">
+
+A single Excel file, with one sheet for the external register and another for the internal one. See [how to build the register](/en/kill-switch/registers).
+
+<TemplateDownload lang="en" />
+
+</Section>
+<Section id="verificar" title="Check the files">
+
+The files have no macros or outside links. If you receive one of them another way, compare its SHA-256 hash with this list before opening it.
+
+<FileHashes lang="en" />
+
+</Section>

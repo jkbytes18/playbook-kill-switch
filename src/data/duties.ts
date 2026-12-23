@@ -7,11 +7,11 @@ export const duties: Record<string, Duty> = {
     short: t('Pagamentos parados', 'Payments down'),
     when: t('Serviço de pagamento electrónico indisponível por mais de 10 minutos', 'Electronic payment service unavailable for more than 10 minutes'),
     deadline: t(
-      'Ao Banco de Moçambique: relatório preliminar em 15 minutos e intercalar em 60 minutos, contados do início',
+      'Ao Banco de Moçambique: relatório preliminar em 15 minutos e intermédio em 60 minutos, contados do início',
       'To Banco de Moçambique: preliminary report within 15 minutes and interim within 60 minutes, counted from the start',
     ),
     outageOver: 10,
-    reports: [{ name: t('Relatório preliminar', 'Preliminary report'), minutes: 15 }, { name: t('Relatório intercalar', 'Interim report'), minutes: 60 }],
+    reports: [{ name: t('Relatório preliminar', 'Preliminary report'), minutes: 15 }, { name: t('Relatório intermédio', 'Interim report'), minutes: 60 }],
     sources: ['L-04', 'L-05'],
     toConfirm: t(
       'O texto não prevê excepção para um corte deliberado. Assuma que também conta.',

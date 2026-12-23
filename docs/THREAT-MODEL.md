@@ -65,7 +65,7 @@ Risk is the level left **after** the planned controls.
 | TM-07 | Open redirect or malicious link | SEC-1: no redirects from input; allowed-domain list checked in the build | TST-3, TST-6 | Low |
 | TM-08 | Poisoned service worker or cache; users stuck on old guidance | SEC-4: same-origin fixed file list, versioned cache, visible "copy may be out of date" notice, documented kill switch for the worker | TST-3, TST-6 | Low to medium: an offline device can show an old deadline |
 | TM-09 | Malicious or invented npm package | SEC-5: check each package, exact versions, `--ignore-scripts`, lockfile, SBOM | TST-2 | Medium: a trusted package can still be compromised |
-| TM-10 | Macros, external links or author data in downloads | SEC-1, TEC-5: generated at build, neutral properties, SHA-256 published | TST-2 | Low |
+| TM-10 | Macros, external links or author data in downloads | SEC-1, TEC-5: generated at build (Excel and Word), no macros or external links, neutral properties, SHA-256 published on `/modelos` | TST-2 | Low |
 | TM-11 | Author or bank identified through text, metadata, commits, file paths or URLs | NEU-1, SEC-7: scan of files, history, build and downloads; neutral git identity | TST-2 | Medium: a private repository and hosting account still belong to a person |
 | TM-12 | Secrets exposed | SEC-8: none exist; scan anyway | TST-2 | Low |
 | TM-13 | Source maps, comments or internal paths in the build | SEC-7 | TST-5 | Low |

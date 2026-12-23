@@ -1,4 +1,6 @@
-import type { Channel } from '../../src/data/channels.ts';
+import type { Deadline } from '../../src/data/deadlines.ts';
+import type { Notification } from '../../src/data/notifications.ts';
+import { channelIds, type Channel } from '../../src/data/channels.ts';
 import { cardSchema, endpointSchema, levelIds, sequenceIds, stageIds, textSchema, type Duty, type Endpoint, type Example, type Level, type ShutdownCard, type Stage, type Source, type Text, type Threat } from '../../src/data/types.ts';
 
 export interface Data {
@@ -15,6 +17,8 @@ export interface Data {
   stages: Record<string, Stage>;
   examples: Example[];
   channels: Channel[];
+  deadlines: Record<string, Deadline>;
+  notifications: { legal: Notification[]; practice: Notification[] };
   /** Sources cited at the end of each page. */
   citations: Record<string, string[]>;
 }
@@ -88,6 +92,46 @@ function exampleProblems(d: Data, endpoints: Map<string, Endpoint>): string[] {
   return problems;
 }
 
+/** The limits in deadlines.ts and the clocks in duties.ts must be the same (PB-5). */
+function deadlineProblems(d: Data): string[] {
+  const problems: string[] = [];
+  for (const [id, x] of Object.entries(d.deadlines)) {
+    if (![x.recipient, x.report, x.limit, x.from, ...(x.toConfirm ? [x.toConfirm] : [])].every((v) => textSchema.safeParse(v).success)) problems.push(`deadline ${id}: text missing`);
+    if (x.sources.length === 0) problems.push(`deadline ${id}: has no source`);
+    const duty = x.duty === null ? undefined : d.duties[x.duty];
+    if (x.duty !== null && !duty) problems.push(`deadline ${id}: unknown duty ${x.duty}`);
+    if (x.minutes !== null && !says(x.limit, x.minutes)) problems.push(`deadline ${id}: the text does not say ${x.minutes} minutes`);
+    if (x.minutes !== null && !duty?.reports.some((r) => r.minutes === x.minutes)) problems.push(`deadline ${id}: no clock of ${x.minutes} minutes in the duty`);
+  }
+  for (const [id, duty] of Object.entries(d.duties)) {
+    const own = Object.values(d.deadlines).filter((x) => x.duty === id);
+    if (own.length === 0) problems.push(`duty ${id}: has no entry in the deadlines`);
+    for (const r of duty.reports) if (!own.some((x) => x.minutes === r.minutes)) problems.push(`duty ${id}: the ${r.minutes} minute report has no entry in the deadlines`);
+  }
+  const shown = new Set<string>();
+  for (const [kind, list] of Object.entries(d.notifications)) {
+    for (const n of list) {
+      const at = `notification ${n.id}`;
+      const own = [n.recipient, n.trigger, n.content, n.responsible, n.approver, n.basis, ...('deadlines' in n.timing ? [] : [n.timing.suggested, n.timing.from]), ...('official' in n.channel ? [] : [n.channel.suggested]), ...(n.toConfirm ? [n.toConfirm] : [])];
+      if (!own.every((v) => textSchema.safeParse(v).success)) problems.push(`${at}: text missing`);
+      if ('official' in n.channel && !channelIds.includes(n.channel.official)) problems.push(`${at}: unknown channel`);
+      if ('deadlines' in n.timing !== (kind === 'legal')) problems.push(`${at}: a legal duty needs a deadline from the list, and good practice may not have one`);
+      if (kind === 'legal' && n.sources.length === 0) problems.push(`${at}: has no source`);
+      for (const id of 'deadlines' in n.timing ? n.timing.deadlines : []) {
+        const x = Object.hasOwn(d.deadlines, id) ? d.deadlines[id] : undefined;
+        if (!x) { problems.push(`${at}: unknown deadline ${id}`); continue; }
+        shown.add(id);
+        const over = x.duty === null ? null : d.duties[x.duty]?.outageOver ?? null;
+        if (over !== null && !says(n.trigger, over)) problems.push(`${at}: the trigger does not give the ${over} minute threshold`);
+      }
+    }
+  }
+  const ids = Object.values(d.notifications).flat().map((n) => n.id);
+  for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) problems.push(`used twice: ${id}`);
+  for (const id of Object.keys(d.deadlines)) if (!shown.has(id)) problems.push(`deadline ${id}: not in the notification table`);
+  return problems;
+}
+
 /** All the rules of REG-4 and REG-5, as a list of problems. Empty means valid. */
 export function validateData(d: Data): string[] {
   const problems: string[] = [];
@@ -158,12 +202,13 @@ export function validateData(d: Data): string[] {
     for (const { minutes } of x.reports) if (!says(x.deadline, minutes)) problems.push(`duty ${id}: the text does not give the ${minutes} minute limit`);
     if (x.outageOver !== null && !says(x.when, x.outageOver)) problems.push(`duty ${id}: the text does not give the ${x.outageOver} minute threshold`);
   }
-  problems.push(...levelProblems(d), ...exampleProblems(d, byId));
+  problems.push(...levelProblems(d), ...exampleProblems(d, byId), ...deadlineProblems(d));
+  if (d.channels.map((c) => c.id).sort().join() !== [...channelIds].sort().join()) problems.push('channels: one of each is needed');
   for (const [i, c] of d.channels.entries()) {
     if (![c.name, c.use, ...c.contacts, ...(c.link ? [c.link.name] : []), ...(c.toConfirm ? [c.toConfirm] : [])].every((v) => textSchema.safeParse(v).success)) problems.push(`channel ${i}: text missing`);
     if (c.sources.length === 0 && !c.toConfirm) problems.push(`channel ${i}: has no source`);
   }
-  const cited = [...d.channels.flatMap((c) => c.sources), ...[...Object.values(d.threats), ...Object.values(d.duties)].flatMap((x) => x.sources), ...Object.values(d.citations).flat()];
+  const cited = [...d.channels.flatMap((c) => c.sources), ...[...Object.values(d.deadlines), ...d.notifications.legal, ...d.notifications.practice].flatMap((x) => x.sources), ...[...Object.values(d.threats), ...Object.values(d.duties)].flatMap((x) => x.sources), ...Object.values(d.citations).flat()];
   for (const id of new Set(cited)) if (!Object.hasOwn(d.sources, id)) problems.push(`unknown source ${id}`);
   for (const [id, s] of Object.entries(d.sources)) {
     if (!cited.includes(id)) problems.push(`source ${id}: not cited anywhere`);

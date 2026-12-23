@@ -1,0 +1,8 @@
+---
+// Text with its [CAMPOS] marked. Reading or copying gives exactly the same characters.
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(\[[^\]\n]+\])/).filter(Boolean);
+---
+{parts.map((p) => (/^\[[^\]\n]+\]$/.test(p) ? <mark>{p}</mark> : p))}

@@ -1,19 +1,26 @@
 // Validates src/data/ (TEC-4) and the source list. Says so plainly when there is nothing to check yet.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cards, pendingCards } from '../src/data/cards.ts';
 import { channels } from '../src/data/channels.ts';
+import { situations } from '../src/data/client-messages.ts';
 import { citations } from '../src/data/citations.ts';
+import { deadlines } from '../src/data/deadlines.ts';
 import { duties } from '../src/data/duties.ts';
 import { examples } from '../src/data/examples.ts';
 import { groups } from '../src/data/groups.ts';
 import { levels, twoPersonCuts } from '../src/data/levels.ts';
+import { legalNotifications, practiceNotifications } from '../src/data/notifications.ts';
 import { endpoints } from '../src/data/registers.ts';
 import { pageIds, routes } from '../src/data/routes.ts';
 import { sources } from '../src/data/sources.ts';
 import { stages } from '../src/data/stages.ts';
+import { templateIds } from '../src/data/templates/index.ts';
 import { threats } from '../src/data/threats.ts';
-import { report, root } from './lib/files.ts';
+import { listFiles, report, root } from './lib/files.ts';
+import { writtenDeadlines } from './lib/deadlines.ts';
+import { messageProblems } from './lib/messages.ts';
+import { templateProblems } from './lib/templates.ts';
 import { validateData } from './lib/validate.ts';
 
 const problems: string[] = [];
@@ -31,9 +38,16 @@ report('Routes', problems, `${pageIds.length} pages`);
 
 report(
   'Registers, cards and sources',
-  validateData({ endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, channels, citations }),
+  validateData({ endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, channels, citations, deadlines, notifications: { legal: legalNotifications, practice: practiceNotifications } }),
   `${endpoints.length} endpoints, ${cards.length} cards, ${pendingCards.length} cards pending, ${examples.length} examples, ${Object.keys(sources).length} sources`,
 );
+
+report('Client messages', messageProblems(situations), `${situations.length} situations`);
+report('Templates', templateProblems(), `${templateIds.length} templates`);
+
+// Pages take legal deadlines from src/data/deadlines.ts, so that none can go out of date (PB-5).
+const content = join(root, 'src/content');
+report('Deadlines in the text', listFiles(content).flatMap((f) => writtenDeadlines(readFileSync(join(content, f), 'utf8')).map((p) => `${f}: ${p}`)), `${Object.keys(deadlines).length} deadlines`);
 
 // This file arrives in a later milestone. If it exists without a check here, it must not pass unnoticed.
 if (existsSync(join(root, 'src/data/glossary.ts'))) report('glossary', ['src/data/glossary.ts exists but has no check yet']);

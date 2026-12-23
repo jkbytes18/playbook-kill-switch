@@ -1,0 +1,88 @@
+---
+title: Quem notificar, quando e como
+summary: >-
+  Um corte pode iniciar um prazo de minutos.
+  Veja primeiro que relógio já está a contar. Depois, siga a lista por destinatário.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Deadlines from '../../components/Deadlines.astro';
+import Notifications from '../../components/Notifications.astro';
+import Channels from '../../components/Channels.astro';
+import Sources from '../../components/Sources.astro';
+
+<Section id="relogios" title="Que relógio já está a contar">
+
+<Label kind="legalDuty" lang="pt" />
+
+Anote já duas horas: **a da ocorrência** e **a do corte**. Os prazos contam de momentos diferentes.
+
+- **Parou um serviço de pagamentos?** O relógio conta desde o início da paragem, mesmo que tenha sido a Instituição a cortar. O texto oficial não prevê excepção para um corte deliberado.
+- **Há um incidente?** O relógio conta desde a ocorrência, não desde a detecção. Se detectou tarde, já perdeu tempo.
+
+<Deadlines lang="pt" />
+
+<Label kind="recommendation" lang="pt" />
+
+Comece o relatório preliminar no minuto em que corta um serviço de pagamentos. Não espere para ver se a paragem ultrapassa o limite: sobra muito pouco tempo.
+
+</Section>
+<Section id="deveres-legais" title="Deveres legais">
+
+Os prazos vêm da lei e do regulador. Quem prepara e quem aprova é uma recomendação: adapte à Instituição.
+
+<Notifications kind="legal" lang="pt" />
+
+</Section>
+<Section id="boas-praticas" title="Boas práticas">
+
+Nenhum prazo desta lista vem da lei. Os contratos podem impor outros: confirme-os antes de um incidente.
+
+<Notifications kind="practice" lang="pt" />
+
+</Section>
+<Section id="csirts" title="Três CSIRTs diferentes">
+
+- **CSIRT Nacional, nCSIRT.Mz.** Funciona dentro do INTIC, o Instituto Nacional de Tecnologias de Informação e Comunicação. É a quem uma instituição financeira notifica.
+- **CSIRT do Governo, CSIRT.GOV.** Serve a administração pública. Não é o canal de uma instituição privada.
+- **CSIRT do sector financeiro.** A lei prevê a notificação ao CSIRT sectorial. <Label kind="toConfirm" lang="pt" /> Falta confirmar se já funciona e o seu contacto.
+
+<Sources ids={['L-07', 'L-08']} />
+
+</Section>
+<Section id="canais" title="Canais oficiais">
+
+<Channels lang="pt" />
+
+</Section>
+<Section id="preparar" title="Preparar antes de um incidente">
+
+<Label kind="recommendation" lang="pt" />
+
+<div class="checklist">
+
+- O acesso ao Portal BSA está testado, com duas pessoas por turno.
+- O relatório preliminar pode ser enviado de noite e ao fim-de-semana, sem esperar por aprovações.
+- Os contactos estão guardados também fora dos sistemas da Instituição.
+- Os prazos dos contratos, da seguradora e das marcas de cartões estão numa só lista.
+- O Jurídico e a Conformidade validaram esta página para a Instituição.
+- A lista preenchida é interna e não sai da Instituição.
+
+</div>
+
+Use os [modelos](/modelos) para preparar cada notificação e a página de [comunicação com clientes](/comunicacao-clientes) para as mensagens.
+
+</Section>
+<Section id="pode-mudar" title="O que pode mudar em breve">
+
+<Label kind="toConfirm" lang="pt" />
+
+Situação verificada em 23 de Dezembro de 2026:
+
+- **Prazo para notificar os CSIRTs.** O regulamento da Lei n.º 13/2026 não foi encontrado.
+- **Protecção de dados pessoais.** A lei ainda não está em vigor. Falta a votação final e a publicação. Pode criar um dever de avisar os clientes.
+
+Confirme no Boletim da República antes de usar estes prazos.
+
+</Section>

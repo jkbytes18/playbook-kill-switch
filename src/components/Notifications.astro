@@ -1,0 +1,75 @@
+---
+import { channels } from '../data/channels.ts';
+import { deadlines } from '../data/deadlines.ts';
+import { legalNotifications, practiceNotifications } from '../data/notifications.ts';
+import { templates } from '../data/templates/index.ts';
+import { isAvailable, pathOf, strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+import Sources from './Sources.astro';
+interface Props {
+  kind: 'legal' | 'practice';
+  lang: Lang;
+}
+const { kind, lang } = Astro.props;
+const all = strings(lang);
+const t = all.notice;
+const list = kind === 'legal' ? legalNotifications : practiceNotifications;
+---
+
+<ul class="card-index no-print">{list.map((n) => <li><a href={`#n-${n.id}`}>{n.recipient[lang]}</a></li>)}</ul>
+<ul class="groups">
+  {
+    list.map((n) => {
+      const official = 'official' in n.channel ? n.channel.official : null;
+      const channel = channels.find((c) => c.id === official);
+      return (
+        <li id={`n-${n.id}`}>
+          <h3>{n.recipient[lang]} <Label kind={kind === 'legal' ? 'legalDuty' : 'recommendation'} lang={lang} /></h3>
+          <dl class="two">
+            <div class="wide"><dt>{t.trigger}</dt><dd>{n.trigger[lang]}</dd></div>
+            {'deadlines' in n.timing ? (
+              <div class="wide">
+                <dt>{t.deadline}</dt>
+                <dd>
+                  <ul class="parts">
+                    {n.timing.deadlines.map((id) => {
+                      const d = deadlines[id];
+                      return <li>{d.report[lang]}: <strong>{d.limit[lang]}</strong>. {t.from}: {d.from[lang]}.</li>;
+                    })}
+                  </ul>
+                </dd>
+              </div>
+            ) : (
+              <><div><dt>{t.suggested}</dt><dd>{n.timing.suggested[lang]}</dd></div><div><dt>{t.from}</dt><dd>{n.timing.from[lang]}</dd></div></>
+            )}
+            <div>
+              <dt>{t.channel}</dt>
+              <dd>
+                {'suggested' in n.channel && n.channel.suggested[lang]}
+                {channel && channel.contacts.map((c) => <span class="contact">{c[lang]}</span>)}
+                {channel?.contacts.length === 0 && <Label kind="toConfirm" lang={lang} />}
+              </dd>
+            </div>
+            <div><dt>{t.content}</dt><dd>{n.content[lang]}</dd></div>
+            <div><dt>{t.responsible}</dt><dd>{n.responsible[lang]}</dd></div>
+            <div><dt>{t.approver}</dt><dd>{n.approver[lang]}</dd></div>
+            <div class="wide"><dt>{t.basis}</dt><dd>{n.basis[lang]}</dd></div>
+            {(n.templates.length > 0 || n.link) && (
+              <div class="wide">
+                <dt>{t.templates}</dt>
+                <dd>
+                  <ul class="parts inline">
+                    {n.templates.map((id) => <li>{isAvailable('templates') ? <a href={`${pathOf('templates', lang)}#m-${id}`}>{templates[id].title[lang]}</a> : templates[id].title[lang]}</li>)}
+                    {n.link && isAvailable(n.link) && <li><a href={pathOf(n.link, lang)}>{all.pages[n.link]}</a></li>}
+                  </ul>
+                </dd>
+              </div>
+            )}
+          </dl>
+          {n.toConfirm && <p><Label kind="toConfirm" lang={lang} /> {n.toConfirm[lang]}</p>}
+          {n.sources.length > 0 && <Sources ids={n.sources} />}
+        </li>
+      );
+    })
+  }
+</ul>

@@ -1,0 +1,78 @@
+---
+title: Modelos
+summary: >-
+  Copie o texto ou descarregue o ficheiro, preencha os [CAMPOS] e envie.
+  Prepare-os antes de um incidente e guarde uma cópia fora da rede.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Templates from '../../components/Templates.astro';
+import TemplateDownload from '../../components/TemplateDownload.astro';
+import FileHashes from '../../components/FileHashes.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="como-usar" title="Como usar">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Adapte cada modelo à Instituição e peça a validação do Jurídico e da Conformidade.
+2. Guarde uma cópia que se abra sem rede e uma impressa.
+3. No incidente, preencha todos os [CAMPOS] e apague os que não usar.
+4. Depois de preenchido, o documento é interno. Trate-o com o TLP indicado.
+
+Nunca escreva palavras-passe, chaves, códigos ou números completos de cartões.
+
+</Section>
+<Section id="regulador" title="Regulador">
+
+Os campos seguem a ordem e a numeração dos modelos oficiais do Banco de Moçambique. **Não substituem os modelos oficiais:** servem para preparar o conteúdo depressa.
+
+<Templates group="regulador" lang="pt" />
+
+<PageSources page="templates" />
+
+</Section>
+<Section id="csirts" title="CSIRT Nacional e sectorial">
+
+<Templates group="csirts" lang="pt" />
+
+Para avisar outros CSIRTs depressa, use a ferramenta [Partilhar alerta](/reportar).
+
+</Section>
+<Section id="clientes" title="Clientes">
+
+Veja cada mensagem, com botão para copiar, em [Comunicação com clientes](/comunicacao-clientes).
+
+<Templates group="clientes" lang="pt" />
+
+</Section>
+<Section id="colaboradores" title="Colaboradores">
+
+<Templates group="colaboradores" lang="pt" />
+
+</Section>
+<Section id="administracao" title="Administração, grupo, risco e conformidade">
+
+<Templates group="administracao" lang="pt" />
+
+</Section>
+<Section id="kill-switch" title="Kill switch">
+
+<Templates group="kill-switch" lang="pt" />
+
+</Section>
+<Section id="registos" title="Registos de interfaces">
+
+Um só ficheiro Excel, com uma folha para o registo externo e outra para o interno. Veja [como construir o registo](/kill-switch/registos).
+
+<TemplateDownload lang="pt" />
+
+</Section>
+<Section id="verificar" title="Verificar os ficheiros">
+
+Os ficheiros não têm macros nem ligações externas. Se receber um deles por outra via, compare a soma SHA-256 com a desta lista antes de o abrir.
+
+<FileHashes lang="pt" />
+
+</Section>

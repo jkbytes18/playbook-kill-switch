@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 4 built. Waiting for the owner's review before milestone 5 starts.**
+**Current state: milestone 5 built. Waiting for the owner's review before milestone 6 starts.**
 
 ## Done
 
@@ -42,11 +42,19 @@ Milestone 4 (milestone 3 approved on 23 December 2026):
 - [x] Alert tool at `/reportar` and `/en/share-alert` (REP-1 to REP-7, REP-9, REP-11), with its own stricter policy and a code check that refuses any way to send or store data
 - [x] TST-4 passes in Chromium and WebKit: no request, storage, cookie, log or address change while filling in, sharing, copying and saving; reloading, going back and reopening clear everything
 - [x] Attack and oversized input tests on every field (TST-3, for this page)
-- [x] Official channels with sources (REP-10). `/notificacoes` is shown as "Em preparação" until milestone 5
+- [x] Official channels with sources (REP-10). The full list is on `/notificacoes`
 - [x] `/privacidade` in both languages (REP-12)
 - [x] "Partilhar alerta" button on every page (NAV-2)
 - [x] `DEVICE-CHECKLIST.md` for the real phone test (TST-8), to be done on the approved preview
 - [ ] REP-8 is met only because there is no service worker yet. Test again in milestone 6
+
+Milestone 5 (milestone 4 approved on 23 December 2026):
+
+- [x] One list of 11 legal deadlines in `src/data/deadlines.ts`. Pages, templates and Word files take them from there, and the build stops on a deadline in the text that is not in the list
+- [x] `/notificacoes`: clocks, 7 legal duties and 13 good practices, kept apart (PB-5)
+- [x] `/comunicacao-clientes`: 5 situations in 6 formats, with fields, limits and approval list (CC). The build checks SMS length with the longest field values, and refuses banned wording
+- [x] `/modelos`: 13 templates in both languages, to copy or download in Word, with SHA-256 for every file (PB-6). The regulator ones follow the numbering of the official forms
+- [x] Law rechecked on 23 December 2026: see C-9 in `RESEARCH.md`
 
 Nothing has been pushed or deployed.
 
@@ -88,6 +96,10 @@ Nothing has been pushed or deployed.
 | 2026-12-23 | A card number blocks sharing. TLP:RED needs a confirmation that it is not going to a group |
 | 2026-12-23 | Clearing asks first and cannot be undone, so no old text stays in memory |
 | 2026-12-23 | The image carries the meaning of its colour and TLP label, instead of the two full tables of the earlier prototype |
+| 2026-12-23 | Planning and building of milestone 5 approved, with local commits |
+| 2026-12-23 | Word files are made by our own small generator, with no new package |
+| 2026-12-23 | "Relatório intermédio" replaces "intercalar", because the official forms use it |
+| 2026-12-23 | Good-practice timings, who prepares and who approves each template, and all client messages are our proposals, labelled as recommendations |
 
 ## Conditions for milestone 1
 
@@ -104,7 +116,7 @@ Nothing has been pushed or deployed.
 - Link preview images (NAV-5) at milestone 6
 - `/privacidade`: update when the service worker starts keeping site files on the device (milestone 6)
 - `gh` and `vercel` were not found on this computer. Needed at milestone 8; the owner installs them and logs in
-- Recheck the law at milestone 5 and again before release
+- Recheck the law again before release, above all after 28 December 2026
 
 ## [A CONFIRMAR]
 
@@ -124,6 +136,8 @@ Nothing has been pushed or deployed.
 | 12 | Sources known only second-hand: Microsoft report, ISO/IEC 27035, SWIFT CSP v2026 | Next research pass |
 | 13 | A primary source for credential attacks. The matrix shows `[A CONFIRMAR]` | Next research pass |
 | 14 | Target times, levels, approvals, sequence and card steps. Check first the eight cuts that need two people | Someone with operational experience |
+| 15 | Client messages, and who prepares and approves each template | Communication, legal and compliance staff |
+| 16 | Circular n.º 03/EFI/2025, of 19 November, on cyber risk self-assessment: seen only in search results, not read. Check whether it adds any duty | Next research pass |
 
 ## Not done, stated plainly
 
@@ -132,6 +146,7 @@ Nothing has been pushed or deployed.
 - 43 links in `RESEARCH.md` were checked. Three refused the automated check: ISO and SWIFT (never opened, marked SECONDARY) and the IMF PDF (downloaded and read earlier the same day)
 - Licence terms of third-party frameworks were not reviewed
 - The Excel templates were not opened in Excel, which is not installed here. Their structure was checked and they open in the macOS preview
+- The 26 Word files were not opened in Word. Their structure and XML were checked, and a few were opened with macOS tools
 - Lighthouse (TEC-7) has not been run; it needs a tool that is not installed
 - Not tested on a real phone, with a screen reader, or on the real host
 - One `astro check` run during milestone 1 had telemetry on by mistake, so anonymous usage data may have been sent to Astro. The npm scripts turn it off

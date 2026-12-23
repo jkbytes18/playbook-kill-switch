@@ -1,22 +1,25 @@
 import { expect, test } from '@playwright/test';
-import { inflateRawSync } from 'node:zlib';
 import { isReservedAddress, validateData, type Data } from '../../scripts/lib/validate.ts';
 import { cards, pendingCards } from '../../src/data/cards.ts';
 import { template } from '../../src/data/downloads.ts';
 import { channels } from '../../src/data/channels.ts';
 import { citations } from '../../src/data/citations.ts';
+import { deadlines } from '../../src/data/deadlines.ts';
 import { duties } from '../../src/data/duties.ts';
 import { clocksAt, examples } from '../../src/data/examples.ts';
 import { groups } from '../../src/data/groups.ts';
 import { levels, twoPersonCuts } from '../../src/data/levels.ts';
+import { legalNotifications, practiceNotifications } from '../../src/data/notifications.ts';
 import { endpoints } from '../../src/data/registers.ts';
 import { sources } from '../../src/data/sources.ts';
 import { stages, totalMinutes } from '../../src/data/stages.ts';
 import { threats } from '../../src/data/threats.ts';
 import type { Endpoint, Example } from '../../src/data/types.ts';
-import { columnName, sha256, workbook } from '../../src/tools/xlsx.ts';
+import { sha256 } from '../../src/tools/package.ts';
+import { columnName, workbook } from '../../src/tools/xlsx.ts';
+import { unzip } from '../unzip.ts';
 
-const good: Data = { endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, channels, citations };
+const good: Data = { endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, channels, citations, deadlines, notifications: { legal: legalNotifications, practice: practiceNotifications } };
 /** The real data with one endpoint changed. */
 const change = (id: string, patch: Record<string, unknown>): Data => ({
   ...good, endpoints: endpoints.map((e) => (e.id === id ? ({ ...e, ...patch } as Endpoint) : e)),
@@ -72,6 +75,12 @@ const faults: [string, Data, RegExp][] = [
   ['example that misses the target', changeExample((x) => ({ steps: x.steps.map((s) => (s.minute === 20 ? { ...s, minute: 22 } : s)) })), /not confirmed within/],
   ['clock that disagrees with the text of the duty', { ...good, duties: { ...duties, 'payment-outage': { ...paymentOutage, reports: [{ name: { pt: 'a', en: 'a' }, minutes: 20 }] } } }, /does not give the 20 minute limit/],
   ['reporting channel without a source', { ...good, channels: channels.map((c) => ({ ...c, sources: [], toConfirm: null })) }, /channel 0: has no source/],
+  ['deadline that disagrees with the clock', { ...good, deadlines: { ...deadlines, 'outage-preliminary': { ...deadlines['outage-preliminary'], minutes: 20, limit: { pt: '20 minutos', en: '20 minutes' } } } }, /no clock of 20 minutes/],
+  ['clock without a deadline', { ...good, deadlines: Object.fromEntries(Object.entries(deadlines).filter(([id]) => id !== 'incident-preliminary')) }, /1440 minute report has no entry/],
+  ['deadline whose text differs', { ...good, deadlines: { ...deadlines, 'outage-interim': { ...deadlines['outage-interim'], limit: { pt: '45 minutos', en: '60 minutes' } } } }, /outage-interim: the text does not say 60/],
+  ['legal duty without a source', { ...good, notifications: { ...good.notifications, legal: legalNotifications.map((n) => ({ ...n, sources: [] })) } }, /bdm-pagamentos: has no source/],
+  ['good practice shown as a legal duty', { ...good, notifications: { legal: [...legalNotifications, ...practiceNotifications], practice: [] } }, /seguradora: a legal duty needs a deadline/],
+  ['deadline missing from the table', { ...good, notifications: { ...good.notifications, legal: legalNotifications.filter((n) => n.id !== 'bdm-trimestral') } }, /deadline quarterly: not in the notification table/],
   ['duplicate id', { ...good, endpoints: [...endpoints, ...endpoints.slice(0, 1)] }, /used twice: EXT-001/],
 ];
 for (const [name, data, message] of faults) {
@@ -84,22 +93,6 @@ test('REG-5 only reserved addresses are accepted', () => {
   for (const ok of ['a.example', 'https://a.b.invalid', '192.0.2.1', '203.0.113.0/26', '2001:db8::1']) expect(isReservedAddress(ok), ok).toBe(true);
   for (const bad of ['example.com', 'a.example.com', '192.0.3.1', '192.0.2.256', '198.51.100.1.2', 'http://a.example', '2001:db9::1', '', 'example']) expect(isReservedAddress(bad), bad).toBe(false);
 });
-
-/** Reads the files inside a workbook from its central directory, as a spreadsheet program does. */
-function unzip(zip: Buffer): Map<string, string> {
-  const files = new Map<string, string>();
-  const end = zip.length - 22;
-  let at = zip.readUInt32LE(end + 16);
-  for (let i = 0; i < zip.readUInt16LE(end + 10); i++) {
-    const nameLength = zip.readUInt16LE(at + 28);
-    const name = zip.toString('utf8', at + 46, at + 46 + nameLength);
-    const start = zip.readUInt32LE(at + 42);
-    const data = start + 30 + zip.readUInt16LE(start + 26) + zip.readUInt16LE(start + 28);
-    files.set(name, inflateRawSync(zip.subarray(data, data + zip.readUInt32LE(at + 20))).toString('utf8'));
-    at += 46 + nameLength;
-  }
-  return files;
-}
 
 for (const lang of ['pt', 'en'] as const) {
   test(`REG-7 TEC-5 SEC-1 the ${lang} template has dropdowns and guidance, and nothing hidden`, () => {

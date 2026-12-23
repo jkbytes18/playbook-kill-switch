@@ -1,0 +1,91 @@
+---
+title: Client communication
+summary: >-
+  Short, calm and always truthful messages, ready for five situations.
+  Fill in the fields, go through the approval list and send.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Situation from '../../components/Situation.astro';
+import MessageHelp from '../../components/MessageHelp.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="principios" title="What every message must say">
+
+<Label kind="recommendation" lang="en" />
+
+1. **Which service** is affected.
+2. **What still works.**
+3. **What the client should do**, if anything.
+4. **What time** the next update comes. Keep to it, even with no news.
+
+Always leave out the type of attack, systems, vendors, causes, numbers and blame.
+
+</Section>
+<Section id="honestidade" title="Lines that are not crossed">
+
+Calming must never mean misleading.
+
+- Do not deny an incident. Do not call it "maintenance" or a "technical fault" if that is untrue.
+- Do not promise that data or money is safe before this is confirmed.
+- If the client must act, or was affected, say so early and clearly.
+- Tell clients the same as you told the regulator.
+- Send the mandatory notices. See [notifications](/en/notifications).
+
+</Section>
+<Section id="suspensao" title="Precautionary suspension">
+
+<Situation id="suspensao" lang="en" />
+
+</Section>
+<Section id="parcial" title="Partial availability">
+
+<Situation id="parcial" lang="en" />
+
+</Section>
+<Section id="sem-novidades" title="Update with no new information">
+
+<Situation id="sem-novidades" lang="en" />
+
+</Section>
+<Section id="reposto" title="Service restored">
+
+<Situation id="reposto" lang="en" />
+
+</Section>
+<Section id="clientes-afectados" title="Client data or money affected">
+
+<Situation id="clientes-afectados" lang="en" />
+
+</Section>
+<Section id="campos" title="Fields to fill in">
+
+If a field is longer than its maximum, the SMS may take more than one message. Never put links in an SMS: it teaches clients to trust fake messages.
+
+<MessageHelp part="fields" lang="en" />
+
+</Section>
+<Section id="diga-isto" title="Say this, not that">
+
+<MessageHelp part="say" lang="en" />
+
+</Section>
+<Section id="aprovacao" title="Approval list">
+
+<Label kind="recommendation" lang="en" />
+
+Approve the texts **before** an incident. On the day, these teams confirm only the fields filled in, and the first message goes out quickly.
+
+<MessageHelp part="approval" lang="en" />
+
+All the messages are also in a [Word file](/en/templates#m-client-messages). The legal and compliance teams must validate them before adopting them.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+Institutions must have a strategy for communicating with affected clients, including the alternatives available. The *Aviso* (central bank notice) gives leaving out clickable links as an example. The Portuguese text prevails. The messages on this page are a proposal.
+
+<PageSources page="clientCommunication" />
+
+</Section>

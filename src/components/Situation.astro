@@ -1,0 +1,41 @@
+---
+import { fill, situations, smsParts, withoutAccents } from '../data/client-messages.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import CopyText from './CopyText.astro';
+import Filled from './Filled.astro';
+interface Props {
+  id: string;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
+const s = situations.find((x) => x.id === id);
+if (!s) throw new Error(`Unknown situation: ${id}`);
+const t = strings(lang).message;
+const x = (text: { pt: string; en: string }) => fill(text[lang], lang);
+const title = s.title[lang];
+const plain = withoutAccents(x(s.sms));
+const accented = x(s.sms);
+const formats = [
+  { key: 'sms', name: t.sms, text: plain, note: t.smsNote },
+  ...(accented === plain ? [] : [{ key: 'sms-acentos', name: t.smsAccents, text: accented, note: t.smsAccentsNote.replace('{n}', String(smsParts(accented))) }]),
+  { key: 'correio', name: t.email, text: `${t.subject}: ${x(s.email.subject)}\n\n${s.email.body.map(x).join('\n\n')}` },
+  { key: 'aviso', name: t.notice, text: `${x(s.notice.title)}\n\n${x(s.notice.text)}` },
+  { key: 'redes', name: t.social, text: x(s.social) },
+  { key: 'guiao', name: t.script, text: s.script.map((p, i) => `${i + 1}. ${x(p)}`).join('\n') },
+];
+---
+
+<p>{s.use[lang]}</p>
+{
+  formats.map((f) => (
+    <details class="message" open={f.key === 'sms'}>
+      <summary>{f.name}</summary>
+      {'note' in f && <p class="hint">{f.note}</p>}
+      <CopyText id={`${id}-${f.key}`} text={f.text} name={`${title}, ${f.name}`} lang={lang} />
+    </details>
+  ))
+}
+<details class="message">
+  <summary>{t.questions}</summary>
+  <dl class="questions">{s.questions.map((q) => <div><dt>{q.question[lang]}</dt><dd><Filled text={x(q.answer)} /></dd></div>)}</dl>
+</details>

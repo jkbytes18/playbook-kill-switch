@@ -1,7 +1,9 @@
 import type { Lang } from '../i18n/index.ts';
+import { wordDocument } from '../tools/docx.ts';
 import { workbook, type Column, type Sheet } from '../tools/xlsx.ts';
 import { fields } from './fields.ts';
 import { site } from './site.ts';
+import { documentOf, templateIds, templates, words as templateWords, type TemplateId } from './templates/index.ts';
 import type { Endpoint } from './types.ts';
 
 export const templateFile = { pt: 'registo-de-interfaces-modelo.xlsx', en: 'interface-register-template.xlsx' } as const satisfies Record<Lang, string>;
@@ -50,3 +52,18 @@ export function template(lang: Lang): Buffer {
   };
   return workbook(w.title, [guide, register(w.external), register(w.internal)], site.reviewed);
 }
+
+/** One Word template (PB-6). */
+export const wordTemplate = (id: TemplateId, lang: Lang): Buffer =>
+  wordDocument(templates[id].title[lang], documentOf(id, lang), templateWords[lang].footer, lang, site.reviewed);
+
+export interface Download {
+  file: string;
+  lang: Lang;
+  content: () => Buffer;
+}
+/** Every file offered for download. The build rejects any other (SEC-1). */
+export const downloads: Download[] = (['pt', 'en'] as const).flatMap((lang) => [
+  { file: templateFile[lang], lang, content: () => template(lang) },
+  ...templateIds.map((id) => ({ file: templates[id].file[lang], lang, content: () => wordTemplate(id, lang) })),
+]);

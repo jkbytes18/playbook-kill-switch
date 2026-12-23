@@ -2,12 +2,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir, userInfo } from 'node:os';
 import { join } from 'node:path';
-import { templateFile } from '../src/data/downloads.ts';
+import { downloads } from '../src/data/downloads.ts';
 import { emptyWhatsApp, externalDomains } from '../src/data/external-domains.ts';
 import { existingPages } from '../src/data/pages.ts';
 import { routes } from '../src/data/routes.ts';
 import { site } from '../src/data/site.ts';
-import { sha256 } from '../src/tools/xlsx.ts';
+import { sha256 } from '../src/tools/package.ts';
+import { pageText, strayDeadlines } from './lib/deadlines.ts';
 import { listFiles, report, root } from './lib/files.ts';
 import { alertPolicyTag, allIds, attributes, htmlProblems, sectionIds } from './lib/html.ts';
 
@@ -66,16 +67,19 @@ for (const { id, ...paths } of existingPages) {
   if (sectionIds(html.pt).join() !== sectionIds(html.en).join()) problems.push(`${id}: sections differ between the languages`);
 }
 
-// Downloads: the published hash must match the file, and both languages must exist (SEC-1, REG-7)
-for (const lang of ['pt', 'en'] as const) {
-  const file = `downloads/${templateFile[lang]}`;
-  const page = fileFor(routes.registers[lang]);
-  if (!files.includes(file)) problems.push(`download missing: ${file}`);
-  else if (!page || !read(page).includes(sha256(readFileSync(join(dist, file))))) problems.push(`${file}: hash on the page is missing or wrong`);
+// Downloads: every file exists, nothing else does, and its hash is on the templates page (SEC-1, REG-7, PB-6)
+for (const { file, lang } of downloads) {
+  const page = fileFor(routes.templates[lang]);
+  const path = `downloads/${file}`;
+  if (!files.includes(path)) problems.push(`download missing: ${path}`);
+  else if (!page || !read(page).includes(sha256(readFileSync(join(dist, path))))) problems.push(`${path}: hash on the page is missing or wrong`);
 }
 for (const f of files.filter((x) => x.startsWith('downloads/'))) {
-  if (!(Object.values(templateFile) as string[]).includes(f.slice('downloads/'.length))) problems.push(`unexpected download: ${f}`);
+  if (!downloads.some((d) => `downloads/${d.file}` === f)) problems.push(`unexpected download: ${f}`);
 }
+
+// Deadlines: every page gives only the ones in src/data/deadlines.ts
+for (const file of pages) for (const p of strayDeadlines(pageText(read(file)))) problems.push(`${file}: ${p}`);
 
 // Leaks (SEC-7)
 const local = [homedir(), root.replace(/\/$/, ''), userInfo().username].map((s) => s.toLowerCase());

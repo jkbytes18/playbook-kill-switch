@@ -63,7 +63,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .alarm { background: var(--alarm); border-color: var(--alarm); color: var(--on-alarm); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.label { display: inline-block; padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ink-soft); font-size: 0.875rem; }
+.label { display: inline-block; white-space: nowrap; padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ink-soft); font-size: 0.875rem; }
 .label-inPreparation { flex: none; border-style: dashed; }
 .notice { max-width: none; margin-top: 0; padding: var(--s3) var(--s4); border: 1px solid; border-radius: 8px; background: var(--notice-bg); color: var(--notice); font-weight: 650; }
 
@@ -335,4 +335,31 @@ section > .label { margin-top: var(--s2); }
 }
 @media print {
   #alert-tool { display: none !important; }
+}
+
+/* Notifications, client messages and templates (milestone 5) */
+.deadlines { max-width: none; padding: 0; list-style: none; }
+.deadlines > li { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.deadlines p { margin: var(--s1) 0 0; }
+.deadlines .limit { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
+.contact { display: block; overflow-wrap: anywhere; }
+.message { margin-top: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.message summary { display: flex; align-items: center; min-height: 48px; padding-inline: var(--s4); font-weight: 650; cursor: pointer; }
+.message summary::before { content: "+" / ""; width: 1.25rem; color: var(--accent); font-weight: 700; }
+.message[open] summary::before { content: "−" / ""; }
+.message > .hint, .copy-row, .questions { margin: 0; padding: 0 var(--s4) var(--s3); }
+.copy-text { max-height: 26rem; margin: 0 var(--s4) var(--s3); padding: var(--s3); overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-family: inherit; font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+mark { padding: 0 0.15em; border-radius: 3px; background: var(--notice-bg); color: var(--notice); }
+.questions > div { padding-block: var(--s3); border-top: 1px solid var(--line); }
+.questions dt { color: var(--ink); font-size: 1rem; font-weight: 650; }
+.say, .not { padding-left: var(--s3); border-left: 4px solid var(--accent); }
+.not { border-color: var(--alarm); }
+.groups .actions { align-items: center; }
+@media (min-width: 46rem) {
+  .deadlines > li { display: grid; grid-template-columns: 13rem 1fr; gap: var(--s5); }
+}
+@media print {
+  .no-print, .copy-row { display: none; }
+  .message::details-content { content-visibility: visible; height: auto; }
+  .copy-text { max-height: none; }
 }

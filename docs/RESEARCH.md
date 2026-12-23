@@ -135,7 +135,7 @@ These are duties to plan, contain and test. **None of them requires a "kill swit
 | C-6 | **24-hour rule in L-01 and L-02.** Both count from occurrence and L-02 does not revoke L-01. L-01 covers cyber incidents only and has no severity threshold; L-02 reports only medium and above | They agree on time. Whether low-severity cyber incidents still fall under L-01 is [A CONFIRMAR] |
 | C-7 | **Date of Aviso 8/GBM/2025.** Its heading says 20 November; it was published, and is cited by the regulator, as 9 December | Cite as "de 9 de Dezembro", matching the regulator |
 | C-8 | **L-06 art. 16 n.º 3 refers to Aviso 2/GBM/2015**, later revoked by L-04 | Do not cite the 2015 notice |
-| C-9 | **Regulation of Lei 13/2026** is due 180 days after publication: 28 December 2026. None was found | Recheck at milestone 5 and before release |
+| C-9 | **Regulation of Lei 13/2026** is due 180 days after publication: 28 December 2026. None was found, and none again when rechecked on 23 December 2026. The personal data bill (L-10) was approved in detail on 18 December 2026; no final vote or publication was found | Recheck before release |
 | C-10 | **IMF note number.** The PDF says NOTE/2026/005; a search summary reported another format on the IMF page | Cite by title and date |
 | C-11 | **Breakout time.** The IMF calls it a 65% reduction in time; CrowdStrike calls it a 65% increase in speed | Quote only "29 minutes on average in 2025" |
 | C-12 | **SWIFT controls count.** Secondary sources give 25 or 26 mandatory controls | Do not state a number |

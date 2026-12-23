@@ -43,6 +43,11 @@ export const sources: Record<string, Source> = {
     publisher: 'nCSIRT.Mz', date: '2026-07-13', checked,
     url: 'https://ncsirt.mz/wp-content/uploads/2026/08/RFC_2350_nCSIRT_Mz.pdf',
   },
+  'L-11': {
+    title: 'Aviso n.º 6/GBM/2026, de 18 de Agosto: processamento e armazenamento de dados',
+    publisher: 'Banco de Moçambique', date: '2026-08-31', checked,
+    url: 'https://www.bancomoc.mz/media/j2fgaf3a/aviso-6_gbm_2026-de-18-de-agosto_-br_166_i_série_2026_31-de-agosto.pdf',
+  },
   'F-08': {
     title: 'Traffic Light Protocol (TLP), version 2.0',
     publisher: 'FIRST', date: '2022-08', checked,
