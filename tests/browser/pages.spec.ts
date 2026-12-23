@@ -18,9 +18,12 @@ for (const { path, lang } of [...builtPages, { path: '/nao-existe', lang: 'pt' a
       const paper = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
       expect(paper).toBe(colorScheme === 'light' ? 'rgb(245, 248, 246)' : 'rgb(12, 22, 19)');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+      const violations = async (axe: AxeBuilder) => (await axe.withTags(tags).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+      expect(await violations(new AxeBuilder({ page }))).toEqual([]);
+      // The open menu covers part of the page, so it is checked on its own.
       await page.locator('.menu summary').click();
-      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
-      expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+      expect(await violations(new AxeBuilder({ page }).include('.site-header'))).toEqual([]);
       expect(errors).toEqual([]);
     });
   }
@@ -52,8 +55,8 @@ test('LANG-2 the switch keeps the page and the section', async ({ page }) => {
   await expect(page).toHaveURL('/emergencia');
 });
 
-test('NAV-2 the emergency button works from every page', async ({ page }) => {
-  for (const { path, lang } of builtPages) {
+for (const lang of ['pt', 'en'] as const) test(`NAV-2 the emergency button works from every page (${lang})`, async ({ page }) => {
+  for (const { path } of builtPages.filter((p) => p.lang === lang)) {
     await page.goto(path);
     await page.locator('.site-header .alarm').click();
     await expect(page).toHaveURL(lang === 'pt' ? '/emergencia' : '/en/emergency');

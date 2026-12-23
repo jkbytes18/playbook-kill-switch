@@ -111,7 +111,7 @@ test('SEC-3 the site cannot be framed', async ({ page, baseURL }) => {
 
 const raw = (path: string, method = 'GET') =>
   new Promise<{ status: number; body: string; location: string | undefined }>((done, fail) => {
-    rawRequest({ host: '127.0.0.1', port: 4330, path, method }, (res) => {
+    rawRequest({ host: '127.0.0.1', port: Number(process.env['TEST_PORT'] ?? 4330), path, method }, (res) => {
       let body = '';
       res.on('data', (d) => (body += d));
       res.on('end', () => done({ status: res.statusCode ?? 0, body, location: res.headers.location }));

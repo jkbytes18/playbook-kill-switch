@@ -7,4 +7,6 @@ export const externalDomains: readonly string[] = [
   'anthropic.com',
   'fsscc.org',
   'cyber.gc.ca',
+  'www.imf.org',
+  'assets.publishing.service.gov.uk',
 ];

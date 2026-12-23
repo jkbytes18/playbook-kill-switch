@@ -3,6 +3,11 @@ import type { Source } from './types.ts';
 /** Same ids as docs/RESEARCH.md. Only documents that were opened and read are listed. */
 const checked = '2026-12-23';
 export const sources: Record<string, Source> = {
+  'L-01': {
+    title: 'Aviso n.º 2/GBM/2024: directrizes de gestão do risco e resiliência cibernética',
+    publisher: 'Banco de Moçambique', date: '2024-03-15', checked,
+    url: 'https://www.bancomoc.mz/media/53rfngce/aviso-n-º-02-gbm-2024-directrizes-de-gestão-do-risco-e-resilência-cibernética.pdf',
+  },
   'L-02': {
     title: 'Aviso n.º 8/GBM/2025, de 9 de Dezembro: directrizes de reporte de incidentes tecnológicos e cibernéticos',
     publisher: 'Banco de Moçambique', date: '2025-12-09', checked,
@@ -42,6 +47,16 @@ export const sources: Record<string, Source> = {
     title: 'AI-Generated Fraud in the Financial Sector: Threat Categories and Defense Strategies',
     publisher: 'FSSCC, FS-ISAC', date: '2026', checked,
     url: 'https://fsscc.org/wp-content/uploads/2026/03/FSSCC-AI-Generated-Fraud.pdf',
+  },
+  'T-10': {
+    title: 'Artificial Intelligence and Cybersecurity in the Financial Sector (IMF Note 2026/005)',
+    publisher: 'International Monetary Fund', date: '2026-06', checked,
+    url: 'https://www.imf.org/-/media/files/publications/imf-notes/2026/english/insea2026005.pdf',
+  },
+  'P-02': {
+    title: 'Reconnection Framework Best Practice: Technical Annex',
+    publisher: 'G7 Cyber Expert Group', date: '2026', checked,
+    url: 'https://assets.publishing.service.gov.uk/media/6a6a24210ddb7e4831c629de/G7_Cyber_Expert_Group_Reconnection_Framework_Best_Practice_Technical_Annex.pdf',
   },
   'T-09': {
     title: 'Careful adoption of agentic AI',

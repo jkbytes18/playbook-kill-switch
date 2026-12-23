@@ -1,0 +1,18 @@
+---
+import { confidence } from '../data/decision.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).decision;
+---
+
+<ul class="groups">
+  {confidence.map((x) => (
+    <li>
+      <h3>{x.name[lang]}</h3>
+      <dl class="two"><div><dt>{t.signs}</dt><dd>{x.signs[lang]}</dd></div><div><dt>{t.allows}</dt><dd>{x.allows[lang]}</dd></div></dl>
+    </li>
+  ))}
+</ul>

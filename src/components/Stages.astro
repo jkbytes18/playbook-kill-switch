@@ -1,0 +1,42 @@
+---
+import { breakoutMinutes, stages, totalMinutes } from '../data/stages.ts';
+import { stageIds } from '../data/types.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).stages;
+const min = strings(lang).register.minutes;
+const unit = 316 / breakoutMinutes;
+const before = (i: number) => stageIds.slice(0, i).reduce((sum, id) => sum + stages[id].minutes, 0);
+---
+
+<svg class="diagram wide-diagram" viewBox="0 0 320 128" role="img" aria-labelledby="etapas-svg">
+  <title id="etapas-svg">{t.diagram}: {totalMinutes} {min}, {breakoutMinutes} {min}</title>
+  <text x="2" y="16">{t.total}: {totalMinutes} {min}</text>
+  {
+    stageIds.map((id, i) => (
+      <g>
+        <rect x={2 + before(i) * unit} y="24" width={stages[id].minutes * unit - 2} height="30" rx="3" class="box" />
+        <text x={1 + (before(i) + stages[id].minutes / 2) * unit} y="44" class="n middle">{i + 1}</text>
+      </g>
+    ))
+  }
+  <text x="2" y="82">{t.attacker}: {breakoutMinutes} {min}</text>
+  <rect x="2" y="90" width="314" height="30" rx="3" class="cut" />
+</svg>
+<ol class="groups numbered">
+  {
+    stageIds.map((id, i) => (
+      <li>
+        <h3><span class="group-id">{i + 1}</span> {stages[id].name[lang]}</h3>
+        <dl>
+          <div><dt>{t.target}</dt><dd>{stages[id].minutes} {min}</dd></div>
+          <div><dt>{t.delay}</dt><dd>{stages[id].delay[lang]}</dd></div>
+          <div><dt>{t.mechanism}</dt><dd>{stages[id].mechanism[lang]}</dd></div>
+        </dl>
+      </li>
+    ))
+  }
+</ol>

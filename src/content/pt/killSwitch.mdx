@@ -1,0 +1,68 @@
+---
+title: Kill switch
+summary: >-
+  Cortar depressa, cortar pouco e poder voltar atrás.
+  Comece pelos registos: o que não está registado não se corta a tempo.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import KillSwitchPages from '../../components/KillSwitchPages.astro';
+import CardIndex from '../../components/CardIndex.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="definicao" title="O que é">
+
+<Label kind="recommendation" lang="pt" />
+
+Um kill switch é uma acção de corte que isola um serviço, uma interface, uma identidade ou um segmento de rede. Só merece o nome se for:
+
+- **Aprovada de antemão:** ninguém pede autorização para a usar dentro do seu nível.
+- **Testada:** sabe-se quanto demora e o que pára.
+- **Reversível:** existe um caminho escrito para repor.
+
+As directrizes do Banco de Moçambique pedem medidas imediatas para conter um ataque, um plano para isolar a ameaça e alterações aprovadas de antemão. Não usam o termo "kill switch": o modelo desta página é uma recomendação.
+
+</Section>
+<Section id="menor-corte" title="O menor corte que trava o ataque">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Corte primeiro a conta, o posto ou a chave.
+2. Se não chegar, corte a aplicação.
+3. Só depois corte o canal ou o segmento de rede.
+4. Deixe o isolamento total para o fim.
+
+Um corte grande demais também faz mal: pára clientes, esconde o atacante e pode abrir um prazo de reporte.
+
+</Section>
+<Section id="quando-nao" title="Quando não usar">
+
+<Label kind="recommendation" lang="pt" />
+
+- O sinal é fraco e pode ter outra explicação. Vigie e volte a avaliar.
+- O corte pára a monitorização, a comunicação ou o acesso de emergência da equipa.
+- Há pagamentos em curso e ninguém os tratou. Excepção: o atacante está a alterá-los agora.
+- Um corte mais pequeno resolve.
+- É uma avaria sem sinais de ataque. Use o plano de continuidade.
+
+**Se hesita entre dois cortes, faça já o mais pequeno** e prepare o maior.
+
+</Section>
+<Section id="paginas" title="Tudo sobre o kill switch">
+
+<KillSwitchPages lang="pt" />
+
+</Section>
+<Section id="fichas" title="Todas as fichas de corte">
+
+Cada ficha cabe numa página A4. Imprima as suas e guarde-as fora da rede.
+
+<CardIndex lang="pt" />
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+<PageSources page="killSwitch" />
+
+</Section>

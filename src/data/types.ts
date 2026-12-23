@@ -57,7 +57,8 @@ export const endpointSchema = z.strictObject({
   testResult: z.enum(testResults),
 });
 export type Endpoint = z.infer<typeof endpointSchema>;
-export type EndpointInput = Omit<Endpoint, 'neededBy'>;
+/** `neededBy` comes from the dependencies and `authorises` from the level, so neither can disagree. */
+export type EndpointInput = Omit<Endpoint, 'neededBy' | 'authorises'>;
 
 export const cardSchema = z.strictObject({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
@@ -88,9 +89,50 @@ export interface Threat {
 }
 export interface Duty {
   name: Text;
+  /** For the reporting clocks, where space is short. */
+  short: Text;
   when: Text;
   deadline: Text;
+  /** The duty applies once a payment service has been down for more than this many minutes. */
+  outageOver: number | null;
+  /** Reports with a fixed limit in minutes, counted from the start. Empty if the text sets none. */
+  reports: { name: Text; minutes: number }[];
   sources: string[];
   /** Set when an open point must be shown next to the duty. */
   toConfirm: Text | null;
+}
+
+/** One level of cut (KS-2). */
+export interface Level {
+  scope: Text;
+  trigger: Text;
+  authority: Text;
+  /** Who steps in when that person does not reply. */
+  noReply: Text;
+  maxMinutes: number;
+}
+export const stageIds = ['detect', 'triage', 'decide', 'execute', 'verify'] as const;
+export type StageId = (typeof stageIds)[number];
+/** One stage between detection and confirmed cut (KS-5). */
+export interface Stage {
+  name: Text;
+  minutes: number;
+  delay: Text;
+  mechanism: Text;
+}
+/** A minute-by-minute example (KS-9). Minutes count from the first malicious action. */
+export interface Example {
+  id: string;
+  title: Text;
+  summary: Text;
+  /** When each reporting clock starts, and when the service came back, if it did. */
+  clocks: { duty: string; start: number; end: number | null }[];
+  steps: {
+    minute: number;
+    stage: StageId | 'follow-up';
+    text: Text;
+    endpoints: string[];
+    /** Reports sent in this step: the duty and its limit in minutes. */
+    sends?: { duty: string; minutes: number }[];
+  }[];
 }

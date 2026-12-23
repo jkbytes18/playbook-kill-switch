@@ -4,7 +4,8 @@ import { t } from './types.ts';
 export const role = {
   csirtLead: t('Responsável de turno do CSIRT', 'CSIRT on-duty lead'),
   soc: t('Analista de turno do SOC', 'SOC on-duty analyst'),
-  two: t('Administrador de turno e responsável de segurança, em conjunto', 'On-duty executive and head of security, jointly'),
+  leads: t('Dois responsáveis de turno: CSIRT e infra-estrutura', 'Two on-duty leads: CSIRT and infrastructure'),
+  leadAndExecutive: t('Responsável de turno do CSIRT e administrador de turno', 'CSIRT on-duty lead and on-duty executive'),
   security: t('Responsável pela segurança da informação', 'Head of information security'),
   it: t('Director de sistemas de informação', 'Chief information officer'),
   digital: t('Responsável pelos canais digitais', 'Head of digital channels'),

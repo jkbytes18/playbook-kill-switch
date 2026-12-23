@@ -1,0 +1,82 @@
+import { t, type Example } from './types.ts';
+
+/** Two fictional incidents, minute by minute (KS-9). The build checks times, interfaces and reports. */
+export const examples: Example[] = [
+  {
+    id: 'apis',
+    title: t('Ataque com IA às APIs de mobile banking', 'AI-driven attack on the mobile banking APIs'),
+    summary: t(
+      'Um agente automático encontra uma falha numa rota e tenta transferências em muitas contas. O corte pára o canal, por isso contam dois relógios de reporte.',
+      'An automated agent finds a flaw in a route and tries transfers on many accounts. The cut stops the channel, so two reporting clocks run.',
+    ),
+    clocks: [{ duty: 'incident-24h', start: 0, end: null }, { duty: 'payment-outage', start: 16, end: 240 }],
+    steps: [
+      { minute: 0, stage: 'detect', endpoints: ['EXT-003'], text: t('O agente do atacante começa a testar rotas da API. Ninguém vê ainda. A equipa só descobre esta hora mais tarde, nos registos, mas é dela que conta o prazo de 24 horas.', "The attacker's agent starts testing API routes. Nobody sees it yet. The team only finds this time later, in the logs, but the 24-hour limit counts from it.") },
+      { minute: 5, stage: 'detect', endpoints: ['EXT-003'], text: t('A gateway dá o alerta: milhares de pedidos por minuto, com um padrão automático. O analista de turno anota a hora e muda para o canal alternativo.', 'The gateway raises the alert: thousands of requests a minute, in an automated pattern. The on-duty analyst writes down the time and moves to the alternative channel.') },
+      { minute: 7, stage: 'triage', endpoints: ['EXT-003', 'EXT-005', 'INT-008'], text: t('O analista abre o registo. Lê o nível N2, o grupo S2, as dependências e quem autoriza: ele próprio.', 'The analyst opens the register and reads level N2, group S2, the dependencies and who authorises: the analyst.') },
+      { minute: 10, stage: 'triage', endpoints: ['EXT-003'], text: t('Há transferências anormais em várias contas. São dois sinais independentes: a confiança é alta. O analista copia os registos da gateway.', 'There are unusual transfers on several accounts. Two independent signals: confidence is high. The analyst copies the gateway logs.') },
+      { minute: 13, stage: 'decide', endpoints: ['EXT-003'], text: t('Os pedidos usam muitas chaves, por isso o corte N1 não chega. O analista decide o corte N2 e avisa o responsável de turno, sem esperar por resposta.', 'The requests use many keys, so an N1 cut is not enough. The analyst decides on the N2 cut and tells the on-duty lead, without waiting for a reply.') },
+      { minute: 16, stage: 'execute', endpoints: ['EXT-003'], text: t('A regra preparada recusa todas as rotas móveis. O canal fica indisponível: começa o relógio da indisponibilidade de pagamentos.', 'The pre-staged rule refuses every mobile route. The channel is unavailable: the payment outage clock starts.') },
+      { minute: 18, stage: 'execute', endpoints: ['EXT-003'], text: t('Todas as sessões e chaves móveis são revogadas. A aplicação mostra a mensagem aprovada.', 'All mobile sessions and keys are revoked. The app shows the approved message.') },
+      { minute: 20, stage: 'verify', endpoints: ['EXT-003'], text: t('Um teste numa rede móvel externa confirma a recusa em todas as rotas. Corte confirmado.', 'A test on an outside mobile network confirms that every route refuses. Cut confirmed.') },
+      { minute: 23, stage: 'follow-up', endpoints: ['EXT-002', 'EXT-010'], text: t('A equipa verifica o internet banking e o USSD. Não há sinais do ataque: ficam abertos, com vigilância reforçada.', 'The team checks internet banking and USSD. No signs of the attack: they stay open, under heightened monitoring.') },
+      { minute: 26, stage: 'follow-up', endpoints: [], text: t('A indisponibilidade chega aos 10 minutos e vai continuar. O relatório preliminar, começado no minuto do corte, está quase pronto.', 'The outage reaches 10 minutes and will continue. The preliminary report, started the minute of the cut, is almost ready.') },
+      { minute: 29, stage: 'follow-up', endpoints: [], sends: [{ duty: 'payment-outage', minutes: 15 }], text: t('Segue o relatório preliminar de indisponibilidade para o Banco de Moçambique.', 'The preliminary outage report goes to Banco de Moçambique.') },
+      { minute: 35, stage: 'follow-up', endpoints: ['EXT-010', 'EXT-012'], text: t('Os clientes recebem uma mensagem curta: a aplicação está suspensa por precaução, e o USSD, os ATM e os balcões funcionam.', 'Clients get a short message: the app is suspended as a precaution, and USSD, ATMs and branches work.') },
+      { minute: 70, stage: 'follow-up', endpoints: [], sends: [{ duty: 'payment-outage', minutes: 60 }], text: t('Segue o relatório intercalar de indisponibilidade, com a causa provável e a hora prevista de reposição.', 'The interim outage report goes out, with the likely cause and the expected time of restoration.') },
+      { minute: 180, stage: 'follow-up', endpoints: ['EXT-003'], text: t('A falha está corrigida e testada. O responsável pelos canais digitais autoriza a reposição, com o parecer do CSIRT.', 'The flaw is fixed and tested. The head of digital channels authorises restoration, on the advice of the CSIRT.') },
+      { minute: 210, stage: 'follow-up', endpoints: ['EXT-003'], text: t('O canal reabre para poucos clientes, com limites baixos. A regra de corte fica pronta a voltar.', 'The channel reopens for a few clients, with low limits. The shutdown rule is ready to go back on.') },
+      { minute: 240, stage: 'follow-up', endpoints: ['EXT-003'], text: t('Reabre para todos. A reconciliação dos pagamentos continua.', 'It reopens for everyone. Reconciling the payments continues.') },
+      { minute: 600, stage: 'follow-up', endpoints: [], sends: [{ duty: 'incident-24h', minutes: 1440 }], text: t('Segue o relatório preliminar do incidente, muito antes do limite. A equipa notifica também o CSIRT sectorial e o Nacional.', 'The preliminary incident report goes out, well before the limit. The team also notifies the sector and National CSIRTs.') },
+    ],
+  },
+  {
+    id: 'conta-privilegiada',
+    title: t('Conta privilegiada comprometida a alastrar', 'Compromised privileged account spreading'),
+    summary: t(
+      'Uma conta de administração roubada salta de servidor em servidor. O corte é interno, mas um segredo renovado pára um canal durante alguns minutos.',
+      'A stolen admin account jumps from server to server. The cut is internal, but one renewed secret stops a channel for a few minutes.',
+    ),
+    clocks: [{ duty: 'incident-24h', start: 0, end: null }, { duty: 'payment-outage', start: 16, end: 23 }],
+    steps: [
+      { minute: 0, stage: 'detect', endpoints: ['INT-011'], text: t('O atacante entra num servidor com uma conta de administração roubada, sem passar pelo PAM.', 'The attacker logs in to a server with a stolen admin account, bypassing the PAM.') },
+      { minute: 3, stage: 'detect', endpoints: ['INT-010'], text: t('A ferramenta de protecção vê o posto de origem a tentar muitos servidores e isola-o. É um corte N1 automático, já testado.', 'The protection tool sees the source workstation trying many servers and isolates it. This is an automatic N1 cut, already tested.') },
+      { minute: 5, stage: 'detect', endpoints: ['INT-002'], text: t('Segundo alerta: a mesma conta está activa em seis servidores. O analista anota a hora e usa o canal alternativo.', 'Second alert: the same account is active on six servers. The analyst writes down the time and uses the alternative channel.') },
+      { minute: 7, stage: 'triage', endpoints: ['INT-002', 'INT-003', 'INT-016'], text: t('O analista abre a ficha dos acessos privilegiados e lê no registo o que depende do directório.', 'The analyst opens the privileged access card and reads in the register what depends on the directory.') },
+      { minute: 9, stage: 'triage', endpoints: ['INT-014', 'INT-007'], text: t('Primeiro, o grupo S0: limita a consola de monitorização à equipa de resposta. O responsável de turno do CSIRT autoriza desligar da rede as cópias de segurança.', 'First, group S0: the analyst limits the monitoring console to the response team. The CSIRT on-duty lead authorises taking the backups off the network.') },
+      { minute: 10, stage: 'triage', endpoints: ['INT-002'], text: t('A conta criou outra conta nova. A confiança é alta e o ataque está a alastrar: a equipa salta para S3.', 'The account created another new account. Confidence is high and the attack is spreading: the team skips ahead to S3.') },
+      { minute: 12, stage: 'decide', endpoints: ['INT-002', 'INT-003'], text: t('O analista decide os cortes N1. Liga ao responsável de turno, que confirma a palavra de código e autoriza o corte N3 do PAM.', 'The analyst decides on the N1 cuts and calls the on-duty lead, who confirms the code word and authorises the N3 cut of the PAM.') },
+      { minute: 14, stage: 'execute', endpoints: ['INT-002', 'INT-011'], text: t('As duas contas são desactivadas e os seis servidores isolados, sem os desligar.', 'Both accounts are disabled and the six servers isolated, without powering them off.') },
+      { minute: 15, stage: 'execute', endpoints: ['INT-003', 'INT-006'], text: t('O PAM termina todas as sessões. As partilhas de ficheiros passam a só de leitura.', 'The PAM ends all sessions. The file shares become read-only.') },
+      { minute: 16, stage: 'execute', endpoints: ['INT-016', 'INT-008', 'EXT-003'], text: t('O segredo de uma conta de serviço exposta é revogado. A camada de integração usa-o: o mobile banking pára e começa o relógio da indisponibilidade.', 'The secret of an exposed service account is revoked. The integration layer uses it: mobile banking stops and the outage clock starts.') },
+      { minute: 19, stage: 'verify', endpoints: ['INT-002', 'INT-003'], text: t('Os testes confirmam: as contas cortadas não entram, o PAM recusa credenciais e não há contas novas.', 'The tests confirm it: the cut accounts cannot log in, the PAM refuses credentials and there are no new accounts.') },
+      { minute: 23, stage: 'follow-up', endpoints: ['INT-016', 'EXT-003'], text: t('O segredo novo está instalado e o canal volta. Esteve parado 7 minutos, por isso não há reporte de indisponibilidade. A equipa guarda as horas.', 'The new secret is in place and the channel is back. It was down for 7 minutes, so there is no outage report. The team keeps the times.') },
+      { minute: 60, stage: 'follow-up', endpoints: ['INT-011'], text: t('A equipa procura outras entradas escondidas e guarda a memória dos seis servidores.', 'The team looks for other hidden ways in and saves the memory of the six servers.') },
+      { minute: 480, stage: 'follow-up', endpoints: [], sends: [{ duty: 'incident-24h', minutes: 1440 }], text: t('Segue o relatório preliminar do incidente para o Banco de Moçambique. A equipa notifica também o CSIRT sectorial e o Nacional.', 'The preliminary incident report goes to Banco de Moçambique. The team also notifies the sector and National CSIRTs.') },
+      { minute: 1500, stage: 'follow-up', endpoints: ['INT-002', 'INT-003', 'INT-011'], text: t('Começa a reposição, pela ordem do registo: directório, PAM e servidores reconstruídos. As cópias de segurança só voltam à rede depois de testadas.', 'Restoration begins, in the order given in the register: directory, PAM and rebuilt servers. The backups return to the network only after being tested.') },
+    ],
+  },
+];
+
+/** The time left on each running reporting clock at a given step. Shared by the page and the build check. */
+export interface ClockState {
+  duty: string;
+  report: number;
+  /** Minute by which the report must be sent. */
+  due: number;
+  state: 'running' | 'sent' | 'stopped';
+}
+export function clocksAt(example: Example, index: number, reports: (duty: string) => { minutes: number }[]): ClockState[] {
+  const step = example.steps[index];
+  if (!step) return [];
+  const sentBefore = example.steps.slice(0, index).flatMap((s) => s.sends ?? []);
+  return example.clocks.flatMap(({ duty, start, end }) => {
+    if (step.minute < start || (end !== null && step.minute > end)) return [];
+    return reports(duty).flatMap(({ minutes }): ClockState[] => {
+      const is = (x: { duty: string; minutes: number }) => x.duty === duty && x.minutes === minutes;
+      if (sentBefore.some(is)) return [];
+      const state = (step.sends ?? []).some(is) ? 'sent' : step.minute === end ? 'stopped' : 'running';
+      return [{ duty, report: minutes, due: start + minutes, state }];
+    });
+  });
+}

@@ -1,0 +1,54 @@
+---
+title: Exemplos minuto a minuto
+summary: >-
+  Dois ataques fictícios, do primeiro sinal à reposição.
+  Mostram o registo, as decisões e os relógios de reporte a contar.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Timeline from '../../components/Timeline.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="ler" title="Como ler os exemplos">
+
+- O minuto 0 é a primeira acção do atacante, não o alerta. É dela que conta o prazo de 24 horas.
+- O relógio da indisponibilidade só começa quando um serviço de pagamento pára.
+- As regras não prevêem excepção para um corte deliberado. Assuma que também conta.
+- O limite de 10 minutos deixa só 5 para enviar o relatório dos 15. Comece a escrevê-lo quando corta.
+
+</Section>
+<Section id="apis" title="1. APIs de mobile banking">
+
+<Timeline id="apis" lang="pt" />
+
+</Section>
+<Section id="conta-privilegiada" title="2. Conta privilegiada">
+
+<Timeline id="conta-privilegiada" lang="pt" />
+
+**Não reponha à pressa para fugir a um reporte.** Neste exemplo, o canal voltou depressa porque o segredo novo já estava preparado e testado.
+
+</Section>
+<Section id="licoes" title="O que os exemplos mostram">
+
+<Label kind="recommendation" lang="pt" />
+
+- O registo poupa tempo: em segundos, a equipa sabe o que cortar e quem decide.
+- Os cortes pequenos acontecem primeiro e em paralelo.
+- Um corte interno pode parar um canal de clientes. Veja sempre "É necessária para" na ficha.
+- Confirmar o corte faz parte do corte.
+
+</Section>
+<Section id="csirt" title="Prazo para notificar os CSIRT">
+
+<Label kind="toConfirm" lang="pt" />
+
+A lei obriga a notificar o CSIRT sectorial e o Nacional, mas o regulamento que fixa o prazo ainda não foi encontrado. Por isso, os exemplos não mostram esse relógio.
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+<PageSources page="examples" />
+
+</Section>

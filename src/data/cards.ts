@@ -1,3 +1,7 @@
+import { clientCards } from './cards/clients.ts';
+import { internalCards } from './cards/internal.ts';
+import { internetCards } from './cards/internet.ts';
+import { partnerCards } from './cards/partners.ts';
 import { t, type ShutdownCard } from './types.ts';
 
 /** Shutdown cards (KS-3). Everything else on a card comes from the linked endpoints. */
@@ -67,14 +71,14 @@ export const cards: ShutdownCard[] = [
     ],
     clientImpact: t('Nenhum, se só forem cortadas contas de pessoas. Cortar uma conta de serviço pode parar o canal que a usa.', 'None if only personal accounts are cut. Cutting a service account may stop the channel that uses it.'),
   },
+  ...internetCards,
+  ...clientCards,
+  ...partnerCards,
+  ...internalCards,
 ];
 
 /**
  * Groups whose card is still to be written. An endpoint whose group is neither here nor in `cards` fails the build (REG-4).
  * This list must be empty before release.
  */
-export const pendingCards: string[] = [
-  'websites', 'internet-banking', 'public-apis', 'dns', 'email', 'remote-access', 'cloud-saas', 'mobile-money', 'atm', 'cards',
-  'contact-centre', 'ai-assistants', 'social', 'interbank', 'swift', 'telecoms', 'group-links', 'core-banking', 'virtualisation',
-  'data-stores', 'backups', 'integration', 'branches', 'workstations', 'servers', 'build-pipeline', 'monitoring', 'ai-agents',
-];
+export const pendingCards: string[] = [];

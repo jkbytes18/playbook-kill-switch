@@ -1,0 +1,45 @@
+---
+import { endpointHref } from '../data/display.ts';
+import { duties } from '../data/duties.ts';
+import { clocksAt, examples, type ClockState } from '../data/examples.ts';
+import { endpoints } from '../data/registers.ts';
+import { stages } from '../data/stages.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const t = strings(lang).timeline;
+const example = examples.find((x) => x.id === id);
+if (!example) throw new Error(`Unknown example: ${id}`);
+const reports = (duty: string) => duties[duty]?.reports ?? [];
+const span = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`);
+const describe = (c: ClockState, minute: number) => {
+  const name = `${duties[c.duty]?.short[lang]}, ${reports(c.duty).find((r) => r.minutes === c.report)?.name[lang].toLowerCase()} (${span(c.report)})`;
+  if (c.state === 'sent') return `${name}: ${t.sent}, ${t.dueAt} ${span(c.due)}`;
+  if (c.state === 'stopped') return `${name}: ${t.stopped} ${duties[c.duty]?.outageOver} min`;
+  return `${name}: ${t.left} ${span(c.due - minute)}`;
+};
+---
+
+<p><Label kind="example" lang={lang} /> {example.summary[lang]}</p>
+<ol class="timeline">
+  {
+    example.steps.map((s, i) => {
+      const clocks = clocksAt(example, i, reports);
+      const linked = endpoints.filter((e) => s.endpoints.includes(e.id));
+      return (
+        <li>
+          <h3>{span(s.minute)} <span class="stage">{s.stage === 'follow-up' ? t.followUp : stages[s.stage].name[lang]}</span></h3>
+          <div>
+            <p>{s.text[lang]}</p>
+            {linked.length > 0 && <ul class="parts inline">{linked.map((e) => <li><a href={endpointHref(e, lang)}>{e.id} {e.name[lang]}</a></li>)}</ul>}
+          </div>
+          <ul class="clocks" aria-label={t.clocks}>{clocks.map((c) => <li class={c.state}>{describe(c, s.minute)}</li>)}</ul>
+        </li>
+      );
+    })
+  }
+</ol>

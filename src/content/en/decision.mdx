@@ -1,0 +1,77 @@
+---
+title: Decision and authority
+summary: >-
+  Whoever is on duty can cut, without waiting for executives.
+  Authority is given before the incident, in writing and by level.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import DecisionTree from '../../components/DecisionTree.astro';
+import Confidence from '../../components/Confidence.astro';
+import NoReply from '../../components/NoReply.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="arvore" title="Which level to choose">
+
+<Label kind="proposal" lang="en" />
+
+Stop at the first "yes". If that cut does not stop the attack, go down one line.
+
+<DecisionTree lang="en" />
+
+</Section>
+<Section id="confianca" title="How sure you need to be">
+
+<Label kind="proposal" lang="en" />
+
+<Confidence lang="en" />
+
+An automatic cut always has a button to undo it, a limit on targets per hour and an immediate alert to a person.
+
+</Section>
+<Section id="sem-resposta" title="If nobody replies">
+
+<Label kind="proposal" lang="en" />
+
+<NoReply lang="en" />
+
+</Section>
+<Section id="boa-fe" title="Protecting whoever makes the cut">
+
+<Label kind="recommendation" lang="en" />
+
+Executives approve in writing, before any incident:
+
+- Whoever cuts in good faith, within their level, **is not punished**, even if the alarm is false.
+- The review after the cut looks to improve the process, not to find someone to blame.
+- A false alarm counts as a test. Record the time and what went wrong.
+- Failing to cut out of fear is reviewed too, with the same care.
+
+This protection does not cover bad faith, or cuts outside a person's level. Ask legal counsel to review the wording.
+
+</Section>
+<Section id="escrever" title="What the delegation should say">
+
+<Label kind="recommendation" lang="en" />
+
+<div class="checklist">
+
+- Roles, never names, with a deputy for each
+- Levels each role may cut
+- Cuts that may be automatic
+- Time without a reply, and who goes ahead
+- How to confirm the identity of whoever gives the order
+- Who decides to restore, who is not the person who cuts
+- Approval and review dates, at least once a year
+
+</div>
+
+</Section>
+<Section id="fontes" title="Sources">
+
+The G7 paper is about cutting connections between organisations. It says that in urgent scenarios the cybersecurity function may initiate the cut, and that the decision to reconnect typically remains with the accountable business. The G7 states that it does not create regulatory requirements.
+
+<PageSources page="decision" />
+
+</Section>

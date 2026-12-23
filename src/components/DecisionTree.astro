@@ -1,0 +1,33 @@
+---
+import { decisionTree } from '../data/decision.ts';
+import { levels } from '../data/levels.ts';
+import { pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).decision;
+const step = 84;
+---
+
+<div class="method">
+  <ol>
+    {decisionTree.map((x) => <li>{x.question[lang]} <strong>{t.yes}:</strong> <a href={`${pathOf('levels', lang)}#${x.level.toLowerCase()}`}>{x.level}, {levels[x.level].authority[lang]}</a>.</li>)}
+  </ol>
+  <svg class="diagram" viewBox={`0 0 320 ${decisionTree.length * step - 26}`} role="img" aria-labelledby="arvore-svg">
+    <title id="arvore-svg">{t.tree}</title>
+    {
+      decisionTree.map((x, i) => (
+        <g>
+          <rect x="1" y={i * step + 1} width="178" height="54" rx="6" class="box" />
+          {x.lines[lang].map((line, j) => <text x="14" y={i * step + 24 + j * 19}>{line}</text>)}
+          <path d={`M180 ${i * step + 28}h68m-5-4 5 4-5 4`} />
+          <text x="198" y={i * step + 20}>{t.yes}</text>
+          <rect x="254" y={i * step + 6} width="65" height="44" rx="6" class="cut" />
+          <text x="286" y={i * step + 33} class="n middle">{x.level}</text>
+          {i < decisionTree.length - 1 && <><path d={`M90 ${i * step + 56}v26m-4-5 4 5 4-5`} /><text x="100" y={i * step + 74}>{t.no}</text></>}
+        </g>
+      ))
+    }
+  </svg>
+</div>

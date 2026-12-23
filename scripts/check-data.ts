@@ -2,11 +2,15 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { cards, pendingCards } from '../src/data/cards.ts';
+import { citations } from '../src/data/citations.ts';
 import { duties } from '../src/data/duties.ts';
+import { examples } from '../src/data/examples.ts';
 import { groups } from '../src/data/groups.ts';
+import { levels } from '../src/data/levels.ts';
 import { endpoints } from '../src/data/registers.ts';
 import { pageIds, routes } from '../src/data/routes.ts';
 import { sources } from '../src/data/sources.ts';
+import { stages } from '../src/data/stages.ts';
 import { threats } from '../src/data/threats.ts';
 import { report, root } from './lib/files.ts';
 import { validateData } from './lib/validate.ts';
@@ -26,8 +30,8 @@ report('Routes', problems, `${pageIds.length} pages`);
 
 report(
   'Registers, cards and sources',
-  validateData({ endpoints, cards, pendingCards, groups, threats, duties, sources }),
-  `${endpoints.length} endpoints, ${cards.length} cards, ${pendingCards.length} cards pending, ${Object.keys(sources).length} sources`,
+  validateData({ endpoints, cards, pendingCards, groups, threats, duties, sources, levels, stages, examples, citations }),
+  `${endpoints.length} endpoints, ${cards.length} cards, ${pendingCards.length} cards pending, ${examples.length} examples, ${Object.keys(sources).length} sources`,
 );
 
 // This file arrives in a later milestone. If it exists without a check here, it must not pass unnoticed.

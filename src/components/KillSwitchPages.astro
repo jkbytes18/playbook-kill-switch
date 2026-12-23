@@ -1,0 +1,12 @@
+---
+import type { PageId } from '../data/routes.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Card from './Card.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const pages: PageId[] = ['levels', 'registers', 'sequence', 'decision', 'reduceTime', 'protect', 'restore', 'examples'];
+---
+
+<ul class="cards">{pages.map((id) => <Card lang={lang} page={id} name={strings(lang).pages[id]} />)}</ul>

@@ -1,0 +1,10 @@
+---
+import { citations } from '../data/citations.ts';
+import type { PageId } from '../data/routes.ts';
+import Sources from './Sources.astro';
+interface Props {
+  page: PageId;
+}
+---
+
+<Sources ids={citations[Astro.props.page] ?? []} />

@@ -1,0 +1,22 @@
+---
+import { endpointHref } from '../data/display.ts';
+import { endpoints } from '../data/registers.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).restoreList;
+const steps = [...new Set(endpoints.map((e) => e.restoreOrder))].sort((a, b) => a - b);
+---
+
+<ol class="groups restore">
+  {
+    steps.map((n, i) => (
+      <li>
+        <h3><span class="sr">{t.step} </span><span class="group-id">{i + 1}</span></h3>
+        <dl>{endpoints.filter((e) => e.restoreOrder === n).map((e) => <div><dt><a href={endpointHref(e, lang)}>{e.name[lang]}</a></dt><dd>{e.restoreConditions[lang]}</dd></div>)}</dl>
+      </li>
+    ))
+  }
+</ol>

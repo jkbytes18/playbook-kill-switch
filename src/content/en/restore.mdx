@@ -1,0 +1,106 @@
+---
+title: Controlled restoration
+summary: >-
+  Cutting is urgent. Restoring is not.
+  Restore in parts, in the order given in the register, and be ready to cut again.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import RestoreOrder from '../../components/RestoreOrder.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="criterios" title="Before restoring">
+
+<Label kind="recommendation" lang="en" />
+
+Go ahead only if every answer is "yes":
+
+<div class="checklist">
+
+- Do you know how the attacker got in?
+- Is that way in closed and tested?
+- Have exposed accounts, keys and secrets been renewed?
+- Have the systems been checked, or rebuilt from a clean copy?
+- Is the evidence saved?
+- Can the cut be made again within minutes?
+- Are the card's conditions to restore met?
+
+</div>
+
+</Section>
+<Section id="quem" title="Who approves">
+
+<Label kind="recommendation" lang="en" />
+
+Whoever cuts does not decide to restore. These are two different decisions:
+
+1. **The CSIRT** states in writing what risk remains and what monitoring is needed.
+2. **The business owner** of the endpoint decides to restore.
+3. **For N4 and N5**, executives decide, on the advice of the CSIRT.
+4. **The operator or partner** confirms, if the connection is theirs.
+
+Confirm the identity of whoever asks to restore, with a call-back and the code word.
+
+</Section>
+<Section id="passos" title="Restore in parts">
+
+<Label kind="recommendation" lang="en" />
+
+1. Confirm that whatever this endpoint depends on is already restored.
+2. Run a closed test, with the team only.
+3. Open to a few users, with low limits.
+4. Monitor and compare with a normal day.
+5. Widen gradually.
+6. Return to normal limits and record the time.
+
+</Section>
+<Section id="ordem" title="Order of restoration">
+
+<Label kind="proposal" lang="en" />
+
+The order comes from the sample registers: each endpoint returns only after those it depends on. Those with the same number can return at the same time.
+
+<RestoreOrder lang="en" />
+
+</Section>
+<Section id="vigilancia" title="Heightened monitoring">
+
+<Label kind="recommendation" lang="en" />
+
+- Keep extra people on shift for at least seven days. Adjust to the risk.
+- Lower the alert thresholds on restored endpoints.
+- Look for what the attacker already used: accounts, addresses, programs and times.
+- Review new accounts and changed permissions every day.
+
+</Section>
+<Section id="reconciliar" title="Reconcile the transactions">
+
+<Label kind="recommendation" lang="en" />
+
+1. List the transactions in flight at the time of the cut.
+2. Sort them: completed, refused and unanswered.
+3. Compare the unanswered ones with the operator or partner, one by one.
+4. Correct duplicates and return anything overcharged.
+5. Confirm that balances match before opening to everyone.
+6. Contact affected clients, with no links in the message.
+
+</Section>
+<Section id="voltar-atras" title="If the attack comes back">
+
+<Label kind="recommendation" lang="en" />
+
+Cut again, without another meeting, if any of these happens:
+
+- An indicator of the attack reappears.
+- An account or permission appears that nobody asked for.
+- Transactions depart from normal and nobody can explain why.
+
+After the new cut, go back to the top of this page. The criterion that failed needs more evidence.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+<PageSources page="restore" />
+
+</Section>

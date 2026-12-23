@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 2 built. Waiting for the owner's review before milestone 3 starts.**
+**Current state: milestone 3 built. Waiting for the owner's review before milestone 4 starts.**
 
 ## Done
 
@@ -28,7 +28,13 @@ Milestone 2:
 - [x] Shutdown sequence and attack matrix
 - [x] Two sample cards, `mobile-apis` and `identity`, each printing on one A4 page in both languages (KS-3)
 - [x] Excel template in both languages
-- [x] 28 cards still to write, listed in `pendingCards` in `src/data/cards.ts`
+
+Milestone 3 (milestone 2 approved on 23 December 2026):
+
+- [x] All 30 shutdown cards; `pendingCards` is empty and each card prints on one A4 page in both languages (KS-3)
+- [x] Seven pages: overview, levels, decision, reduce time, protect, restore, examples (KS-1, KS-2, KS-4 to KS-9)
+- [x] The build also stops on a target above its level's maximum, a wrong authority, an automatic cut that is not allowed, and an example with wrong times or reports
+- [x] The parts of the source papers used on these pages were reread: Aviso 2/GBM/2024 articles 24, 25, 34, 35 and 40, the IMF note, and the disconnection and reconnection parts of the G7 annex
 
 Nothing has been pushed or deployed.
 
@@ -57,6 +63,12 @@ Nothing has been pushed or deployed.
 | 2026-12-23 | Target times, levels, approvals and the matrix are proposals, labelled as such, until someone with operational experience reviews them |
 | 2026-12-23 | "Needed by" is worked out from "Depends on", so the two cannot disagree |
 | 2026-12-23 | The internal register has no zone filter, because all its entries are in one zone |
+| 2026-12-23 | Milestone 3 plan approved, with local commit |
+| 2026-12-23 | Authority: N1 and N2 on-duty analyst, N3 CSIRT lead, N4 two on-duty leads, N5 one on-duty lead and one executive. It now comes from the level, so a register entry cannot disagree |
+| 2026-12-23 | No reply in 5 minutes: the on-duty lead goes ahead; N4 and N5 always need two people |
+| 2026-12-23 | Total target 20 minutes, against an average breakout of 29. The site says "seconds" for extreme cases, as the IMF does, because the IMF note does not give the 27-second figure |
+| 2026-12-23 | Automatic cuts only at N1, and at N2 once tested and approved |
+| 2026-12-23 | Maximum times per level (15, 15, 30, 30, 60 minutes) are our proposal, set so that no existing target had to change |
 
 ## Conditions for milestone 1
 
@@ -91,7 +103,7 @@ Nothing has been pushed or deployed.
 | 11 | Any duty to report to the police or prosecutor | Legal counsel |
 | 12 | Sources known only second-hand: Microsoft report, ISO/IEC 27035, SWIFT CSP v2026 | Next research pass |
 | 13 | A primary source for credential attacks. The matrix shows `[A CONFIRMAR]` | Next research pass |
-| 14 | Target times, levels, approvals and sequence | Someone with operational experience |
+| 14 | Target times, levels, approvals, sequence and card steps. Check first whether one on-duty analyst should be able to cut databases, settlement, instant payments and the integration layer (N2), and whether the CSIRT lead alone should isolate core banking (N3) | Someone with operational experience |
 
 ## Not done, stated plainly
 

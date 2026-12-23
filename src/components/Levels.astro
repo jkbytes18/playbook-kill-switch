@@ -1,0 +1,37 @@
+---
+import { endpointHref } from '../data/display.ts';
+import { levels } from '../data/levels.ts';
+import { endpoints } from '../data/registers.ts';
+import { levelIds } from '../data/types.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import LevelBadge from './LevelBadge.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang);
+---
+
+<ol class="groups">
+  {
+    levelIds.map((id) => {
+      const level = levels[id];
+      const list = endpoints.filter((e) => e.level === id);
+      return (
+        <li id={id.toLowerCase()}>
+          <h3><LevelBadge level={id} lang={lang} full /></h3>
+          <dl>
+            <div><dt>{t.level.trigger}</dt><dd>{level.trigger[lang]}</dd></div>
+            <div><dt>{t.level.authority}</dt><dd>{level.authority[lang]}</dd></div>
+            <div><dt>{t.level.noReply}</dt><dd>{level.noReply[lang]}</dd></div>
+            <div><dt>{t.level.maximum}</dt><dd>{level.maxMinutes} {t.register.minutes}</dd></div>
+            <div class="wide">
+              <dt>{t.level.sample}</dt>
+              <dd>{list.length ? <ul class="parts inline">{list.map((e) => <li><a href={endpointHref(e, lang)}>{e.name[lang]}</a></li>)}</ul> : t.level.none}</dd>
+            </div>
+          </dl>
+        </li>
+      );
+    })
+  }
+</ol>

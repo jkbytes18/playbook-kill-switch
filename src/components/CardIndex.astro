@@ -1,0 +1,23 @@
+---
+import { cards } from '../data/cards.ts';
+import { groups } from '../data/groups.ts';
+import { byGroup, zoneAnchors } from '../data/registers.ts';
+import { cardPath, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const names = strings(lang).interfaceGroups;
+const zones = [['internet', names.digital.name], ['client', names.client.name], ['partner', names.partner.name], ['internal', names.internal.name]] as const;
+// In the order of the registers. A group that spans two zones appears in the first.
+const list = Object.keys(groups).filter((id) => cards.some((c) => c.id === id));
+---
+
+{
+  zones.map(([zone, name]) => (
+    <>
+      <h3 id={`fichas-${zoneAnchors[zone]}`}>{name}</h3>
+      <ul class="card-index">{list.filter((id) => byGroup(id)[0]?.zone === zone).map((id) => <li><a href={cardPath(id, lang)}>{groups[id]?.[lang]}</a></li>)}</ul>
+    </>
+  ))
+}

@@ -1,0 +1,54 @@
+---
+title: Minute-by-minute examples
+summary: >-
+  Two fictional attacks, from the first sign to restoration.
+  They show the register, the decisions and the reporting clocks running.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Timeline from '../../components/Timeline.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="ler" title="How to read the examples">
+
+- Minute 0 is the attacker's first action, not the alert. The 24-hour limit counts from it.
+- The outage clock starts only when a payment service stops.
+- The rules make no exception for a deliberate shutdown. Assume that it counts too.
+- The 10-minute threshold leaves only 5 to send the 15-minute report. Start writing it when you cut.
+
+</Section>
+<Section id="apis" title="1. Mobile banking APIs">
+
+<Timeline id="apis" lang="en" />
+
+</Section>
+<Section id="conta-privilegiada" title="2. Privileged account">
+
+<Timeline id="conta-privilegiada" lang="en" />
+
+**Do not rush to restore just to avoid a report.** In this example the channel came back quickly because the new secret was already prepared and tested.
+
+</Section>
+<Section id="licoes" title="What the examples show">
+
+<Label kind="recommendation" lang="en" />
+
+- The register saves time: within seconds, the team knows what to cut and who decides.
+- Small cuts come first, and in parallel.
+- An internal cut can stop a client channel. Always check "Needed by" on the card.
+- Confirming the cut is part of the cut.
+
+</Section>
+<Section id="csirt" title="Deadline for notifying the CSIRTs">
+
+<Label kind="toConfirm" lang="en" />
+
+The law requires notifying the sector and National CSIRTs, but the regulation that sets the deadline has not been found yet. That is why the examples do not show that clock.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+<PageSources page="examples" />
+
+</Section>

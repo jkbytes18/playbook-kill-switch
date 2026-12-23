@@ -1,0 +1,106 @@
+---
+title: Restaurar com controlo
+summary: >-
+  Cortar é urgente. Repor não é.
+  Reponha por partes, pela ordem do registo, e pronto a cortar outra vez.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import RestoreOrder from '../../components/RestoreOrder.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="criterios" title="Antes de repor">
+
+<Label kind="recommendation" lang="pt" />
+
+Só avance se todas as respostas forem "sim":
+
+<div class="checklist">
+
+- Sabe por onde entrou o atacante?
+- Essa entrada está fechada e testada?
+- Contas, chaves e segredos expostos foram renovados?
+- Os sistemas foram verificados ou reconstruídos de uma cópia limpa?
+- As provas estão guardadas?
+- O corte pode voltar a ser feito em minutos?
+- As condições de reposição da ficha estão cumpridas?
+
+</div>
+
+</Section>
+<Section id="quem" title="Quem aprova">
+
+<Label kind="recommendation" lang="pt" />
+
+Quem corta não decide repor. São duas decisões diferentes:
+
+1. **O CSIRT** diz, por escrito, que risco fica e que vigilância é precisa.
+2. **O responsável de negócio** da interface decide repor.
+3. **Para N4 e N5**, decide a administração, com o parecer do CSIRT.
+4. **O operador ou parceiro** confirma, se a ligação for dele.
+
+Confirme a identidade de quem pede a reposição, com chamada de volta e palavra de código.
+
+</Section>
+<Section id="passos" title="Repor por partes">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Confirme que a interface de que esta depende já está reposta.
+2. Faça um teste fechado, só com a equipa.
+3. Abra a poucos utilizadores, com limites baixos.
+4. Vigie e compare com um dia normal.
+5. Alargue aos poucos.
+6. Volte aos limites normais e registe a hora.
+
+</Section>
+<Section id="ordem" title="Ordem de reposição">
+
+<Label kind="proposal" lang="pt" />
+
+A ordem vem dos registos de exemplo: cada interface só volta depois daquelas de que depende. As que têm o mesmo número podem voltar ao mesmo tempo.
+
+<RestoreOrder lang="pt" />
+
+</Section>
+<Section id="vigilancia" title="Vigilância reforçada">
+
+<Label kind="recommendation" lang="pt" />
+
+- Mantenha a equipa de turno reforçada durante pelo menos sete dias. Ajuste ao risco.
+- Baixe os limiares de alerta nas interfaces repostas.
+- Procure o que o atacante já usou: contas, endereços, programas e horários.
+- Reveja todos os dias as contas novas e as permissões alteradas.
+
+</Section>
+<Section id="reconciliar" title="Reconciliar as transacções">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Liste as transacções em curso no momento do corte.
+2. Separe-as: concluídas, recusadas e sem resposta.
+3. Compare as sem resposta com o operador ou parceiro, uma a uma.
+4. Corrija duplicações e devolva o que foi cobrado a mais.
+5. Confirme que os saldos batem certo antes de abrir a todos.
+6. Contacte os clientes afectados, sem ligações na mensagem.
+
+</Section>
+<Section id="voltar-atras" title="Se o ataque voltar">
+
+<Label kind="recommendation" lang="pt" />
+
+Corte outra vez, sem nova reunião, se acontecer uma destas coisas:
+
+- Um indicador do ataque reaparece.
+- Surge uma conta ou permissão que ninguém pediu.
+- As transacções fogem ao normal e ninguém explica porquê.
+
+Depois do novo corte, volte ao início desta página. O critério que falhou precisa de mais provas.
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+<PageSources page="restore" />
+
+</Section>

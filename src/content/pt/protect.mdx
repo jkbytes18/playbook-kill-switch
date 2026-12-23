@@ -1,0 +1,101 @@
+---
+title: Proteger o kill switch
+summary: >-
+  Quem controla o kill switch pode parar a Instituição.
+  Proteja-o como protege os pagamentos.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+
+<Section id="riscos" title="O que pode correr mal">
+
+- O atacante usa o corte para parar os serviços.
+- O atacante desliga o corte antes de atacar.
+- Alguém ordena um corte com uma voz ou um vídeo falsos.
+- Uma regra automática errada corta clientes legítimos.
+- A equipa fica sem acesso, porque a consola depende do que foi cortado.
+
+</Section>
+<Section id="acesso" title="Acesso">
+
+<Label kind="recommendation" lang="pt" />
+
+<div class="checklist">
+
+- Contas próprias para o corte, diferentes das contas do dia-a-dia
+- MFA resistente a phishing em todas
+- Só a partir de postos limpos e de uma rede de gestão separada
+- **Duas pessoas para N4 e N5**, cada uma com a sua conta
+- Contas de emergência em envelope selado ou cofre, com aviso sempre que são usadas
+- Acesso revisto todos os trimestres e retirado no dia em que alguém sai
+
+</div>
+
+</Section>
+<Section id="fora-da-rede" title="Acesso fora da rede">
+
+<Label kind="recommendation" lang="pt" />
+
+A consola de corte tem de funcionar quando o resto está parado.
+
+<div class="checklist">
+
+- Ligação separada da rede da Instituição
+- Sem depender do directório nem do correio da Instituição
+- Fichas e contactos impressos, em dois locais
+- Teste semestral com a rede principal desligada
+
+</div>
+
+</Section>
+<Section id="ordens" title="Confirmar quem dá a ordem">
+
+<Label kind="recommendation" lang="pt" />
+
+Uma voz conhecida ou uma cara em vídeo já não provam nada. Para qualquer ordem de corte ou de reposição:
+
+1. Desligue a chamada.
+2. Ligue de volta para o número da escala, nunca para o número que ligou.
+3. Peça a palavra de código do mês.
+4. Se falhar um destes passos, trate o pedido como parte do ataque.
+
+A palavra de código combina-se em pessoa, muda todos os meses e nunca se envia por correio ou mensagem. Mude-a depois de cada incidente.
+
+A pressa não é razão para saltar a confirmação. Dentro do seu nível, o analista não precisa da ordem de ninguém para cortar.
+
+</Section>
+<Section id="registos" title="Registos que ninguém apaga">
+
+<Label kind="recommendation" lang="pt" />
+
+- Registe quem cortou, o quê, quando, de onde e porquê.
+- Guarde os registos num local só de escrita, fora do alcance dos administradores.
+- Avise o SOC de cada uso da consola, mesmo em testes.
+- Compare todos os meses os cortes feitos com os cortes autorizados.
+
+</Section>
+<Section id="automaticos" title="Limites aos cortes automáticos">
+
+<Label kind="recommendation" lang="pt" />
+
+- Só N1, e N2 já testado e aprovado. N3 ou mais exige sempre uma pessoa.
+- Número máximo de cortes por hora. Acima dele, a regra pára e chama uma pessoa.
+- Lista do que nunca se corta sozinho: monitorização, contas de emergência, último controlador do directório.
+- Um sistema de IA pode propor um corte. Só o executa se a regra tiver sido aprovada antes.
+- Quem escreve a regra não a aprova.
+
+</Section>
+<Section id="testar" title="Testar a protecção">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Tente usar a consola com uma conta normal.
+2. Tente um corte N5 com uma só pessoa.
+3. Ligue ao turno a fingir ser um administrador com pressa.
+4. Desligue o directório num ambiente de teste e veja se ainda consegue cortar.
+5. Anote as falhas e corrija-as antes do teste seguinte.
+
+Combine estes testes com a administração e com quem está de turno a supervisionar.
+
+</Section>

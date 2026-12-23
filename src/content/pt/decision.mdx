@@ -1,0 +1,77 @@
+---
+title: Decisão e autoridade
+summary: >-
+  Quem está de turno pode cortar, sem esperar pela administração.
+  A autoridade é dada antes do incidente, por escrito e por nível.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import DecisionTree from '../../components/DecisionTree.astro';
+import Confidence from '../../components/Confidence.astro';
+import NoReply from '../../components/NoReply.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="arvore" title="Que nível escolher">
+
+<Label kind="proposal" lang="pt" />
+
+Pare na primeira resposta "sim". Se esse corte não travar o ataque, desça uma linha.
+
+<DecisionTree lang="pt" />
+
+</Section>
+<Section id="confianca" title="Que certeza é precisa">
+
+<Label kind="proposal" lang="pt" />
+
+<Confidence lang="pt" />
+
+Um corte automático tem sempre um botão para o anular, um limite de alvos por hora e um aviso imediato a uma pessoa.
+
+</Section>
+<Section id="sem-resposta" title="Se ninguém responder">
+
+<Label kind="proposal" lang="pt" />
+
+<NoReply lang="pt" />
+
+</Section>
+<Section id="boa-fe" title="Protecção de quem corta">
+
+<Label kind="recommendation" lang="pt" />
+
+A administração aprova por escrito, antes de qualquer incidente:
+
+- Quem corta de boa fé, dentro do seu nível, **não é punido**, mesmo que o alarme seja falso.
+- A revisão depois do corte procura melhorar o processo, não culpados.
+- Um falso alarme conta como teste. Registe o tempo e o que correu mal.
+- Não cortar por medo também é analisado, com o mesmo cuidado.
+
+Esta protecção não cobre má-fé nem cortes fora do nível de cada um. Peça ao apoio jurídico que reveja o texto.
+
+</Section>
+<Section id="escrever" title="O que a delegação deve dizer">
+
+<Label kind="recommendation" lang="pt" />
+
+<div class="checklist">
+
+- Funções, nunca nomes, com substituto para cada uma
+- Níveis que cada função pode cortar
+- Cortes que podem ser automáticos
+- Prazo sem resposta e quem avança
+- Como se confirma a identidade de quem ordena
+- Quem decide repor, que não é a mesma pessoa que corta
+- Data de aprovação e de revisão, pelo menos anual
+
+</div>
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+O documento do G7 trata do corte de ligações entre organizações. Diz que, em casos urgentes, a função de cibersegurança pode iniciar o corte, e que a decisão de voltar a ligar fica normalmente com a área de negócio responsável. O G7 indica que não cria obrigações regulamentares.
+
+<PageSources page="decision" />
+
+</Section>

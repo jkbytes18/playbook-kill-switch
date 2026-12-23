@@ -1,0 +1,101 @@
+---
+title: Protect the kill switch
+summary: >-
+  Whoever controls the kill switch can stop the Institution.
+  Protect it the way you protect payments.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+
+<Section id="riscos" title="What can go wrong">
+
+- The attacker uses the cut to stop services.
+- The attacker disables the cut before attacking.
+- Someone orders a cut using a fake voice or video.
+- A faulty automatic rule cuts off legitimate clients.
+- The team is locked out, because the console depends on what was cut.
+
+</Section>
+<Section id="acesso" title="Access">
+
+<Label kind="recommendation" lang="en" />
+
+<div class="checklist">
+
+- Separate accounts for shutdown, different from everyday accounts
+- Phishing-resistant MFA on all of them
+- Only from clean workstations and a separate management network
+- **Two people for N4 and N5**, each with their own account
+- Break-glass accounts in a sealed envelope or vault, with an alert whenever they are used
+- Access reviewed every quarter, and removed the day someone leaves
+
+</div>
+
+</Section>
+<Section id="fora-da-rede" title="Out-of-band access">
+
+<Label kind="recommendation" lang="en" />
+
+The shutdown console has to work when everything else is down.
+
+<div class="checklist">
+
+- A connection separate from the Institution's network
+- No dependence on the Institution's directory or email
+- Printed cards and contacts, in two places
+- A test every six months with the main network off
+
+</div>
+
+</Section>
+<Section id="ordens" title="Confirm who gives the order">
+
+<Label kind="recommendation" lang="en" />
+
+A familiar voice or a face on video no longer proves anything. For any order to cut or restore:
+
+1. End the call.
+2. Call back on the number in the rota, never the number that called you.
+3. Ask for this month's code word.
+4. If any of these steps fails, treat the request as part of the attack.
+
+The code word is agreed in person, changes every month and is never sent by email or message. Change it after every incident.
+
+Urgency is no reason to skip the check. Within their level, the analyst needs no order from anyone to cut.
+
+</Section>
+<Section id="registos" title="Logs nobody can delete">
+
+<Label kind="recommendation" lang="en" />
+
+- Record who cut, what, when, from where and why.
+- Keep the logs in a write-only location, out of reach of administrators.
+- Alert the SOC to every use of the console, even in tests.
+- Every month, compare the cuts made with the cuts authorised.
+
+</Section>
+<Section id="automaticos" title="Limits on automatic cuts">
+
+<Label kind="recommendation" lang="en" />
+
+- Only N1, and N2 already tested and approved. N3 or above always needs a person.
+- A maximum number of cuts per hour. Above it, the rule stops and calls a person.
+- A list of what is never cut automatically: monitoring, break-glass accounts, the last directory controller.
+- An AI system may propose a cut. It carries it out only if the rule was approved beforehand.
+- Whoever writes the rule does not approve it.
+
+</Section>
+<Section id="testar" title="Test the protection">
+
+<Label kind="recommendation" lang="en" />
+
+1. Try to use the console with a normal account.
+2. Try an N5 cut with only one person.
+3. Call the shift pretending to be an executive in a hurry.
+4. Switch off the directory in a test environment and see whether you can still cut.
+5. Write down the failures and fix them before the next test.
+
+Agree these tests with executives and with whoever supervises the shift.
+
+</Section>

@@ -259,3 +259,30 @@ section > .label { margin-top: var(--s2); }
   .linked.several { grid-template-columns: repeat(3, 1fr); }
 }
 @page { margin: 10mm; }
+
+/* Kill switch pages (milestone 3). */
+.middle { text-anchor: middle; }
+.wide-diagram { max-width: 36rem; }
+.kpis { display: grid; gap: var(--s3); max-width: 68ch; }
+.kpis > div { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.kpis dt { color: var(--ink); font-size: 1rem; font-weight: 650; }
+.card-index { display: grid; gap: 0 var(--s5); max-width: none !important; padding: 0; list-style: none; }
+.card-index a { display: flex; align-items: center; min-height: 44px; }
+.checklist ul { padding-left: 1.75rem; list-style: none; }
+.checklist li { position: relative; margin-bottom: var(--s2); }
+.checklist li::before { content: "" / ""; position: absolute; left: -1.75rem; top: 0.3em; width: 1rem; height: 1rem; border: 1.5px solid var(--line-strong); border-radius: 3px; }
+.timeline { max-width: none; padding: 0; list-style: none; }
+.timeline > li { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.timeline h3, .timeline p { margin: 0; }
+.stage { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+.clocks { margin: var(--s2) 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.clocks li { margin-bottom: var(--s1); padding-left: var(--s3); border-left: 3px solid var(--line-strong); }
+.clocks .running { border-color: var(--notice); }
+.clocks .sent { border-color: var(--accent); font-weight: 650; }
+@media (min-width: 46rem) {
+  .groups .wide { grid-column: 1 / -1; }
+  .groups dl.two { grid-template-columns: 1fr 1fr; }
+  .card-index { grid-template-columns: repeat(3, 1fr); }
+  .timeline > li { display: grid; grid-template-columns: 7rem 1fr 17rem; gap: var(--s5); }
+  .clocks { margin-top: 0; }
+}

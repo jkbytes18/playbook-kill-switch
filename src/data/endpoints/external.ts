@@ -2,7 +2,7 @@ import { t, type EndpointInput } from '../types.ts';
 import { auth, console_, env, role, vendor } from '../vocabulary.ts';
 
 /** External register (REG-1). Every entry is a fictional example (REG-5). */
-const base = { register: 'external', deputy: role.deputy, authorises: role.csirtLead, approval: 'human', vendor: null, environment: env.prod } as const;
+const base = { register: 'external', deputy: role.deputy, approval: 'human', vendor: null, environment: env.prod } as const;
 const incident = ['incident-24h', 'national-csirt'];
 const payment = ['payment-outage', ...incident];
 
@@ -54,7 +54,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'high', criticality: 'medium', aiAttacks: ['vulnerability-exploitation', 'autonomous-agents'], reportingDuties: incident, needs: ['EXT-005', 'INT-008'],
     inFlight: t('Os pedidos em curso falham e o cliente repete mais tarde', 'Requests in progress fail and the client retries later'), level: 'N1', sequence: 'S1',
     primaryMethod: t('Revogar a chave de API do consumidor afectado', "Revoke the affected consumer's API key"),
-    alternativeMethod: t('Recusar todas as rotas públicas na gateway', 'Refuse all public routes on the gateway'), console: console_.gateway, authorises: role.soc, executes: role.soc, targetMinutes: 3,
+    alternativeMethod: t('Recusar todas as rotas públicas na gateway', 'Refuse all public routes on the gateway'), console: console_.gateway, executes: role.soc, targetMinutes: 3,
     verifyOff: t('Repetir um pedido com a chave revogada e confirmar a recusa', 'Repeat a request with the revoked key and confirm the refusal'),
     continuity: t('Os outros consumidores continuam', 'Other consumers keep working'), restoreOrder: 14,
     restoreConditions: t('Consumidor verificado e nova chave entregue por canal seguro', 'Consumer verified and new key delivered over a secure channel'),
@@ -185,7 +185,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'critical', criticality: 'critical', aiAttacks: ['credential-attacks', 'deepfake-fraud'], reportingDuties: payment, needs: ['EXT-022', 'INT-001'],
     inFlight: t('As autorizações dadas mantêm-se; as novas são recusadas', 'Authorisations already given stand; new ones are refused'), level: 'N1', sequence: 'S1',
     primaryMethod: t('Bloquear os cartões ou séries afectados', 'Block the affected cards or ranges'),
-    alternativeMethod: t('Recusar todas as compras sem cartão presente', 'Refuse all card-not-present purchases'), console: console_.payments, authorises: role.soc, executes: role.apps, targetMinutes: 5,
+    alternativeMethod: t('Recusar todas as compras sem cartão presente', 'Refuse all card-not-present purchases'), console: console_.payments, executes: role.apps, targetMinutes: 5,
     verifyOff: t('Tentar uma compra com um cartão de teste bloqueado', 'Try a purchase with a blocked test card'),
     continuity: t('Os cartões não afectados continuam', 'Unaffected cards keep working'), restoreOrder: 12,
     restoreConditions: t('Cartões substituídos e contestações registadas', 'Cards replaced and disputes recorded'),
@@ -211,7 +211,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'high', criticality: 'medium', aiAttacks: ['ai-system-attacks', 'autonomous-agents'], reportingDuties: incident, needs: ['INT-008'],
     inFlight: t('As conversas terminam; nenhuma operação fica pendente', 'Conversations end; no operation is left pending'), level: 'N2', sequence: 'S2',
     primaryMethod: t('Desligar o assistente e mostrar os contactos oficiais', 'Switch the assistant off and show the official contacts'),
-    alternativeMethod: t('Revogar a chave que lhe dá acesso às APIs internas', 'Revoke the key that gives it access to internal APIs'), console: console_.gateway, authorises: role.soc, executes: role.soc, approval: 'automatic', targetMinutes: 3,
+    alternativeMethod: t('Revogar a chave que lhe dá acesso às APIs internas', 'Revoke the key that gives it access to internal APIs'), console: console_.gateway, executes: role.soc, approval: 'automatic', targetMinutes: 3,
     verifyOff: t('Tentar conversar e confirmar que a chave já não funciona', 'Try to chat and confirm that the key no longer works'),
     continuity: t('Perguntas frequentes e centro de contacto', 'Frequently asked questions and contact centre'), restoreOrder: 20,
     restoreConditions: t('Instruções e permissões revistas, com teste de abuso', 'Instructions and permissions reviewed, with abuse testing'),
@@ -238,7 +238,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'critical', criticality: 'critical', aiAttacks: ['autonomous-agents', 'vulnerability-exploitation'], reportingDuties: payment, needs: ['INT-008'],
     inFlight: t('As transacções sem confirmação são reconciliadas com o operador', 'Transactions without confirmation are reconciled with the operator'), level: 'N3', sequence: 'S4',
     primaryMethod: t('Suspender a sessão com o operador, depois de o avisar', 'Suspend the session with the operator, after warning them'),
-    alternativeMethod: t('Fechar a rota da ligação dedicada na firewall', "Close the dedicated link's route on the firewall"), console: console_.payments, authorises: role.two, executes: role.network, approval: 'executive', targetMinutes: 15,
+    alternativeMethod: t('Fechar a rota da ligação dedicada na firewall', "Close the dedicated link's route on the firewall"), console: console_.payments, executes: role.network, targetMinutes: 15,
     verifyOff: t('Confirmar com o operador que não chegam mensagens', 'Confirm with the operator that no messages arrive'),
     continuity: t('Operações dentro da Instituição e numerário', 'Operations inside the Institution and cash'), restoreOrder: 10,
     restoreConditions: t('Acordo do operador, contas reconciliadas e vigilância reforçada', "Operator's agreement, accounts reconciled and closer monitoring"),
@@ -251,7 +251,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'critical', criticality: 'critical', aiAttacks: ['deepfake-fraud', 'autonomous-agents'], reportingDuties: ['payment-outage', 'instant-payments', ...incident], needs: ['INT-008'],
     inFlight: t('O que foi confirmado é definitivo; o resto é recusado', 'What was confirmed is final; the rest is refused'), level: 'N2', sequence: 'S4',
     primaryMethod: t('Recusar novas ordens de saída na gateway de pagamentos', 'Refuse new outgoing orders on the payments gateway'),
-    alternativeMethod: t('Suspender a ligação com a entidade gestora', 'Suspend the link with the managing entity'), console: console_.payments, authorises: role.two, executes: role.integration, approval: 'executive', targetMinutes: 10,
+    alternativeMethod: t('Suspender a ligação com a entidade gestora', 'Suspend the link with the managing entity'), console: console_.payments, executes: role.integration, targetMinutes: 10,
     verifyOff: t('Tentar um pagamento de teste e confirmar a recusa', 'Try a test payment and confirm the refusal'),
     continuity: t('Transferências normais, se não estiverem afectadas', 'Standard transfers, if not affected'), restoreOrder: 11,
     restoreConditions: t('Ordens fraudulentas identificadas e saldos reconciliados', 'Fraudulent orders identified and balances reconciled'),
@@ -264,7 +264,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'critical', criticality: 'critical', aiAttacks: ['deepfake-fraud', 'autonomous-agents'], reportingDuties: payment, needs: ['INT-001'],
     inFlight: t('As ordens aceites são definitivas; as pendentes ficam retidas', 'Accepted orders are final; pending ones are held'), level: 'N2', sequence: 'S4',
     primaryMethod: t('Reter o envio de ordens e avisar o operador', 'Hold the sending of orders and warn the operator'),
-    alternativeMethod: t('Desactivar os utilizadores que autorizam ordens', 'Disable the users who authorise orders'), console: console_.payments, authorises: role.two, executes: role.treasury, approval: 'executive', targetMinutes: 15,
+    alternativeMethod: t('Desactivar os utilizadores que autorizam ordens', 'Disable the users who authorise orders'), console: console_.payments, executes: role.treasury, targetMinutes: 15,
     verifyOff: t('Confirmar com o operador que não há ordens novas', 'Confirm with the operator that there are no new orders'),
     continuity: t('Procedimento de contingência acordado com o operador', 'Contingency procedure agreed with the operator'), restoreOrder: 10,
     restoreConditions: t('Ordens do dia confirmadas uma a uma', "The day's orders confirmed one by one"),
@@ -277,7 +277,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'critical', criticality: 'critical', aiAttacks: ['deepfake-fraud', 'credential-attacks', 'autonomous-agents'], reportingDuties: payment, needs: ['INT-001'],
     inFlight: t('As mensagens enviadas não voltam atrás; peça logo o cancelamento', 'Messages already sent cannot be recalled by the cut; request cancellation at once'), level: 'N3', sequence: 'S4',
     primaryMethod: t('Parar a interface de mensagens e fechar as sessões dos operadores', 'Stop the messaging interface and close operator sessions'),
-    alternativeMethod: t('Isolar a zona segura na firewall', 'Isolate the secure zone on the firewall'), console: t('Consola local da zona segura', 'Local console in the secure zone'), authorises: role.two, executes: role.infra, approval: 'executive', targetMinutes: 10,
+    alternativeMethod: t('Isolar a zona segura na firewall', 'Isolate the secure zone on the firewall'), console: t('Consola local da zona segura', 'Local console in the secure zone'), executes: role.infra, targetMinutes: 10,
     verifyOff: t('Confirmar zero sessões e comparar as mensagens enviadas com as ordens reais', 'Confirm zero sessions and compare sent messages with real orders'),
     continuity: t('Contacto directo com os correspondentes', 'Direct contact with correspondents'), restoreOrder: 11,
     restoreConditions: t('Zona verificada, credenciais renovadas e mensagens reconciliadas', 'Zone checked, credentials renewed and messages reconciled'),
@@ -290,7 +290,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'critical', criticality: 'high', aiAttacks: ['credential-attacks', 'autonomous-agents'], reportingDuties: payment, needs: ['INT-008'],
     inFlight: t('As compras autorizadas mantêm-se e são liquidadas', 'Authorised purchases stand and are settled'), level: 'N3', sequence: 'S4',
     primaryMethod: t('Suspender a ligação à rede afectada, depois de a avisar', 'Suspend the link to the affected network, after warning it'),
-    alternativeMethod: t('Recusar todas as autorizações internacionais', 'Refuse all international authorisations'), console: console_.payments, authorises: role.two, executes: role.integration, approval: 'executive', targetMinutes: 15,
+    alternativeMethod: t('Recusar todas as autorizações internacionais', 'Refuse all international authorisations'), console: console_.payments, executes: role.integration, targetMinutes: 15,
     verifyOff: t('Tentar uma compra internacional com um cartão de teste', 'Try an international purchase with a test card'),
     continuity: t('Cartões na rede nacional', 'Cards on the national network'), restoreOrder: 10,
     restoreConditions: t('Acordo da rede e autorizações reconciliadas', "Network's agreement and authorisations reconciled"),
@@ -329,7 +329,7 @@ export const external: EndpointInput[] = [
     dataSensitivity: 'critical', criticality: 'high', aiAttacks: ['credential-attacks', 'autonomous-agents', 'deepfake-fraud'], reportingDuties: incident, needs: ['EXT-007', 'INT-003'],
     inFlight: t('As sessões de suporte caem; a manutenção em curso pára', 'Support sessions drop; maintenance in progress stops'), level: 'N1', sequence: 'S1',
     primaryMethod: t('Desactivar todas as contas de fornecedores', 'Disable all vendor accounts'),
-    alternativeMethod: t('Bloquear na firewall o portal de suporte', 'Block the support portal on the firewall'), console: console_.identity, authorises: role.soc, executes: role.soc, targetMinutes: 3,
+    alternativeMethod: t('Bloquear na firewall o portal de suporte', 'Block the support portal on the firewall'), console: console_.identity, executes: role.soc, targetMinutes: 3,
     verifyOff: t('Confirmar zero sessões de fornecedores no PAM', 'Confirm zero vendor sessions in the PAM'),
     continuity: t('Suporte presencial ou por telefone, com chamada de confirmação', 'Support on site or by telephone, with call-back'), restoreOrder: 17,
     restoreConditions: t('Fornecedor verificado e acesso limitado no tempo', 'Vendor verified and access limited in time'),

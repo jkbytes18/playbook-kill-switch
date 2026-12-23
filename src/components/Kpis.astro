@@ -1,0 +1,20 @@
+---
+import { endpoints } from '../data/registers.ts';
+import { kpis, stages } from '../data/stages.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).stages;
+const tested = endpoints.filter((e) => e.testResult === 'pass').length;
+const slow = endpoints.filter((e) => e.targetMinutes > stages.execute.minutes).length;
+---
+
+<dl class="kpis">{kpis.map((k) => <div><dt>{k.name[lang]}</dt><dd>{k.how[lang]}</dd></div>)}</dl>
+<p><Label kind="example" lang={lang} /> {t.sample}:</p>
+<ul>
+  <li>{tested} {t.of} {endpoints.length} {t.tested}.</li>
+  <li>{slow} {t.of} {endpoints.length} {t.slow}.</li>
+</ul>

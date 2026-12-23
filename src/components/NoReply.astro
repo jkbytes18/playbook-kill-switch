@@ -1,0 +1,21 @@
+---
+import { levels, noReplyMinutes } from '../data/levels.ts';
+import { levelIds } from '../data/types.ts';
+import type { Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const text = {
+  pt: `Ligue às duas pessoas ao mesmo tempo. Se em ${noReplyMinutes} minutos não houver resposta, avança a regra do nível:`,
+  en: `Call both people at the same time. If there is no reply within ${noReplyMinutes} minutes, the rule for that level applies:`,
+};
+const meanwhile = {
+  pt: 'Enquanto espera, não pare os cortes mais pequenos. Registe cada tentativa de contacto, com a hora.',
+  en: 'While you wait, do not stop the smaller cuts. Record every attempt to make contact, with the time.',
+};
+---
+
+<p>{text[lang]}</p>
+<dl class="kpis">{levelIds.map((id) => <div><dt>{id}: {levels[id].authority[lang]}</dt><dd>{levels[id].noReply[lang]}.</dd></div>)}</dl>
+<p>{meanwhile[lang]}</p>

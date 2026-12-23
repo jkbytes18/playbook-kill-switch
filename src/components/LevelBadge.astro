@@ -17,5 +17,5 @@ const steps = levelIds.indexOf(level) + 1;
   <svg viewBox="0 0 44 12" width="44" height="12" aria-hidden="true" focusable="false">
     {levelIds.map((_, i) => <rect x={i * 9} y="1" width="7" height="10" rx="1" class={i < steps ? 'on' : 'off'} />)}
   </svg>
-  <span class={full ? undefined : 'sr'}>{levels[level][lang]}</span>
+  <span class={full ? undefined : 'sr'}>{levels[level].scope[lang]}</span>
 </span>
