@@ -1,5 +1,8 @@
 import { inflateRawSync } from 'node:zlib';
 
+/** Method 0 is stored, 8 is compressed. */
+const unpack = (bytes: Buffer, method: number): Buffer => (method === 0 ? bytes : inflateRawSync(bytes));
+
 /** Reads the files inside a .xlsx or .docx from its central directory, as an office program does. */
 export function unzip(zip: Buffer): Map<string, string> {
   const files = new Map<string, string>();
@@ -10,7 +13,7 @@ export function unzip(zip: Buffer): Map<string, string> {
     const name = zip.toString('utf8', at + 46, at + 46 + nameLength);
     const start = zip.readUInt32LE(at + 42);
     const data = start + 30 + zip.readUInt16LE(start + 26) + zip.readUInt16LE(start + 28);
-    files.set(name, inflateRawSync(zip.subarray(data, data + zip.readUInt32LE(at + 20))).toString('utf8'));
+    files.set(name, unpack(zip.subarray(data, data + zip.readUInt32LE(at + 20)), zip.readUInt16LE(at + 10)).toString('utf8'));
     at += 46 + nameLength;
   }
   return files;

@@ -15,7 +15,7 @@ import { sources } from '../../src/data/sources.ts';
 import { stages, totalMinutes } from '../../src/data/stages.ts';
 import { threats } from '../../src/data/threats.ts';
 import type { Endpoint, Example } from '../../src/data/types.ts';
-import { sha256 } from '../../src/tools/package.ts';
+import { sha256, zip } from '../../src/tools/package.ts';
 import { columnName, workbook } from '../../src/tools/xlsx.ts';
 import { unzip } from '../../scripts/lib/unzip.ts';
 
@@ -147,4 +147,13 @@ test('KS-9 the clocks count from the start and stop when they should', () => {
   expect(at(0, 180)).toEqual(['1440 1440 running']);
   expect(at(1, 23)).toEqual(['1440 1440 running', '15 31 stopped', '60 76 stopped']);
   expect(at(1, 60)).toEqual(['1440 1440 running']);
+});
+
+test('SEC-1 Office files have the same bytes on every computer, so their published hashes always match', () => {
+  const text = 'abc'.repeat(1000);
+  const file = zip([['a.xml', text]]);
+  // Method 0: stored as is. A compressed file would depend on the processor of the build host.
+  expect(file.readUInt16LE(8)).toBe(0);
+  expect(file.includes(text)).toBe(true);
+  expect(sha256(file)).toBe('46389955ed26a54b4b252c9325ce1c357db314221125fcb2978facf422b053a2');
 });
