@@ -3,13 +3,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir, userInfo } from 'node:os';
 import { join } from 'node:path';
 import { templateFile } from '../src/data/downloads.ts';
-import { externalDomains } from '../src/data/external-domains.ts';
+import { emptyWhatsApp, externalDomains } from '../src/data/external-domains.ts';
 import { existingPages } from '../src/data/pages.ts';
 import { routes } from '../src/data/routes.ts';
 import { site } from '../src/data/site.ts';
 import { sha256 } from '../src/tools/xlsx.ts';
 import { listFiles, report, root } from './lib/files.ts';
-import { allIds, attributes, htmlProblems, sectionIds } from './lib/html.ts';
+import { alertPolicyTag, allIds, attributes, htmlProblems, sectionIds } from './lib/html.ts';
 
 const dist = join(root, 'dist');
 const files = listFiles(dist);
@@ -27,11 +27,15 @@ const pages = files.filter((f) => f.endsWith('.html'));
 let links = 0;
 for (const file of pages) {
   const html = read(file);
-  for (const p of htmlProblems(html)) problems.push(`${file}: ${p}`);
+  const isAlert = file === fileFor(routes.shareAlert.pt) || file === fileFor(routes.shareAlert.en);
+  // The policy must come before anything that loads.
+  if (isAlert && !/^<!doctype html><html [^>]*><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy"/i.test(html)) problems.push(`${file}: its own policy is not first`);
+  for (const p of htmlProblems(isAlert ? html.replace(alertPolicyTag, '') : html)) problems.push(`${file}: ${p}`);
   const ids = allIds(html);
   for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) problems.push(`${file}: id used twice: ${id}`);
   for (const href of [...attributes(html, 'a', 'href'), ...attributes(html, 'link', 'href'), ...attributes(html, 'script', 'src'), ...attributes(html, 'img', 'src')]) {
     links++;
+    if (isAlert && (Object.values(emptyWhatsApp) as string[]).includes(href)) continue;
     const base = `${site.origin}/${file.replace(/(index)?\.html$/, '')}`;
     const url = new URL(href, base);
     if (url.origin !== site.origin) {

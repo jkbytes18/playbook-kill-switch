@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 3 approved. Milestone 4 (alert tool) in progress.**
+**Current state: milestone 4 built. Waiting for the owner's review before milestone 5 starts.**
 
 ## Done
 
@@ -35,6 +35,18 @@ Milestone 3 (milestone 2 approved on 23 December 2026):
 - [x] Seven pages: overview, levels, decision, reduce time, protect, restore, examples (KS-1, KS-2, KS-4 to KS-9)
 - [x] The build also stops on a target above its level's maximum, a wrong authority, an automatic cut that is not allowed, and an example with wrong times or reports
 - [x] The parts of the source papers used on these pages were reread: Aviso 2/GBM/2024 articles 24, 25, 34, 35 and 40, the IMF note, and the disconnection and reconnection parts of the G7 annex
+
+Milestone 4 (milestone 3 approved on 23 December 2026):
+
+- [x] Two-person approval for the eight most sensitive cuts (KS-4)
+- [x] Alert tool at `/reportar` and `/en/share-alert` (REP-1 to REP-7, REP-9, REP-11), with its own stricter policy and a code check that refuses any way to send or store data
+- [x] TST-4 passes in Chromium and WebKit: no request, storage, cookie, log or address change while filling in, sharing, copying and saving; reloading, going back and reopening clear everything
+- [x] Attack and oversized input tests on every field (TST-3, for this page)
+- [x] Official channels with sources (REP-10). `/notificacoes` is shown as "Em preparação" until milestone 5
+- [x] `/privacidade` in both languages (REP-12)
+- [x] "Partilhar alerta" button on every page (NAV-2)
+- [x] `DEVICE-CHECKLIST.md` for the real phone test (TST-8), to be done on the approved preview
+- [ ] REP-8 is met only because there is no service worker yet. Test again in milestone 6
 
 Nothing has been pushed or deployed.
 
@@ -70,6 +82,12 @@ Nothing has been pushed or deployed.
 | 2026-12-23 | Automatic cuts only at N1, and at N2 once tested and approved |
 | 2026-12-23 | Maximum times per level (15, 15, 30, 30, 60 minutes) are our proposal, set so that no existing target had to change |
 | 2026-12-23 | Two people, the CSIRT on-duty lead and an executive, for eight cuts below N4: instant payments, interbank settlement, national payment network, SWIFT, card schemes, core banking, central databases and integration layer. No reply in 5 minutes: a second on-duty lead replaces the executive |
+| 2026-12-23 | Milestone 4 plan approved, with local commits |
+| 2026-12-23 | The alert can be in Portuguese or English, chosen inside the form. The site's language switch opens another page and clears the form |
+| 2026-12-23 | Affected interface: a list of the 30 general types plus "Outra". A private address or register ID in free text gives a warning and does not block |
+| 2026-12-23 | A card number blocks sharing. TLP:RED needs a confirmation that it is not going to a group |
+| 2026-12-23 | Clearing asks first and cannot be undone, so no old text stays in memory |
+| 2026-12-23 | The image carries the meaning of its colour and TLP label, instead of the two full tables of the earlier prototype |
 
 ## Conditions for milestone 1
 
@@ -83,7 +101,8 @@ Nothing has been pushed or deployed.
 
 - Set the real public address in `src/data/site.ts`; it is a placeholder and blocks release
 - Add a second secret scanner at milestone 7
-- "Partilhar alerta" on every page (NAV-2) at milestone 4; link preview images (NAV-5) at milestone 6
+- Link preview images (NAV-5) at milestone 6
+- `/privacidade`: update when the service worker starts keeping site files on the device (milestone 6)
 - `gh` and `vercel` were not found on this computer. Needed at milestone 8; the owner installs them and logs in
 - Recheck the law at milestone 5 and again before release
 

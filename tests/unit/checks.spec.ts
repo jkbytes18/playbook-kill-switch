@@ -13,6 +13,7 @@ test('LANG-3 parity check catches missing, empty and extra text', () => {
   expect(compareStrings(pt, { ...en, menu: ' ' })).toEqual(['empty English text: menu']);
   expect(compareStrings(pt, { ...en, extra: 'x' })).toEqual(['missing in Portuguese: extra']);
   expect(compareStrings(pt, { ...en, pages: { ...en.pages, home: undefined } })).toHaveLength(1);
+  expect(compareStrings({ a: ['x', 'y'] }, { a: ['x'] })).toEqual(['missing in English: a.1']);
   expect(compareLists('file', ['a', 'b'], ['b', 'c'])).toHaveLength(2);
 });
 

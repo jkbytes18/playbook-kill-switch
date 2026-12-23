@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { cards, pendingCards } from '../src/data/cards.ts';
+import { channels } from '../src/data/channels.ts';
 import { citations } from '../src/data/citations.ts';
 import { duties } from '../src/data/duties.ts';
 import { examples } from '../src/data/examples.ts';
@@ -30,7 +31,7 @@ report('Routes', problems, `${pageIds.length} pages`);
 
 report(
   'Registers, cards and sources',
-  validateData({ endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, citations }),
+  validateData({ endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, channels, citations }),
   `${endpoints.length} endpoints, ${cards.length} cards, ${pendingCards.length} cards pending, ${examples.length} examples, ${Object.keys(sources).length} sources`,
 );
 

@@ -1,0 +1,24 @@
+---
+import { channels } from '../data/channels.ts';
+import type { Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+import Sources from './Sources.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<ul class="duties">
+  {
+    channels.map((c) => (
+      <li>
+        <strong>{c.name[lang]}</strong>
+        <br />{c.use[lang]}.
+        {c.contacts.length > 0 && <ul>{c.contacts.map((x) => <li>{x[lang]}</li>)}{c.link && <li><a href={c.link.url} target="_blank" rel="noopener noreferrer">{c.link.name[lang]}</a></li>}</ul>}
+        {c.toConfirm && <p><Label kind="toConfirm" lang={lang} /> {c.toConfirm[lang]}</p>}
+        {c.sources.length > 0 && <Sources ids={c.sources} />}
+      </li>
+    ))
+  }
+</ul>

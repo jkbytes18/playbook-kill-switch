@@ -55,9 +55,11 @@ test('LANG-2 the switch keeps the page and the section', async ({ page }) => {
   await expect(page).toHaveURL('/emergencia');
 });
 
-for (const lang of ['pt', 'en'] as const) test(`NAV-2 the emergency button works from every page (${lang})`, async ({ page }) => {
+for (const lang of ['pt', 'en'] as const) test(`NAV-2 both header buttons work from every page (${lang})`, async ({ page }) => {
   for (const { path } of builtPages.filter((p) => p.lang === lang)) {
     await page.goto(path);
+    await expect(page.locator('.site-header .share')).toBeVisible();
+    await expect(page.locator('.site-header .share')).toHaveAttribute('href', lang === 'pt' ? '/reportar' : '/en/share-alert');
     await page.locator('.site-header .alarm').click();
     await expect(page).toHaveURL(lang === 'pt' ? '/emergencia' : '/en/emergency');
   }

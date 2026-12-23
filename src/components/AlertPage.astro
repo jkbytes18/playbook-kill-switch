@@ -1,0 +1,187 @@
+---
+import { getEntry, render } from 'astro:content';
+import { emptyWhatsApp } from '../data/external-domains.ts';
+import { groups } from '../data/groups.ts';
+import { levels } from '../data/levels.ts';
+import { byGroup } from '../data/registers.ts';
+import { levelIds } from '../data/types.ts';
+import { isAvailable, pathOf, strings, type Lang } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+import { textFields } from '../tools/reportar/alert.ts';
+import { tlpIds, words } from '../tools/reportar/words.ts';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Channels from './Channels.astro';
+import Label from './Label.astro';
+import Section from './Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang);
+const a = t.alert;
+const w = words[lang];
+const entry = await getEntry(lang, 'shareAlert');
+if (!entry) throw new Error(`Missing content: ${lang}/shareAlert`);
+const { Content } = await render(entry);
+
+const interfaces = Object.entries(groups).map(([id, name]) => ({ id, name, kind: byGroup(id)[0]?.register ?? 'external' }));
+const other = { pt: strings('pt').alert.other, en: strings('en').alert.other };
+const none = { pt: strings('pt').alert.noLevel, en: strings('en').alert.noLevel };
+// Nothing here may be remembered, corrected online or suggested by the browser.
+const quiet = { autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', writingsuggestions: 'false' } as const;
+---
+
+<Base lang={lang} page="shareAlert" title={entry.data.title} description={entry.data.summary}>
+  <Breadcrumbs lang={lang} trail={['home']} current={t.pages.shareAlert} />
+  <h1>{entry.data.title}</h1>
+  <p class="summary">{entry.data.summary}</p>
+  <div class="privacy-note" role="note" aria-label={a.noticeName}>
+    <p>{a.notice}</p>
+    <ul>
+      <li><a href="#canais">{a.official}</a></li>
+      <li>
+        {isAvailable('notifications') ? <a href={pathOf('notifications', lang)}>{t.pages.notifications}</a> : <>{t.pages.notifications} <Label kind="inPreparation" lang={lang} /></>}
+      </li>
+    </ul>
+  </div>
+  <noscript><p class="notice">{a.noScript}</p></noscript>
+
+  <div
+    id="alert-tool" hidden spellcheck="false"
+    data-missing={a.messages.missing} data-card={a.messages.card} data-internal={a.messages.internal} data-red={a.messages.red}
+    data-copied={a.messages.copied} data-not-copied={a.messages.notCopied} data-saved={a.messages.saved} data-not-saved={a.messages.notSaved}
+    data-not-shared={a.messages.notShared} data-cleared={a.messages.cleared}
+  >
+    <Section id="formulario" title={a.form}>
+      <p>{a.never} {a.clears}</p>
+      <p class="actions">
+        <button class="button" type="button" id="a-example">{a.example}</button>
+        <button class="button" type="button" id="a-clear">{a.clear}</button>
+      </p>
+      <div class="confirm" id="a-confirm" role="group" aria-labelledby="a-confirm-t" hidden>
+        <p id="a-confirm-t">{a.confirmClear}</p>
+        <p class="actions">
+          <button class="button" type="button" id="a-yes">{a.yes}</button>
+          <button class="button" type="button" id="a-no">{a.no}</button>
+        </p>
+      </div>
+
+      <div class="alert-fields">
+        <fieldset class="choices">
+          <legend>{a.severity}</legend>
+          {w.severity.map((name, i) => <label class={`choice severity-${i}`}><input type="radio" name="severity" value={i} autocomplete="off" /><span><strong>{name}</strong> {w.severityMeans[i]}</span></label>)}
+        </fieldset>
+        <div class="pair">
+          <fieldset class="choices inline">
+            <legend>{a.language}</legend>
+            <label class="choice"><input type="radio" name="lang" value="pt" autocomplete="off" /><span>PT</span></label>
+            <label class="choice"><input type="radio" name="lang" value="en" autocomplete="off" /><span>EN</span></label>
+          </fieldset>
+          <label class="choice single"><input type="checkbox" id="a-drill" autocomplete="off" /><span>{a.drill}</span></label>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="a-institution">{a.institution}</label><input id="a-institution" maxlength={textFields.institution.max} aria-required="true" {...quiet} /></div>
+          <div class="field"><label for="a-when">{a.when}</label><input id="a-when" type="datetime-local" aria-required="true" autocomplete="off" /></div>
+        </div>
+        <div class="field">
+          <label for="a-tlp">{a.tlp}</label>
+          <select id="a-tlp" autocomplete="off" aria-describedby="a-tlp-h">{tlpIds.map((id) => <option value={id}>{id}</option>)}</select>
+          <span class="hint" id="a-tlp-h"></span>
+        </div>
+        <div class="field">
+          <label for="a-type">{a.type}</label>
+          <select id="a-type" autocomplete="off" aria-required="true"><option value="">{a.choose}</option>{w.types.map((name, i) => <option value={i}>{name}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="a-what">{a.what}</label>
+          <textarea id="a-what" rows="2" maxlength={textFields.what.max} aria-describedby="a-what-h" {...quiet}></textarea>
+          <span class="hint" id="a-what-h">{a.whatHint}</span>
+        </div>
+        <div class="field">
+          <label for="a-affected">{a.affected}</label>
+          <textarea id="a-affected" rows="2" maxlength={textFields.affected.max} aria-describedby="a-affected-h" {...quiet}></textarea>
+          <span class="hint" id="a-affected-h">{a.affectedHint}</span>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="a-interface">{a.interface}</label>
+            <select id="a-interface" autocomplete="off">
+              <option value="">{a.choose}</option>
+              {(['external', 'internal'] as const).map((kind) => (
+                <optgroup label={a[kind]}>
+                  {interfaces.filter((x) => x.kind === kind).map((x) => <option value={x.id} data-kind={kind} data-pt={x.name.pt} data-en={x.name.en}>{x.name[lang]}</option>)}
+                </optgroup>
+              ))}
+              <option value="other" data-pt={other.pt} data-en={other.en}>{a.other}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="a-endpoint">{a.endpoint}</label>
+            <select id="a-endpoint" autocomplete="off"><option value="">{a.choose}</option><option value="external">{a.external}</option><option value="internal">{a.internal}</option></select>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="a-level">{a.level}</label>
+            <select id="a-level" autocomplete="off">
+              <option value="">{a.choose}</option>
+              <option value="none" data-pt={none.pt} data-en={none.en}>{a.noLevel}</option>
+              {levelIds.map((id) => <option value={id} data-pt={`${id} (${levels[id].scope.pt})`} data-en={`${id} (${levels[id].scope.en})`}>{id}: {levels[id].scope[lang]}</option>)}
+            </select>
+          </div>
+          <div class="field"><label for="a-activated">{a.activatedAt}</label><input id="a-activated" type="datetime-local" autocomplete="off" disabled /></div>
+        </div>
+        <fieldset class="choices inline">
+          <legend>{a.status}</legend>
+          {w.status.map((name, i) => <label class="choice"><input type="radio" name="status" value={i} autocomplete="off" /><span>{name}</span></label>)}
+        </fieldset>
+        <div class="field">
+          <label for="a-iocs">{a.iocs}</label>
+          <textarea id="a-iocs" rows="4" maxlength={textFields.iocs.max} aria-describedby="a-iocs-h" autocapitalize="none" {...quiet}></textarea>
+          <span class="hint" id="a-iocs-h">{a.iocsHint}</span>
+        </div>
+        <div class="field">
+          <label for="a-act">{a.act}</label>
+          <textarea id="a-act" rows="3" maxlength={textFields.act.max} aria-describedby="a-act-h" {...quiet}></textarea>
+          <span class="hint" id="a-act-h">{a.actHint}</span>
+          <p class="actions chips" id="a-chips">{w.actions.map((name, i) => <button class="button" type="button" data-quick={i}>+ {name}</button>)}</p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="a-contact">{a.contact}</label><input id="a-contact" maxlength={textFields.contact.max} aria-describedby="a-contact-h" {...quiet} />
+            <span class="hint" id="a-contact-h">{a.contactHint}</span>
+          </div>
+          <div class="field"><label for="a-phone">{a.phone}</label><input id="a-phone" type="tel" maxlength={textFields.phone.max} {...quiet} /></div>
+        </div>
+      </div>
+    </Section>
+
+    <div class="alert-result">
+      <Section id="conferir" title={a.preview}>
+        <canvas id="a-canvas" role="img" aria-label={a.canvas} width="1080" height="600"></canvas>
+        <h3>{a.text}</h3>
+        <pre id="a-text" translate="no" tabindex="0" role="region" aria-label={a.text}></pre>
+      </Section>
+      <Section id="partilhar" title={a.share}>
+        <p class="short-note">{a.noticeShort}</p>
+        <label class="choice single" id="a-red-row" hidden><input type="checkbox" id="a-red" autocomplete="off" /><span>{a.red}</span></label>
+        <div class="tool-message" id="a-message" role="status"></div>
+        <p class="actions">
+          <button class="button primary" type="button" id="a-share" hidden>{a.shareImage}</button>
+          <button class="button" type="button" id="a-save">{a.saveImage}</button>
+          <button class="button" type="button" id="a-copy">{a.copyText}</button>
+          <a class="button on-phone" href={emptyWhatsApp.phone}>{a.openWhatsApp}</a>
+          <a class="button on-computer" href={emptyWhatsApp.computer} target="_blank" rel="noopener noreferrer">{a.openWhatsApp}</a>
+        </p>
+        <ol>{a.steps.map((s) => <li>{s}</li>)}</ol>
+      </Section>
+    </div>
+  </div>
+
+  <Content />
+  <Section id="canais" title={a.official}><Channels lang={lang} /></Section>
+</Base>
+<script>
+  import '../tools/reportar/page.ts';
+</script>

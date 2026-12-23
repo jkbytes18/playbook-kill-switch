@@ -6,5 +6,6 @@ export const citations: Partial<Record<PageId, string[]>> = {
   decision: ['L-01', 'P-02'],
   reduceTime: ['T-10', 'L-01'],
   restore: ['L-01', 'P-02'],
+  shareAlert: ['F-08'],
   examples: ['L-02', 'L-04', 'L-05'],
 };

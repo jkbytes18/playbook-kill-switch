@@ -3,6 +3,7 @@ import { inflateRawSync } from 'node:zlib';
 import { isReservedAddress, validateData, type Data } from '../../scripts/lib/validate.ts';
 import { cards, pendingCards } from '../../src/data/cards.ts';
 import { template } from '../../src/data/downloads.ts';
+import { channels } from '../../src/data/channels.ts';
 import { citations } from '../../src/data/citations.ts';
 import { duties } from '../../src/data/duties.ts';
 import { clocksAt, examples } from '../../src/data/examples.ts';
@@ -15,7 +16,7 @@ import { threats } from '../../src/data/threats.ts';
 import type { Endpoint, Example } from '../../src/data/types.ts';
 import { columnName, sha256, workbook } from '../../src/tools/xlsx.ts';
 
-const good: Data = { endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, citations };
+const good: Data = { endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, channels, citations };
 /** The real data with one endpoint changed. */
 const change = (id: string, patch: Record<string, unknown>): Data => ({
   ...good, endpoints: endpoints.map((e) => (e.id === id ? ({ ...e, ...patch } as Endpoint) : e)),
@@ -70,6 +71,7 @@ const faults: [string, Data, RegExp][] = [
   ['example with a report that is not due', changeExample((x) => ({ clocks: x.clocks.map((c) => (c.end === null ? c : { ...c, end: 26 })) })), /although the duty does not apply/],
   ['example that misses the target', changeExample((x) => ({ steps: x.steps.map((s) => (s.minute === 20 ? { ...s, minute: 22 } : s)) })), /not confirmed within/],
   ['clock that disagrees with the text of the duty', { ...good, duties: { ...duties, 'payment-outage': { ...paymentOutage, reports: [{ name: { pt: 'a', en: 'a' }, minutes: 20 }] } } }, /does not give the 20 minute limit/],
+  ['reporting channel without a source', { ...good, channels: channels.map((c) => ({ ...c, sources: [], toConfirm: null })) }, /channel 0: has no source/],
   ['duplicate id', { ...good, endpoints: [...endpoints, ...endpoints.slice(0, 1)] }, /used twice: EXT-001/],
 ];
 for (const [name, data, message] of faults) {

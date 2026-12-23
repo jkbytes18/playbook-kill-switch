@@ -14,7 +14,7 @@
     "preview:secure": "node scripts/preview-secure.ts",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && eslint . && npm run build",
     "test": "playwright test --project=unit --project=chromium --project=chromium-360 --project=webkit-360",
-    "test:security": "playwright test --project=security",
+    "test:security": "playwright test --project=security --project=security-webkit",
     "scan": "node scripts/scan.ts",
     "gate": "node scripts/clean.ts && npm ci --ignore-scripts && npm run check && npm test && npm run test:security && npm run scan && node scripts/check-release.ts"
   },

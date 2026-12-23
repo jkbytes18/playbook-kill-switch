@@ -1,4 +1,5 @@
 ---
+import { alertPolicy } from '../../scripts/lib/html.ts';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { routes, type PageId } from '../data/routes.ts';
@@ -26,13 +27,15 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
 <html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
+    {page === 'shareAlert' && <meta http-equiv="Content-Security-Policy" content={alertPolicy} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{page === 'home' ? `${t.siteName}: ${title}` : `${title} | ${t.siteName}`}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F8F6" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C1613" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    {/* The alert tool allows no image from any address, not even this site's. */}
+    {page !== 'shareAlert' && <link rel="icon" href="/icon.svg" type="image/svg+xml" />}
     {status !== 'ready' && <meta name="robots" content="noindex" />}
     {
       paths && (

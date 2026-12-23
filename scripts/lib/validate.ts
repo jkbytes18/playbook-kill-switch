@@ -1,3 +1,4 @@
+import type { Channel } from '../../src/data/channels.ts';
 import { cardSchema, endpointSchema, levelIds, sequenceIds, stageIds, textSchema, type Duty, type Endpoint, type Example, type Level, type ShutdownCard, type Stage, type Source, type Text, type Threat } from '../../src/data/types.ts';
 
 export interface Data {
@@ -13,6 +14,7 @@ export interface Data {
   twoPersonCuts: { endpoints: readonly string[]; authority: Text; noReply: Text };
   stages: Record<string, Stage>;
   examples: Example[];
+  channels: Channel[];
   /** Sources cited at the end of each page. */
   citations: Record<string, string[]>;
 }
@@ -157,7 +159,11 @@ export function validateData(d: Data): string[] {
     if (x.outageOver !== null && !says(x.when, x.outageOver)) problems.push(`duty ${id}: the text does not give the ${x.outageOver} minute threshold`);
   }
   problems.push(...levelProblems(d), ...exampleProblems(d, byId));
-  const cited = [...[...Object.values(d.threats), ...Object.values(d.duties)].flatMap((x) => x.sources), ...Object.values(d.citations).flat()];
+  for (const [i, c] of d.channels.entries()) {
+    if (![c.name, c.use, ...c.contacts, ...(c.link ? [c.link.name] : []), ...(c.toConfirm ? [c.toConfirm] : [])].every((v) => textSchema.safeParse(v).success)) problems.push(`channel ${i}: text missing`);
+    if (c.sources.length === 0 && !c.toConfirm) problems.push(`channel ${i}: has no source`);
+  }
+  const cited = [...d.channels.flatMap((c) => c.sources), ...[...Object.values(d.threats), ...Object.values(d.duties)].flatMap((x) => x.sources), ...Object.values(d.citations).flat()];
   for (const id of new Set(cited)) if (!Object.hasOwn(d.sources, id)) problems.push(`unknown source ${id}`);
   for (const [id, s] of Object.entries(d.sources)) {
     if (!cited.includes(id)) problems.push(`source ${id}: not cited anywhere`);

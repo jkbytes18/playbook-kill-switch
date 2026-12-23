@@ -24,5 +24,6 @@ export default defineConfig({
     { name: 'chromium-360', testDir: 'tests/browser', use: { ...devices['Pixel 7'], viewport: small } },
     { name: 'webkit-360', testDir: 'tests/browser', use: { ...devices['iPhone 13'], viewport: small, baseURL: siteForWebKit } },
     { name: 'security', testDir: 'tests/security', use: devices['Desktop Chrome'] },
+    { name: 'security-webkit', testDir: 'tests/security', testMatch: 'share-alert.spec.ts', use: { ...devices['iPhone 13'], viewport: small, baseURL: siteForWebKit } },
   ],
 });

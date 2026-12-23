@@ -6,6 +6,7 @@ export function compareStrings(pt: unknown, en: unknown, path = ''): string[] {
       ...(en.trim() ? [] : [`empty English text: ${path}`]),
     ];
   }
+  if (Array.isArray(pt) && Array.isArray(en)) return compareStrings({ ...pt }, { ...en }, path);
   if (isRecord(pt) && isRecord(en)) {
     return [...new Set([...Object.keys(pt), ...Object.keys(en)])].flatMap((key) => {
       const at = path ? `${path}.${key}` : key;

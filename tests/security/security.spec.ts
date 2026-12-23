@@ -13,7 +13,10 @@ for (const path of paths) {
     expect(csp.get('default-src')).toBe("'none'");
     expect(csp.get('script-src')).toBe("'self'");
     expect(csp.get('style-src')).toBe("'self'");
-    expect(csp.get('img-src')).toBe("'self'");
+    // The alert tool may show only the image it makes itself, and connects to nothing.
+    const isAlert = /^\/(?:reportar|en\/share-alert)$/.test(path);
+    expect(csp.get('img-src')).toBe(isAlert ? 'blob:' : "'self'");
+    expect(csp.get('connect-src')).toBe(isAlert ? "'none'" : "'self'");
     for (const d of ['base-uri', 'form-action', 'frame-ancestors', 'object-src']) expect(csp.get(d)).toBe("'none'");
     expect(csp.get('require-trusted-types-for')).toBe("'script'");
     expect(h['content-security-policy']).not.toMatch(/unsafe|\*|https?:|data:/);
@@ -29,11 +32,11 @@ for (const path of paths) {
   });
 }
 
-test('REP-7 the alert tool addresses already have the stricter policy', async ({ request }) => {
+test('REP-7 the alert tool addresses have the stricter policy', async ({ request }) => {
   for (const path of ['/reportar', '/reportar/', '/en/share-alert']) {
     const csp = policy((await request.get(path)).headers()['content-security-policy'] ?? '');
     expect(csp.get('connect-src'), path).toBe("'none'");
-    expect(csp.get('img-src'), path).toBe("'self' blob:");
+    expect(csp.get('img-src'), path).toBe('blob:');
   }
 });
 

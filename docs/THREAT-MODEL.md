@@ -1,6 +1,6 @@
 # Threat model
 
-Version 0.1, 23 December 2026. Written before any code, as section 13 of the spec requires. Nothing here has been tested yet: the controls are designs, and the tests are plans.
+Version 0.2, 23 December 2026. First written before any code, as section 13 of the spec requires. The controls for the alert tool were built and tested on this computer in milestone 4. The service worker, the real host and real phones are still untested.
 
 ## 1. What we protect
 
@@ -42,8 +42,10 @@ The only exits for A1 are the share menu, a saved file and the clipboard, each s
 | WhatsApp link | The button opens WhatsApp empty (REP-4) |
 | Cookies, `localStorage`, `sessionStorage`, IndexedDB | Not used; a test fails if any appear (REP-7) |
 | Cache | The service worker handles only a fixed list of site files; it never stores blobs (REP-8) |
-| Browser form restoration and back/forward cache | `autocomplete="off"`, form reset on `pagehide` and again on `pageshow` |
+| Browser form restoration and back/forward cache | `autocomplete="off"`, no `<form>` element, fields reset on `pagehide` and again on `pageshow`; the tool stays hidden until that reset has run |
 | Console, error messages | No logging; errors never include field values |
+| Online spelling, writing and translation services of the browser | `spellcheck`, `autocorrect` and `writingsuggestions` off in every text field; `translate="no"` on the finished text |
+| Any of the above, added by mistake later | `eslint.config.mjs` refuses every known way to send, store, log or navigate in `src/tools/reportar/` |
 | Object URLs left in memory | Revoked after use and on `pagehide` |
 | File name of the image | Neutral name without institution or severity |
 | Browser extensions, keyboards, screenshots, clipboard history | **Cannot be controlled.** Say so on the page |
@@ -93,7 +95,10 @@ Content-Security-Policy (all pages):
   require-trusted-types-for 'script'; trusted-types ks-sw; upgrade-insecure-requests
 
 Content-Security-Policy (/reportar and /en/share-alert), differences:
-  connect-src 'none'; img-src 'self' blob:
+  connect-src 'none'; img-src blob:
+
+Repeated inside the HTML of those two pages:
+  connect-src 'none'; form-action 'none'; img-src blob:
 ```
 
 | Header | Value | Reason |
@@ -115,11 +120,18 @@ Content-Security-Policy (/reportar and /en/share-alert), differences:
 - `blob:` and `data:` images were removed from the general policy, because no ordinary page needs them.
 - WebKit applies `upgrade-insecure-requests` to `localhost`, so its tests use a local server without that one directive. A test proves it is the only difference. The published policy keeps it.
 
+**Results of milestone 4:**
+- The alert tool carries its strictest rules in its own HTML too. A test serves the page with the general policy and confirms that connections and images are still blocked.
+- `'self'` was removed from `img-src` on the alert tool, so that no image address can carry data. These pages therefore have no tab icon.
+- CSP does not stop a page from navigating, or from asking this site for a script with data in its address. The code check, the code review and TST-4 cover that: the page makes no request after it has loaded, and its address does not change.
+- The image is made at the moment of the tap, not before it. The browser's background method waited until it was idle, and could make a busy phone miss the tap.
+- WebKit writes colour space, width and height in the image file. A test fails if it ever writes anything else.
+- Two IP addresses in a row have as many digits as a card. The card check now ignores addresses, and accepts only the first digits and lengths that payment cards use. Local cards outside those ranges would be missed.
+
 **Still to verify:**
-- At milestone 4: an unusual spelling of the alert tool's address, such as an encoded letter, might get the general policy from the host. The page should also carry `connect-src 'none'` in its own HTML.
-- That `img-src 'self'` on the alert tool cannot be used to carry data in an image address. If icons can be drawn without it, remove `'self'`.
 - Browsers without Trusted Types support ignore that line, so safe output code must stand on its own.
-- CSP does not stop a page from navigating elsewhere. The code review and TST-4 must cover that.
+- REP-8, again, when the service worker exists (milestone 6).
+- Sharing, saving, copying and opening WhatsApp on real phones: `docs/DEVICE-CHECKLIST.md`.
 - On the approved preview: headers the host adds by default, and `noindex` on previews.
 
 ## 6. Service worker

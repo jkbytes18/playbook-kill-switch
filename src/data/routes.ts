@@ -37,11 +37,11 @@ export const routes = {
   notifications: { pt: '/notificacoes', en: '/en/notifications', status: 'planned' },
   clientCommunication: { pt: '/comunicacao-clientes', en: '/en/client-communication', status: 'planned' },
   templates: { pt: '/modelos', en: '/en/templates', status: 'planned' },
-  shareAlert: { pt: '/reportar', en: '/en/share-alert', status: 'planned' },
+  shareAlert: { pt: '/reportar', en: '/en/share-alert', status: 'ready' },
   exercises: { pt: '/exercicios', en: '/en/exercises', status: 'planned' },
   implement: { pt: '/implementar', en: '/en/implement', status: 'planned' },
   resources: { pt: '/recursos', en: '/en/resources', status: 'planned' },
-  privacy: { pt: '/privacidade', en: '/en/privacy', status: 'planned' },
+  privacy: { pt: '/privacidade', en: '/en/privacy', status: 'ready' },
 } as const satisfies Record<string, Route>;
 
 export type PageId = keyof typeof routes;

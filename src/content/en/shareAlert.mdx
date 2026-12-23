@@ -1,0 +1,43 @@
+---
+title: Share an alert on WhatsApp
+summary: >-
+  Fill it in, check the image and share it with other CSIRTs. Everything happens on your device.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="antes-de-enviar" title="Before you send">
+
+<Label kind="recommendation" lang="en" />
+
+- **Once sent, the message is out of your control.** It is stored by WhatsApp and on the recipients' phones, in backups and in screenshots.
+- **Never include** client data, card numbers or passwords.
+- **Do not send TLP:RED to a group.** TLP:RED is only for the specific people who receive it.
+- **Check the group** before sending, and who is in it.
+- **Do not use WhatsApp** if the attacker may be able to read your phone or your account. Make a phone call.
+
+</Section>
+<Section id="ao-receber" title="When you receive an alert">
+
+<Label kind="recommendation" lang="en" />
+
+- **An alert does not prove who sent it.** Anyone can fill in this form, in the name of any institution.
+- **Confirm by phone**, on a number you already know. Do not use the number in the alert.
+- Do not cut services only because of an image. Look for the IOCs in your logs.
+- Respect the TLP colour before forwarding.
+
+</Section>
+<Section id="limites" title="What this page cannot protect">
+
+- Browser extensions, keyboards and translators installed on the device may read what you type.
+- Copied text stays on the clipboard, and a saved image stays on the device. Delete them after use.
+- The search for card numbers can miss some. Always read the alert again.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+<PageSources page="shareAlert" />
+
+</Section>

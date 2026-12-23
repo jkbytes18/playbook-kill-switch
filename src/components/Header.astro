@@ -19,9 +19,12 @@ const t = strings(lang);
       <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" focusable="false"><path d="M1 17h11M28 17h11M12 17 25 7"></path></svg>
       <span>{t.siteName}</span>
     </a>
-    <a class="button alarm" href={pathOf('emergency', lang)} aria-current={page === 'emergency' ? 'page' : undefined}>
-      <Icon name="alert" />{t.underAttack}
-    </a>
+    <div class="header-actions">
+      <a class="button alarm" href={pathOf('emergency', lang)} aria-current={page === 'emergency' ? 'page' : undefined}>
+        <Icon name="alert" />{t.underAttack}
+      </a>
+      <a class="button share" href={pathOf('shareAlert', lang)} aria-current={page === 'shareAlert' ? 'page' : undefined}>{t.pages.shareAlert}</a>
+    </div>
     <LangSwitch lang={lang} alternate={alternate} />
     <details class="menu">
       <summary><Icon name="menu" /><span class="menu-text">{t.menu}</span></summary>

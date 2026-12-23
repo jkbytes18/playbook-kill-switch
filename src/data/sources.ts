@@ -13,6 +13,11 @@ export const sources: Record<string, Source> = {
     publisher: 'Banco de Moçambique', date: '2025-12-09', checked,
     url: 'https://www.bancomoc.mz/media/ztwd33tl/aviso-n-8-gbm-2025-de-09-de-dezembro-directrizes-de-reporte-de-incidentes-tecnolo-gicos-e-ciberne-ticos.pdf',
   },
+  'L-03': {
+    title: 'Circular n.º 01/EFI/2026, de 14 de Janeiro: modelo de reporte de incidentes tecnológicos e cibernéticos',
+    publisher: 'Banco de Moçambique', date: '2026-01-14', checked,
+    url: 'https://www.bancomoc.mz/media/fjdnqd0a/circular-n-º-1-efi-2026-de-14-de-janeiro-modelo-de-reporte-de-incidentes-tecnológicos-e-cibernéticos.pdf',
+  },
   'L-04': {
     title: 'Aviso n.º 2/GBM/2026, de 2 de Junho: regras de ligação à Rede Única Nacional',
     publisher: 'Banco de Moçambique', date: '2026-06-02', checked,
@@ -32,6 +37,16 @@ export const sources: Record<string, Source> = {
     title: 'Lei n.º 13/2026, de 1 de Julho: segurança cibernética',
     publisher: 'Boletim da República', date: '2026-07-01', checked,
     url: 'https://www.incm.gov.mz/?sdm_process_download=1&download_id=5244',
+  },
+  'L-08': {
+    title: 'RFC 2350: nCSIRT.Mz, versão 1.1',
+    publisher: 'nCSIRT.Mz', date: '2026-07-13', checked,
+    url: 'https://ncsirt.mz/wp-content/uploads/2026/08/RFC_2350_nCSIRT_Mz.pdf',
+  },
+  'F-08': {
+    title: 'Traffic Light Protocol (TLP), version 2.0',
+    publisher: 'FIRST', date: '2022-08', checked,
+    url: 'https://www.first.org/tlp/',
   },
   'T-01': {
     title: 'GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold',

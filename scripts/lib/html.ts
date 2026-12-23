@@ -1,3 +1,10 @@
+/**
+ * The alert tool repeats its strictest rules inside the page, in case the host ever serves it under another
+ * address with the general policy. Both apply, so this can only make the page stricter.
+ */
+export const alertPolicy = "connect-src 'none'; form-action 'none'; img-src blob:";
+export const alertPolicyTag = `<meta http-equiv="Content-Security-Policy" content="${alertPolicy}">`;
+
 /** Checks on built HTML. The input is our own build output, which is regular, so patterns are enough. */
 export function htmlProblems(html: string): string[] {
   const rules: [RegExp, string][] = [
