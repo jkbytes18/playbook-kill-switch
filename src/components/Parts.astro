@@ -1,0 +1,15 @@
+---
+import type { Part } from '../data/display.ts';
+interface Props {
+  parts: Part[];
+}
+const { parts } = Astro.props;
+---
+
+{
+  parts.length === 1 && !parts[0]?.href ? (
+    parts[0]?.text
+  ) : (
+    <ul class="parts">{parts.map((p) => <li>{p.href ? <a href={p.href}>{p.text}</a> : p.text}</li>)}</ul>
+  )
+}

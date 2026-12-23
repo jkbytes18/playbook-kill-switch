@@ -1,0 +1,14 @@
+---
+import { threats } from '../data/threats.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+import Sources from './Sources.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const all = Object.values(threats);
+---
+
+<Sources ids={[...new Set(all.flatMap((x) => x.sources))]} />
+{all.filter((x) => x.sources.length === 0).map((x) => <p><Label kind="toConfirm" lang={lang} /> {x.name[lang]}: {strings(lang).noSource}.</p>)}

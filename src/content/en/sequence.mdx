@@ -1,0 +1,69 @@
+---
+title: Shutdown sequence
+summary: >-
+  From alert to confirmed cut, and in which order.
+  Groups S0 to S6 are a recommendation: adapt them and test them in the Institution.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Method from '../../components/Method.astro';
+import SequenceGroups from '../../components/SequenceGroups.astro';
+import Matrix from '../../components/Matrix.astro';
+import ThreatSources from '../../components/ThreatSources.astro';
+
+<Section id="metodo" title="The method in seven steps">
+
+<Label kind="recommendation" lang="en" />
+
+<Method lang="en" />
+
+</Section>
+<Section id="grupos" title="Groups S0 to S6">
+
+<Label kind="recommendation" lang="en" />
+
+The endpoints in each group come from the sample registers.
+
+<SequenceGroups lang="en" />
+
+</Section>
+<Section id="saltar" title="When to skip ahead">
+
+<Label kind="recommendation" lang="en" />
+
+- **Go straight to S3** if the same account or tool already appears on several systems.
+- **Go straight to S4** if fraudulent payment orders are going out. Warn the operator at once.
+- **Go straight to S6** only if the earlier cuts failed, or if you do not know where the attacker is.
+- **Do not wait for S1** to start S2. Different people can run both at the same time.
+
+S0 is never skipped.
+
+</Section>
+<Section id="nunca-primeiro" title="What never to cut first">
+
+<Label kind="recommendation" lang="en" />
+
+- The response team's alternative channel.
+- Monitoring and event logs.
+- The break-glass account and the clean workstation used to run the cut.
+- The console that makes the next cuts.
+- The last clean directory controller.
+
+Do not power off a compromised device: you lose evidence held in memory. Isolate it from the network.
+
+</Section>
+<Section id="matriz" title="Attack and sequence">
+
+<Label kind="proposal" lang="en" />
+
+The matrix is this playbook's proposal. It does not come from the sources below.
+
+<Matrix lang="en" />
+
+</Section>
+<Section id="fontes" title="Sources on the attacks">
+
+<ThreatSources lang="en" />
+
+</Section>

@@ -1,0 +1,18 @@
+---
+import type { PageId } from '../data/routes.ts';
+import { isAvailable, pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+  trail: PageId[];
+  current: string;
+}
+const { lang, trail, current } = Astro.props;
+const t = strings(lang);
+---
+
+<nav class="breadcrumbs" aria-label={t.breadcrumb}>
+  <ol>
+    {trail.map((id) => <li>{isAvailable(id) ? <a href={pathOf(id, lang)}>{t.pages[id]}</a> : t.pages[id]}</li>)}
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>

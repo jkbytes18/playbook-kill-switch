@@ -1,0 +1,17 @@
+---
+import { ratingNames } from '../data/fields.ts';
+import type { Endpoint } from '../data/types.ts';
+import type { Lang } from '../i18n/index.ts';
+interface Props {
+  value: Endpoint['criticality'];
+  lang: Lang;
+}
+const { value, lang } = Astro.props;
+// A different shape for each level, so colour is never the only signal (DES-5).
+const shape = {
+  critical: 'M7 1l6 6-6 6-6-6z', high: 'M7 1.5 13 12.5H1z',
+  medium: 'M7 1.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z', low: 'M7 1.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM7 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+}[value];
+---
+
+<span class:list={['rating', `rating-${value}`]}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><path d={shape} fill-rule="evenodd"></path></svg>{ratingNames[value][lang]}</span>

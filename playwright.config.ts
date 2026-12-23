@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: 'line',
-  use: { baseURL: 'http://localhost:4330' },
+  use: { baseURL: 'http://localhost:4330', actionTimeout: 5000 },
   // Always the built site with the real headers, never the development server.
   webServer: [
     { command: 'node scripts/preview-secure.ts', url: 'http://localhost:4330/', reuseExistingServer: false },

@@ -1,0 +1,27 @@
+---
+import { method } from '../data/sequence.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const title = strings(lang).sequence.diagram;
+const step = 56;
+---
+
+<div class="method">
+  <ol>{method.map((m) => <li><strong>{m.short[lang]}.</strong> {m.detail[lang]}</li>)}</ol>
+  <svg class="diagram" viewBox={`0 0 320 ${method.length * step - 12}`} role="img" aria-labelledby="metodo-svg">
+    <title id="metodo-svg">{title}</title>
+    {
+      method.map((m, i) => (
+        <g>
+          <rect x="1" y={i * step + 1} width="318" height="40" rx="6" class={i === 4 ? 'cut' : 'box'} />
+          <text x="18" y={i * step + 26} class="n">{i + 1}</text>
+          <text x="38" y={i * step + 26}>{m.short[lang]}</text>
+          {i < method.length - 1 && <path d={`M160 ${i * step + 42}v11m-4-4 4 4 4-4`} />}
+        </g>
+      ))
+    }
+  </svg>
+</div>

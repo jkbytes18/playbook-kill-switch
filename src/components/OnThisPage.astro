@@ -1,0 +1,19 @@
+---
+// Lists the sections of whatever is placed inside, then shows it. The list cannot go out of date.
+// Do not put components with a <script> inside: the script would be attached to the first, discarded rendering.
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const html = await Astro.slots.render('default');
+const plain = (s: string) =>
+  s.replace(/<[^>]*>/g, '').replaceAll('&#39;', "'").replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').trim();
+const sections = [...html.matchAll(/<section[^>]*?\sid="([^"]+)"[^>]*>\s*<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1] ?? '', title: plain(m[2] ?? '') }));
+const heading = strings(Astro.props.lang).onThisPage;
+---
+
+<nav class="toc" aria-label={heading}>
+  <p class="toc-title" aria-hidden="true">{heading}</p>
+  <ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ul>
+</nav>
+<slot />

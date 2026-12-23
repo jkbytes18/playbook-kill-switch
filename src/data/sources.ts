@@ -1,0 +1,51 @@
+import type { Source } from './types.ts';
+
+/** Same ids as docs/RESEARCH.md. Only documents that were opened and read are listed. */
+const checked = '2026-12-23';
+export const sources: Record<string, Source> = {
+  'L-02': {
+    title: 'Aviso n.º 8/GBM/2025, de 9 de Dezembro: directrizes de reporte de incidentes tecnológicos e cibernéticos',
+    publisher: 'Banco de Moçambique', date: '2025-12-09', checked,
+    url: 'https://www.bancomoc.mz/media/ztwd33tl/aviso-n-8-gbm-2025-de-09-de-dezembro-directrizes-de-reporte-de-incidentes-tecnolo-gicos-e-ciberne-ticos.pdf',
+  },
+  'L-04': {
+    title: 'Aviso n.º 2/GBM/2026, de 2 de Junho: regras de ligação à Rede Única Nacional',
+    publisher: 'Banco de Moçambique', date: '2026-06-02', checked,
+    url: 'https://www.bancomoc.mz/media/wztpx2vc/aviso-2-gbm-2026-de-2-de-junho-regras-de-ligação-à-rede-única-de-pagamentos.pdf',
+  },
+  'L-05': {
+    title: 'Circular de 2 de Novembro de 2026: reporte sobre indisponibilidade e incidentes no âmbito da Rede Única Nacional',
+    publisher: 'Banco de Moçambique', date: '2026-11-02', checked,
+    url: 'https://www.bancomoc.mz/media/ropptqij/circular-02oef2026-reporte-sobre-indisponibilidade-e-incidentes-no-âmbito-da-rede-única-nacional.pdf',
+  },
+  'L-06': {
+    title: 'Aviso n.º 1/GBM/2026: Sistema de Pagamentos Instantâneos',
+    publisher: 'Banco de Moçambique', date: '2026-02-25', checked,
+    url: 'https://www.bancomoc.mz/media/1bwihts1/aviso-1-gbm-2026.pdf',
+  },
+  'L-07': {
+    title: 'Lei n.º 13/2026, de 1 de Julho: segurança cibernética',
+    publisher: 'Boletim da República', date: '2026-07-01', checked,
+    url: 'https://www.incm.gov.mz/?sdm_process_download=1&download_id=5244',
+  },
+  'T-01': {
+    title: 'GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold',
+    publisher: 'Google Threat Intelligence Group', date: '2026-11-17', checked,
+    url: 'https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold',
+  },
+  'T-03': {
+    title: 'Countering misuse of AI: September 2026',
+    publisher: 'Anthropic', date: '2026-09', checked,
+    url: 'https://anthropic.com/threat-intelligence-report-september-2026',
+  },
+  'T-06': {
+    title: 'AI-Generated Fraud in the Financial Sector: Threat Categories and Defense Strategies',
+    publisher: 'FSSCC, FS-ISAC', date: '2026', checked,
+    url: 'https://fsscc.org/wp-content/uploads/2026/03/FSSCC-AI-Generated-Fraud.pdf',
+  },
+  'T-09': {
+    title: 'Careful adoption of agentic AI',
+    publisher: 'Canadian Centre for Cyber Security and partner agencies', date: '2026', checked,
+    url: 'https://cyber.gc.ca/en/guidance/careful-adoption-agentic-ai',
+  },
+};

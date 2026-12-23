@@ -1,7 +1,7 @@
 ---
 import { strings, type Lang } from '../i18n/index.ts';
 interface Props {
-  kind: 'recommendation' | 'inPreparation';
+  kind: 'recommendation' | 'inPreparation' | 'example' | 'legalDuty' | 'proposal' | 'toConfirm';
   lang: Lang;
 }
 const { kind, lang } = Astro.props;

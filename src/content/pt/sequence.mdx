@@ -1,0 +1,69 @@
+---
+title: Sequência de corte
+summary: >-
+  Do alerta ao corte confirmado, e por que ordem.
+  Os grupos S0 a S6 são uma recomendação: adapte-os e teste-os na Instituição.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Method from '../../components/Method.astro';
+import SequenceGroups from '../../components/SequenceGroups.astro';
+import Matrix from '../../components/Matrix.astro';
+import ThreatSources from '../../components/ThreatSources.astro';
+
+<Section id="metodo" title="O método em sete passos">
+
+<Label kind="recommendation" lang="pt" />
+
+<Method lang="pt" />
+
+</Section>
+<Section id="grupos" title="Grupos S0 a S6">
+
+<Label kind="recommendation" lang="pt" />
+
+As interfaces de cada grupo vêm dos registos de exemplo.
+
+<SequenceGroups lang="pt" />
+
+</Section>
+<Section id="saltar" title="Quando saltar passos">
+
+<Label kind="recommendation" lang="pt" />
+
+- **Vá directo a S3** se a mesma conta ou ferramenta já aparece em vários sistemas.
+- **Vá directo a S4** se há ordens de pagamento fraudulentas a sair. Avise logo o operador.
+- **Vá directo a S6** só se os cortes anteriores falharam ou se não sabe onde está o atacante.
+- **Não espere por S1** para começar S2. Pessoas diferentes podem executar os dois ao mesmo tempo.
+
+S0 nunca se salta.
+
+</Section>
+<Section id="nunca-primeiro" title="O que nunca cortar primeiro">
+
+<Label kind="recommendation" lang="pt" />
+
+- O canal alternativo da equipa de resposta.
+- A monitorização e os registos de eventos.
+- A conta de emergência e o posto limpo de onde se executa o corte.
+- A consola que faz os cortes seguintes.
+- O último controlador limpo do directório.
+
+Não desligue da corrente um equipamento comprometido: perde provas que estão em memória. Isole-o da rede.
+
+</Section>
+<Section id="matriz" title="Ataque e sequência">
+
+<Label kind="proposal" lang="pt" />
+
+A matriz é uma proposta deste playbook, não vem das fontes abaixo.
+
+<Matrix lang="pt" />
+
+</Section>
+<Section id="fontes" title="Fontes sobre os ataques">
+
+<ThreatSources lang="pt" />
+
+</Section>

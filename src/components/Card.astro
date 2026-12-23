@@ -9,14 +9,16 @@ interface Props {
   lang: Lang;
   name: string;
   detail?: string;
+  /** Section of the page to open. */
+  section?: string;
 }
-const { page, lang, name, detail } = Astro.props;
+const { page, lang, name, detail, section } = Astro.props;
 ---
 
 <li class="card">
   {
     isAvailable(page) ? (
-      <a href={pathOf(page, lang)}>
+      <a href={pathOf(page, lang) + (section ? `#${section}` : '')}>
         <span class="card-name">{name}</span>
         <Icon name="arrow" />
       </a>

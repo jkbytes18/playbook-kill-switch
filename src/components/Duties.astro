@@ -1,0 +1,27 @@
+---
+import { duties } from '../data/duties.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+import Sources from './Sources.astro';
+interface Props {
+  ids: string[];
+  lang: Lang;
+}
+const { ids, lang } = Astro.props;
+const t = strings(lang).card;
+const list = Object.entries(duties).filter(([id]) => ids.includes(id)).map(([, d]) => d);
+---
+
+<ul class="duties">
+  {
+    list.map((d) => (
+      <li>
+        <strong>{d.name[lang]}</strong> <Label kind="legalDuty" lang={lang} />
+        <br />{t.when}: {d.when[lang]}.
+        <br />{t.deadline}: {d.deadline[lang]}.
+        {d.toConfirm && <><br /><Label kind="toConfirm" lang={lang} /> {d.toConfirm[lang]}</>}
+        <Sources ids={d.sources} />
+      </li>
+    ))
+  }
+</ul>

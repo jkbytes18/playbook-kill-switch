@@ -11,12 +11,15 @@ interface Props {
   description: string;
   /** Leave out only for the error page, which has no address of its own. */
   page?: PageId;
+  /** Addresses of a page that is not in the route list, such as a shutdown card. */
+  paths?: { pt: string; en: string };
 }
 const { lang, title, description, page } = Astro.props;
+const paths = Astro.props.paths ?? (page && routes[page]);
 const t = strings(lang);
-const status: string | undefined = page && routes[page].status;
+const status: string | undefined = page ? routes[page].status : paths && 'ready';
 const absolute = (path: string) => new URL(path, Astro.site).href;
-const alternate = pathOf(page ?? 'home', otherLang(lang));
+const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang));
 ---
 
 <!doctype html>
@@ -32,12 +35,12 @@ const alternate = pathOf(page ?? 'home', otherLang(lang));
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     {status !== 'ready' && <meta name="robots" content="noindex" />}
     {
-      page && (
+      paths && (
         <>
-          <link rel="canonical" href={absolute(pathOf(page, lang))} />
-          <link rel="alternate" hreflang="pt-MZ" href={absolute(pathOf(page, 'pt'))} />
-          <link rel="alternate" hreflang="en" href={absolute(pathOf(page, 'en'))} />
-          <link rel="alternate" hreflang="x-default" href={absolute(pathOf(page, 'pt'))} />
+          <link rel="canonical" href={absolute(paths[lang])} />
+          <link rel="alternate" hreflang="pt-MZ" href={absolute(paths.pt)} />
+          <link rel="alternate" hreflang="en" href={absolute(paths.en)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(paths.pt)} />
         </>
       )
     }

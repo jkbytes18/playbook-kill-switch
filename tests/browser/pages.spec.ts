@@ -18,7 +18,7 @@ for (const { path, lang } of [...builtPages, { path: '/nao-existe', lang: 'pt' a
       const paper = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
       expect(paper).toBe(colorScheme === 'light' ? 'rgb(245, 248, 246)' : 'rgb(12, 22, 19)');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      await page.locator('summary').click();
+      await page.locator('.menu summary').click();
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
       expect(errors).toEqual([]);
@@ -62,7 +62,7 @@ test('NAV-2 the emergency button works from every page', async ({ page }) => {
 
 test('unfinished pages say so, and planned pages are not links', async ({ page }) => {
   await page.goto('/emergencia');
-  await expect(page.getByRole('note')).toHaveText('Página em preparação. Ainda não a use como procedimento.');
+  await expect(page.getByRole('note').first()).toHaveText('Página em preparação. Ainda não a use como procedimento.');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
   await page.goto('/');
   await expect(page.locator('meta[name=robots]')).toHaveCount(0);

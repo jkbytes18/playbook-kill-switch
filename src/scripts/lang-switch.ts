@@ -5,7 +5,7 @@ const link = document.querySelector<HTMLAnchorElement>('#lang-switch');
 function update(): void {
   if (!link) return;
   const wanted = location.hash.slice(1);
-  const section = [...document.querySelectorAll('main section[id]')].find((s) => s.id === wanted);
+  const section = [...document.querySelectorAll('main section[id], main tbody[id]')].find((s) => s.id === wanted);
   link.hash = section ? section.id : '';
 }
 

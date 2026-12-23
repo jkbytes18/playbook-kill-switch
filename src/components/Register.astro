@@ -1,0 +1,95 @@
+---
+import { cards } from '../data/cards.ts';
+import { display } from '../data/display.ts';
+import { fields, ratingNames, zoneNames } from '../data/fields.ts';
+import { endpoints, zoneAnchors } from '../data/registers.ts';
+import { levelIds, ratings, sequenceIds, zones, type Endpoint } from '../data/types.ts';
+import { cardPath, strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+import LevelBadge from './LevelBadge.astro';
+import Parts from './Parts.astro';
+import Rating from './Rating.astro';
+import Section from './Section.astro';
+
+interface Props {
+  lang: Lang;
+  register: Endpoint['register'];
+}
+const { lang, register } = Astro.props;
+const t = strings(lang);
+const rows = endpoints.filter((e) => e.register === register);
+const keys = (Object.keys(fields) as (keyof Endpoint)[]).filter((k) => k !== 'register' && k !== 'id' && k !== 'name');
+const used = <T extends string>(all: readonly T[], of: (e: Endpoint) => T) => all.filter((v) => rows.some((e) => of(e) === v));
+const zonesHere = used(zones, (e) => e.zone);
+const filters = [
+  // With a single zone, that filter would do nothing.
+  ...(zonesHere.length > 1 ? [{ key: 'zone', label: fields.zone.label[lang], options: zonesHere.map((v) => [v, zoneNames[v][lang]]) }] : []),
+  { key: 'level', label: fields.level.label[lang], options: used(levelIds, (e) => e.level).map((v) => [v, v]) },
+  { key: 'sequence', label: fields.sequence.label[lang], options: used(sequenceIds, (e) => e.sequence).map((v) => [v, v]) },
+  { key: 'criticality', label: fields.criticality.label[lang], options: used(ratings, (e) => e.criticality).map((v) => [v, ratingNames[v][lang]]) },
+];
+const columns = [fields.id.label[lang], fields.name.label[lang], fields.level.label[lang], fields.sequence.label[lang], fields.criticality.label[lang], t.register.target, t.register.card];
+const words = (e: Endpoint) => [e.id, e.name, e.address, e.businessOwner, e.technicalOwner, e.exposure].map((v) => (typeof v === 'string' ? v : v[lang])).join(' ');
+---
+
+<p class="notice" role="note">{t.exampleNotice}</p>
+<div class="filters" id="filters" role="search" aria-label={t.register.filters} hidden>
+  <p class="field search">
+    <label for="f-search">{t.register.search}</label>
+    <input id="f-search" type="search" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="f-hint" />
+    <span class="hint" id="f-hint">{t.register.searchHint}</span>
+  </p>
+  {
+    filters.map((f) => (
+      <p class="field">
+        <label for={`f-${f.key}`}>{f.label}</label>
+        <select id={`f-${f.key}`} data-filter={f.key} autocomplete="off">
+          <option value="">{t.register.all}</option>
+          {f.options.map(([value, name]) => <option value={value}>{name}</option>)}
+        </select>
+      </p>
+    ))
+  }
+  <p class="filter-state">
+    <span role="status">{t.register.shown} <strong id="f-count">{rows.length}</strong></span>
+    <button class="button" type="button" id="f-clear">{t.register.clear}</button>
+  </p>
+</div>
+<p id="f-none" class="notice" hidden>{t.register.none}</p>
+{
+  zonesHere.map((zone) => (
+    <Section id={zoneAnchors[zone]} title={zoneNames[zone][lang]}>
+      <table class="register" role="table" aria-labelledby={`${zoneAnchors[zone]}-t`}>
+        <thead role="rowgroup">
+          <tr role="row">{columns.map((c) => <th scope="col" role="columnheader">{c}</th>)}</tr>
+        </thead>
+        {rows.filter((e) => e.zone === zone).map((e) => (
+          <tbody role="rowgroup" id={e.id.toLowerCase()} data-zone={e.zone} data-level={e.level} data-sequence={e.sequence} data-criticality={e.criticality} data-words={words(e)}>
+            <tr role="row">
+              <td role="cell" class="c-id">{e.id}</td>
+              <th scope="row" role="rowheader" class="c-name">{e.name[lang]}</th>
+              <td role="cell" data-label={columns[2]}><LevelBadge level={e.level} lang={lang} /></td>
+              <td role="cell" data-label={columns[3]}>{e.sequence}</td>
+              <td role="cell" data-label={columns[4]}><Rating value={e.criticality} lang={lang} /></td>
+              <td role="cell" data-label={columns[5]}>{e.targetMinutes} {t.register.minutes}</td>
+              <td role="cell" class="c-card" data-label={columns[6]}>
+                {cards.some((c) => c.id === e.group)
+                  ? <a class="card-link" href={cardPath(e.group, lang)}>{t.register.openCard}<span class="sr">: {e.name[lang]}</span></a>
+                  : <Label kind="inPreparation" lang={lang} />}
+              </td>
+            </tr>
+            <tr role="row" class="detail">
+              <td role="cell" colspan="7">
+                <details>
+                  <summary>{t.register.fullEntry} {e.id}</summary>
+                  <p><Label kind="example" lang={lang} /></p>
+                  <dl class="entry">{keys.map((k) => <div><dt>{fields[k].label[lang]}</dt><dd><Parts parts={display(e, k, lang)} /></dd></div>)}</dl>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        ))}
+      </table>
+    </Section>
+  ))
+}

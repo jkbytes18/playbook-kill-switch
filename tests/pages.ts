@@ -1,6 +1,4 @@
-import { pageIds, routes } from '../src/data/routes.ts';
+import { existingPages } from '../src/data/pages.ts';
 
 /** Every page that exists, in both languages. */
-export const builtPages = pageIds
-  .filter((id) => (routes[id].status as string) !== 'planned')
-  .flatMap((id) => [{ id, lang: 'pt', path: routes[id].pt }, { id, lang: 'en', path: routes[id].en }] as const);
+export const builtPages = existingPages.flatMap(({ id, pt, en }) => [{ id, lang: 'pt', path: pt }, { id, lang: 'en', path: en }] as const);

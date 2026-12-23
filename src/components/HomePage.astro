@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
+import { zoneAnchors } from '../data/registers.ts';
 import type { PageId } from '../data/routes.ts';
 import { strings, type Lang } from '../i18n/index.ts';
 import Base from '../layouts/Base.astro';
@@ -16,14 +17,14 @@ if (!entry) throw new Error(`Missing content: ${lang}/home`);
 const { Content } = await render(entry);
 
 const groups = [
-  { page: 'registerExternal', ...t.interfaceGroups.digital },
-  { page: 'registerExternal', ...t.interfaceGroups.client },
-  { page: 'registerExternal', ...t.interfaceGroups.partner },
-  { page: 'registerInternal', ...t.interfaceGroups.internal },
-] satisfies { page: PageId; name: string; detail: string }[];
+  { page: 'registerExternal', section: zoneAnchors.internet, ...t.interfaceGroups.digital },
+  { page: 'registerExternal', section: zoneAnchors.client, ...t.interfaceGroups.client },
+  { page: 'registerExternal', section: zoneAnchors.partner, ...t.interfaceGroups.partner },
+  { page: 'registerInternal', section: zoneAnchors.internal, ...t.interfaceGroups.internal },
+] satisfies { page: PageId; section: string; name: string; detail: string }[];
 const phases: PageId[] = ['preparation', 'detectionAnalysis', 'containment', 'postIncident'];
 const more: PageId[] = [
-  'killSwitch', 'aiThreats', 'notifications', 'clientCommunication', 'shareAlert', 'templates',
+  'killSwitch', 'registers', 'sequence', 'aiThreats', 'notifications', 'clientCommunication', 'shareAlert', 'templates',
   'roles', 'exercises', 'implement', 'resources', 'privacy',
 ];
 ---

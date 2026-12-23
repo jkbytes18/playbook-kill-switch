@@ -1,0 +1,11 @@
+---
+import { sources } from '../data/sources.ts';
+interface Props {
+  ids: string[];
+}
+const list = Astro.props.ids.flatMap((id) => sources[id] ?? []);
+---
+
+<ul class="sources">
+  {list.map((s) => <li><a href={encodeURI(decodeURI(s.url))} rel="noopener noreferrer">{s.title}</a>. {s.publisher}, {s.date}.</li>)}
+</ul>

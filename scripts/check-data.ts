@@ -1,8 +1,15 @@
 // Validates src/data/ (TEC-4) and the source list. Says so plainly when there is nothing to check yet.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { cards, pendingCards } from '../src/data/cards.ts';
+import { duties } from '../src/data/duties.ts';
+import { groups } from '../src/data/groups.ts';
+import { endpoints } from '../src/data/registers.ts';
 import { pageIds, routes } from '../src/data/routes.ts';
+import { sources } from '../src/data/sources.ts';
+import { threats } from '../src/data/threats.ts';
 import { report, root } from './lib/files.ts';
+import { validateData } from './lib/validate.ts';
 
 const problems: string[] = [];
 const seen = new Set<string>();
@@ -17,9 +24,12 @@ for (const id of pageIds) {
 }
 report('Routes', problems, `${pageIds.length} pages`);
 
-// These files arrive in later milestones. A file that exists but has no check here must not pass unnoticed.
-const later = { endpoints: 2, sequence: 2, sources: 2, cards: 3, glossary: 6 };
-for (const [name, milestone] of Object.entries(later)) {
-  if (existsSync(join(root, 'src/data', `${name}.ts`))) report(name, [`src/data/${name}.ts exists but has no check yet`]);
-  else console.log(`${name}: nothing to check until milestone ${milestone}`);
-}
+report(
+  'Registers, cards and sources',
+  validateData({ endpoints, cards, pendingCards, groups, threats, duties, sources }),
+  `${endpoints.length} endpoints, ${cards.length} cards, ${pendingCards.length} cards pending, ${Object.keys(sources).length} sources`,
+);
+
+// This file arrives in a later milestone. If it exists without a check here, it must not pass unnoticed.
+if (existsSync(join(root, 'src/data/glossary.ts'))) report('glossary', ['src/data/glossary.ts exists but has no check yet']);
+else console.log('glossary: nothing to check until milestone 6');

@@ -1,0 +1,21 @@
+---
+import { levels } from '../data/levels.ts';
+import { levelIds, type Endpoint } from '../data/types.ts';
+import type { Lang } from '../i18n/index.ts';
+interface Props {
+  level: Endpoint['level'];
+  lang: Lang;
+  /** Also shows what the level covers. */
+  full?: boolean;
+}
+const { level, lang, full = false } = Astro.props;
+const steps = levelIds.indexOf(level) + 1;
+---
+
+<span class="level">
+  <span class="level-id">{level}</span>
+  <svg viewBox="0 0 44 12" width="44" height="12" aria-hidden="true" focusable="false">
+    {levelIds.map((_, i) => <rect x={i * 9} y="1" width="7" height="10" rx="1" class={i < steps ? 'on' : 'off'} />)}
+  </svg>
+  <span class={full ? undefined : 'sr'}>{levels[level][lang]}</span>
+</span>

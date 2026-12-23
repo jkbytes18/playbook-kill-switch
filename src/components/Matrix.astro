@@ -1,0 +1,33 @@
+---
+import { threats } from '../data/threats.ts';
+import { sequence } from '../data/sequence.ts';
+import { sequenceIds } from '../data/types.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).sequence;
+const mark = { first: '●', spreading: '○', notUsual: '–' } as const;
+---
+
+<p class="key">{(['first', 'spreading', 'notUsual'] as const).map((k) => <span><span aria-hidden="true">{mark[k]}</span> {t[k]}</span>)}</p>
+<table class="matrix">
+  <caption class="sr">{t.matrix}</caption>
+  <thead>
+    <tr><th scope="col">{t.attack}</th>{sequenceIds.map((id) => <th scope="col">{id}<span class="sr">: {sequence[id].name[lang]}</span></th>)}</tr>
+  </thead>
+  <tbody>
+    {
+      Object.values(threats).map((x) => (
+        <tr>
+          <th scope="row">{x.name[lang]}</th>
+          {sequenceIds.map((id) => {
+            const k = x.first.includes(id) ? 'first' : x.ifSpreading.includes(id) ? 'spreading' : 'notUsual';
+            return <td class={k}><span aria-hidden="true">{mark[k]}</span><span class="sr">{t[k]}</span></td>;
+          })}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

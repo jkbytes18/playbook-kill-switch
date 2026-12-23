@@ -1,0 +1,9 @@
+---
+import CardPage from '../../../../components/CardPage.astro';
+import { cards } from '../../../../data/cards.ts';
+
+export const getStaticPaths = () => cards.map((card) => ({ params: { id: card.id }, props: { card } }));
+const { card } = Astro.props;
+---
+
+<CardPage lang="en" card={card} />

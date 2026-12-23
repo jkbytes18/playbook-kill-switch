@@ -1,0 +1,14 @@
+---
+import { template, templateFile } from '../data/downloads.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import { sha256 } from '../tools/xlsx.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).template;
+const file = template(lang);
+---
+
+<p><a class="button primary" href={`/downloads/${templateFile[lang]}`} download>{t.download}</a></p>
+<p>{t.details} {Math.ceil(file.length / 1024)} KB.<br />{t.hash}<br /><code class="hash">{sha256(file)}</code></p>

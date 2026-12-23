@@ -1,0 +1,70 @@
+---
+title: Interface registers
+summary: >-
+  If an endpoint is not in a register, the team cannot shut it down quickly.
+  The two registers are the single source of truth for the cards and the shutdown sequence.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import TemplateDownload from '../../components/TemplateDownload.astro';
+
+<Section id="os-dois-registos" title="The two registers">
+
+- [External register](/en/kill-switch/registers/external): everything reachable from outside the Institution.
+- [Internal register](/en/kill-switch/registers/internal): everything reachable only from inside.
+- [Shutdown sequence](/en/kill-switch/sequence): from register to action, and in which order.
+
+</Section>
+<Section id="construir" title="Build the register">
+
+<Label kind="recommendation" lang="en" />
+
+No single source shows everything. Combine several:
+
+1. Export the configuration management database (CMDB).
+2. Run a discovery of the network and of cloud accounts.
+3. Look at the Institution from outside, with an attack surface management tool.
+4. List the names in DNS and the certificates issued.
+5. Read the rules of firewalls and API gateways.
+6. Review the contracts with vendors and partners.
+7. Merge everything, remove duplicates and give each row an owner.
+
+**Finding shadow IT**, meaning services used without the IT team's knowledge:
+
+- Look for payments to cloud services in expenses and on the Institution's cards.
+- Compare the most used destinations in outgoing Internet traffic with the approved list.
+- Review the applications that users have authorised in single sign-on.
+- Ask teams what they use, without punishing those who answer.
+
+</Section>
+<Section id="manter" title="Keep the register current">
+
+<Label kind="recommendation" lang="en" />
+
+- Name one person who owns the register, and a deputy.
+- No change is complete until the register is updated.
+- Every month, compare the register with a new network discovery.
+- Every quarter, the owners approve their rows.
+- Measure the endpoints found outside the register. The goal is zero.
+
+</Section>
+<Section id="proteger" title="Protect the register">
+
+<Label kind="recommendation" lang="en" />
+
+A completed register is a map for attackers.
+
+- Classify it as TLP:AMBER+STRICT or stricter. This label limits sharing to the Institution itself.
+- Limit access to incident responders and keep a history of access.
+- Keep an encrypted copy off the network. Test that it opens when the network is down.
+- **Never enter real data on this site.** Fill in the template only on the Institution's devices.
+
+</Section>
+<Section id="modelo" title="Blank template">
+
+The template has both registers, with dropdown lists and help in each field.
+
+<TemplateDownload lang="en" />
+
+</Section>

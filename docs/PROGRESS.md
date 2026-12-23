@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 1 delivered. Waiting for the owner's review before milestone 2 starts.**
+**Current state: milestone 2 built. Waiting for the owner's review before milestone 3 starts.**
 
 ## Done
 
@@ -20,6 +20,15 @@ Milestone 1:
 - [x] One route list for the menu, language switch, `hreflang` and checks
 - [x] Design system, home page and error page in both languages; emergency page as a marked draft
 - [x] All scripts named in `CLAUDE.md`
+
+Milestone 2:
+
+- [x] Data model in `src/data/`, checked on every build: a missing field, broken link, real-looking address or missing card stops the build (REG-4, REG-5)
+- [x] External register (26 interfaces) and internal register (16), with search and filters
+- [x] Shutdown sequence and attack matrix
+- [x] Two sample cards, `mobile-apis` and `identity`, each printing on one A4 page in both languages (KS-3)
+- [x] Excel template in both languages
+- [x] 28 cards still to write, listed in `pendingCards` in `src/data/cards.ts`
 
 Nothing has been pushed or deployed.
 
@@ -41,6 +50,13 @@ Nothing has been pushed or deployed.
 | 2026-12-23 | Pages that do not exist yet appear without a link. `npm run gate` fails while any page is unfinished |
 | 2026-12-23 | One error page carries both languages, Portuguese first |
 | 2026-12-23 | Use the owner's git repository and its `CSIRT Playbook` identity |
+| 2026-12-23 | Milestone 2 plan approved, with local commit |
+| 2026-12-23 | Cards not written yet sit in a visible pending list. An interface in neither place stops the build, and the list blocks release |
+| 2026-12-23 | Excel templates are made by our own small generator, with no new package |
+| 2026-12-23 | SWIFT and WhatsApp are named only as types of interface |
+| 2026-12-23 | Target times, levels, approvals and the matrix are proposals, labelled as such, until someone with operational experience reviews them |
+| 2026-12-23 | "Needed by" is worked out from "Depends on", so the two cannot disagree |
+| 2026-12-23 | The internal register has no zone filter, because all its entries are in one zone |
 
 ## Conditions for milestone 1
 
@@ -74,6 +90,8 @@ Nothing has been pushed or deployed.
 | 10 | Personal data protection law: final vote, publication, and duty to notify clients | Assembleia da República, Boletim da República |
 | 11 | Any duty to report to the police or prosecutor | Legal counsel |
 | 12 | Sources known only second-hand: Microsoft report, ISO/IEC 27035, SWIFT CSP v2026 | Next research pass |
+| 13 | A primary source for credential attacks. The matrix shows `[A CONFIRMAR]` | Next research pass |
+| 14 | Target times, levels, approvals and sequence | Someone with operational experience |
 
 ## Not done, stated plainly
 
@@ -81,6 +99,7 @@ Nothing has been pushed or deployed.
 - G7 and SIFMA papers were read in extracts, not in full
 - 43 links in `RESEARCH.md` were checked. Three refused the automated check: ISO and SWIFT (never opened, marked SECONDARY) and the IMF PDF (downloaded and read earlier the same day)
 - Licence terms of third-party frameworks were not reviewed
+- The Excel templates were not opened in Excel, which is not installed here. Their structure was checked and they open in the macOS preview
 - Lighthouse (TEC-7) has not been run; it needs a tool that is not installed
 - Not tested on a real phone, with a screen reader, or on the real host
 - One `astro check` run during milestone 1 had telemetry on by mistake, so anonymous usage data may have been sent to Astro. The npm scripts turn it off

@@ -1,0 +1,33 @@
+---
+import { endpointHref } from '../data/display.ts';
+import { endpoints } from '../data/registers.ts';
+import { sequence } from '../data/sequence.ts';
+import { sequenceIds } from '../data/types.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).sequence;
+---
+
+<ol class="groups">
+  {
+    sequenceIds.map((id) => {
+      const list = endpoints.filter((e) => e.sequence === id);
+      return (
+        <li>
+          <h3><span class="group-id">{id}</span> {sequence[id].name[lang]}</h3>
+          <dl>
+            <div><dt>{t.action}</dt><dd>{sequence[id].action[lang]}</dd></div>
+            <div><dt>{t.parallel}</dt><dd>{sequence[id].parallel[lang]}</dd></div>
+            <div>
+              <dt>{t.endpoints}</dt>
+              <dd>{list.length ? <ul class="parts inline">{list.map((e) => <li><a href={endpointHref(e, lang)}>{e.name[lang]}</a></li>)}</ul> : t.everything}</dd>
+            </div>
+          </dl>
+        </li>
+      );
+    })
+  }
+</ol>

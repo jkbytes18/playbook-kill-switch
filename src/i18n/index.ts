@@ -8,6 +8,7 @@ export const htmlLang = { pt: 'pt-MZ', en: 'en' } as const satisfies Record<Lang
 export const strings = (lang: Lang): Strings => (lang === 'pt' ? pt : en);
 export const otherLang = (lang: Lang): Lang => (lang === 'pt' ? 'en' : 'pt');
 export const pathOf = (page: PageId, lang: Lang): string => routes[page][lang];
+export const cardPath = (id: string, lang: Lang): string => (lang === 'pt' ? `/kill-switch/fichas/${id}` : `/en/kill-switch/cards/${id}`);
 export const isAvailable = (page: PageId): boolean => (routes[page].status as string) !== 'planned';
 
 export const formatDate = (iso: string, lang: Lang): string =>

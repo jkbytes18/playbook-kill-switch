@@ -2,9 +2,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir, userInfo } from 'node:os';
 import { join } from 'node:path';
+import { templateFile } from '../src/data/downloads.ts';
 import { externalDomains } from '../src/data/external-domains.ts';
-import { pageIds, routes } from '../src/data/routes.ts';
+import { existingPages } from '../src/data/pages.ts';
+import { routes } from '../src/data/routes.ts';
 import { site } from '../src/data/site.ts';
+import { sha256 } from '../src/tools/xlsx.ts';
 import { listFiles, report, root } from './lib/files.ts';
 import { allIds, attributes, htmlProblems, sectionIds } from './lib/html.ts';
 
@@ -42,21 +45,32 @@ for (const file of pages) {
 }
 
 // Languages (LANG-2, LANG-3, LANG-6)
-for (const id of pageIds.filter((x) => (routes[x].status as string) !== 'planned')) {
+for (const { id, ...paths } of existingPages) {
   const html = { pt: '', en: '' };
   for (const lang of ['pt', 'en'] as const) {
-    const file = fileFor(routes[id][lang]);
+    const file = fileFor(paths[lang]);
     if (!file) {
-      problems.push(`page not built: ${routes[id][lang]}`);
+      problems.push(`page not built: ${paths[lang]}`);
       continue;
     }
     html[lang] = read(file);
     if (!html[lang].includes(`<html lang="${lang === 'pt' ? 'pt-MZ' : 'en'}"`)) problems.push(`${file}: wrong lang`);
-    for (const [code, path] of [['pt-MZ', routes[id].pt], ['en', routes[id].en], ['x-default', routes[id].pt]] as const) {
+    for (const [code, path] of [['pt-MZ', paths.pt], ['en', paths.en], ['x-default', paths.pt]] as const) {
       if (!html[lang].includes(`hreflang="${code}" href="${site.origin}${path}"`)) problems.push(`${file}: missing hreflang ${code}`);
     }
   }
   if (sectionIds(html.pt).join() !== sectionIds(html.en).join()) problems.push(`${id}: sections differ between the languages`);
+}
+
+// Downloads: the published hash must match the file, and both languages must exist (SEC-1, REG-7)
+for (const lang of ['pt', 'en'] as const) {
+  const file = `downloads/${templateFile[lang]}`;
+  const page = fileFor(routes.registers[lang]);
+  if (!files.includes(file)) problems.push(`download missing: ${file}`);
+  else if (!page || !read(page).includes(sha256(readFileSync(join(dist, file))))) problems.push(`${file}: hash on the page is missing or wrong`);
+}
+for (const f of files.filter((x) => x.startsWith('downloads/'))) {
+  if (!(Object.values(templateFile) as string[]).includes(f.slice('downloads/'.length))) problems.push(`unexpected download: ${f}`);
 }
 
 // Leaks (SEC-7)

@@ -1,0 +1,64 @@
+---
+import { display } from '../data/display.ts';
+import { fields } from '../data/fields.ts';
+import { byGroup } from '../data/registers.ts';
+import type { Endpoint, ShutdownCard } from '../data/types.ts';
+import { cardPath, strings, type Lang } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Duties from './Duties.astro';
+import Label from './Label.astro';
+import LevelBadge from './LevelBadge.astro';
+import Parts from './Parts.astro';
+import Section from './Section.astro';
+
+interface Props {
+  lang: Lang;
+  card: ShutdownCard;
+}
+const { lang, card } = Astro.props;
+const t = strings(lang);
+const linked = byGroup(card.id);
+const keys: (keyof Endpoint)[] = [
+  'sequence', 'targetMinutes', 'approval', 'authorises', 'executes', 'console', 'primaryMethod', 'alternativeMethod', 'verifyOff',
+  'inFlight', 'continuity', 'needs', 'neededBy', 'restoreConditions',
+];
+const duties = [...new Set(linked.flatMap((e) => e.reportingDuties))];
+const register = linked[0]?.register === 'internal' ? 'registerInternal' : 'registerExternal';
+---
+
+<Base lang={lang} paths={{ pt: cardPath(card.id, 'pt'), en: cardPath(card.id, 'en') }} title={card.title[lang]} description={card.summary[lang]}>
+  <Breadcrumbs lang={lang} trail={['home', 'registers', register]} current={card.title[lang]} />
+  <article class="shutdown-card">
+    <h1>{card.title[lang]}</h1>
+    <p class="summary">{card.summary[lang]}</p>
+    <p class="notice" role="note">{t.exampleNotice}</p>
+    <div class="card-columns">
+      <Section id="accionar" title={t.card.trigger}><ul>{card.trigger.map((x) => <li>{x[lang]}.</li>)}</ul></Section>
+      <Section id="provas" title={t.card.evidence}><ul>{card.evidenceFirst.map((x) => <li>{x[lang]}.</li>)}</ul></Section>
+    </div>
+    <Section id="passos" title={t.card.steps}>
+      <Label kind="recommendation" lang={lang} />
+      <ol class="card-steps">{card.steps.map((x) => <li>{x[lang]}</li>)}</ol>
+    </Section>
+    <div class="card-columns">
+      <Section id="ordem" title={t.card.order}><p>{card.order[lang]}</p></Section>
+      <Section id="impacto" title={t.card.clientImpact}><p>{card.clientImpact[lang]}</p></Section>
+    </div>
+    <Section id="interfaces" title={t.card.endpoints}>
+      <p><Label kind="proposal" lang={lang} /> {t.card.proposalNote}</p>
+      <div class:list={['linked', linked.length > 1 && 'several']}>
+        {
+          linked.map((e) => (
+            <div class="linked-endpoint">
+              <h3>{e.id} {e.name[lang]}</h3>
+              <p><LevelBadge level={e.level} lang={lang} full /></p>
+              <dl>{keys.map((k) => <div><dt>{fields[k].label[lang]}</dt><dd><Parts parts={display(e, k, lang)} /></dd></div>)}</dl>
+            </div>
+          ))
+        }
+      </div>
+    </Section>
+    <Section id="reportes" title={t.card.duties}><Duties ids={duties} lang={lang} /></Section>
+  </article>
+</Base>
