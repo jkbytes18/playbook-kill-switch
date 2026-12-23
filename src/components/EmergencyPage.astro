@@ -1,7 +1,10 @@
 ---
 import { getEntry, render } from 'astro:content';
 import type { Lang } from '../i18n/index.ts';
+import { pathOf, strings } from '../i18n/index.ts';
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import PrevNext from './PrevNext.astro';
 
 interface Props {
   lang: Lang;
@@ -9,11 +12,18 @@ interface Props {
 const { lang } = Astro.props;
 const entry = await getEntry(lang, 'emergency');
 if (!entry) throw new Error(`Missing content: ${lang}/emergency`);
+const t = strings(lang);
 const { Content } = await render(entry);
 ---
 
 <Base lang={lang} page="emergency" title={entry.data.title} description={entry.data.summary}>
+  <Breadcrumbs lang={lang} trail={['home']} current={t.pages.emergency} />
   <h1>{entry.data.title}</h1>
   <p class="summary">{entry.data.summary}</p>
   <div class="large-steps"><Content /></div>
+  <nav class="emergency-bar" aria-label={t.emergencyBar.name}>
+    <a class="button primary" href={`${pathOf('killSwitch', lang)}#fichas`}>{t.emergencyBar.cards}</a>
+    <a class="button" href={pathOf('notifications', lang)}>{t.emergencyBar.notify}</a>
+  </nav>
+  <PrevNext slot="after" lang={lang} path={pathOf('emergency', lang)} />
 </Base>

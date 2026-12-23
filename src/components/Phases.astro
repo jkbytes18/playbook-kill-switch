@@ -1,0 +1,37 @@
+---
+import { phases } from '../data/response.ts';
+import { pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang);
+// Names in two lines, so that they stay readable at 360 px.
+const lines = { pt: [['Preparação'], ['Detecção', 'e análise'], ['Contenção,', 'erradicação', 'e recuperação'], ['Actividade', 'pós-incidente']], en: [['Preparation'], ['Detection', 'and analysis'], ['Containment,', 'eradication', 'and recovery'], ['Post-incident', 'activity']] }[lang];
+const boxes = [[1, 1], [181, 1], [181, 119], [1, 119]] as const;
+---
+
+<svg class="diagram" viewBox="0 0 320 200" role="img" aria-labelledby="fases-svg">
+  <title id="fases-svg">{t.phase.diagram}: {phases.map((p) => t.pages[p.page]).join(', ')}</title>
+  {
+    boxes.map(([x, y], i) => (
+      <g>
+        <rect x={x} y={y} width="138" height="80" rx="6" class={i === 2 ? 'cut' : 'box'} />
+        <text x={x + 12} y={y + 22} class="n">{i + 1}</text>
+        {(lines[i] ?? []).map((line, j) => <text x={x + 28} y={y + 22 + j * 19}>{line}</text>)}
+      </g>
+    ))
+  }
+  <path d="M142 41h34m-5-4 5 4-5 4M250 84v30m-4-5 4 5 4-5M178 159h-34m5-4-5 4 5 4M70 116V86m-4 5 4-5 4 5" />
+</svg>
+<ol class="groups numbered">
+  {
+    phases.map((p, i) => (
+      <li>
+        <h3><span class="group-id">{i + 1}</span> <a href={pathOf(p.page, lang)}>{t.pages[p.page]}</a></h3>
+        <p>{p.goal[lang]}.</p>
+        <dl class="two"><div class="wide"><dt>{t.phase.functions}</dt><dd>{p.functions[lang]}</dd></div></dl>
+      </li>
+    ))
+  }
+</ol>

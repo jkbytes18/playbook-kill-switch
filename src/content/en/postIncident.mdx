@@ -1,0 +1,77 @@
+---
+title: Post-incident activity
+summary: >-
+  The incident only ends when the reports are closed and the gaps fixed. Schedule the review before the team disperses.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="fechar" title="Close the reports">
+
+<Label kind="legalDuty" lang="en" />
+
+- Final report to Banco de Moçambique, with the causes and the measures taken.
+- If the incident is still unresolved on that date, attach an action plan.
+- Inclusion in the aggregate report for the quarter.
+
+The deadlines are in [Notifications](/en/notifications). The [templates](/en/templates) already have the fields.
+
+</Section>
+<Section id="rever" title="Review without looking for culprits">
+
+<Label kind="recommendation" lang="en" />
+
+Hold the meeting within one week, with every role that took part. One hour is enough for these questions:
+
+1. What happened, and at what times? Use the [activation record](/en/templates#m-activation-record).
+2. How long did each stage take, from the first sign to the confirmed cut?
+3. What caused delay?
+4. Was the cut the right size? Did it stop something it should not have?
+5. Which endpoint was missing from the register?
+6. What went well and should be kept?
+
+Write the causes and the fixes straight into the format of the [final report](/en/templates#m-incident-final).
+
+</Section>
+<Section id="corrigir" title="Turn lessons into changes">
+
+<Label kind="recommendation" lang="en" />
+
+<div class="checklist">
+
+- Registers and cards updated
+- Detection rules added or corrected, and tested
+- Levels and authority reviewed
+- Vendor contracts reviewed
+- Code word and emergency credentials changed
+- Every fix with an owner and a date
+- Next [exercise](/en/exercises) repeating what failed
+
+</div>
+
+</Section>
+<Section id="partilhar" title="Share with the community">
+
+<Label kind="recommendation" lang="en" />
+
+An alert from you can save another institution hours. Share what helps detection, never client data or flaws that are still open. Use the [Share alert](/en/share-alert) page.
+
+</Section>
+<Section id="deveres" title="What the regulator already requires">
+
+<Label kind="legalDuty" lang="en" />
+
+- **Aviso n.º 2/GBM/2024, article 42:** analyse the causes of incidents and carry the findings into response and recovery plans.
+- **Aviso n.º 2/GBM/2024, article 48:** take part in information-sharing groups.
+- **Aviso n.º 8/GBM/2025, article 9:** keep data and evidence on reported incidents for at least 10 years.
+
+An Aviso is a notice of the central bank.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+<PageSources page="postIncident" />
+
+</Section>

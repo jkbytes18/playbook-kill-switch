@@ -1,11 +1,14 @@
 ---
 title: Primeiros 15 minutos
 summary: >-
-  Cinco passos para começar já. Faça um de cada vez.
+  Seis passos para começar já. Faça um de cada vez.
 ---
 
 import Section from '../../components/Section.astro';
 import Label from '../../components/Label.astro';
+import QuickCards from '../../components/QuickCards.astro';
+import Limit from '../../components/Limit.astro';
+import WhoDecides from '../../components/WhoDecides.astro';
 
 <Section id="passos" title="Passos imediatos">
 
@@ -13,15 +16,44 @@ import Label from '../../components/Label.astro';
 
 1. **Anote a hora de início.** Registe também quem detectou e o que viu.
 2. **Mude para um canal alternativo.** O atacante pode ler o correio e as mensagens habituais.
-3. **Veja o que está afectado.** Serviço, interface, identidade ou segmento de rede.
+3. **Veja o que está afectado** e abra a ficha de corte.
+
+   <QuickCards lang="pt" />
+
 4. **Corte o mínimo que trava o ataque.** Preserve primeiro as provas, se isso não atrasar o corte.
 5. **Confirme que está mesmo cortado.** Teste de fora e de dentro.
+6. **Pararam pagamentos?** O relatório preliminar ao Banco de Moçambique é devido em <Limit id="outage-preliminary" lang="pt" />, desde o início da paragem. Comece já: veja [como notificar](/notificacoes).
 
 </Section>
-<Section id="em-falta" title="O que falta nesta página">
+<Section id="quem" title="Quem pode autorizar">
 
-As ligações directas às fichas de corte serão acrescentadas. Os prazos já estão em [Notificações](/notificacoes): se parou um serviço de pagamentos, o primeiro conta-se em minutos.
+<Label kind="proposal" lang="pt" />
 
-Até esta página estar pronta, siga os procedimentos aprovados da Instituição.
+<WhoDecides lang="pt" />
+
+Sem resposta em poucos minutos, decide o substituto. Não pare os cortes mais pequenos enquanto espera.
+
+</Section>
+<Section id="nao-fazer" title="O que não fazer">
+
+<Label kind="recommendation" lang="pt" />
+
+- **Não desligue as máquinas.** Isole-as da rede: desligar apaga provas da memória.
+- **Não discuta o ataque** no correio ou nos grupos habituais.
+- **Não aceite ordens por voz ou vídeo** sem ligar de volta para o número da escala.
+- **Não apague nem reinstale nada** antes de guardar as provas.
+- **Não contacte o atacante** nem pague sem o Jurídico e a administração.
+- **Não reponha à pressa.** Repor é [outra decisão](/kill-switch/restaurar).
+
+</Section>
+<Section id="depois" title="Depois dos primeiros 15 minutos">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Nomeie o [comandante do incidente](/funcoes) e abra o [registo de activação](/modelos#m-activation-record).
+2. Classifique a [gravidade](/resposta/deteccao-analise#gravidade).
+3. Veja [quem notificar](/notificacoes) e que relógios já contam.
+4. Prepare a [mensagem para os clientes](/comunicacao-clientes).
+5. Avise outros CSIRTs com um [alerta](/reportar), sem dados de clientes.
 
 </Section>

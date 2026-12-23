@@ -1,0 +1,38 @@
+---
+import { cards } from '../data/cards.ts';
+import { groups } from '../data/groups.ts';
+import { cutPoints } from '../data/map.ts';
+import { cardPath, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang);
+const m = t.map;
+/** A numbered cut on a line. */
+const marks = [[53, 76, 1], [160, 76, 2], [267, 76, 3], [160, 162, 4], [53, 236, 5], [267, 236, 6]] as const;
+for (const p of cutPoints) for (const id of p.cards) if (!cards.some((c) => c.id === id)) throw new Error(`Map: unknown card ${id}`);
+---
+
+<svg class="diagram" viewBox="0 0 320 306" role="img" aria-labelledby="mapa-svg">
+  <title id="mapa-svg">{m.diagram}</title>
+  <path d="M53 58v44M160 58v44M267 58v44M160 142v42M53 218v44M160 224v38M267 218v44M53 218h214" />
+  <path class="border" d="M1 92h318" />
+  {[[2, m.internet], [109, m.clients], [216, m.partners]].map(([x, name]) => <g><rect x={x} y="18" width="102" height="40" rx="6" class="box" /><text x={Number(x) + 51} y="43" class="middle">{name}</text></g>)}
+  <text x="2" y="12" class="small">{m.outside}</text>
+  <rect x="2" y="102" width="316" height="40" rx="6" class="box" /><text x="160" y="127" class="middle">{m.gateway}</text>
+  <rect x="2" y="184" width="316" height="40" rx="6" class="box" /><text x="160" y="209" class="middle">{m.integration}</text>
+  {[[2, m.identity], [109, m.core], [216, m.posts]].map(([x, name]) => <g><rect x={x} y="262" width="102" height="40" rx="6" class="box" /><text x={Number(x) + 51} y="287" class="middle">{name}</text></g>)}
+  {marks.map(([x, y, n]) => <g><circle cx={x} cy={y} r="12" class="cut" /><text x={x} y={y + 5} class="n middle">{n}</text></g>)}
+</svg>
+<ol class="groups numbered">
+  {
+    cutPoints.map((p, i) => (
+      <li>
+        <h3><span class="group-id">{i + 1}</span> {p.name[lang]}</h3>
+        <p>{p.what[lang]}. {t.sequence.group} {p.sequence}.</p>
+        <ul class="parts inline">{p.cards.map((id) => <li><a href={cardPath(id, lang)}>{groups[id]?.[lang]}</a></li>)}</ul>
+      </li>
+    ))
+  }
+</ol>

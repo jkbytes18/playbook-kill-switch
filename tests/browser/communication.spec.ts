@@ -12,10 +12,10 @@ for (const lang of ['pt', 'en'] as const) {
   test(`PB-5 the ${lang} notification page starts with the clocks and separates duties from practice`, async ({ page }) => {
     await page.goto(paths[lang].notifications);
     await expect(page.locator('main section').first()).toHaveAttribute('id', 'relogios');
-    await expect(page.locator('.deadlines > li')).toHaveCount(11);
+    await expect(page.locator('.deadlines > li')).toHaveCount(12);
     await expect(page.locator('.limit').first()).toHaveText(lang === 'pt' ? '15 minutos' : '15 minutes');
-    await expect(page.locator('#deveres-legais .groups > li')).toHaveCount(7);
-    await expect(page.locator('#deveres-legais .groups h3 .label-legalDuty')).toHaveCount(7);
+    await expect(page.locator('#deveres-legais .groups > li')).toHaveCount(8);
+    await expect(page.locator('#deveres-legais .groups h3 .label-legalDuty')).toHaveCount(8);
     await expect(page.locator('#boas-praticas .groups > li')).toHaveCount(13);
     await expect(page.locator('#boas-praticas .label-legalDuty')).toHaveCount(0);
     await expect(page.locator('#n-bdm-pagamentos')).toContainText('snp_incidentes@bancomoc.mz');

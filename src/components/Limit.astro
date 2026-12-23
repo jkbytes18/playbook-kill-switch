@@ -1,0 +1,12 @@
+---
+// One legal limit inside a sentence, always from the deadline list.
+import { deadlines, type DeadlineId } from '../data/deadlines.ts';
+import type { Lang } from '../i18n/index.ts';
+interface Props {
+  id: DeadlineId;
+  lang: Lang;
+}
+const limit = deadlines[Astro.props.id].limit[Astro.props.lang];
+---
+
+<strong>{limit.toLowerCase()}</strong>

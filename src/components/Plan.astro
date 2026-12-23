@@ -1,0 +1,19 @@
+---
+import { plan } from '../data/exercises.ts';
+import { pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang);
+---
+
+{
+  plan.map((p) => (
+    <div class="checklist step-block" id={p.id}>
+      <h3>{p.title[lang]}</h3>
+      <ul>{p.steps.map((s) => <li>{s.text[lang]}{s.page && <> <a href={pathOf(s.page, lang)}>{t.plan.read}: {t.pages[s.page]}</a></>}</li>)}</ul>
+      <p><strong>{t.plan.result}:</strong> {p.result[lang]}</p>
+    </div>
+  ))
+}

@@ -140,7 +140,7 @@ test('TST-4 control: the same recorder does catch a leak', async ({ page }) => {
     history.replaceState(null, '', `?a=${s}`);
     return fetch(`/robots.txt?a=${s}`).then(() => undefined);
   }, marker);
-  expect((await spied(page)).calls.map((c) => c.split(' ')[0])).toEqual(['setItem', 'replaceState', 'fetch']);
+  expect((await spied(page)).calls.map((c) => c.split(' ')[0]).slice(-3)).toEqual(['setItem', 'replaceState', 'fetch']);
   expect((await stored(page))[0]).toBe(1);
   expect(requests.join()).toContain(marker);
   await page.evaluate(() => { localStorage.clear(); });

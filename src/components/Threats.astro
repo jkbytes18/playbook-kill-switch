@@ -1,0 +1,27 @@
+---
+import { groups } from '../data/groups.ts';
+import { sequence } from '../data/sequence.ts';
+import { threats } from '../data/threats.ts';
+import { cardPath, pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).threat;
+---
+
+<ul class="groups">
+  {
+    Object.values(threats).map((x) => (
+      <li>
+        <h3>{x.name[lang]}</h3>
+        <p>{x.what[lang]}</p>
+        <dl class="two">
+          <div class="wide"><dt>{t.signs}</dt><dd><ul>{x.signs.map((s) => <li>{s[lang]}.</li>)}</ul></dd></div>
+          <div><dt>{t.first}</dt><dd><a href={`${pathOf('sequence', lang)}#matriz`}>{x.first.filter((s) => s !== 'S0').map((s) => `${s}, ${sequence[s].name[lang].toLowerCase()}`).join('; ')}</a></dd></div>
+          <div><dt>{t.cards}</dt><dd><ul class="parts inline">{x.cards.map((id) => <li><a href={cardPath(id, lang)}>{groups[id]?.[lang]}</a></li>)}</ul></dd></div>
+        </dl>
+      </li>
+    ))
+  }
+</ul>

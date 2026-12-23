@@ -10,7 +10,8 @@
   },
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "node scripts/check-data.ts && node scripts/check-parity.ts && ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-output.ts",
+    "build": "node scripts/check-data.ts && node scripts/check-parity.ts && ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/finish-build.ts && node scripts/check-output.ts",
+    "pdf": "node scripts/pdf.ts",
     "preview:secure": "node scripts/preview-secure.ts",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && eslint . && npm run build",
     "test": "playwright test --project=unit --project=chromium --project=chromium-360 --project=webkit-360",

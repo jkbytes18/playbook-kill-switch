@@ -1,0 +1,73 @@
+---
+title: Resources
+summary: >-
+  Glossary, laws, sources and everything still to be confirmed. Come back here before quoting a deadline or an article.
+---
+
+import Section from '../../components/Section.astro';
+import PlaybookFile from '../../components/PlaybookFile.astro';
+import Glossary from '../../components/Glossary.astro';
+import SourceList from '../../components/SourceList.astro';
+import Further from '../../components/Further.astro';
+import Channels from '../../components/Channels.astro';
+import Label from '../../components/Label.astro';
+import OpenPoints from '../../components/OpenPoints.astro';
+import Versions from '../../components/Versions.astro';
+
+<Section id="pdf" title="Full playbook as a PDF">
+
+<PlaybookFile lang="en" />
+
+</Section>
+<Section id="glossario" title="Glossary">
+
+<Glossary lang="en" />
+
+</Section>
+<Section id="leis" title="Laws and rules of Mozambique">
+
+Only official texts that we opened are listed. Of Circular n.º 03/EFI/2025 we read only the regulator's page, not the full text. The Institution's legal counsel must confirm the version in force.
+
+Titles are kept in Portuguese, the official language: "Lei" is an act of parliament, "Aviso" a notice and "Circular" a circular of the central bank. **The Portuguese version prevails**, both of these texts and of this site.
+
+<SourceList kind="law" />
+
+</Section>
+<Section id="fontes" title="Other sources">
+
+<SourceList kind="other" />
+
+</Section>
+<Section id="leitura" title="Further reading">
+
+Useful references. We opened the page of each one but did not read the whole document. For that reason, no statement on this site relies on them.
+
+<Further />
+
+</Section>
+<Section id="canais" title="Official channels">
+
+<Channels lang="en" />
+
+</Section>
+<Section id="a-confirmar" title="What is still to be confirmed">
+
+<Label kind="toConfirm" lang="en" />
+
+We found no safe answer to these points. Until there is one, follow the more cautious option.
+
+<OpenPoints lang="en" />
+
+</Section>
+<Section id="versoes" title="Versions">
+
+<Versions lang="en" />
+
+</Section>
+<Section id="licenca" title="Licence and independence">
+
+The content may be copied and adapted, even commercially, under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) licence. Credit the origin: "Playbook Kill Switch".
+
+This is an independent resource. It does not represent any authority or institution, and it does not replace legal advice.
+
+</Section>

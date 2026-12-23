@@ -1,0 +1,30 @@
+---
+import { cards } from '../data/cards.ts';
+import { pageIds } from '../data/routes.ts';
+import { notShared } from '../data/share.ts';
+import { cardPath, isAvailable, pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+  /** Address of this page. */
+  path: string;
+}
+const { lang, path } = Astro.props;
+const t = strings(lang);
+// Cards lead to cards, and pages to pages, in the order of the menu.
+const lists = [
+  pageIds.filter((id) => isAvailable(id) && !notShared.includes(id)).map((id) => ({ href: pathOf(id, lang), name: t.pages[id] })),
+  cards.map((c) => ({ href: cardPath(c.id, lang), name: c.title[lang] })),
+];
+const list = lists.find((l) => l.some((x) => x.href === path)) ?? [];
+const at = list.findIndex((x) => x.href === path);
+const [previous, next] = [list[at - 1], list[at + 1]];
+---
+
+{
+  at >= 0 && (
+    <nav class="around" aria-label={t.tools.around}>
+      {previous && <a href={previous.href} rel="prev"><span>{t.tools.previous}</span>{previous.name}</a>}
+      {next && <a class="next" href={next.href} rel="next"><span>{t.tools.next}</span>{next.name}</a>}
+    </nav>
+  )
+}

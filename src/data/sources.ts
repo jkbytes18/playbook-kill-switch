@@ -48,6 +48,26 @@ export const sources: Record<string, Source> = {
     publisher: 'Banco de Moçambique', date: '2026-08-31', checked,
     url: 'https://www.bancomoc.mz/media/j2fgaf3a/aviso-6_gbm_2026-de-18-de-agosto_-br_166_i_série_2026_31-de-agosto.pdf',
   },
+  'L-12': {
+    title: 'Aviso n.º 1/GBM/2024, de 15 de Março: fundos próprios e limites prudenciais das empresas prestadoras de serviços de pagamentos',
+    publisher: 'Banco de Moçambique', date: '2024-03-15', checked,
+    url: 'https://www.bancomoc.mz/media/h1vdblwj/aviso-n-º-1-gbm-2024-estabelece-normas-sobre-fundos-próprios-e-limites-prudenciais-das-empresas-prestadoras-de-serviços-de-pagamento.pdf',
+  },
+  'L-13': {
+    title: 'Circular n.º 03/EFI/2025, de 19 de Novembro: auto-avaliação do risco cibernético (página do regulador)',
+    publisher: 'Banco de Moçambique', date: '2025-11-24', checked,
+    url: 'https://www.bancomoc.mz/pt/media/noticias/circular-n-º-03-efi-2025-de-19-de-novembro-auto-avaliação-do-risco-cibernético/',
+  },
+  'F-01': {
+    title: 'SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management',
+    publisher: 'NIST', date: '2025-04', checked,
+    url: 'https://csrc.nist.gov/pubs/sp/800/61/r3/final',
+  },
+  'F-02': {
+    title: 'SP 800-61 Rev. 2: Computer Security Incident Handling Guide (retirado em Abril de 2025)',
+    publisher: 'NIST', date: '2012-08', checked,
+    url: 'https://csrc.nist.gov/pubs/sp/800/61/r2/final',
+  },
   'F-08': {
     title: 'Traffic Light Protocol (TLP), version 2.0',
     publisher: 'FIRST', date: '2022-08', checked,

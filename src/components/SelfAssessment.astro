@@ -1,0 +1,32 @@
+---
+import { answers, results, selfAssessment } from '../data/exercises.ts';
+import { pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang);
+const best = selfAssessment.length * 2;
+---
+
+<noscript><p class="notice">{t.assessment.noScript}</p></noscript>
+<div id="assessment">
+  <ol class="questions-list">
+    {
+      selfAssessment.map((q, i) => (
+        <li>
+          <fieldset class="choices inline" data-question>
+            <legend>{i + 1}. {q.question[lang]}</legend>
+            {answers.map((a) => <label class="choice"><input type="radio" name={`q${i}`} value={a.points} autocomplete="off" /><span>{a.name[lang]}</span></label>)}
+          </fieldset>
+          <a class="card-link" href={pathOf(q.page, lang)}>{t.assessment.see}: {t.pages[q.page]}</a>
+        </li>
+      ))
+    }
+  </ol>
+  <div id="assessment-result" class="assessment-result" hidden>
+    <p role="status">{t.assessment.answered} <strong id="q-count">0</strong> {t.assessment.of} {selfAssessment.length}. {t.assessment.result}: <strong id="q-points">0</strong> {t.assessment.of} {best}.</p>
+    {results.map((r) => <p data-from={r.from} hidden><strong>{r.name[lang]}.</strong> {r.advice[lang]}</p>)}
+    <button type="button" class="button" id="q-clear">{t.assessment.clear}</button>
+  </div>
+</div>

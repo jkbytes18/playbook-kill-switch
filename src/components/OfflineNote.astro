@@ -1,0 +1,17 @@
+---
+import { build, site } from '../data/site.ts';
+import { formatDate, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).offline;
+---
+
+<div class="offline-note wrap" id="offline-note" role="status" data-build={build}>
+  <p class="notice" data-note="copy" hidden>{t.copy.replace('{date}', formatDate(site.reviewed, lang))}</p>
+  <p class="notice" data-note="old" hidden>{t.old} <button type="button" class="button" id="offline-reload">{t.reload}</button></p>
+</div>
+<script>
+  import '../scripts/offline.ts';
+</script>

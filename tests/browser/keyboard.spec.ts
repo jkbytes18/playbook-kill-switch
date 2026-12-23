@@ -14,11 +14,11 @@ test('DES-5 the page works by keyboard', async ({ page, browserName }) => {
 
   await page.goto('/');
   const order: string[] = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 7; i++) {
     await page.keyboard.press('Tab');
     order.push(await page.evaluate(() => document.activeElement?.className || document.activeElement?.tagName || ''));
   }
-  expect(order).toEqual(['skip', 'wordmark', 'button alarm', 'button share', 'lang-item', 'SUMMARY']);
+  expect(order).toEqual(['skip', 'wordmark', 'button alarm', 'button share', 'search-link', 'lang-item', 'SUMMARY']);
   await page.keyboard.press('Enter');
   await expect(page.locator('.menu nav')).toBeVisible();
   await page.keyboard.press('Tab');

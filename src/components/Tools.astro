@@ -1,0 +1,12 @@
+---
+import { tools } from '../data/response.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).tool;
+const keys = ['purpose', 'detects', 'cut', 'cheaper'] as const;
+---
+
+<ul class="groups">{tools.map((x) => <li><h3>{x.name[lang]}</h3><dl class="two">{keys.map((k) => <div><dt>{t[k]}</dt><dd>{x[k][lang]}</dd></div>)}</dl></li>)}</ul>

@@ -12,4 +12,6 @@ export const cardPath = (id: string, lang: Lang): string => (lang === 'pt' ? `/k
 export const isAvailable = (page: PageId): boolean => (routes[page].status as string) !== 'planned';
 
 export const formatDate = (iso: string, lang: Lang): string =>
-  new Intl.DateTimeFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+  new Intl.DateTimeFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso))
+    // Months take a capital letter in the spelling used here (LANG-4).
+    .replace(/ de (\p{Ll})/u, (_, c: string) => ` de ${c.toUpperCase()}`);

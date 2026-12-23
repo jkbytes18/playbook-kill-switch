@@ -31,7 +31,7 @@ for (const { path, lang } of [...builtPages, { path: '/nao-existe', lang: 'pt' a
 
 test('DES-5 buttons and header controls are large enough to touch', async ({ page }) => {
   await page.goto('/');
-  for (const el of await page.locator('.button, .lang-item, summary, .wordmark').all()) {
+  for (const el of await page.locator('.button, .lang-item, .search-link, summary, .wordmark').filter({ visible: true }).all()) {
     expect((await el.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   }
 });
@@ -65,11 +65,10 @@ for (const lang of ['pt', 'en'] as const) test(`NAV-2 both header buttons work f
   }
 });
 
-test('unfinished pages say so, and planned pages are not links', async ({ page }) => {
-  await page.goto('/emergencia');
-  await expect(page.getByRole('note').first()).toHaveText('Página em preparação. Ainda não a use como procedimento.');
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+test('every page is finished', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('meta[name=robots]')).toHaveCount(0);
-  await expect(page.locator('.card:has(.label-inPreparation) a')).toHaveCount(0);
+  await expect(page.locator('.label-inPreparation')).toHaveCount(0);
+  await page.goto('/emergencia');
+  await expect(page.getByText('Página em preparação')).toHaveCount(0);
 });

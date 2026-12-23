@@ -1,0 +1,82 @@
+---
+title: Roles and responsibilities
+summary: >-
+  Every role has a name, a deputy and a number that answers at night. One person may hold several roles.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Roles from '../../components/Roles.astro';
+import Raci from '../../components/Raci.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="funcoes" title="Who does what">
+
+<Label kind="proposal" lang="en" />
+
+<Roles lang="en" />
+
+</Section>
+<Section id="turnos" title="24-hour cover">
+
+<Label kind="recommendation" lang="en" />
+
+An automated attack does not wait for the morning. Choose the model you can sustain every day of the year:
+
+- **Own shifts:** someone awake at any hour. The fastest and the most expensive.
+- **On call:** an analyst and an engineer respond within minutes, with secure remote access.
+- **Contracted SOC:** a vendor monitors and cuts at N1 and N2, with written authority in the contract.
+- **Shared:** several small institutions split one service. Access and logs stay separate.
+
+<div class="checklist">
+
+- The rota has a holder and a deputy for every critical role
+- Numbers are tested every week, out of hours
+- The rota is printed and off the network
+- Public holidays, leave and strikes are covered
+- Nobody runs an incident for more than 12 hours in a row
+
+</div>
+
+</Section>
+<Section id="raci" title="RACI matrix">
+
+<Label kind="proposal" lang="en" />
+
+RACI says who does the work (Responsible), who answers for the result (Accountable), who is consulted (Consulted) and who is told (Informed). Only one role answers for each activity.
+
+<Raci lang="en" />
+
+The list of who prepares and approves each notice is in [Notifications](/en/notifications).
+
+</Section>
+<Section id="pequenas" title="Small institutions">
+
+<Label kind="recommendation" lang="en" />
+
+Four people are enough to begin, each with a deputy:
+
+1. **Whoever leads:** commander, and link to the executives.
+2. **Whoever cuts:** infrastructure and applications, with vendor support.
+3. **Whoever reports:** payments, compliance and legal.
+4. **Whoever speaks:** clients, staff and media.
+
+Whoever leads should not be the one cutting. A person doing both loses sight of the whole.
+
+</Section>
+<Section id="deveres" title="What the regulator already requires">
+
+<Label kind="legalDuty" lang="en" />
+
+Articles of the guidelines approved by Aviso n.º 2/GBM/2024 (notice of the central bank):
+
+- **Article 14:** a senior executive in charge, with independence and direct access to the board.
+- **Article 31:** defined roles and responsibilities for security operations.
+- **Article 40:** functions and responsibilities defined in the response plan.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+<PageSources page="roles" />
+
+</Section>

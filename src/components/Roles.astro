@@ -1,0 +1,11 @@
+---
+import { roles } from '../data/roles.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).role;
+---
+
+<ul class="groups">{Object.values(roles).map((r) => <li><h3>{r.name[lang]}</h3><dl class="two"><div><dt>{t.does}</dt><dd>{r.does[lang]}</dd></div><div><dt>{t.deputy}</dt><dd>{r.deputy?.[lang] ?? t.noDeputy}</dd></div></dl></li>)}</ul>

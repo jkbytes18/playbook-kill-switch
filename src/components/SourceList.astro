@@ -1,0 +1,11 @@
+---
+import { sources } from '../data/sources.ts';
+import Sources from './Sources.astro';
+interface Props {
+  /** `law`: official texts. `other`: every other document cited on the site. */
+  kind: 'law' | 'other';
+}
+const ids = Object.keys(sources).filter((id) => id.startsWith('L-') === (Astro.props.kind === 'law'));
+---
+
+<Sources ids={ids} />

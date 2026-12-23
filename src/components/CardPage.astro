@@ -9,6 +9,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import Duties from './Duties.astro';
 import Label from './Label.astro';
 import LevelBadge from './LevelBadge.astro';
+import PrevNext from './PrevNext.astro';
 import Parts from './Parts.astro';
 import Section from './Section.astro';
 
@@ -61,4 +62,5 @@ const register = linked[0]?.register === 'internal' ? 'registerInternal' : 'regi
     </Section>
     <Section id="reportes" title={t.card.duties}><Duties ids={duties} lang={lang} /><p class="no-print"><a class="card-link" href={pathOf('notifications', lang)}>{t.pages.notifications}</a></p></Section>
   </article>
+  <PrevNext slot="after" lang={lang} path={cardPath(card.id, lang)} />
 </Base>

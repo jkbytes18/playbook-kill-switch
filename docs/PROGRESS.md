@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 5 built. Waiting for the owner's review before milestone 6 starts.**
+**Current state: milestone 6 built. Waiting for the owner's review before milestone 7 starts.**
 
 ## Done
 
@@ -46,7 +46,7 @@ Milestone 4 (milestone 3 approved on 23 December 2026):
 - [x] `/privacidade` in both languages (REP-12)
 - [x] "Partilhar alerta" button on every page (NAV-2)
 - [x] `DEVICE-CHECKLIST.md` for the real phone test (TST-8), to be done on the approved preview
-- [ ] REP-8 is met only because there is no service worker yet. Test again in milestone 6
+- [x] REP-8: tested again with the service worker in milestone 6
 
 Milestone 5 (milestone 4 approved on 23 December 2026):
 
@@ -56,6 +56,15 @@ Milestone 5 (milestone 4 approved on 23 December 2026):
 - [x] `/modelos`: 13 templates in both languages, to copy or download in Word, with SHA-256 for every file (PB-6). The regulator ones follow the numbering of the official forms
 - [x] The scan now opens every Excel and Word file. Until this milestone it could not see inside them, because they are compressed; a planted name proved the fix (TST-2)
 - [x] Law rechecked on 23 December 2026: see C-9 in `RESEARCH.md`
+
+Milestone 6 (milestone 5 approved on 23 December 2026):
+
+- [x] The last pages, in both languages: emergency, AI threats, response and its four phases, roles, exercises, implement, resources. Every page is now `ready`
+- [x] Diagrams with text versions: four phases, incident flow, interface map, notification timeline (DES-6)
+- [x] Search without accents, in the current language (NAV-1); previous and next links (NAV-7); copy, share and print on pages and sections (NAV-3); link previews (NAV-5)
+- [x] Offline use after the first visit, with a notice and an off switch (NAV-6, SEC-4). See section 6 of `THREAT-MODEL.md`
+- [x] Full playbook as a PDF in each language, 133 pages in Portuguese and 132 in English, one page per shutdown card (NAV-4)
+- [x] Law reread for the new pages. One duty added: payment service companies (L-12), so the list has 12 deadlines and 8 legal duties
 
 Nothing has been pushed or deployed.
 
@@ -101,6 +110,13 @@ Nothing has been pushed or deployed.
 | 2026-12-23 | Word files are made by our own small generator, with no new package |
 | 2026-12-23 | "Relatório intermédio" replaces "intercalar", because the official forms use it |
 | 2026-12-23 | Good-practice timings, who prepares and who approves each template, and all client messages are our proposals, labelled as recommendations |
+| 2026-12-23 | Planning and building of milestone 6 approved, with local commits |
+| 2026-12-23 | The PDF is printed with `npm run pdf` on the development computer and committed, not generated on the host, which has no browser. The build stops if it no longer matches the pages. After any content change: build, `npm run pdf`, build |
+| 2026-12-23 | The alert tool and the search page have no page-sharing buttons. This departs from "every page" in NAV-3, to avoid confusion with sharing the alert |
+| 2026-12-23 | The emergency page has no "Nesta página" list, so that step 1 is on the first screen |
+| 2026-12-23 | The emergency button bar stays on screen on phones only. On a wide screen it covered other buttons |
+| 2026-12-23 | The PDF is not part of the offline copy, because of its size (about 4 MB). The offline copy has the pages, search, Word and Excel files |
+| 2026-12-23 | Added to the site map: `/pesquisa` and `/en/search` |
 
 ## Conditions for milestone 1
 
@@ -114,8 +130,6 @@ Nothing has been pushed or deployed.
 
 - Set the real public address in `src/data/site.ts`; it is a placeholder and blocks release
 - Add a second secret scanner at milestone 7
-- Link preview images (NAV-5) at milestone 6
-- `/privacidade`: update when the service worker starts keeping site files on the device (milestone 6)
 - `gh` and `vercel` were not found on this computer. Needed at milestone 8; the owner installs them and logs in
 - Recheck the law again before release, above all after 28 December 2026
 
@@ -138,7 +152,9 @@ Nothing has been pushed or deployed.
 | 13 | A primary source for credential attacks. The matrix shows `[A CONFIRMAR]` | Next research pass |
 | 14 | Target times, levels, approvals, sequence and card steps. Check first the eight cuts that need two people | Someone with operational experience |
 | 15 | Client messages, and who prepares and approves each template | Communication, legal and compliance staff |
-| 16 | Circular n.º 03/EFI/2025, of 19 November, on cyber risk self-assessment: seen only in search results, not read. Check whether it adds any duty | Next research pass |
+| 16 | Circular n.º 03/EFI/2025, of 19 November, on cyber risk self-assessment: the regulator's page was read, but not the full text or the submission dates | Banco de Moçambique |
+| 17 | Payment service companies: what a "severe" incident is, and which channel to use (L-12 art. 26) | Banco de Moçambique |
+| 18 | Roles, RACI matrix, calendar, scenarios and 90-day plan are proposals | Someone with operational experience |
 
 ## Not done, stated plainly
 
@@ -148,6 +164,7 @@ Nothing has been pushed or deployed.
 - Licence terms of third-party frameworks were not reviewed
 - The Excel templates were not opened in Excel, which is not installed here. Their structure was checked and they open in the macOS preview
 - The 26 Word files were not opened in Word. Their structure and XML were checked, and a few were opened with macOS tools
+- The PDFs were checked page by page by script and a few pages by eye, not in Adobe Reader or with a screen reader
 - Lighthouse (TEC-7) has not been run; it needs a tool that is not installed
 - Not tested on a real phone, with a screen reader, or on the real host
 - One `astro check` run during milestone 1 had telemetry on by mistake, so anonymous usage data may have been sent to Astro. The npm scripts turn it off

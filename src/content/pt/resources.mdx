@@ -1,0 +1,71 @@
+---
+title: Recursos
+summary: >-
+  Glossário, leis, fontes e tudo o que ainda falta confirmar. Volte aqui antes de citar um prazo ou um artigo.
+---
+
+import Section from '../../components/Section.astro';
+import PlaybookFile from '../../components/PlaybookFile.astro';
+import Glossary from '../../components/Glossary.astro';
+import SourceList from '../../components/SourceList.astro';
+import Further from '../../components/Further.astro';
+import Channels from '../../components/Channels.astro';
+import Label from '../../components/Label.astro';
+import OpenPoints from '../../components/OpenPoints.astro';
+import Versions from '../../components/Versions.astro';
+
+<Section id="pdf" title="Playbook completo em PDF">
+
+<PlaybookFile lang="pt" />
+
+</Section>
+<Section id="glossario" title="Glossário">
+
+<Glossary lang="pt" />
+
+</Section>
+<Section id="leis" title="Leis e normas de Moçambique">
+
+Só estão aqui textos oficiais que abrimos. Da Circular n.º 03/EFI/2025 lemos apenas a página do regulador, não o texto integral. O Jurídico da Instituição deve confirmar a versão em vigor.
+
+<SourceList kind="law" />
+
+</Section>
+<Section id="fontes" title="Outras fontes">
+
+<SourceList kind="other" />
+
+</Section>
+<Section id="leitura" title="Para saber mais">
+
+Referências úteis. Abrimos a página de cada uma, mas não lemos o documento inteiro. Por isso, nenhuma afirmação deste sítio se apoia nelas.
+
+<Further />
+
+</Section>
+<Section id="canais" title="Canais oficiais">
+
+<Channels lang="pt" />
+
+</Section>
+<Section id="a-confirmar" title="O que falta confirmar">
+
+<Label kind="toConfirm" lang="pt" />
+
+Não encontrámos resposta segura para estes pontos. Até haver uma, siga a opção mais prudente.
+
+<OpenPoints lang="pt" />
+
+</Section>
+<Section id="versoes" title="Versões">
+
+<Versions lang="pt" />
+
+</Section>
+<Section id="licenca" title="Licença e independência">
+
+O conteúdo pode ser copiado e adaptado, mesmo para fins comerciais, com a licença [Creative Commons Atribuição 4.0](https://creativecommons.org/licenses/by/4.0/). Indique a origem: "Playbook Kill Switch".
+
+Este é um recurso independente. Não representa nenhuma autoridade nem instituição, e não substitui aconselhamento jurídico.
+
+</Section>

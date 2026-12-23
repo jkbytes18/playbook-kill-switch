@@ -1,5 +1,5 @@
-// Validates src/data/ (TEC-4) and the source list. Says so plainly when there is nothing to check yet.
-import { existsSync, readFileSync } from 'node:fs';
+// Validates src/data/ (TEC-4) and the source list.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cards, pendingCards } from '../src/data/cards.ts';
 import { channels } from '../src/data/channels.ts';
@@ -8,10 +8,16 @@ import { citations } from '../src/data/citations.ts';
 import { deadlines } from '../src/data/deadlines.ts';
 import { duties } from '../src/data/duties.ts';
 import { examples } from '../src/data/examples.ts';
+import { calendar, plan, results, scenarios, selfAssessment } from '../src/data/exercises.ts';
+import { furtherReading } from '../src/data/further.ts';
+import { glossary } from '../src/data/glossary.ts';
 import { groups } from '../src/data/groups.ts';
 import { levels, twoPersonCuts } from '../src/data/levels.ts';
 import { legalNotifications, practiceNotifications } from '../src/data/notifications.ts';
+import { openPoints } from '../src/data/open-points.ts';
 import { endpoints } from '../src/data/registers.ts';
+import { incidentFlow, phases, severity, tools } from '../src/data/response.ts';
+import { raci, roles } from '../src/data/roles.ts';
 import { pageIds, routes } from '../src/data/routes.ts';
 import { sources } from '../src/data/sources.ts';
 import { stages } from '../src/data/stages.ts';
@@ -20,6 +26,7 @@ import { threats } from '../src/data/threats.ts';
 import { listFiles, report, root } from './lib/files.ts';
 import { writtenDeadlines } from './lib/deadlines.ts';
 import { messageProblems } from './lib/messages.ts';
+import { pageProblems } from './lib/pages.ts';
 import { templateProblems } from './lib/templates.ts';
 import { validateData } from './lib/validate.ts';
 
@@ -49,6 +56,5 @@ report('Templates', templateProblems(), `${templateIds.length} templates`);
 const content = join(root, 'src/content');
 report('Deadlines in the text', listFiles(content).flatMap((f) => writtenDeadlines(readFileSync(join(content, f), 'utf8')).map((p) => `${f}: ${p}`)), `${Object.keys(deadlines).length} deadlines`);
 
-// This file arrives in a later milestone. If it exists without a check here, it must not pass unnoticed.
-if (existsSync(join(root, 'src/data/glossary.ts'))) report('glossary', ['src/data/glossary.ts exists but has no check yet']);
-else console.log('glossary: nothing to check until milestone 6');
+report('Glossary, roles, exercises and threats', pageProblems({ glossary, roles, raci: [...raci], scenarios, calendar, plan, selfAssessment, results, openPoints, phases, incidentFlow, severity, tools, furtherReading, threats, cardIds: cards.map((c) => c.id) }),
+  `${glossary.length} terms, ${Object.keys(roles).length} roles, ${scenarios.length} scenarios, ${openPoints.length} open points`);

@@ -1,0 +1,11 @@
+---
+import { incidentFlow } from '../data/response.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Flow from './Flow.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Flow lang={lang} id="fluxo-svg" title={strings(lang).phase.flow} steps={incidentFlow} cut={3} />

@@ -1,11 +1,13 @@
 ---
 import { getEntry, render } from 'astro:content';
 import type { PageId } from '../data/routes.ts';
-import { strings, type Lang } from '../i18n/index.ts';
+import { pathOf, strings, type Lang } from '../i18n/index.ts';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import CopyScript from './CopyScript.astro';
+import AssessmentScript from './AssessmentScript.astro';
 import OnThisPage from './OnThisPage.astro';
+import PrevNext from './PrevNext.astro';
 import RegisterScript from './RegisterScript.astro';
 
 interface Props {
@@ -26,4 +28,6 @@ const { Content } = await render(entry);
   <OnThisPage lang={lang}><Content /></OnThisPage>
   {(page === 'registerExternal' || page === 'registerInternal') && <RegisterScript />}
   {(page === 'clientCommunication' || page === 'templates') && <CopyScript />}
+  {page === 'implement' && <AssessmentScript />}
+  <PrevNext slot="after" lang={lang} path={pathOf(page, lang)} />
 </Base>

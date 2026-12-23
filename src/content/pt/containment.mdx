@@ -1,0 +1,72 @@
+---
+title: Contenção, erradicação e recuperação
+summary: >-
+  Corte, feche a entrada, limpe e só depois reponha. Saltar um passo é a forma mais comum de o ataque voltar.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="conter" title="Conter">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Escolha o [menor corte](/kill-switch/decisao) que trava o ataque.
+2. Preserve as provas, se isso não atrasar o corte.
+3. Corte, seguindo a [ficha](/kill-switch#fichas).
+4. Confirme de fora e de dentro.
+5. Procure outros caminhos com o que já sabe do atacante.
+6. Se continua a alastrar, suba um nível. Siga a [sequência](/kill-switch/sequencia).
+
+</Section>
+<Section id="provas" title="Guardar as provas">
+
+<Label kind="legalDuty" lang="pt" />
+
+- **Prazo:** os dados e as provas dos incidentes reportados guardam-se por, pelo menos, 10 anos (Aviso n.º 8/GBM/2025, artigo 9).
+- **Colaboração:** a Instituição colabora com as autoridades na investigação, sem quebrar o segredo bancário (mesmo artigo).
+
+<Label kind="recommendation" lang="pt" />
+
+1. Registe o que recolhe: o quê, de onde, quem, quando.
+2. Comece pelo que desaparece primeiro: memória, sessões e ligações activas.
+3. Copie os registos para um local só de escrita. Muitos sistemas apagam-nos ao fim de poucos dias.
+4. Trabalhe sobre cópias. Guarde o original selado, com o seu hash.
+5. Escreva cada entrega de mãos.
+
+Se uma autoridade pedir dados, chame o Jurídico antes de responder.
+
+</Section>
+<Section id="erradicar" title="Erradicar">
+
+<Label kind="recommendation" lang="pt" />
+
+<div class="checklist">
+
+- A entrada foi encontrada e fechada
+- As contas, chaves e sessões expostas foram renovadas
+- As contas, tarefas e regras criadas pelo atacante foram retiradas
+- Os sistemas afectados foram reconstruídos de uma cópia limpa
+- A mesma falha foi procurada no resto da Instituição
+- Os sistemas de IA afectados têm instruções, dados e permissões revistos
+
+</div>
+
+Faça a limpeza de uma só vez. Se o atacante a vê acontecer aos poucos, muda de caminho.
+
+</Section>
+<Section id="recuperar" title="Recuperar">
+
+<Label kind="recommendation" lang="pt" />
+
+Reponha por partes, pela ordem do registo, e com vigilância reforçada. A página [Restauro controlado](/kill-switch/restaurar) tem os critérios, quem aprova e como reconciliar transacções.
+
+Quem corta não decide repor.
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+<PageSources page="containment" />
+
+</Section>

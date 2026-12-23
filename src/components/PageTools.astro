@@ -1,0 +1,24 @@
+---
+import { whatsAppShare } from '../data/share.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Public address of this page. */
+  address: string;
+}
+const { lang, title, address } = Astro.props;
+const t = strings(lang).tools;
+---
+
+<div class="page-tools" id="page-tools" role="group" aria-label={t.name} data-section={t.section} data-done={t.copied} data-failed={t.failed}>
+  <button type="button" class="button" data-tool="copy" hidden>{t.copy}</button>
+  <a class="button" href={whatsAppShare(title, address)} rel="noopener noreferrer">{t.whatsapp}</a>
+  <button type="button" class="button" data-tool="print" hidden>{t.print}</button>
+  <span id="share-icon" hidden><Icon name="share" /></span>
+</div>
+<p class="toast" id="toast" role="status"></p>
+<script>
+  import '../scripts/page-tools.ts';
+</script>

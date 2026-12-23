@@ -1,0 +1,42 @@
+---
+title: Resposta a incidentes
+summary: >-
+  Quatro fases, do trabalho antes do ataque às lições depois dele. O kill switch vive na terceira, mas prepara-se na primeira.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Phases from '../../components/Phases.astro';
+import IncidentFlow from '../../components/IncidentFlow.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="fases" title="As quatro fases">
+
+<Label kind="recommendation" lang="pt" />
+
+<Phases lang="pt" />
+
+</Section>
+<Section id="modelo" title="De onde vem este modelo">
+
+As quatro fases vêm da publicação NIST SP 800-61 Rev. 2, que foi **substituída em Abril de 2025** pela Rev. 3.
+
+A Rev. 3 já não usa quatro fases seguidas. Liga a resposta às seis Funções do Cybersecurity Framework (CSF) 2.0, o quadro de cibersegurança do NIST: Governar, Identificar, Proteger, Detectar, Responder e Recuperar.
+
+Mantemos as quatro fases porque são fáceis de seguir durante um incidente. A correspondência com as Funções acima vem da Rev. 3.
+
+</Section>
+<Section id="fluxo" title="Do alerta às lições">
+
+<Label kind="recommendation" lang="pt" />
+
+<IncidentFlow lang="pt" />
+
+Reportar não espera pelo fim do corte. Os dois correm ao mesmo tempo, com pessoas diferentes.
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+<PageSources page="response" />
+
+</Section>

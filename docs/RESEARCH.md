@@ -42,6 +42,8 @@ All sources were checked on **23 December 2026** unless a row says otherwise. Th
 | L-09 | AIM news report on the national CSIRT network | 8 Oct 2026 | n/a | SECONDARY |
 | L-10 | Proposta de Lei de Protecção de Dados Pessoais | Not published | **Not in force** | INTIC announcement seen in summary; details SECONDARY |
 | L-11 | Aviso n.º 6/GBM/2026, de 18 de Agosto: processing and storage of data | BR I Série n.º 166, 31 Aug 2026 | 60 days: 30 Oct 2026 | CONFIRMED |
+| L-12 | Aviso n.º 1/GBM/2024, de 15 de Março: own funds and prudential limits of payment service companies | BR I Série n.º 54, 15 Mar 2024 | 90 days: June 2024 | CONFIRMED for article 26. No later revocation was found |
+| L-13 | Circular n.º 03/EFI/2025, de 19 de Novembro: cyber risk self-assessment | Regulator's page only | n/a | Page CONFIRMED: credit institutions and financial companies submit a self-assessment report and a remediation plan. Full text not found: [A CONFIRMAR] |
 
 ### Links
 
@@ -74,6 +76,7 @@ All sources were checked on **23 December 2026** unless a row says otherwise. Th
 | Instant payments outage | SPIM participants | Unplanned outage longer than 30 minutes | Not stated | n/a | Tell the managing entity **and clients** | L-06 art. 16 n.º 1 b) |
 | Planned SPIM maintenance | Same | Planned | 3 working days before | n/a | Same | L-06 art. 16 n.º 1 a) |
 | Data centre parity lost | Institutions | Anything that restricts parity between primary and secondary data centres, even temporarily | Immediately | Occurrence | Banco de Moçambique | L-11 art. 6 n.º 1 a) |
+| Payment service companies | Payment service companies only | Severe operational or security incident | Immediately | Occurrence | Banco de Moçambique; also users whose financial interests may be affected. No channel named, and "severe" is not defined: [A CONFIRMAR] | L-12 art. 26 |
 | Sector and National CSIRT | Essential service operators (credit institutions are listed), critical infrastructure operators, private sector | Incident with significant impact | **Set by the Autoridade Nacional de Segurança Cibernética: [A CONFIRMAR]** | [A CONFIRMAR] | Sector CSIRT and nCSIRT.Mz | L-07, Lei 13/2026 art. 57 to 60, Annex II |
 | Monthly report on response and resolution | Essential service and critical infrastructure operators | Same | Monthly | n/a | Sector CSIRT and nCSIRT.Mz | Lei 13/2026 art. 59 n.º 7, 60 n.º 7 |
 
@@ -101,6 +104,14 @@ Annex 3 also has a reputational column. The annex does not say whether one crite
 | Art. 38: a clear strategy for telling affected clients, including alternatives; excluding clickable links is given as an example | CC-1, CC-2, CC-8 |
 | Art. 40: a plan to isolate and neutralise a threat promptly and restore services safely | KS-1, KS-7 |
 | Art. 41: test response plans regularly | PB-7 |
+| Art. 13 and 14: board and senior executive responsibilities | PB-4 |
+| Art. 30 to 33: detection, continuous monitoring, alerts, escalation | PB-1, PB-3 |
+| Art. 42: analyse causes and feed them into the plans | PB-1 |
+| Art. 45: continuous training for staff, education for clients | PB-1 |
+| Art. 53: tell the board about gaps that cannot be fixed in time | PB-7 |
+| Art. 55: vulnerability assessments at least quarterly (domestic systemically important institutions) or half-yearly (others) | PB-7 |
+| Art. 56: scenario-based exercise every year | PB-7 |
+| Art. 57: penetration tests at least yearly, or after material changes | PB-7 |
 | Art. 48: take part in information-sharing groups | Purpose of `/reportar` |
 
 These are duties to plan, contain and test. **None of them requires a "kill switch" by name.** Levels N1 to N5, the S0 to S6 sequence and all target times must be labelled as recommendations.
@@ -232,4 +243,4 @@ P-01 and P-02 state that they do not set regulatory expectations. P-02 is strong
 
 ## 8. Still to confirm
 
-See the `[A CONFIRMAR]` list in `PROGRESS.md`. It is the single list, and `/recursos` will be built from it.
+See the `[A CONFIRMAR]` list in `PROGRESS.md`. It is the single list, and `src/data/open-points.ts`, shown on `/recursos`, uses the same numbers.

@@ -1,0 +1,23 @@
+/* The full playbook as a PDF. Added after the stylesheet of the site. */
+@page { size: A4; margin: 16mm 14mm 18mm; }
+html { font-size: 9.5pt !important; }
+body.book { background: #fff; font-family: Arial, sans-serif; line-height: 1.45; }
+.cover { padding-top: 60mm; break-after: page; }
+.cover h1 { margin-block: 1rem 2rem; font-size: 2.6rem; }
+.contents { break-after: page; }
+.contents ol { max-width: none; padding: 0; columns: 2; list-style: none; }
+.contents li { margin-bottom: 0.25rem; break-inside: avoid; }
+.contents .sub { padding-left: 1.25rem; font-size: 0.875rem; }
+.chapter { break-before: page; }
+.chapter section { margin-top: 1.5rem; break-inside: auto; }
+.chapter h2, .chapter h3 { break-after: avoid; }
+.chapter p, .chapter ul, .chapter ol { max-width: none; margin-block: 0.6rem; }
+.chapter a:not(.primary) { color: #1f4fa3; }
+.chapter .diagram { max-width: 11cm; break-inside: avoid; }
+.chapter li, .chapter dl > div { break-inside: avoid; }
+.chapter .groups > li, .chapter .checklist li { break-inside: auto; }
+.chapter .copy-text { overflow: visible; }
+.chapter .filters, .chapter .register .detail { display: none; }
+.chapter .assessment-result { display: none; }
+/* One card, one page, as when a card is printed alone (KS-3). */
+.chapter-card { zoom: 0.76; }

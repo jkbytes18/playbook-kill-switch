@@ -7,6 +7,7 @@ summary: >-
 
 import Section from '../../components/Section.astro';
 import Label from '../../components/Label.astro';
+import InterfaceMap from '../../components/InterfaceMap.astro';
 import TemplateDownload from '../../components/TemplateDownload.astro';
 
 <Section id="os-dois-registos" title="The two registers">
@@ -14,6 +15,13 @@ import TemplateDownload from '../../components/TemplateDownload.astro';
 - [External register](/en/kill-switch/registers/external): everything reachable from outside the Institution.
 - [Internal register](/en/kill-switch/registers/internal): everything reachable only from inside.
 - [Shutdown sequence](/en/kill-switch/sequence): from register to action, and in which order.
+
+</Section>
+<Section id="mapa" title="Map of endpoints and cuts">
+
+<Label kind="recommendation" lang="en" />
+
+<InterfaceMap lang="en" />
 
 </Section>
 <Section id="construir" title="Build the register">

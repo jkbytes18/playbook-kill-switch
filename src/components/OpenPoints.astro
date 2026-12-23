@@ -1,0 +1,10 @@
+---
+import { openPoints } from '../data/open-points.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<ol class="open-points">{openPoints.map((o) => <li><strong>{o.point[lang]}{o.point[lang].endsWith('?') ? '' : '.'}</strong> {strings(lang).resource.until}: {o.until[lang].replace(/^./, (c) => c.toLowerCase())}.</li>)}</ol>

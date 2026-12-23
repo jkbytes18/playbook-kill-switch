@@ -25,6 +25,7 @@ const t = strings(lang);
       </a>
       <a class="button share" href={pathOf('shareAlert', lang)} aria-current={page === 'shareAlert' ? 'page' : undefined}>{t.pages.shareAlert}</a>
     </div>
+    <a class="search-link" href={pathOf('search', lang)} aria-current={page === 'search' ? 'page' : undefined}><Icon name="search" /><span class="sr">{t.search.open}</span></a>
     <LangSwitch lang={lang} alternate={alternate} />
     <details class="menu">
       <summary><Icon name="menu" /><span class="menu-text">{t.menu}</span></summary>

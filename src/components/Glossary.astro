@@ -1,0 +1,11 @@
+---
+import { glossary } from '../data/glossary.ts';
+import { htmlLang, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const list = [...glossary].sort((a, b) => a.term[lang].localeCompare(b.term[lang], htmlLang[lang]));
+---
+
+<dl class="kpis glossary">{list.map((g) => <div id={`g-${g.id}`}><dt>{g.term[lang]}</dt><dd>{g.meaning[lang]}</dd></div>)}</dl>

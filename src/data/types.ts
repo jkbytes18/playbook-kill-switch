@@ -82,6 +82,11 @@ export interface Source {
 }
 export interface Threat {
   name: Text;
+  /** What it does, in one or two sentences, and what the team sees. */
+  what: Text;
+  signs: Text[];
+  /** Shutdown cards to open first. */
+  cards: string[];
   sources: string[];
   /** Where to act for this attack: start here, or only if it spreads. A recommendation. */
   first: (typeof sequenceIds)[number][];

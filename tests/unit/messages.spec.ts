@@ -54,7 +54,7 @@ test('CC-8 with real field lengths, each SMS without accents is a single message
 });
 
 test('PB-5 every recipient in the spec is covered, and duties are kept apart from good practice', () => {
-  expect(legalNotifications.map((n) => n.id)).toEqual(['bdm-pagamentos', 'bdm-incidente', 'pagamentos-instantaneos', 'csirt-nacional', 'csirt-sectorial', 'bdm-centros-dados', 'bdm-trimestral']);
+  expect(legalNotifications.map((n) => n.id)).toEqual(['bdm-pagamentos', 'bdm-incidente', 'empresas-pagamentos', 'pagamentos-instantaneos', 'csirt-nacional', 'csirt-sectorial', 'bdm-centros-dados', 'bdm-trimestral']);
   expect(practiceNotifications.map((n) => n.id).sort()).toEqual(['administracao', 'clientes', 'colaboradores', 'comunicacao-social', 'fornecedores', 'grupo', 'marcas-cartoes', 'operadores-pagamentos', 'outros-csirts', 'policia', 'risco-conformidade', 'seguradora', 'telecomunicacoes']);
 });
 

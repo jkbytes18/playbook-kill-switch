@@ -1,0 +1,38 @@
+---
+// The first clocks on one line (DES-6). Limits come from the deadline list; the full list follows on the page as text.
+import { deadlines } from '../data/deadlines.ts';
+import { duties } from '../data/duties.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).clock;
+const over = duties['payment-outage']?.outageOver;
+const short = { pt: { p: 'Pagamentos: preliminar', i: 'Pagamentos: intermédio', s: 'Pagamentos instantâneos: avisar', n: 'Incidente: preliminar', x: 'Pagamentos: passa a contar', z: 'Início' }, en: { p: 'Payments: preliminary', i: 'Payments: interim', s: 'Instant payments: tell', n: 'Incident: preliminary', x: 'Payments: now reportable', z: 'Start' } }[lang];
+const instant = duties['instant-payments']?.outageOver;
+const min = strings(lang).register.minutes;
+const points = [
+  { at: '0', label: short.z, due: false },
+  { at: `${over} ${min}`, label: short.x, due: false },
+  { at: `${deadlines['outage-preliminary'].minutes} ${min}`, label: short.p, due: true },
+  { at: `${instant} ${min}`, label: short.s, due: true },
+  { at: `${deadlines['outage-interim'].minutes} ${min}`, label: short.i, due: true },
+  { at: `${deadlines['incident-preliminary'].minutes / 60} h`, label: short.n, due: true },
+];
+---
+
+<svg class="diagram" viewBox={`0 0 320 ${points.length * 40}`} role="img" aria-labelledby="relogio-svg">
+  <title id="relogio-svg">{t.diagram}. {points.map((p) => `${p.at}: ${p.label}`).join('. ')}</title>
+  <path d={`M76 20V${points.length * 40 - 20}`} />
+  {
+    points.map((p, i) => (
+      <g>
+        <text x="60" y={i * 40 + 25} class="n end">{p.at}</text>
+        <circle cx="76" cy={i * 40 + 20} r="7" class={p.due ? 'cut' : 'box'} />
+        <text x="94" y={i * 40 + 25}>{p.label}</text>
+      </g>
+    ))
+  }
+</svg>
+<p class="hint">{t.note}</p>

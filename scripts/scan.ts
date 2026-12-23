@@ -2,6 +2,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { listFiles, report, root } from './lib/files.ts';
 import { parseTerms, secretsIn, termMatchers } from './lib/scan.ts';
 import { officeText } from './lib/unzip.ts';
@@ -30,13 +31,25 @@ for (const f of built) scan(`dist/${f}`, `${f}\n${readFileSync(join(dist, f), 'l
 // Office files are compressed, so their contents are invisible until opened.
 const office = built.filter((f) => /\.(?:docx|xlsx)$/.test(f));
 for (const f of office) scan(`dist/${f} (inside)`, officeText(readFileSync(join(dist, f))));
+// PDF: file properties, bookmarks and links. Page text is stored as font codes, but it comes from the pages scanned above,
+// and the build fails if the two differ.
+const pdfs = built.filter((f) => f.endsWith('.pdf'));
+for (const f of pdfs) {
+  const bytes = readFileSync(join(dist, f));
+  const parts = [...bytes.toString('latin1').matchAll(/stream\r?\n/g)].flatMap((m) => {
+    try { return [inflateSync(bytes.subarray(m.index + m[0].length), { finishFlush: 2 }).toString('latin1')]; } catch { return []; }
+  });
+  if (parts.length === 0) names.push(`dist/${f}: could not be opened`);
+  // Strings in UTF-16 have a zero before each letter.
+  scan(`dist/${f} (inside)`, parts.join('\n').replaceAll('\0', ''));
+}
 const commits = git('rev-list', '--all').split('\n').filter(Boolean);
 if (commits.length) scan('git history', git('log', '--all', '-p', '--no-color', '--no-ext-diff', '--format=%H%n%an <%ae>%n%cn <%ce>%n%B'));
 
 if (terms.length === 0) names.push('.neutrality-terms is missing or empty, so nothing was checked');
 if (built.length === 0) secrets.push('dist/ is missing: run the build first');
 if (git('ls-files', '.neutrality-terms').trim()) names.push('.neutrality-terms is tracked by git');
-const scope = `${tracked.length} files, ${built.length} built files, ${office.length} office files opened, ${commits.length} commits`;
+const scope = `${tracked.length} files, ${built.length} built files, ${office.length} office files and ${pdfs.length} PDFs opened, ${commits.length} commits`;
 report('Secrets', secrets, scope);
 report('Neutrality', names, `${terms.length} terms, ${scope}`);
 

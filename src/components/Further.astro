@@ -1,0 +1,5 @@
+---
+import { furtherReading } from '../data/further.ts';
+---
+
+<ul class="sources">{furtherReading.map((f) => <li><a href={f.url} rel="noopener noreferrer">{f.title}</a>. {f.publisher}.</li>)}</ul>

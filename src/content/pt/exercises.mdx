@@ -1,0 +1,81 @@
+---
+title: Exercícios
+summary: >-
+  Um corte que nunca foi testado é uma esperança, não um controlo. Comece pequeno e repita.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Calendar from '../../components/Calendar.astro';
+import Scenario from '../../components/Scenario.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="calendario" title="Calendário">
+
+<Label kind="recommendation" lang="pt" />
+
+<Calendar lang="pt" />
+
+Avise antes de cada teste real: administração, pagamentos, fornecedores e, se puder afectar clientes, o atendimento. Um corte de teste que pare pagamentos pode abrir um prazo de reporte.
+
+</Section>
+<Section id="minimo-legal" title="O mínimo legal">
+
+<Label kind="legalDuty" lang="pt" />
+
+Artigos das directrizes aprovadas pelo Aviso n.º 2/GBM/2024:
+
+- **Artigo 41:** testar com regularidade os planos de resposta, com vários cenários.
+- **Artigo 55:** avaliar vulnerabilidades, pelo menos, todos os trimestres nas instituições domésticas de importância sistémica, e todos os semestres nas outras.
+- **Artigo 56:** um exercício de simulação baseado em cenários, todos os anos, que valide também a comunicação.
+- **Artigo 57:** testes de intrusão, pelo menos, todos os anos, e sempre que haja alterações materiais no que está exposto à Internet.
+- **Artigo 53:** comunicar ao órgão de administração as falhas que não se conseguem corrigir em tempo útil.
+
+</Section>
+<Section id="como" title="Como conduzir um exercício de mesa">
+
+<Label kind="recommendation" lang="pt" />
+
+1. Escolha um cenário e um objectivo, por exemplo "cortar em menos de 15 minutos".
+2. Convide quem decide, não só a equipa técnica.
+3. Leia um acontecimento de cada vez. Dê poucos minutos para decidir.
+4. Peça sempre: quem decide, com que ficha, em quanto tempo?
+5. Uma pessoa só anota: horas, dúvidas e falhas.
+6. Feche com três correcções, cada uma com dono e data.
+
+Diga "exercício" no início de cada mensagem e chamada. Combine uma palavra para o parar se houver um incidente real.
+
+</Section>
+<Section id="cenario-voz" title="Cenário 1: a voz do administrador">
+
+<Scenario id="cenario-voz" lang="pt" />
+
+</Section>
+<Section id="cenario-agente" title="Cenário 2: o agente que não dorme">
+
+<Scenario id="cenario-agente" lang="pt" />
+
+</Section>
+<Section id="cenario-assistente" title="Cenário 3: o assistente que obedece a estranhos">
+
+<Scenario id="cenario-assistente" lang="pt" />
+
+</Section>
+<Section id="medir" title="O que medir">
+
+<Label kind="recommendation" lang="pt" />
+
+- Minutos do primeiro sinal ao corte confirmado
+- Minutos até alguém da escala atender
+- Minutos até o relatório preliminar estar pronto
+- Decisões tomadas por quem não tinha autorização
+- Correcções do exercício anterior ainda por fazer
+
+Os indicadores do kill switch estão em [Reduzir o tempo](/kill-switch/reduzir-tempo#indicadores).
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+<PageSources page="exercises" />
+
+</Section>

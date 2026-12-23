@@ -7,6 +7,7 @@ summary: >-
 
 import Section from '../../components/Section.astro';
 import Label from '../../components/Label.astro';
+import InterfaceMap from '../../components/InterfaceMap.astro';
 import TemplateDownload from '../../components/TemplateDownload.astro';
 
 <Section id="os-dois-registos" title="Os dois registos">
@@ -14,6 +15,13 @@ import TemplateDownload from '../../components/TemplateDownload.astro';
 - [Registo externo](/kill-switch/registos/externos): tudo o que é acessível de fora da Instituição.
 - [Registo interno](/kill-switch/registos/internos): tudo o que só é acessível de dentro.
 - [Sequência de corte](/kill-switch/sequencia): do registo à acção, e por que ordem.
+
+</Section>
+<Section id="mapa" title="Mapa das interfaces e dos cortes">
+
+<Label kind="recommendation" lang="pt" />
+
+<InterfaceMap lang="pt" />
 
 </Section>
 <Section id="construir" title="Construir o registo">

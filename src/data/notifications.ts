@@ -54,6 +54,16 @@ export const legalNotifications: Notification[] = [
     templates: ['incident-preliminary', 'incident-interim', 'incident-final'],
   },
   {
+    id: 'empresas-pagamentos', recipient: t('Banco de Moçambique e utilizadores: empresas de pagamentos', 'Banco de Moçambique and users: payment companies'),
+    trigger: t('Incidente operacional ou de segurança de carácter severo. Só para empresas prestadoras de serviços de pagamentos', 'Severe operational or security incident. Only for payment service companies'),
+    timing: { deadlines: ['payment-company'] },
+    channel: { suggested: t('O aviso não indica o canal. Combine-o com o regulador antes de um incidente', 'The notice does not name a channel. Agree it with the regulator before an incident') },
+    content: t('Ao regulador: o que aconteceu e o impacto. Aos utilizadores: o incidente e o que podem fazer para reduzir os efeitos', 'To the regulator: what happened and the impact. To users: the incident and what they can do to reduce its effects'),
+    responsible: lead, approver: compliance,
+    basis: t('Aviso n.º 1/GBM/2024, artigo 26', 'Aviso n.º 1/GBM/2024, article 26'),
+    sources: ['L-12'], toConfirm: null, templates: ['incident-preliminary', 'client-messages'],
+  },
+  {
     id: 'pagamentos-instantaneos', recipient: t('Entidade gestora dos pagamentos instantâneos, e clientes', 'Managing entity of the instant payment system, and clients'),
     trigger: t('Indisponibilidade imprevista dos sistemas da Instituição por mais de 30 minutos. Só para participantes no sistema', "Unplanned outage of the Institution's systems for more than 30 minutes. Only for participants in the system"),
     timing: { deadlines: ['instant-outage'] }, channel: { suggested: t('Contacto operacional da entidade gestora. Para os clientes, os canais habituais', "The managing entity's operations contact. For clients, the usual channels") },

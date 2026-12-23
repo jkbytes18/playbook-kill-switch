@@ -1,0 +1,13 @@
+---
+import { severity } from '../data/response.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+import Rating from './Rating.astro';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).severity;
+const keys = ['outage', 'clients', 'loss', 'resources', 'reputation', 'report'] as const;
+---
+
+<ul class="groups">{severity.map((s) => <li><h3><Rating value={s.rating} lang={lang} /></h3><dl>{keys.map((k) => <div><dt>{t[k]}</dt><dd>{s[k][lang]}</dd></div>)}</dl></li>)}</ul>

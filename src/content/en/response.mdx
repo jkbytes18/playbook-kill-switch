@@ -1,0 +1,42 @@
+---
+title: Incident response
+summary: >-
+  Four phases, from the work before the attack to the lessons after it. The kill switch lives in the third, but is prepared in the first.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Phases from '../../components/Phases.astro';
+import IncidentFlow from '../../components/IncidentFlow.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="fases" title="The four phases">
+
+<Label kind="recommendation" lang="en" />
+
+<Phases lang="en" />
+
+</Section>
+<Section id="modelo" title="Where this model comes from">
+
+The four phases come from NIST SP 800-61 Rev. 2, which was **replaced in April 2025** by Rev. 3.
+
+Rev. 3 no longer uses four phases in a row. It ties response to the six Functions of the NIST Cybersecurity Framework (CSF) 2.0: Govern, Identify, Protect, Detect, Respond and Recover.
+
+We keep the four phases because they are easy to follow during an incident. The mapping to the Functions above comes from Rev. 3.
+
+</Section>
+<Section id="fluxo" title="From alert to lessons">
+
+<Label kind="recommendation" lang="en" />
+
+<IncidentFlow lang="en" />
+
+Reporting does not wait for the cut to finish. Both run at the same time, with different people.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+<PageSources page="response" />
+
+</Section>

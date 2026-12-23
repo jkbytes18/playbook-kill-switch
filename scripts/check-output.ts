@@ -5,22 +5,29 @@ import { join } from 'node:path';
 import { downloads } from '../src/data/downloads.ts';
 import { emptyWhatsApp, externalDomains } from '../src/data/external-domains.ts';
 import { existingPages } from '../src/data/pages.ts';
+import playbook from '../src/data/playbook.json' with { type: 'json' };
 import { routes } from '../src/data/routes.ts';
+import { notShared, whatsAppShare } from '../src/data/share.ts';
 import { site } from '../src/data/site.ts';
 import { sha256 } from '../src/tools/package.ts';
+import { bookFingerprint } from './lib/book.ts';
 import { pageText, strayDeadlines } from './lib/deadlines.ts';
 import { listFiles, report, root } from './lib/files.ts';
 import { alertPolicyTag, allIds, attributes, htmlProblems, sectionIds } from './lib/html.ts';
+import { decode, entriesOf } from './lib/index.ts';
+import { cachedPaths, fileOf } from './lib/offline.ts';
 
 const dist = join(root, 'dist');
 const files = listFiles(dist);
 const read = (file: string) => readFileSync(join(dist, file), 'utf8');
 const problems: string[] = [];
 
-/** The file the host serves for a path, with cleanUrls on. */
-function fileFor(path: string): string | undefined {
-  const p = path.replace(/^\/|\/$/g, '');
-  return (p === '' ? ['index.html'] : [p, `${p}.html`, `${p}/index.html`]).find((f) => files.includes(f));
+const fileFor = (path: string) => fileOf(path, files);
+/** The one WhatsApp address each page may contain: its own title and public address (NAV-3, REP-4). */
+function ownShare(html: string): string | null {
+  const title = /<meta property="og:title" content="([^"]*)">/.exec(html)?.[1];
+  const address = /<link rel="canonical" href="([^"]*)">/.exec(html)?.[1];
+  return title && address?.startsWith(`${site.origin}/`) ? whatsAppShare(decode(title), address) : null;
 }
 
 // Links, including links to a section
@@ -33,10 +40,12 @@ for (const file of pages) {
   if (isAlert && !/^<!doctype html><html [^>]*><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy"/i.test(html)) problems.push(`${file}: its own policy is not first`);
   for (const p of htmlProblems(isAlert ? html.replace(alertPolicyTag, '') : html)) problems.push(`${file}: ${p}`);
   const ids = allIds(html);
+  const share = ownShare(html);
   for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) problems.push(`${file}: id used twice: ${id}`);
   for (const href of [...attributes(html, 'a', 'href'), ...attributes(html, 'link', 'href'), ...attributes(html, 'script', 'src'), ...attributes(html, 'img', 'src')]) {
     links++;
     if (isAlert && (Object.values(emptyWhatsApp) as string[]).includes(href)) continue;
+    if (!isAlert && share !== null && href === share) continue;
     const base = `${site.origin}/${file.replace(/(index)?\.html$/, '')}`;
     const url = new URL(href, base);
     if (url.origin !== site.origin) {
@@ -48,6 +57,9 @@ for (const file of pages) {
     else if (url.hash && !allIds(read(target)).includes(url.hash.slice(1))) problems.push(`${file}: no such section: ${href}`);
   }
 }
+
+// The alert tool and the search page offer no page sharing
+for (const id of notShared) for (const lang of ['pt', 'en'] as const) if (read(fileFor(routes[id][lang]) ?? '404.html').includes('id="page-tools"')) problems.push(`${routes[id][lang]}: must not have the sharing buttons`);
 
 // Languages (LANG-2, LANG-3, LANG-6)
 for (const { id, ...paths } of existingPages) {
@@ -74,9 +86,37 @@ for (const { file, lang } of downloads) {
   if (!files.includes(path)) problems.push(`download missing: ${path}`);
   else if (!page || !read(page).includes(sha256(readFileSync(join(dist, path))))) problems.push(`${path}: hash on the page is missing or wrong`);
 }
-for (const f of files.filter((x) => x.startsWith('downloads/'))) {
-  if (!downloads.some((d) => `downloads/${d.file}` === f)) problems.push(`unexpected download: ${f}`);
+// The full playbook as a PDF (NAV-4, TEC-5). It is printed separately, so it must still match the pages.
+for (const lang of ['pt', 'en'] as const) {
+  const { file, bytes, sha256: hash, source } = playbook[lang];
+  const path = `downloads/${file}`;
+  if (!files.includes(path)) { problems.push(`${path} is missing: run "npm run pdf", then build again`); continue; }
+  const pdf = readFileSync(join(dist, path));
+  const page = fileFor(routes.resources[lang]);
+  if (pdf.length !== bytes || sha256(pdf) !== hash) problems.push(`${path}: is not the file on record`);
+  if (!page || !read(page).includes(hash)) problems.push(`${path}: hash on the page is missing or wrong`);
+  if (bookFingerprint(lang) !== source) problems.push(`${path} is out of date: run "npm run pdf", then build again`);
 }
+for (const f of files.filter((x) => x.startsWith('downloads/'))) {
+  if (![...downloads, playbook.pt, playbook.en].some((d) => `downloads/${d.file}` === f)) problems.push(`unexpected download: ${f}`);
+}
+
+// Search: every page and section is in the index of its own language, and nothing else is (NAV-1)
+for (const lang of ['pt', 'en'] as const) {
+  const expected = existingPages.filter((p) => p.id !== 'search').flatMap((p) => entriesOf(p[lang], read(fileFor(p[lang]) ?? '404.html')));
+  const file = `search/${lang}.json`;
+  if (!files.includes(file) || read(file) !== JSON.stringify(expected)) problems.push(`${file}: does not match the pages`);
+}
+
+// Offline copy: the worker keeps exactly the published files, or removes itself when switched off (NAV-6, SEC-4)
+const worker = files.includes('sw.js') ? read('sw.js') : '';
+const kept = JSON.parse(/^const FILES = (\[.*\]);$/m.exec(worker)?.[1] ?? '[]') as string[];
+if (site.offline && kept.join() !== cachedPaths(files).join()) problems.push('sw.js: the list of files does not match the build');
+if (site.offline) for (const p of existingPages) for (const lang of ['pt', 'en'] as const) if (!kept.some((k) => fileFor(k) === fileFor(p[lang]))) problems.push(`sw.js: ${p[lang]} is not kept`);
+if (!site.offline && (kept.length > 0 || !worker.includes('unregister'))) problems.push('sw.js: must remove itself when offline use is off');
+
+// Link previews (NAV-5)
+for (const lang of ['pt', 'en'] as const) if (!files.includes(`og/${lang}.png`)) problems.push(`og/${lang}.png is missing`);
 
 // Deadlines: every page gives only the ones in src/data/deadlines.ts
 for (const file of pages) for (const p of strayDeadlines(pageText(read(file)))) problems.push(`${file}: ${p}`);

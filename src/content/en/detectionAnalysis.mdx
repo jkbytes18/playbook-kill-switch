@@ -1,0 +1,70 @@
+---
+title: Detection and analysis
+summary: >-
+  Decide quickly with what you have: is it real, what does it hit and how severe is it. Do not wait for certainty before a small cut.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Severity from '../../components/Severity.astro';
+import Tools from '../../components/Tools.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="avaliar" title="Triage in five questions">
+
+<Label kind="recommendation" lang="en" />
+
+1. **Is it real?** Look for a second sign, in another tool or from another person.
+2. **What does it hit?** Find the endpoint in the [register](/en/kill-switch/registers).
+3. **Since when?** Look for the first sign, not the first alert. Deadlines count from the occurrence.
+4. **Is it spreading?** Check neighbouring accounts, workstations and servers.
+5. **What is the smallest cut?** Follow the [decision tree](/en/kill-switch/decision).
+
+With a strong signal, cut at N1 and assess afterwards. An N1 cut can be undone in minutes.
+
+</Section>
+<Section id="gravidade" title="Classify the severity">
+
+<Label kind="legalDuty" lang="en" />
+
+The regulator defines four levels. Summary of Annex 3 of Aviso n.º 8/GBM/2025 (notice of the central bank):
+
+<Severity lang="en" />
+
+RTO (Recovery Time Objective) is the maximum planned time to restore a service. SLA (Service Level Agreement) is the contracted level of service.
+
+<Label kind="toConfirm" lang="en" /> The text does not say whether one criterion is enough or several are needed.
+
+<Label kind="recommendation" lang="en" />
+
+- Use the most severe criterion.
+- If the level may rise, treat the incident at the higher level now.
+- Classify again whenever you know more. Write down the time and the reason.
+
+</Section>
+<Section id="ferramentas" title="Detection tools">
+
+<Label kind="recommendation" lang="en" />
+
+Generic categories, with no brands. None is mandatory to begin: each has a lower-cost alternative.
+
+<Tools lang="en" />
+
+</Section>
+<Section id="deveres" title="What the regulator already requires">
+
+<Label kind="legalDuty" lang="en" />
+
+Articles of the guidelines approved by Aviso n.º 2/GBM/2024 (notice of the central bank):
+
+- **Article 30:** detect early enough to allow proactive containment, with the normal profile of activity documented.
+- **Article 31:** continuous monitoring and analysis, through a SOC (security operations centre) or equivalent, and protection of the logs.
+- **Article 32:** alerts configured, watched and correlated.
+- **Article 33:** a timely escalation process.
+
+</Section>
+<Section id="fontes" title="Sources">
+
+<PageSources page="detectionAnalysis" />
+
+</Section>

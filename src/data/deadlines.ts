@@ -46,6 +46,12 @@ export const deadlines = {
     recipient: bank, report: t('Centros de dados primário e secundário deixam de ser equiparados, mesmo temporariamente', 'Primary and secondary data centres no longer match, even temporarily'),
     limit: t('Imediatamente', 'Immediately'), from: t('Ocorrência do facto', 'The moment it happens'), minutes: null, duty: null, sources: ['L-11'], toConfirm: null,
   },
+  'payment-company': {
+    recipient: t('Banco de Moçambique, e utilizadores cujos interesses financeiros possam ser afectados', 'Banco de Moçambique, and users whose financial interests may be affected'),
+    report: t('Só empresas prestadoras de serviços de pagamentos: incidente operacional ou de segurança de carácter severo', 'Payment service companies only: severe operational or security incident'),
+    limit: t('Imediatamente', 'Immediately'), from: t('Ocorrência do incidente', 'The occurrence of the incident'), minutes: null, duty: null, sources: ['L-12'],
+    toConfirm: t('O aviso não define "severo" nem indica o canal. Falta confirmar como se articula com os relatórios de incidentes.', 'The notice does not define "severe" or name a channel. How it fits with the incident reports is still to be confirmed.'),
+  },
   'incident-preliminary': {
     recipient: bank, report: t('Incidente de nível médio, alto ou crítico: relatório preliminar', 'Incident at medium, high or critical level: preliminary report'),
     limit: t('24 horas', '24 hours'), from: t('Ocorrência do incidente, não a detecção', 'The occurrence of the incident, not its detection'),

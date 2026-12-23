@@ -1,0 +1,82 @@
+---
+title: Funções e responsabilidades
+summary: >-
+  Cada função tem um nome, um substituto e um número que atende de noite. Uma pessoa pode ter várias funções.
+---
+
+import Section from '../../components/Section.astro';
+import Label from '../../components/Label.astro';
+import Roles from '../../components/Roles.astro';
+import Raci from '../../components/Raci.astro';
+import PageSources from '../../components/PageSources.astro';
+
+<Section id="funcoes" title="Quem faz o quê">
+
+<Label kind="proposal" lang="pt" />
+
+<Roles lang="pt" />
+
+</Section>
+<Section id="turnos" title="Cobertura 24 horas">
+
+<Label kind="recommendation" lang="pt" />
+
+Um ataque automático não espera pela manhã. Escolha o modelo que consegue manter todos os dias do ano:
+
+- **Turnos próprios:** alguém acordado a qualquer hora. É o mais rápido e o mais caro.
+- **Prevenção:** um analista e um técnico atendem em minutos, com acesso remoto seguro.
+- **SOC contratado:** um fornecedor vigia e corta em N1 e N2, com autorização escrita no contrato.
+- **Partilhado:** várias instituições pequenas dividem um serviço. Os acessos e os registos ficam separados.
+
+<div class="checklist">
+
+- A escala tem titular e substituto para cada função crítica
+- Os números são testados todas as semanas, fora de horas
+- A escala está impressa e fora da rede
+- Feriados, férias e greves estão cobertos
+- Ninguém fica mais de 12 horas seguidas a dirigir um incidente
+
+</div>
+
+</Section>
+<Section id="raci" title="Matriz RACI">
+
+<Label kind="proposal" lang="pt" />
+
+RACI diz quem faz (Responsible), quem responde pelo resultado (Accountable), quem é consultado (Consulted) e quem é informado (Informed). Só uma função responde por cada actividade.
+
+<Raci lang="pt" />
+
+A lista de quem prepara e aprova cada aviso está em [Notificações](/notificacoes).
+
+</Section>
+<Section id="pequenas" title="Instituições pequenas">
+
+<Label kind="recommendation" lang="pt" />
+
+Bastam quatro pessoas para começar, cada uma com substituto:
+
+1. **Quem dirige:** comandante, e ligação à administração.
+2. **Quem corta:** infra-estrutura e aplicações, com o apoio do fornecedor.
+3. **Quem reporta:** pagamentos, conformidade e jurídico.
+4. **Quem fala:** clientes, colaboradores e imprensa.
+
+Quem dirige não deve ser quem corta. Uma pessoa a fazer as duas coisas perde a visão do conjunto.
+
+</Section>
+<Section id="deveres" title="O que o regulador já exige">
+
+<Label kind="legalDuty" lang="pt" />
+
+Artigos das directrizes aprovadas pelo Aviso n.º 2/GBM/2024:
+
+- **Artigo 14:** um executivo sénior responsável, com independência e acesso directo ao órgão de administração.
+- **Artigo 31:** papéis e responsabilidades definidos para as operações de segurança.
+- **Artigo 40:** funções e responsabilidades definidas no plano de resposta.
+
+</Section>
+<Section id="fontes" title="Fontes">
+
+<PageSources page="roles" />
+
+</Section>

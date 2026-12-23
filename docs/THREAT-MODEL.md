@@ -1,6 +1,6 @@
 # Threat model
 
-Version 0.2, 23 December 2026. First written before any code, as section 13 of the spec requires. The controls for the alert tool were built and tested on this computer in milestone 4. The service worker, the real host and real phones are still untested.
+Version 0.3, 23 December 2026. First written before any code, as section 13 of the spec requires. The controls for the alert tool were built and tested on this computer in milestone 4. The service worker, search and page sharing were built and tested in milestone 6. The real host and real phones are still untested.
 
 ## 1. What we protect
 
@@ -130,16 +130,29 @@ Repeated inside the HTML of those two pages:
 
 **Still to verify:**
 - Browsers without Trusted Types support ignore that line, so safe output code must stand on its own.
-- REP-8, again, when the service worker exists (milestone 6).
+- REP-8 was tested again with the service worker in milestone 6. Repeat it on the real host.
 - Sharing, saving, copying and opening WhatsApp on real phones: `docs/DEVICE-CHECKLIST.md`.
 - On the approved preview: headers the host adds by default, and `noindex` on previews.
 
-## 6. Service worker
+## 6. Service worker, search, sharing and PDF (built in milestone 6)
 
-- Caches only a list of files produced by the build. Everything else goes to the network.
-- Never handles POST requests, blobs or addresses with query strings.
-- A new version deletes older caches of this site only.
-- **How to disable it:** publish a replacement `sw.js` that deletes its caches and unregisters itself. This is written and tested in milestone 6, before it is needed.
+**Service worker.** `scripts/finish-build.ts` writes `sw.js` from `src/offline/sw.js`, with a fixed list of files and a cache name taken from their contents.
+
+- It answers only for listed paths. Requests with a query string, another method or another site go straight to the network.
+- Files enter the copy only while a version is being installed. No page visited, form text, image or later answer can enter it (REP-8).
+- Pages come from the network first, and from the copy after 4 seconds, a server error or no connection. The headers are kept with each page, so the alert tool keeps its strict policy offline.
+- A page compares its own version with `version.json`, which is never kept, and says when it is a copy or out of date. The alert tool connects to nothing, so it shows no such notice.
+- The copy shows anyone with access to the device that the site was visited. `/privacidade` says so.
+
+**How to switch it off.** Set `offline: false` in `src/data/site.ts`, build and publish. `sw.js` then deletes the copies and removes itself on the next visit. Keep it published for some months: a missing file also removes the worker in most browsers, but not at once. A device that stays offline keeps its old copy.
+
+**Search.** The index is a file of this site. The words typed are not sent, stored or placed in the address. Results are written as text, and only paths of this site become links.
+
+**Sharing a page.** The WhatsApp link holds the page's title and public address, and the build refuses any other value. Section links use the published address, never the one in the address bar. The alert tool has none of these buttons, so nobody can confuse them with sharing the alert (REP-4).
+
+**PDF.** Printed on the development computer from the built pages, with scripts and network off. A fingerprint stops the build if the pages change and the PDF does not. The page shows its SHA-256.
+
+Tested on this computer in Chromium and WebKit, with a server that is really stopped: `tests/browser/offline.spec.ts` and `navigation.spec.ts`.
 
 ## 7. Review of the earlier prototype
 

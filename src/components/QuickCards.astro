@@ -1,0 +1,15 @@
+---
+import { groups } from '../data/groups.ts';
+import { cardPath, pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+// The interfaces most often hit first. The full list is one tap away.
+const first = ['identity', 'workstations', 'servers', 'internet-banking', 'mobile-apis', 'public-apis', 'remote-access', 'email', 'integration', 'backups'];
+---
+
+<ul class="quick-cards">
+  {first.map((id) => <li><a class="button" href={cardPath(id, lang)}>{groups[id]?.[lang]}</a></li>)}
+  <li><a class="button primary" href={`${pathOf('killSwitch', lang)}#fichas`}>{strings(lang).findCard}</a></li>
+</ul>

@@ -1,0 +1,12 @@
+---
+import { levels } from '../data/levels.ts';
+import { levelIds } from '../data/types.ts';
+import { pathOf, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<dl class="kpis">{levelIds.map((id) => <div><dt>{id}: {levels[id].scope[lang]}</dt><dd>{levels[id].authority[lang]}</dd></div>)}</dl>
+<p><a href={pathOf('decision', lang)}>{strings(lang).pages.decision}</a></p>

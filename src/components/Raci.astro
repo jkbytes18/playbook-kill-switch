@@ -1,0 +1,12 @@
+---
+import { raci, roles, type RoleId } from '../data/roles.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).role;
+const names = (ids: RoleId[]) => ids.map((id) => roles[id].name[lang]).join('; ');
+---
+
+<ol class="groups">{raci.map((x) => <li><h3>{x.activity[lang]}</h3><dl class="two"><div><dt>{t.a}</dt><dd><strong>{names([x.a])}</strong></dd></div><div><dt>{t.r}</dt><dd>{names(x.r)}</dd></div><div><dt>{t.c}</dt><dd>{names(x.c)}</dd></div><div><dt>{t.i}</dt><dd>{names(x.i)}</dd></div></dl></li>)}</ol>

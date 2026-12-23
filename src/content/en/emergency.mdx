@@ -1,27 +1,59 @@
 ---
 title: First 15 minutes
 summary: >-
-  Five steps to start now. Do one at a time.
+  Six steps to start now. Take them one at a time.
 ---
 
 import Section from '../../components/Section.astro';
 import Label from '../../components/Label.astro';
+import QuickCards from '../../components/QuickCards.astro';
+import Limit from '../../components/Limit.astro';
+import WhoDecides from '../../components/WhoDecides.astro';
 
 <Section id="passos" title="Immediate steps">
 
 <Label kind="recommendation" lang="en" />
 
 1. **Write down the start time.** Also record who detected it and what they saw.
-2. **Switch to an alternative channel.** The attacker may be able to read your usual email and messages.
-3. **See what is affected.** Service, interface, identity or network segment.
-4. **Cut the minimum that stops the attack.** Preserve evidence first, if that does not delay the cut.
+2. **Move to an alternative channel.** The attacker may be reading email and the usual messages.
+3. **See what is affected** and open the shutdown card.
+
+   <QuickCards lang="en" />
+
+4. **Make the smallest cut that stops the attack.** Preserve evidence first, if that does not delay the cut.
 5. **Confirm that it is really cut.** Test from outside and from inside.
+6. **Have payments stopped?** The preliminary report to Banco de Moçambique is due within <Limit id="outage-preliminary" lang="en" /> of the start of the outage. Start now: see [how to notify](/en/notifications).
 
 </Section>
-<Section id="em-falta" title="What is missing from this page">
+<Section id="quem" title="Who can authorise">
 
-Direct links to the shutdown cards will be added. The deadlines are already under [Notifications](/en/notifications): if a payment service has stopped, the first one is counted in minutes.
+<Label kind="proposal" lang="en" />
 
-Until this page is ready, follow the Institution's approved procedures.
+<WhoDecides lang="en" />
+
+If there is no reply within a few minutes, the deputy decides. Do not stop the smaller cuts while you wait.
+
+</Section>
+<Section id="nao-fazer" title="What not to do">
+
+<Label kind="recommendation" lang="en" />
+
+- **Do not switch machines off.** Isolate them from the network: switching off erases evidence in memory.
+- **Do not discuss the attack** by email or in the usual groups.
+- **Do not accept orders by voice or video** without calling back the number on the rota.
+- **Do not delete or reinstall anything** before saving the evidence.
+- **Do not contact the attacker** or pay without legal counsel and the executives.
+- **Do not rush to restore.** Restoring is [a separate decision](/en/kill-switch/restore).
+
+</Section>
+<Section id="depois" title="After the first 15 minutes">
+
+<Label kind="recommendation" lang="en" />
+
+1. Name the [incident commander](/en/roles) and open the [activation record](/en/templates#m-activation-record).
+2. Classify the [severity](/en/response/detection-analysis#gravidade).
+3. See [who to notify](/en/notifications) and which clocks are already running.
+4. Prepare the [message to clients](/en/client-communication).
+5. Warn other CSIRTs with an [alert](/en/share-alert), with no client data.
 
 </Section>

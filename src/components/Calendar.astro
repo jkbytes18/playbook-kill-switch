@@ -1,0 +1,11 @@
+---
+import { calendar } from '../data/exercises.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).exercise;
+---
+
+<ul class="groups">{calendar.map((x) => <li><h3>{x.when[lang]}</h3><dl><div><dt>{t.kind}</dt><dd>{x.kind[lang]}</dd></div><div><dt>{t.who}</dt><dd>{x.who[lang]}</dd></div><div><dt>{t.what}</dt><dd>{x.what[lang]}</dd></div></dl></li>)}</ul>

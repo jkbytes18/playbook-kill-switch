@@ -1,0 +1,19 @@
+---
+// Written by "npm run pdf". The build fails if the PDF no longer matches the pages.
+import playbook from '../data/playbook.json';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang).resource;
+const { file, bytes, sha256 } = playbook[lang];
+const size = new Intl.NumberFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { maximumFractionDigits: 1 }).format(bytes / 1e6);
+const note = { pt: 'Serve para imprimir ou guardar fora da rede. Os prazos podem mudar: confirme a data de revisão na capa.', en: 'For printing or keeping off the network. Deadlines may change: check the review date on the cover.' }[lang];
+const check = { pt: 'Para confirmar que o ficheiro não foi alterado, compare o seu SHA-256:', en: 'To confirm that the file was not altered, compare its SHA-256:' }[lang];
+---
+
+<p><a class="button primary" href={`/downloads/${file}`} download>{t.download}</a></p>
+<p class="hint">{t.size} {size} MB.</p>
+<p>{note}</p>
+<p>{check} <code class="hash">{sha256}</code></p>

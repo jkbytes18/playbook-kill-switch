@@ -1,0 +1,10 @@
+---
+import { versions } from '../data/versions.ts';
+import { formatDate, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<dl class="kpis">{versions.map((v) => <div><dt>{strings(lang).version} {v.version}, <time datetime={v.date}>{formatDate(v.date, lang)}</time></dt><dd>{v.changes[lang]}.</dd></div>)}</dl>

@@ -2,7 +2,11 @@
 import { alertPolicy } from '../../scripts/lib/html.ts';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import OfflineNote from '../components/OfflineNote.astro';
+import PageTools from '../components/PageTools.astro';
 import { routes, type PageId } from '../data/routes.ts';
+import { notShared } from '../data/share.ts';
+import { site } from '../data/site.ts';
 import { htmlLang, otherLang, pathOf, strings, type Lang } from '../i18n/index.ts';
 import '../styles/global.css';
 
@@ -20,6 +24,7 @@ const paths = Astro.props.paths ?? (page && routes[page]);
 const t = strings(lang);
 const status: string | undefined = page ? routes[page].status : paths && 'ready';
 const absolute = (path: string) => new URL(path, Astro.site).href;
+const fullTitle = page === 'home' ? `${t.siteName}: ${title}` : `${title} | ${t.siteName}`;
 const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang));
 ---
 
@@ -29,7 +34,7 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
     <meta charset="utf-8" />
     {page === 'shareAlert' && <meta http-equiv="Content-Security-Policy" content={alertPolicy} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{page === 'home' ? `${t.siteName}: ${title}` : `${title} | ${t.siteName}`}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F8F6" />
@@ -44,6 +49,17 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
           <link rel="alternate" hreflang="pt-MZ" href={absolute(paths.pt)} />
           <link rel="alternate" hreflang="en" href={absolute(paths.en)} />
           <link rel="alternate" hreflang="x-default" href={absolute(paths.pt)} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={t.siteName} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={absolute(paths[lang])} />
+          <meta property="og:locale" content={lang === 'pt' ? 'pt_MZ' : 'en_GB'} />
+          <meta property="og:image" content={absolute(`/og/${lang}.png`)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={t.fullTitle} />
+          <meta name="twitter:card" content="summary_large_image" />
         </>
       )
     }
@@ -51,9 +67,13 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
   <body>
     <a class="skip" href="#conteudo">{t.skip}</a>
     <Header lang={lang} page={page} alternate={alternate} />
+    {/* The alert tool connects to nothing, so it cannot check for a newer version. */}
+    {page !== 'shareAlert' && site.offline && <OfflineNote lang={lang} />}
     <main id="conteudo" class="wrap" tabindex="-1">
       {status === 'draft' && <p class="notice" role="note">{t.draftNotice}</p>}
       <slot />
+      {paths && !(page && notShared.includes(page)) && <PageTools lang={lang} title={title} address={absolute(paths[lang])} />}
+      {paths && <slot name="after" />}
     </main>
     <Footer lang={lang} />
   </body>

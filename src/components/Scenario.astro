@@ -1,0 +1,23 @@
+---
+import { scenarios } from '../data/exercises.ts';
+import { groups } from '../data/groups.ts';
+import { cardPath, strings, type Lang } from '../i18n/index.ts';
+import Label from './Label.astro';
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const t = strings(lang).exercise;
+const x = scenarios.find((s) => s.id === id);
+if (!x) throw new Error(`Unknown scenario: ${id}`);
+---
+
+<p><Label kind="example" lang={lang} /> {x.start[lang]}</p>
+<h3>{t.timeline}</h3>
+<ul class="timeline two-columns">{x.events.map((e) => <li><h4>{t.minute} {e.minute}</h4><p>{e.text[lang]}</p></li>)}</ul>
+<h3>{t.questions}</h3>
+<ol>{x.questions.map((q) => <li>{q[lang]}</li>)}</ol>
+<details class="message"><summary>{t.good}</summary><p class="inset">{x.good[lang]}</p></details>
+<p>{t.cards}:</p>
+<ul class="parts inline">{x.cards.map((c) => <li><a href={cardPath(c, lang)}>{groups[c]?.[lang]}</a></li>)}</ul>

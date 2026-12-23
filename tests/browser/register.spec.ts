@@ -21,7 +21,7 @@ test('REG-6 search ignores accents and case, and filters combine', async ({ page
   await page.getByLabel('Sequência').selectOption('S4');
   await page.getByLabel('Criticidade').selectOption('critical');
   await expect(rows).toHaveCount(2);
-  await expect(page.getByRole('status')).toHaveText('Interfaces visíveis: 2');
+  await expect(page.locator('main').getByRole('status')).toHaveText('Interfaces visíveis: 2');
   await page.getByLabel('Procurar', { exact: true }).fill('zzz');
   await expect(page.locator('#f-none')).toBeVisible();
 });

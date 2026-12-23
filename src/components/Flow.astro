@@ -1,0 +1,32 @@
+---
+// A vertical diagram of numbered steps, with its text version beside it (DES-6).
+import type { Text } from '../data/types.ts';
+import type { Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+  id: string;
+  title: string;
+  steps: { short: Text; detail: Text }[];
+  /** Position of the step where the cut happens. */
+  cut?: number;
+}
+const { lang, id, title, steps, cut } = Astro.props;
+const step = 56;
+---
+
+<div class="method">
+  <ol>{steps.map((m) => <li><strong>{m.short[lang]}{/[?]$/.test(m.short[lang]) ? '' : '.'}</strong> {m.detail[lang]}</li>)}</ol>
+  <svg class="diagram" viewBox={`0 0 320 ${steps.length * step - 12}`} role="img" aria-labelledby={id}>
+    <title id={id}>{title}</title>
+    {
+      steps.map((m, i) => (
+        <g>
+          <rect x="1" y={i * step + 1} width="318" height="40" rx="6" class={i === cut ? 'cut' : 'box'} />
+          <text x="18" y={i * step + 26} class="n">{i + 1}</text>
+          <text x="38" y={i * step + 26}>{m.short[lang]}</text>
+          {i < steps.length - 1 && <path d={`M160 ${i * step + 42}v11m-4-4 4 4 4-4`} />}
+        </g>
+      ))
+    }
+  </svg>
+</div>

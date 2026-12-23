@@ -12,7 +12,8 @@ export default defineConfig({
   forbidOnly: true,
   workers: '75%',
   reporter: 'line',
-  use: { baseURL: site, actionTimeout: 5000 },
+  // The offline copy has its own tests. Elsewhere it would only add 170 requests to every new visitor.
+  use: { baseURL: site, actionTimeout: 5000, serviceWorkers: 'block' },
   // Always the built site with the real headers, never the development server.
   webServer: [
     { command: 'node scripts/preview-secure.ts', env: { PORT: String(port) }, url: `${site}/`, reuseExistingServer: false },
