@@ -4,6 +4,8 @@ Bilingual static website: a cyber incident response playbook centred on the kill
 
 **Read `SPEC.md` before planning or changing anything.** It holds the full requirements, with IDs such as `KS-3`. Use those IDs in plans, tests and commit messages. If this file and `SPEC.md` conflict, stop and ask.
 
+**When working on the mind maps (`/mapas`, `/en/maps`), also read `SPEC-MINDMAPS.md` in full.** It adds to `SPEC.md` and does not replace it. Its requirement IDs start with `MAP-`.
+
 ## How to work
 
 1. Work one milestone at a time (`SPEC.md` section 15). Plan first, then build, then verify.

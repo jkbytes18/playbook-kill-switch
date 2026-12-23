@@ -87,8 +87,8 @@ export const legalNotifications: Notification[] = [
     trigger: t('O mesmo incidente que se notifica ao CSIRT Nacional', 'The same incident that is notified to the National CSIRT'),
     timing: { deadlines: ['csirt-notice', 'csirt-monthly'] }, channel: { official: 'sector' },
     content: t('A mesma notificação', 'The same notification'), responsible: lead, approver: compliance,
-    basis: t('Lei n.º 13/2026, artigos 58 a 60', 'Lei n.º 13/2026, articles 58 to 60'), sources: ['L-07'],
-    toConfirm: t('Não foi confirmado se já funciona. Se não houver contacto, notifique o CSIRT Nacional e registe a tentativa.', 'It is not confirmed that it already operates. If there is no contact, notify the National CSIRT and record the attempt.'),
+    basis: t('Lei n.º 13/2026, artigos 36 e 58 a 60', 'Lei n.º 13/2026, articles 36 and 58 to 60'), sources: ['L-07', 'L-14'],
+    toConfirm: t('Consta como em criação. Se não houver contacto, notifique o CSIRT Nacional e registe a tentativa.', 'It is listed as being created. If there is no contact, notify the National CSIRT and record the attempt.'),
     templates: ['csirt-notification'],
   },
   {

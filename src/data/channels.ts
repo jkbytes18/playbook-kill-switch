@@ -38,6 +38,6 @@ export const channels: Channel[] = [
   {
     id: 'sector', name: t('CSIRT do sector financeiro', 'Financial-sector CSIRT'),
     use: t('Incidentes cibernéticos do sector', 'Cyber incidents in the sector'),
-    contacts: [], sources: [], toConfirm: t('Não foi encontrado nenhum contacto publicado.', 'No published contact was found.'),
+    contacts: [], sources: ['L-14'], toConfirm: t('Consta como em criação. Não foi encontrado nenhum contacto publicado: use o CSIRT Nacional.', 'It is listed as being created. No published contact was found: use the National CSIRT.'),
   },
 ];

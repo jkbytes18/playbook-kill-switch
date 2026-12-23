@@ -1,14 +1,14 @@
 {
   "pt": {
     "file": "playbook-kill-switch-pt.pdf",
-    "bytes": 4383365,
-    "sha256": "f980fd8de1ac434030d6d8f7038d9c568e1a17d3cb89c62a94062e7ac4ea2bb1",
-    "source": "3e91df3cc23afde3cbb9f49d0e5f574ad032d92206df6e0227c6c6154fd70390"
+    "bytes": 4393737,
+    "sha256": "5c23f41a7c068374c6ab310bfb2b128cf6285b3cc13f723783a4353ce71c60bb",
+    "source": "f4f99ffe1d1d4db9531e17716a084566a5cec4ccc727711a78de5236284e2997"
   },
   "en": {
     "file": "playbook-kill-switch-en.pdf",
-    "bytes": 4317855,
-    "sha256": "d495766516fe705d3f73db23779fab690b3f8f51aa4fd7485d9081465638b34d",
-    "source": "13302681f971407fec3c09ec4d8ad4982b43774083911a3028ab6fe83de051d2"
+    "bytes": 4328150,
+    "sha256": "d45584000f0cb01cce286175098f140b500b0368aa6e900ee734f78649e4cc86",
+    "source": "3661d43d3ac743bf173afd82b9ae0f725a666444660d00f3fefcc0d4920d1588"
   }
 }

@@ -58,6 +58,11 @@ export const sources: Record<string, Source> = {
     publisher: 'Banco de Moçambique', date: '2025-11-24', checked,
     url: 'https://www.bancomoc.mz/pt/media/noticias/circular-n-º-03-efi-2025-de-19-de-novembro-auto-avaliação-do-risco-cibernético/',
   },
+  'L-14': {
+    title: 'Rede Nacional de CSIRTs: equipas activas e em criação',
+    publisher: 'nCSIRT.Mz', date: '2026', checked,
+    url: 'https://ncsirt.mz/csirts/',
+  },
   'F-01': {
     title: 'SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management',
     publisher: 'NIST', date: '2025-04', checked,

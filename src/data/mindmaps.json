@@ -1,0 +1,2753 @@
+{
+  "version": "1.0",
+  "lastChecked": "2026-12-23",
+  "statuses": {
+    "in-force": {
+      "pt": "Em vigor",
+      "en": "In force"
+    },
+    "active": {
+      "pt": "Activo",
+      "en": "Active"
+    },
+    "being-created": {
+      "pt": "Em criação",
+      "en": "Being created"
+    },
+    "pending": {
+      "pt": "Pendente",
+      "en": "Pending"
+    },
+    "to-confirm": {
+      "pt": "Por confirmar",
+      "en": "To be confirmed"
+    }
+  },
+  "maps": [
+    {
+      "id": "tipos",
+      "slug": {
+        "pt": "tipos",
+        "en": "types"
+      },
+      "order": 1,
+      "button": {
+        "pt": "Tipos de segurança",
+        "en": "Types of security"
+      },
+      "root": {
+        "id": "seg",
+        "label": {
+          "pt": "Segurança cibernética",
+          "en": "Cybersecurity"
+        },
+        "description": {
+          "pt": "Protecção de sistemas, redes, dados e pessoas contra ataques digitais.",
+          "en": "Protecting systems, networks, data and people from digital attacks."
+        },
+        "children": [
+          {
+            "id": "seg-infra",
+            "label": {
+              "pt": "Infra-estrutura",
+              "en": "Infrastructure"
+            },
+            "description": {
+              "pt": "Protege os equipamentos e as ligações que suportam os serviços.",
+              "en": "Protects the equipment and connections that services run on."
+            },
+            "children": [
+              {
+                "id": "seg-rede",
+                "label": {
+                  "pt": "Segurança de rede",
+                  "en": "Network security"
+                },
+                "description": {
+                  "pt": "Controla o tráfego e limita a propagação de um ataque.",
+                  "en": "Controls traffic and limits how far an attack can spread."
+                },
+                "children": [
+                  {
+                    "id": "seg-rede-1",
+                    "label": {
+                      "pt": "Firewall",
+                      "en": "Firewall"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-rede-2",
+                    "label": {
+                      "pt": "Segmentação",
+                      "en": "Segmentation"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-rede-3",
+                    "label": {
+                      "pt": "Detecção de intrusões",
+                      "en": "Intrusion detection"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-endpoint",
+                "label": {
+                  "pt": "Segurança de dispositivos",
+                  "en": "Endpoint security"
+                },
+                "description": {
+                  "pt": "Protege computadores e servidores.",
+                  "en": "Protects computers and servers."
+                },
+                "children": [
+                  {
+                    "id": "seg-endpoint-1",
+                    "label": {
+                      "pt": "EDR/XDR",
+                      "en": "EDR/XDR"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-endpoint-2",
+                    "label": {
+                      "pt": "Actualizações",
+                      "en": "Patching"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-endpoint-3",
+                    "label": {
+                      "pt": "Configuração segura",
+                      "en": "Secure configuration"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-nuvem",
+                "label": {
+                  "pt": "Segurança na nuvem",
+                  "en": "Cloud security"
+                },
+                "description": {
+                  "pt": "Protege dados e serviços alojados em fornecedores de nuvem.",
+                  "en": "Protects data and services hosted by cloud providers."
+                },
+                "children": [
+                  {
+                    "id": "seg-nuvem-1",
+                    "label": {
+                      "pt": "Configuração da nuvem",
+                      "en": "Cloud configuration"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-nuvem-2",
+                    "label": {
+                      "pt": "Responsabilidade partilhada",
+                      "en": "Shared responsibility"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-movel",
+                "label": {
+                  "pt": "Segurança móvel",
+                  "en": "Mobile security"
+                },
+                "description": {
+                  "pt": "Protege telemóveis, aplicações e canais como USSD.",
+                  "en": "Protects phones, apps and channels such as USSD."
+                },
+                "children": [
+                  {
+                    "id": "seg-movel-1",
+                    "label": {
+                      "pt": "Gestão de dispositivos",
+                      "en": "Device management"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-movel-2",
+                    "label": {
+                      "pt": "Troca fraudulenta de SIM",
+                      "en": "SIM swap fraud"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-ot",
+                "label": {
+                  "pt": "IoT e sistemas industriais",
+                  "en": "IoT and industrial systems"
+                },
+                "description": {
+                  "pt": "Protege dispositivos ligados, ATM, POS e sistemas industriais.",
+                  "en": "Protects connected devices, ATMs, POS terminals and industrial systems."
+                },
+                "children": [
+                  {
+                    "id": "seg-ot-1",
+                    "label": {
+                      "pt": "ATM e POS",
+                      "en": "ATM and POS"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-ot-2",
+                    "label": {
+                      "pt": "Isolamento de redes",
+                      "en": "Network isolation"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-fisica",
+                "label": {
+                  "pt": "Segurança física",
+                  "en": "Physical security"
+                },
+                "description": {
+                  "pt": "Controla o acesso a edifícios, centros de dados e equipamentos.",
+                  "en": "Controls access to buildings, data centres and equipment."
+                },
+                "children": [
+                  {
+                    "id": "seg-fisica-1",
+                    "label": {
+                      "pt": "Controlo de acessos",
+                      "en": "Access control"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-fisica-2",
+                    "label": {
+                      "pt": "Videovigilância",
+                      "en": "Video surveillance"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "seg-app",
+            "label": {
+              "pt": "Aplicações e dados",
+              "en": "Applications and data"
+            },
+            "description": {
+              "pt": "Protege o que os clientes usam e a informação que confiam à Instituição.",
+              "en": "Protects what clients use and the information they entrust to the Institution."
+            },
+            "children": [
+              {
+                "id": "seg-aplic",
+                "label": {
+                  "pt": "Segurança de aplicações",
+                  "en": "Application security"
+                },
+                "description": {
+                  "pt": "Evita falhas no desenho, no código e na operação das aplicações.",
+                  "en": "Prevents flaws in how applications are designed, coded and run."
+                },
+                "children": [
+                  {
+                    "id": "seg-aplic-1",
+                    "label": {
+                      "pt": "Desenvolvimento seguro",
+                      "en": "Secure development"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-aplic-2",
+                    "label": {
+                      "pt": "Testes de segurança",
+                      "en": "Security testing"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-aplic-3",
+                    "label": {
+                      "pt": "WAF",
+                      "en": "WAF"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-api",
+                "label": {
+                  "pt": "Segurança de API",
+                  "en": "API security"
+                },
+                "description": {
+                  "pt": "Protege as ligações entre aplicações, parceiros e canais.",
+                  "en": "Protects the connections between applications, partners and channels."
+                },
+                "children": [
+                  {
+                    "id": "seg-api-1",
+                    "label": {
+                      "pt": "Gateway de API",
+                      "en": "API gateway"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-api-2",
+                    "label": {
+                      "pt": "Limites de pedidos",
+                      "en": "Rate limits"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-api-3",
+                    "label": {
+                      "pt": "Gestão de chaves",
+                      "en": "Key management"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-dados",
+                "label": {
+                  "pt": "Segurança de dados",
+                  "en": "Data security"
+                },
+                "description": {
+                  "pt": "Protege a confidencialidade, a integridade e a disponibilidade dos dados.",
+                  "en": "Protects the confidentiality, integrity and availability of data."
+                },
+                "children": [
+                  {
+                    "id": "seg-dados-1",
+                    "label": {
+                      "pt": "Classificação",
+                      "en": "Classification"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-dados-2",
+                    "label": {
+                      "pt": "Prevenção de fuga de dados",
+                      "en": "Data loss prevention"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-dados-3",
+                    "label": {
+                      "pt": "Privacidade",
+                      "en": "Privacy"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-cripto",
+                "label": {
+                  "pt": "Criptografia",
+                  "en": "Cryptography"
+                },
+                "description": {
+                  "pt": "Torna os dados ilegíveis para quem não está autorizado.",
+                  "en": "Makes data unreadable to anyone not authorised."
+                },
+                "children": [
+                  {
+                    "id": "seg-cripto-1",
+                    "label": {
+                      "pt": "Cifra de dados",
+                      "en": "Encryption"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-cripto-2",
+                    "label": {
+                      "pt": "Certificados digitais",
+                      "en": "Digital certificates"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-email",
+                "label": {
+                  "pt": "Segurança de correio electrónico",
+                  "en": "Email security"
+                },
+                "description": {
+                  "pt": "Reduz phishing, falsificação e ficheiros maliciosos.",
+                  "en": "Reduces phishing, spoofing and malicious files."
+                },
+                "children": [
+                  {
+                    "id": "seg-email-1",
+                    "label": {
+                      "pt": "SPF, DKIM e DMARC",
+                      "en": "SPF, DKIM and DMARC"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-email-2",
+                    "label": {
+                      "pt": "Filtragem de anexos",
+                      "en": "Attachment filtering"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-ia",
+                "label": {
+                  "pt": "Segurança da IA",
+                  "en": "AI security"
+                },
+                "description": {
+                  "pt": "Protege modelos, agentes e dados usados pela inteligência artificial.",
+                  "en": "Protects the models, agents and data used by artificial intelligence."
+                },
+                "children": [
+                  {
+                    "id": "seg-ia-1",
+                    "label": {
+                      "pt": "Injecção de instruções",
+                      "en": "Prompt injection"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-ia-2",
+                    "label": {
+                      "pt": "Limites dos agentes",
+                      "en": "Agent permissions"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "seg-ident",
+            "label": {
+              "pt": "Identidade e acesso",
+              "en": "Identity and access"
+            },
+            "description": {
+              "pt": "Garante que só as pessoas e os sistemas certos têm acesso.",
+              "en": "Makes sure only the right people and systems have access."
+            },
+            "children": [
+              {
+                "id": "seg-iam",
+                "label": {
+                  "pt": "Gestão de identidades",
+                  "en": "Identity management"
+                },
+                "description": {
+                  "pt": "Cria, revê e retira acessos.",
+                  "en": "Creates, reviews and removes access."
+                },
+                "children": [
+                  {
+                    "id": "seg-iam-1",
+                    "label": {
+                      "pt": "Privilégio mínimo",
+                      "en": "Least privilege"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-iam-2",
+                    "label": {
+                      "pt": "Revisão de acessos",
+                      "en": "Access review"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-mfa",
+                "label": {
+                  "pt": "Autenticação multifactor",
+                  "en": "Multi-factor authentication"
+                },
+                "description": {
+                  "pt": "Exige mais do que uma palavra-passe.",
+                  "en": "Requires more than a password."
+                },
+                "children": [
+                  {
+                    "id": "seg-mfa-1",
+                    "label": {
+                      "pt": "Passkeys",
+                      "en": "Passkeys"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-mfa-2",
+                    "label": {
+                      "pt": "Aplicação autenticadora",
+                      "en": "Authenticator app"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-pam",
+                "label": {
+                  "pt": "Acessos privilegiados",
+                  "en": "Privileged access"
+                },
+                "description": {
+                  "pt": "Controla as contas com maior poder sobre os sistemas.",
+                  "en": "Controls the accounts with the most power over systems."
+                },
+                "children": [
+                  {
+                    "id": "seg-pam-1",
+                    "label": {
+                      "pt": "Cofre de credenciais",
+                      "en": "Credential vault"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-pam-2",
+                    "label": {
+                      "pt": "Contas de emergência",
+                      "en": "Break-glass accounts"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-zero",
+                "label": {
+                  "pt": "Confiança zero",
+                  "en": "Zero trust"
+                },
+                "description": {
+                  "pt": "Verifica cada pedido, mesmo dentro da rede.",
+                  "en": "Checks every request, even from inside the network."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "seg-oper",
+            "label": {
+              "pt": "Operações de segurança",
+              "en": "Security operations"
+            },
+            "description": {
+              "pt": "Detecta ataques e responde a eles.",
+              "en": "Detects attacks and responds to them."
+            },
+            "children": [
+              {
+                "id": "seg-soc",
+                "label": {
+                  "pt": "Monitorização e SOC",
+                  "en": "Monitoring and SOC"
+                },
+                "description": {
+                  "pt": "Vigia os sistemas e investiga alertas.",
+                  "en": "Watches systems and investigates alerts."
+                },
+                "children": [
+                  {
+                    "id": "seg-soc-1",
+                    "label": {
+                      "pt": "SIEM",
+                      "en": "SIEM"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-soc-2",
+                    "label": {
+                      "pt": "SOAR",
+                      "en": "SOAR"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-intel",
+                "label": {
+                  "pt": "Informação sobre ameaças",
+                  "en": "Threat intelligence"
+                },
+                "description": {
+                  "pt": "Reúne e partilha sinais de ataques.",
+                  "en": "Collects and shares signs of attacks."
+                },
+                "children": [
+                  {
+                    "id": "seg-intel-1",
+                    "label": {
+                      "pt": "Indicadores (IOC)",
+                      "en": "Indicators (IOCs)"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-intel-2",
+                    "label": {
+                      "pt": "Protocolo TLP",
+                      "en": "TLP protocol"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-vuln",
+                "label": {
+                  "pt": "Gestão de vulnerabilidades",
+                  "en": "Vulnerability management"
+                },
+                "description": {
+                  "pt": "Encontra e corrige falhas antes de serem exploradas.",
+                  "en": "Finds and fixes weaknesses before they are exploited."
+                },
+                "children": [
+                  {
+                    "id": "seg-vuln-1",
+                    "label": {
+                      "pt": "Análise regular",
+                      "en": "Regular scanning"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-vuln-2",
+                    "label": {
+                      "pt": "Teste de intrusão",
+                      "en": "Penetration testing"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-resp",
+                "label": {
+                  "pt": "Resposta a incidentes",
+                  "en": "Incident response"
+                },
+                "description": {
+                  "pt": "Prepara, contém, recupera e aprende.",
+                  "en": "Prepares, contains, recovers and learns."
+                },
+                "page": "/resposta",
+                "children": [
+                  {
+                    "id": "seg-resp-1",
+                    "label": {
+                      "pt": "Preparação",
+                      "en": "Preparation"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-resp-2",
+                    "label": {
+                      "pt": "Contenção",
+                      "en": "Containment"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-resp-3",
+                    "label": {
+                      "pt": "Recuperação",
+                      "en": "Recovery"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-kill",
+                "label": {
+                  "pt": "Kill switch",
+                  "en": "Kill switch"
+                },
+                "description": {
+                  "pt": "Corta rapidamente um serviço, uma conta ou uma ligação sob ataque.",
+                  "en": "Quickly cuts off a service, account or connection under attack."
+                },
+                "page": "/kill-switch",
+                "children": [
+                  {
+                    "id": "seg-kill-1",
+                    "label": {
+                      "pt": "Registos de endpoints",
+                      "en": "Endpoint registers"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-kill-2",
+                    "label": {
+                      "pt": "Fichas de corte",
+                      "en": "Shutdown cards"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-forense",
+                "label": {
+                  "pt": "Análise forense",
+                  "en": "Forensics"
+                },
+                "description": {
+                  "pt": "Preserva e analisa provas digitais.",
+                  "en": "Preserves and analyses digital evidence."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "seg-gov",
+            "label": {
+              "pt": "Governação e pessoas",
+              "en": "Governance and people"
+            },
+            "description": {
+              "pt": "Define regras, responsabilidades e comportamentos.",
+              "en": "Sets rules, responsibilities and behaviour."
+            },
+            "children": [
+              {
+                "id": "seg-pol",
+                "label": {
+                  "pt": "Políticas",
+                  "en": "Policies"
+                },
+                "description": {
+                  "pt": "Definem o que é permitido e quem responde.",
+                  "en": "Define what is allowed and who is responsible."
+                },
+                "children": []
+              },
+              {
+                "id": "seg-risco",
+                "label": {
+                  "pt": "Gestão de risco",
+                  "en": "Risk management"
+                },
+                "description": {
+                  "pt": "Identifica, avalia e trata os riscos.",
+                  "en": "Identifies, assesses and treats risks."
+                },
+                "children": []
+              },
+              {
+                "id": "seg-conf",
+                "label": {
+                  "pt": "Conformidade e auditoria",
+                  "en": "Compliance and audit"
+                },
+                "description": {
+                  "pt": "Verifica o cumprimento da lei e das normas.",
+                  "en": "Checks that laws and standards are met."
+                },
+                "children": []
+              },
+              {
+                "id": "seg-sens",
+                "label": {
+                  "pt": "Sensibilização",
+                  "en": "Awareness"
+                },
+                "description": {
+                  "pt": "Ajuda as pessoas a reconhecer e a comunicar ataques.",
+                  "en": "Helps people recognise and report attacks."
+                },
+                "children": [
+                  {
+                    "id": "seg-sens-1",
+                    "label": {
+                      "pt": "Simulação de phishing",
+                      "en": "Phishing simulation"
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "seg-sens-2",
+                    "label": {
+                      "pt": "Formação",
+                      "en": "Training"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "seg-forn",
+                "label": {
+                  "pt": "Risco de fornecedores",
+                  "en": "Supplier risk"
+                },
+                "description": {
+                  "pt": "Avalia e controla quem presta serviços à Instituição.",
+                  "en": "Assesses and controls those who provide services to the Institution."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "seg-resil",
+            "label": {
+              "pt": "Resiliência",
+              "en": "Resilience"
+            },
+            "description": {
+              "pt": "Mantém os serviços essenciais e recupera depois de um ataque.",
+              "en": "Keeps essential services running and recovers after an attack."
+            },
+            "children": [
+              {
+                "id": "seg-backup",
+                "label": {
+                  "pt": "Cópias de segurança",
+                  "en": "Backups"
+                },
+                "description": {
+                  "pt": "Permitem recuperar dados, sobretudo se estiverem isoladas e testadas.",
+                  "en": "Allow data to be recovered, especially when isolated and tested."
+                },
+                "children": []
+              },
+              {
+                "id": "seg-cont",
+                "label": {
+                  "pt": "Continuidade de negócio",
+                  "en": "Business continuity"
+                },
+                "description": {
+                  "pt": "Mantém as operações críticas durante uma interrupção.",
+                  "en": "Keeps critical operations going during a disruption."
+                },
+                "children": []
+              },
+              {
+                "id": "seg-dr",
+                "label": {
+                  "pt": "Recuperação de desastres",
+                  "en": "Disaster recovery"
+                },
+                "description": {
+                  "pt": "Repõe sistemas depois de uma falha grave.",
+                  "en": "Restores systems after a major failure."
+                },
+                "children": []
+              },
+              {
+                "id": "seg-crise",
+                "label": {
+                  "pt": "Comunicação de crise",
+                  "en": "Crisis communication"
+                },
+                "description": {
+                  "pt": "Informa clientes, regulador e trabalhadores com clareza.",
+                  "en": "Informs clients, the regulator and staff clearly."
+                },
+                "page": "/comunicacao-clientes",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "seg-ameacas",
+            "label": {
+              "pt": "Ameaças comuns",
+              "en": "Common threats"
+            },
+            "description": {
+              "pt": "Os ataques que estas medidas procuram travar.",
+              "en": "The attacks these measures aim to stop."
+            },
+            "page": "/ameacas-ia",
+            "children": [
+              {
+                "id": "am-phish",
+                "label": {
+                  "pt": "Phishing",
+                  "en": "Phishing"
+                },
+                "description": {
+                  "pt": "Mensagens falsas que levam a pessoa a entregar dados ou acesso.",
+                  "en": "Fake messages that trick people into giving away data or access."
+                },
+                "children": []
+              },
+              {
+                "id": "am-ransom",
+                "label": {
+                  "pt": "Ransomware",
+                  "en": "Ransomware"
+                },
+                "description": {
+                  "pt": "Bloqueia ou rouba dados e exige pagamento.",
+                  "en": "Locks or steals data and demands payment."
+                },
+                "children": []
+              },
+              {
+                "id": "am-ddos",
+                "label": {
+                  "pt": "DDoS",
+                  "en": "DDoS"
+                },
+                "description": {
+                  "pt": "Sobrecarrega um serviço até ele deixar de responder.",
+                  "en": "Overloads a service until it stops responding."
+                },
+                "children": []
+              },
+              {
+                "id": "am-cred",
+                "label": {
+                  "pt": "Roubo de credenciais",
+                  "en": "Credential theft"
+                },
+                "description": {
+                  "pt": "Usa palavras-passe ou sessões roubadas para entrar.",
+                  "en": "Uses stolen passwords or sessions to get in."
+                },
+                "children": []
+              },
+              {
+                "id": "am-deep",
+                "label": {
+                  "pt": "Deepfakes",
+                  "en": "Deepfakes"
+                },
+                "description": {
+                  "pt": "Imita vozes ou rostos para enganar pessoas.",
+                  "en": "Imitates voices or faces to deceive people."
+                },
+                "children": []
+              },
+              {
+                "id": "am-forn",
+                "label": {
+                  "pt": "Ataque a fornecedores",
+                  "en": "Supply chain attack"
+                },
+                "description": {
+                  "pt": "Entra na Instituição através de um fornecedor ou software.",
+                  "en": "Reaches the Institution through a supplier or software."
+                },
+                "children": []
+              },
+              {
+                "id": "am-int",
+                "label": {
+                  "pt": "Ameaça interna",
+                  "en": "Insider threat"
+                },
+                "description": {
+                  "pt": "Uso indevido de acessos por alguém de dentro.",
+                  "en": "Misuse of access by someone on the inside."
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "leis",
+      "slug": {
+        "pt": "leis",
+        "en": "laws"
+      },
+      "order": 2,
+      "button": {
+        "pt": "Leis e regulamentos",
+        "en": "Laws and regulations"
+      },
+      "root": {
+        "id": "lei",
+        "label": {
+          "pt": "Leis e regras",
+          "en": "Laws and rules"
+        },
+        "description": {
+          "pt": "As leis, regulamentos e normas sobre segurança cibernética em Moçambique.",
+          "en": "Mozambique's cybersecurity laws, regulations and rules."
+        },
+        "children": [
+          {
+            "id": "lei-base",
+            "label": {
+              "pt": "Leis principais",
+              "en": "Core laws"
+            },
+            "description": {
+              "pt": "Leis que criam deveres, órgãos e crimes.",
+              "en": "Laws that create duties, bodies and crimes."
+            },
+            "links": [
+              {
+                "label": {
+                  "pt": "Legislação no INTIC",
+                  "en": "INTIC legislation page"
+                },
+                "url": "https://intic.gov.mz/sectorial/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "lei-13",
+                "label": {
+                  "pt": "Lei 13/2026",
+                  "en": "Law 13/2026"
+                },
+                "description": {
+                  "pt": "Lei de Segurança Cibernética. Cria o sistema nacional, os deveres de segurança, os CSIRTs e a notificação de incidentes. Em vigor desde 29 de Setembro de 2026.",
+                  "en": "Cybersecurity Law. Creates the national system, security duties, CSIRTs and incident notification. In force since 29 September 2026."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Boletim da República (PDF)",
+                      "en": "Official gazette (PDF)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "lei-14",
+                "label": {
+                  "pt": "Lei 14/2026",
+                  "en": "Law 14/2026"
+                },
+                "description": {
+                  "pt": "Lei dos Crimes Cibernéticos. Define crimes, prova digital e poderes de investigação. Em vigor desde 29 de Setembro de 2026.",
+                  "en": "Cybercrime Law. Defines crimes, digital evidence and investigation powers. In force since 29 September 2026."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Boletim da República (PDF)",
+                      "en": "Official gazette (PDF)"
+                    },
+                    "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "lei-3",
+                "label": {
+                  "pt": "Lei 3/2017",
+                  "en": "Law 3/2017"
+                },
+                "description": {
+                  "pt": "Lei das Transacções Electrónicas: documentos, assinaturas e certificação digital.",
+                  "en": "Electronic Transactions Law: documents, signatures and digital certification."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://www.intic.gov.mz/wp-content/uploads/2023/05/LEI_DE_TRANSACCOES_ELECTRONICAS-2.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "lei-dados",
+                "label": {
+                  "pt": "Protecção de dados pessoais",
+                  "en": "Personal data protection"
+                },
+                "description": {
+                  "pt": "Aprovada pelo parlamento em Dezembro de 2026. Publicação e entrada em vigor por confirmar.",
+                  "en": "Passed by parliament in December 2026. Publication and start date to be confirmed."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "INTIC",
+                      "en": "INTIC"
+                    },
+                    "url": "https://intic.gov.mz/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "reg-novos",
+            "label": {
+              "pt": "Regulamentos da nova lei",
+              "en": "Regulations under the new law"
+            },
+            "description": {
+              "pt": "O Conselho de Ministros tem 180 dias para regulamentar a Lei 13/2026, até cerca de 28 de Dezembro de 2026. Nenhum regulamento publicado foi encontrado em 23 de Dezembro de 2026.",
+              "en": "The Council of Ministers has 180 days to regulate Law 13/2026, until about 28 December 2026. No published regulation was found on 23 December 2026."
+            },
+            "status": "pending",
+            "links": [
+              {
+                "label": {
+                  "pt": "Artigo 79 (texto não oficial)",
+                  "en": "Article 79 (unofficial text)"
+                },
+                "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-79",
+                "official": false
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "reg-ic",
+                "label": {
+                  "pt": "Infra-estruturas críticas",
+                  "en": "Critical infrastructure"
+                },
+                "description": {
+                  "pt": "Regulamento em preparação.",
+                  "en": "Regulation in preparation."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 51 (texto não oficial)",
+                      "en": "Article 51 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-51",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "reg-prazo",
+                "label": {
+                  "pt": "Prazos de notificação",
+                  "en": "Notification deadlines"
+                },
+                "description": {
+                  "pt": "A definir pela Autoridade Nacional ou por regulamento.",
+                  "en": "To be set by the National Authority or by regulation."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 58 (texto não oficial)",
+                      "en": "Article 58 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-58",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "reg-impacto",
+                "label": {
+                  "pt": "Impacto significativo",
+                  "en": "Significant impact"
+                },
+                "description": {
+                  "pt": "Critérios detalhados remetidos para regulamento.",
+                  "en": "Detailed criteria are left to regulation."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 57 (texto não oficial)",
+                      "en": "Article 57 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-57",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "reg-req",
+                "label": {
+                  "pt": "Requisitos de segurança",
+                  "en": "Security requirements"
+                },
+                "description": {
+                  "pt": "Os mínimos estão na lei. O detalhe segue em regulamento.",
+                  "en": "The minimum is in the law. Details follow in regulation."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 47 (texto não oficial)",
+                      "en": "Article 47 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-47",
+                    "official": false
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 48 (texto não oficial)",
+                      "en": "Article 48 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-48",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "reg-aud",
+                "label": {
+                  "pt": "Normas de auditoria",
+                  "en": "Audit standards"
+                },
+                "description": {
+                  "pt": "Normas técnicas para auditorias de segurança cibernética.",
+                  "en": "Technical standards for cybersecurity audits."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 74 (texto não oficial)",
+                      "en": "Article 74 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-74",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "reg-fundo",
+                "label": {
+                  "pt": "Fundo de segurança cibernética",
+                  "en": "Cybersecurity fund"
+                },
+                "description": {
+                  "pt": "Regras de funcionamento e beneficiários.",
+                  "en": "Operating rules and beneficiaries."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 67 (texto não oficial)",
+                      "en": "Article 67 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-67",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "dever",
+            "label": {
+              "pt": "O que deve fazer",
+              "en": "What you must do"
+            },
+            "description": {
+              "pt": "Deveres principais da Lei 13/2026.",
+              "en": "Key duties under Law 13/2026."
+            },
+            "status": "in-force",
+            "links": [
+              {
+                "label": {
+                  "pt": "Boletim da República (PDF)",
+                  "en": "Official gazette (PDF)"
+                },
+                "url": "https://www.incm.gov.mz/wp-content/uploads/2026/07/LEI-NR-13-2026-SEGURANCA-CIBERNETICA-e-LEI-NR-14-2026-CRIMES-CIBERNETICOS-BR_123_I_SERIE__2026.pdf",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "dev-resp",
+                "label": {
+                  "pt": "Nomear um responsável",
+                  "en": "Appoint a security officer"
+                },
+                "description": {
+                  "pt": "Também é preciso nomear um auditor interno de segurança cibernética.",
+                  "en": "An internal cybersecurity auditor must also be appointed."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 50 (texto não oficial)",
+                      "en": "Article 50 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-50",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dev-csirt",
+                "label": {
+                  "pt": "Criar um CSIRT",
+                  "en": "Create a CSIRT"
+                },
+                "description": {
+                  "pt": "Exigido a instituições públicas e privadas.",
+                  "en": "Required of public and private institutions."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 36 (texto não oficial)",
+                      "en": "Article 36 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dev-not",
+                "label": {
+                  "pt": "Notificar incidentes",
+                  "en": "Notify incidents"
+                },
+                "description": {
+                  "pt": "Em regra, ao CSIRT sectorial e ao CSIRT Nacional.",
+                  "en": "Usually to the sector CSIRT and the National CSIRT."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 59 (texto não oficial)",
+                      "en": "Article 59 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-59",
+                    "official": false
+                  },
+                  {
+                    "label": {
+                      "pt": "Formulário de incidente",
+                      "en": "Incident form"
+                    },
+                    "url": "https://ncsirt.mz/formulario_ncsirt/inicio.php",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dev-aud",
+                "label": {
+                  "pt": "Aceitar auditorias",
+                  "en": "Accept audits"
+                },
+                "description": {
+                  "pt": "Recusar uma auditoria é uma infracção.",
+                  "en": "Refusing an audit is an offence."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 75 (texto não oficial)",
+                      "en": "Article 75 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-75",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dev-trafego",
+                "label": {
+                  "pt": "Conservar dados de tráfego",
+                  "en": "Keep traffic data"
+                },
+                "description": {
+                  "pt": "Em regra, durante um ano. Confirmar a que prestadores se aplica.",
+                  "en": "Generally for one year. Check which providers this covers."
+                },
+                "status": "to-confirm",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 37 (texto não oficial)",
+                      "en": "Article 37 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-37",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "dec",
+            "label": {
+              "pt": "Outras regras de TIC",
+              "en": "Other ICT rules"
+            },
+            "description": {
+              "pt": "Decretos anteriores à nova lei.",
+              "en": "Decrees made before the new law."
+            },
+            "links": [
+              {
+                "label": {
+                  "pt": "Legislação no INTIC",
+                  "en": "INTIC legislation page"
+                },
+                "url": "https://intic.gov.mz/sectorial/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "dec-71",
+                "label": {
+                  "pt": "Decreto 71/2025",
+                  "en": "Decree 71/2025"
+                },
+                "description": {
+                  "pt": "Regulamento de Centros de Dados.",
+                  "en": "Data Centre Regulation."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://intic.gov.mz/wp-content/uploads/2026/02/TG_Regulamento-de-Centro-de-Dados_Dec-71_2025_.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dec-72",
+                "label": {
+                  "pt": "Decreto 72/2025",
+                  "en": "Decree 72/2025"
+                },
+                "description": {
+                  "pt": "Regulamento de Computação em Nuvem.",
+                  "en": "Cloud Computing Regulation."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://intic.gov.mz/wp-content/uploads/2026/02/TG_Regulamento-de-Centro-de-Computacao-em-Nuvem_Dec-72_2025_.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dec-59b",
+                "label": {
+                  "pt": "Decreto 59/2023",
+                  "en": "Decree 59/2023"
+                },
+                "description": {
+                  "pt": "Registo e licenciamento de provedores intermediários e plataformas digitais. Alterado pelo Decreto 44/2025.",
+                  "en": "Registration and licensing of intermediary providers and digital platforms. Amended by Decree 44/2025."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://www.intic.gov.mz/wp-content/uploads/2023/11/BR_206_I_SERIE_2023.pdf",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Alteração (PDF)",
+                      "en": "Amendment (PDF)"
+                    },
+                    "url": "https://intic.gov.mz/wp-content/uploads/2025/12/BR_229_I_SERIE_2025.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dec-59a",
+                "label": {
+                  "pt": "Decreto 59/2019",
+                  "en": "Decree 59/2019"
+                },
+                "description": {
+                  "pt": "Sistema de Certificação Digital de Moçambique.",
+                  "en": "Mozambique Digital Certification System."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://www.intic.gov.mz/wp-content/uploads/2021/04/BR_127_I_SERIE_2019.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "dec-82",
+                "label": {
+                  "pt": "Decreto 82/2020",
+                  "en": "Decree 82/2020"
+                },
+                "description": {
+                  "pt": "Regulamento do domínio .mz.",
+                  "en": "Regulation of the .mz domain."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://www.intic.gov.mz/wp-content/uploads/2024/03/mz-government-gazette-series-i-dated-2020-09-10-no-174.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "fin",
+            "label": {
+              "pt": "Sector financeiro",
+              "en": "Financial sector"
+            },
+            "description": {
+              "pt": "Regras do Banco de Moçambique para instituições de crédito e sociedades financeiras.",
+              "en": "Banco de Moçambique rules for credit institutions and financial companies."
+            },
+            "links": [
+              {
+                "label": {
+                  "pt": "Normativos do Banco de Moçambique",
+                  "en": "Banco de Moçambique rules"
+                },
+                "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "fin-2",
+                "label": {
+                  "pt": "Aviso 2/GBM/2024",
+                  "en": "Aviso 2/GBM/2024"
+                },
+                "description": {
+                  "pt": "Directrizes de gestão do risco e resiliência cibernética.",
+                  "en": "Guidelines on cyber risk management and resilience."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://bancomoc.mz/media/53rfngce/aviso-n-º-02-gbm-2024-directrizes-de-gestão-do-risco-e-resilência-cibernética.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "fin-8",
+                "label": {
+                  "pt": "Aviso 8/GBM/2025",
+                  "en": "Aviso 8/GBM/2025"
+                },
+                "description": {
+                  "pt": "Directrizes para o reporte de incidentes tecnológicos e cibernéticos. Prazos a confirmar no texto oficial.",
+                  "en": "Guidelines for reporting technological and cyber incidents. Deadlines to be confirmed in the official text."
+                },
+                "status": "to-confirm",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Resumo oficial (inglês)",
+                      "en": "Official summary"
+                    },
+                    "url": "https://bancomoc.mz/en/media/highlights/notice-no-8-gbm-2025-of-9-december-guidelines-for-the-reporting-of-technological-and-cyber-incidents/",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Normativos do Banco de Moçambique",
+                      "en": "Banco de Moçambique rules"
+                    },
+                    "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "fin-c1",
+                "label": {
+                  "pt": "Circular 01/EFI/2026",
+                  "en": "Circular 01/EFI/2026"
+                },
+                "description": {
+                  "pt": "Modelos de reporte preliminar, intermédio e final.",
+                  "en": "Preliminary, interim and final report models."
+                },
+                "status": "to-confirm",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Normativos do Banco de Moçambique",
+                      "en": "Banco de Moçambique rules"
+                    },
+                    "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "fin-6",
+                "label": {
+                  "pt": "Aviso 6/GBM/2026",
+                  "en": "Aviso 6/GBM/2026"
+                },
+                "description": {
+                  "pt": "Processamento e armazenamento de dados.",
+                  "en": "Data processing and storage."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://www.bancomoc.mz/media/j2fgaf3a/aviso-6_gbm_2026-de-18-de-agosto_-br_166_i_série_2026_31-de-agosto.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "pol",
+            "label": {
+              "pt": "Política e tratados",
+              "en": "Policy and treaties"
+            },
+            "description": {
+              "pt": "Estratégia nacional e compromissos internacionais.",
+              "en": "National strategy and international commitments."
+            },
+            "links": [
+              {
+                "label": {
+                  "pt": "Legislação no INTIC",
+                  "en": "INTIC legislation page"
+                },
+                "url": "https://intic.gov.mz/sectorial/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "pol-69",
+                "label": {
+                  "pt": "Resolução 69/2021",
+                  "en": "Resolution 69/2021"
+                },
+                "description": {
+                  "pt": "Política Nacional de Segurança Cibernética e estratégia de implementação.",
+                  "en": "National Cybersecurity Policy and implementation strategy."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://www.intic.gov.mz/wp-content/uploads/2022/05/BR_253_I_SERIE_12.o-SUPLEMENTO_2021_Politica-de-Seguranca-Cibernetica-e-Protecao-e-Estrategia-da-sua-Implementacao.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "pol-30",
+                "label": {
+                  "pt": "Estratégia 2026-2030",
+                  "en": "Strategy 2026-2030"
+                },
+                "description": {
+                  "pt": "Nova estratégia nacional em preparação.",
+                  "en": "New national strategy in preparation."
+                },
+                "status": "pending",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "INTIC",
+                      "en": "INTIC"
+                    },
+                    "url": "https://intic.gov.mz/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "pol-ua",
+                "label": {
+                  "pt": "Convenção da União Africana",
+                  "en": "African Union convention"
+                },
+                "description": {
+                  "pt": "Segurança cibernética e protecção de dados pessoais. Ratificada pela Resolução 5/2019.",
+                  "en": "Cybersecurity and personal data protection. Ratified by Resolution 5/2019."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Documento (PDF)",
+                      "en": "Document (PDF)"
+                    },
+                    "url": "https://www.intic.gov.mz/wp-content/uploads/2024/01/AFRICAN-UNION-CONVENTION-ON-CYBER-SECURITY-AND-PERSONAL-DATA-PROTECTION_Portuguese.pdf",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "pol-onu",
+                "label": {
+                  "pt": "Convenção da ONU",
+                  "en": "UN cybercrime convention"
+                },
+                "description": {
+                  "pt": "Convenção contra o cibercrime, assinada em Hanói. Ratificação por confirmar.",
+                  "en": "Convention against cybercrime, signed in Hanoi. Ratification to be confirmed."
+                },
+                "status": "to-confirm",
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "organizacao",
+      "slug": {
+        "pt": "organizacao",
+        "en": "organisation"
+      },
+      "order": 3,
+      "button": {
+        "pt": "Quem gere",
+        "en": "Who manages"
+      },
+      "root": {
+        "id": "org",
+        "label": {
+          "pt": "Quem gere a segurança cibernética",
+          "en": "Who manages cybersecurity"
+        },
+        "description": {
+          "pt": "Do Conselho Nacional às equipas de cada instituição.",
+          "en": "From the National Council to the teams in each institution."
+        },
+        "children": [
+          {
+            "id": "cnsc",
+            "label": {
+              "pt": "Conselho Nacional (CNSC)",
+              "en": "National Council (CNSC)"
+            },
+            "description": {
+              "pt": "Coordenação política, presidida pelo Primeiro-Ministro. A sua entrada em funcionamento está em curso.",
+              "en": "Policy coordination, chaired by the Prime Minister. Work to make it operational is under way."
+            },
+            "status": "to-confirm",
+            "links": [
+              {
+                "label": {
+                  "pt": "Artigo 7 (texto não oficial)",
+                  "en": "Article 7 (unofficial text)"
+                },
+                "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-7",
+                "official": false
+              },
+              {
+                "label": {
+                  "pt": "Artigo 8 (texto não oficial)",
+                  "en": "Article 8 (unofficial text)"
+                },
+                "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-8",
+                "official": false
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": []
+          },
+          {
+            "id": "mctd",
+            "label": {
+              "pt": "Ministério (MCTD)",
+              "en": "Ministry (MCTD)"
+            },
+            "description": {
+              "pt": "Ministério das Comunicações e Transformação Digital. O ministro que superintende as TIC tutela o INTIC.",
+              "en": "Ministry of Communications and Digital Transformation. The minister responsible for ICT oversees INTIC."
+            },
+            "status": "in-force",
+            "links": [
+              {
+                "label": {
+                  "pt": "Ministério",
+                  "en": "Ministry"
+                },
+                "url": "https://digital.gov.mz/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "intic",
+                "label": {
+                  "pt": "INTIC",
+                  "en": "INTIC"
+                },
+                "description": {
+                  "pt": "Regulador das TIC e Autoridade Nacional de Segurança Cibernética. Regula, supervisiona, licencia e sanciona.",
+                  "en": "ICT regulator and National Cybersecurity Authority. Regulates, supervises, licenses and sanctions."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "INTIC",
+                      "en": "INTIC"
+                    },
+                    "url": "https://intic.gov.mz/",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 10 (texto não oficial)",
+                      "en": "Article 10 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-10",
+                    "official": false
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 11 (texto não oficial)",
+                      "en": "Article 11 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-11",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": [
+                  {
+                    "id": "ncsirt",
+                    "label": {
+                      "pt": "CSIRT Nacional",
+                      "en": "National CSIRT"
+                    },
+                    "description": {
+                      "pt": "Ponto focal nacional para incidentes e coordenador da rede de CSIRTs. Funciona no INTIC.",
+                      "en": "National focal point for incidents and coordinator of the CSIRT network. Works within INTIC."
+                    },
+                    "status": "active",
+                    "links": [
+                      {
+                        "label": {
+                          "pt": "CSIRT Nacional",
+                          "en": "National CSIRT"
+                        },
+                        "url": "https://ncsirt.mz/",
+                        "official": true
+                      },
+                      {
+                        "label": {
+                          "pt": "Formulário de incidente",
+                          "en": "Incident form"
+                        },
+                        "url": "https://ncsirt.mz/formulario_ncsirt/inicio.php",
+                        "official": true
+                      }
+                    ],
+                    "lastChecked": "2026-12-23",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "incm",
+                "label": {
+                  "pt": "INCM",
+                  "en": "INCM"
+                },
+                "description": {
+                  "pt": "Regulador das comunicações. Relação de tutela por confirmar.",
+                  "en": "Communications regulator. Oversight line to be confirmed."
+                },
+                "status": "to-confirm",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "INCM",
+                      "en": "INCM"
+                    },
+                    "url": "https://www.incm.gov.mz/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": [
+                  {
+                    "id": "csirt-incm",
+                    "label": {
+                      "pt": "CSIRT do INCM",
+                      "en": "INCM CSIRT"
+                    },
+                    "description": {
+                      "pt": "CSIRT do regulador das comunicações.",
+                      "en": "CSIRT of the communications regulator."
+                    },
+                    "status": "active",
+                    "links": [
+                      {
+                        "label": {
+                          "pt": "Lista de CSIRTs",
+                          "en": "CSIRT list"
+                        },
+                        "url": "https://ncsirt.mz/csirts/",
+                        "official": true
+                      }
+                    ],
+                    "lastChecked": "2026-12-23",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "atdi",
+                "label": {
+                  "pt": "ATDI",
+                  "en": "ATDI"
+                },
+                "description": {
+                  "pt": "Agência de Transformação Digital e Inovação. Relação de tutela por confirmar.",
+                  "en": "Digital Transformation and Innovation Agency. Oversight line to be confirmed."
+                },
+                "status": "to-confirm",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "ATDI",
+                      "en": "ATDI"
+                    },
+                    "url": "https://atdi.gov.mz/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": [
+                  {
+                    "id": "csirt-gov",
+                    "label": {
+                      "pt": "CSIRT do Governo",
+                      "en": "Government CSIRT"
+                    },
+                    "description": {
+                      "pt": "Protege os sistemas da administração pública.",
+                      "en": "Protects public administration systems."
+                    },
+                    "status": "active",
+                    "links": [
+                      {
+                        "label": {
+                          "pt": "CSIRT.GOV",
+                          "en": "CSIRT.GOV"
+                        },
+                        "url": "https://csirt.gov.mz/",
+                        "official": true
+                      }
+                    ],
+                    "lastChecked": "2026-12-23",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bm",
+            "label": {
+              "pt": "Banco de Moçambique",
+              "en": "Banco de Moçambique"
+            },
+            "description": {
+              "pt": "Banco central e regulador do sector financeiro. Não depende do MCTD.",
+              "en": "Central bank and financial sector regulator. Not part of the MCTD."
+            },
+            "status": "in-force",
+            "links": [
+              {
+                "label": {
+                  "pt": "Banco de Moçambique",
+                  "en": "Banco de Moçambique"
+                },
+                "url": "https://www.bancomoc.mz/",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Normativos do Banco de Moçambique",
+                  "en": "Banco de Moçambique rules"
+                },
+                "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "csirt-fin",
+                "label": {
+                  "pt": "CSIRT financeiro",
+                  "en": "Financial CSIRT"
+                },
+                "description": {
+                  "pt": "O CSIRT Nacional indica um CSIRT do Banco de Moçambique em criação.",
+                  "en": "The National CSIRT lists a Banco de Moçambique CSIRT as being created."
+                },
+                "status": "being-created",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Lista de CSIRTs",
+                      "en": "CSIRT list"
+                    },
+                    "url": "https://ncsirt.mz/csirts/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "just",
+            "label": {
+              "pt": "Justiça",
+              "en": "Justice"
+            },
+            "description": {
+              "pt": "Actua quando um incidente é também um crime.",
+              "en": "Acts when an incident is also a crime."
+            },
+            "children": [
+              {
+                "id": "sernic",
+                "label": {
+                  "pt": "SERNIC",
+                  "en": "SERNIC"
+                },
+                "description": {
+                  "pt": "Serviço Nacional de Investigação Criminal. Tem assento no Conselho Nacional.",
+                  "en": "National Criminal Investigation Service. Sits on the National Council."
+                },
+                "status": "in-force",
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "pgr",
+                "label": {
+                  "pt": "PGR",
+                  "en": "PGR"
+                },
+                "description": {
+                  "pt": "Procuradoria-Geral da República. Tem assento no Conselho Nacional.",
+                  "en": "Attorney General's Office. Sits on the National Council."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Denúncias à PGR",
+                      "en": "PGR reports"
+                    },
+                    "url": "https://www.pgr.gov.mz/por/Denuncias",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "rede",
+            "label": {
+              "pt": "Rede Nacional de CSIRTs",
+              "en": "National CSIRT network"
+            },
+            "description": {
+              "pt": "Espaço de partilha de informação sobre incidentes, coordenado através do CSIRT Nacional.",
+              "en": "Forum for sharing incident information, coordinated through the National CSIRT."
+            },
+            "status": "in-force",
+            "links": [
+              {
+                "label": {
+                  "pt": "Artigo 15 (texto não oficial)",
+                  "en": "Article 15 (unofficial text)"
+                },
+                "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-15",
+                "official": false
+              },
+              {
+                "label": {
+                  "pt": "Lista de CSIRTs",
+                  "en": "CSIRT list"
+                },
+                "url": "https://ncsirt.mz/csirts/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "rede-prov",
+                "label": {
+                  "pt": "CSIRTs provinciais",
+                  "en": "Provincial CSIRTs"
+                },
+                "description": {
+                  "pt": "Tete e Inhambane constam como activos.",
+                  "en": "Tete and Inhambane are listed as active."
+                },
+                "status": "active",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Lista de CSIRTs",
+                      "en": "CSIRT list"
+                    },
+                    "url": "https://ncsirt.mz/csirts/",
+                    "official": true
+                  },
+                  {
+                    "label": {
+                      "pt": "Artigo 36 (texto não oficial)",
+                      "en": "Article 36 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "rede-acad",
+                "label": {
+                  "pt": "CSIRT da MoRENet",
+                  "en": "MoRENet CSIRT"
+                },
+                "description": {
+                  "pt": "Serve o sector académico.",
+                  "en": "Serves the academic sector."
+                },
+                "status": "active",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Lista de CSIRTs",
+                      "en": "CSIRT list"
+                    },
+                    "url": "https://ncsirt.mz/csirts/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "rede-sect",
+                "label": {
+                  "pt": "CSIRTs sectoriais",
+                  "en": "Sector CSIRTs"
+                },
+                "description": {
+                  "pt": "A lei atribui a sua criação aos reguladores sectoriais.",
+                  "en": "The law tells sector regulators to create them."
+                },
+                "status": "to-confirm",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 36 (texto não oficial)",
+                      "en": "Article 36 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "inst",
+            "label": {
+              "pt": "Cada instituição",
+              "en": "Each institution"
+            },
+            "description": {
+              "pt": "Funções internas exigidas ou recomendadas.",
+              "en": "Internal roles that are required or recommended."
+            },
+            "page": "/funcoes",
+            "children": [
+              {
+                "id": "inst-adm",
+                "label": {
+                  "pt": "Administração",
+                  "en": "Board"
+                },
+                "description": {
+                  "pt": "Define a direcção e responde pelo risco.",
+                  "en": "Sets direction and is accountable for risk."
+                },
+                "children": []
+              },
+              {
+                "id": "inst-ciso",
+                "label": {
+                  "pt": "Responsável de segurança (CISO)",
+                  "en": "Security officer (CISO)"
+                },
+                "description": {
+                  "pt": "A lei exige um responsável, mas não usa o título CISO.",
+                  "en": "The law requires a responsible person but does not use the title CISO."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 50 (texto não oficial)",
+                      "en": "Article 50 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-50",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "inst-csirt",
+                "label": {
+                  "pt": "CSIRT institucional",
+                  "en": "Institutional CSIRT"
+                },
+                "description": {
+                  "pt": "Detecta, responde e comunica com a rede.",
+                  "en": "Detects, responds and communicates with the network."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 36 (texto não oficial)",
+                      "en": "Article 36 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "inst-aud",
+                "label": {
+                  "pt": "Auditor interno",
+                  "en": "Internal auditor"
+                },
+                "description": {
+                  "pt": "Verificação independente exigida pela lei.",
+                  "en": "Independent check required by the law."
+                },
+                "status": "in-force",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "Artigo 50 (texto não oficial)",
+                      "en": "Article 50 (unofficial text)"
+                    },
+                    "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-50",
+                    "official": false
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "int",
+            "label": {
+              "pt": "Cooperação internacional",
+              "en": "International cooperation"
+            },
+            "description": {
+              "pt": "Ligações fora de Moçambique.",
+              "en": "Links outside Mozambique."
+            },
+            "children": [
+              {
+                "id": "int-sadc",
+                "label": {
+                  "pt": "Rede de CSIRTs da SADC",
+                  "en": "SADC CSIRT network"
+                },
+                "description": {
+                  "pt": "Moçambique participa através do CSIRT Nacional.",
+                  "en": "Mozambique takes part through the National CSIRT."
+                },
+                "status": "active",
+                "links": [
+                  {
+                    "label": {
+                      "pt": "INTIC",
+                      "en": "INTIC"
+                    },
+                    "url": "https://intic.gov.mz/",
+                    "official": true
+                  }
+                ],
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "incidente",
+      "slug": {
+        "pt": "incidente",
+        "en": "incident"
+      },
+      "order": 4,
+      "button": {
+        "pt": "Um banco tem um incidente",
+        "en": "A bank has an incident"
+      },
+      "root": {
+        "id": "inc",
+        "label": {
+          "pt": "Um banco tem um incidente",
+          "en": "A bank has an incident"
+        },
+        "description": {
+          "pt": "Quem contactar, quando e porquê.",
+          "en": "Who to contact, when and why."
+        },
+        "page": "/notificacoes",
+        "children": [
+          {
+            "id": "inc-agir",
+            "label": {
+              "pt": "Agir primeiro",
+              "en": "Act first"
+            },
+            "description": {
+              "pt": "Conter o ataque e preservar provas.",
+              "en": "Contain the attack and preserve evidence."
+            },
+            "page": "/emergencia",
+            "children": [
+              {
+                "id": "inc-kill",
+                "label": {
+                  "pt": "Activar o kill switch",
+                  "en": "Activate the kill switch"
+                },
+                "description": {
+                  "pt": "Usar o corte mais pequeno que trave o ataque.",
+                  "en": "Use the smallest cut that stops the attack."
+                },
+                "page": "/kill-switch",
+                "children": []
+              },
+              {
+                "id": "inc-prova",
+                "label": {
+                  "pt": "Preservar provas",
+                  "en": "Preserve evidence"
+                },
+                "description": {
+                  "pt": "Guardar registos antes de alterar sistemas, sempre que for seguro.",
+                  "en": "Keep logs before changing systems, whenever it is safe."
+                },
+                "children": []
+              },
+              {
+                "id": "inc-hora",
+                "label": {
+                  "pt": "Registar a hora",
+                  "en": "Record the time"
+                },
+                "description": {
+                  "pt": "O prazo do regulador pode contar a partir da ocorrência.",
+                  "en": "The regulator's deadline may count from the time of occurrence."
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "inc-reg",
+            "label": {
+              "pt": "Banco de Moçambique",
+              "en": "Banco de Moçambique"
+            },
+            "description": {
+              "pt": "Reporte preliminar, intermédio e final.",
+              "en": "Preliminary, interim and final reports."
+            },
+            "status": "to-confirm",
+            "links": [
+              {
+                "label": {
+                  "pt": "Normativos do Banco de Moçambique",
+                  "en": "Banco de Moçambique rules"
+                },
+                "url": "https://bancomoc.mz/pt/o-banco/normativos/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": [
+              {
+                "id": "inc-reg1",
+                "label": {
+                  "pt": "Preliminar",
+                  "en": "Preliminary"
+                },
+                "description": {
+                  "pt": "Indicação recolhida: 24 horas após a ocorrência. Confirmar no texto oficial.",
+                  "en": "Lead: 24 hours after occurrence. Confirm in the official text."
+                },
+                "status": "to-confirm",
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "inc-reg2",
+                "label": {
+                  "pt": "Intermédio",
+                  "en": "Interim"
+                },
+                "description": {
+                  "pt": "Indicação recolhida: 10 dias úteis após o preliminar. Confirmar no texto oficial.",
+                  "en": "Lead: 10 business days after the preliminary report. Confirm in the official text."
+                },
+                "status": "to-confirm",
+                "lastChecked": "2026-12-23",
+                "children": []
+              },
+              {
+                "id": "inc-reg3",
+                "label": {
+                  "pt": "Final",
+                  "en": "Final"
+                },
+                "description": {
+                  "pt": "Indicação recolhida: 30 dias úteis após o intermédio. Confirmar no texto oficial.",
+                  "en": "Lead: 30 business days after the interim report. Confirm in the official text."
+                },
+                "status": "to-confirm",
+                "lastChecked": "2026-12-23",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "inc-sect",
+            "label": {
+              "pt": "CSIRT sectorial",
+              "en": "Sector CSIRT"
+            },
+            "description": {
+              "pt": "Notificar incidentes significativos. O CSIRT financeiro está em criação: confirmar o canal actual.",
+              "en": "Notify significant incidents. The financial CSIRT is being created: confirm the current channel."
+            },
+            "status": "being-created",
+            "links": [
+              {
+                "label": {
+                  "pt": "Lista de CSIRTs",
+                  "en": "CSIRT list"
+                },
+                "url": "https://ncsirt.mz/csirts/",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "Artigo 36 (texto não oficial)",
+                  "en": "Article 36 (unofficial text)"
+                },
+                "url": "https://leiciber.co.mz/lei-13/texto-integral#artigo-36",
+                "official": false
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": []
+          },
+          {
+            "id": "inc-nac",
+            "label": {
+              "pt": "CSIRT Nacional",
+              "en": "National CSIRT"
+            },
+            "description": {
+              "pt": "Notificar incidentes significativos. O prazo aguarda definição.",
+              "en": "Notify significant incidents. The deadline is still to be set."
+            },
+            "status": "pending",
+            "links": [
+              {
+                "label": {
+                  "pt": "Formulário de incidente",
+                  "en": "Incident form"
+                },
+                "url": "https://ncsirt.mz/formulario_ncsirt/inicio.php",
+                "official": true
+              },
+              {
+                "label": {
+                  "pt": "CSIRT Nacional",
+                  "en": "National CSIRT"
+                },
+                "url": "https://ncsirt.mz/",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": []
+          },
+          {
+            "id": "inc-just",
+            "label": {
+              "pt": "SERNIC ou PGR",
+              "en": "SERNIC or PGR"
+            },
+            "description": {
+              "pt": "Se houver suspeita de crime. Envolver a área jurídica.",
+              "en": "If a crime is suspected. Involve legal advisers."
+            },
+            "links": [
+              {
+                "label": {
+                  "pt": "Denúncias à PGR",
+                  "en": "PGR reports"
+                },
+                "url": "https://www.pgr.gov.mz/por/Denuncias",
+                "official": true
+              }
+            ],
+            "lastChecked": "2026-12-23",
+            "children": []
+          },
+          {
+            "id": "inc-cli",
+            "label": {
+              "pt": "Clientes",
+              "en": "Clients"
+            },
+            "description": {
+              "pt": "Informação calma, clara e verdadeira, sem detalhes técnicos.",
+              "en": "Calm, clear and truthful information, without technical detail."
+            },
+            "page": "/comunicacao-clientes",
+            "children": []
+          },
+          {
+            "id": "inc-int",
+            "label": {
+              "pt": "Dentro da Instituição",
+              "en": "Inside the Institution"
+            },
+            "description": {
+              "pt": "Administração, jurídico, conformidade, risco, comunicação e trabalhadores.",
+              "en": "Board, legal, compliance, risk, communications and staff."
+            },
+            "page": "/funcoes",
+            "children": []
+          },
+          {
+            "id": "inc-out",
+            "label": {
+              "pt": "Outros CSIRTs",
+              "en": "Other CSIRTs"
+            },
+            "description": {
+              "pt": "Boa prática: alerta com TLP. Não substitui a notificação formal.",
+              "en": "Good practice: a TLP-marked alert. It does not replace formal notification."
+            },
+            "page": "/reportar",
+            "children": []
+          }
+        ]
+      }
+    }
+  ]
+}

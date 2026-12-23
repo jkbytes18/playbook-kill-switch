@@ -7,6 +7,9 @@
 .vercel/
 .claude/settings.local.json
 
+# Visual references for the mind maps: never published (SPEC-MINDMAPS section 2)
+/docs/reference/
+
 # Unrelated material that must stay outside this repository
 /Documents/
 

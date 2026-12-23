@@ -83,12 +83,6 @@ Milestone 8:
 
 Not published yet.
 
-Milestone 8 (release), in progress:
-
-- [ ] Section 14 boxes confirmed by the owner, with "aprovado" written in chat
-- [ ] GitHub repository, protected preview, retest, production: each approved separately. Nothing has been pushed or deployed: no remote is configured
-- [ ] Vercel command line not found on this computer
-
 Mind maps (`SPEC-MINDMAPS.md`), preparation only:
 
 - [x] Data file at `src/data/mindmaps.json`; visual references in `docs/reference/`, ignored by git
@@ -108,6 +102,8 @@ Differences between the map data and official texts or the site, to fix in M1:
 | `csirt-fin`, `inc-sect` | The National CSIRT lists the Banco de Moçambique team and the financial-sector team separately (L-14) |
 | `fin` | Missing: Aviso 1/GBM/2026, Aviso 2/GBM/2026 and the circular of 2 November 2026 |
 | 24 links | To `leiciber.co.mz`, an unofficial copy of the law. The official text is L-07 |
+| `pgr`, `inc-just` | The PGR complaints link answers "not found" (404) |
+| `mctd` | `digital.gov.mz` did not answer in 25 seconds. Try again before publishing |
 
 ## Decisions
 
@@ -171,7 +167,7 @@ Differences between the map data and official texts or the site, to fix in M1:
 ## Later
 
 - A second secret scanner, if the owner installs one
-- `gh` is installed and logged in. `vercel` was not found; the owner installs it and logs in
+- `vercel` was not found on this computer. See milestone 8
 - Recheck the law again before release, above all after 28 December 2026
 
 ## [A CONFIRMAR]

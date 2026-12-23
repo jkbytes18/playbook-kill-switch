@@ -4,7 +4,7 @@
 |---|---|
 | Portuguese name (default) | Playbook de Resposta a Incidentes Cibernéticos: Kill Switch |
 | English name | Cyber Incident Response Playbook: Kill Switch |
-| Spec version | 1.1, 23 December 2026 |
+| Spec version | 1.2, 23 December 2026 |
 | Content classification | TLP:CLEAR only |
 
 Requirement words: **must** is mandatory, **should** needs a stated reason to skip.
@@ -238,7 +238,7 @@ This section and section 6 should be about 40% of all content.
   - include the payment outage reports to Banco de Moçambique: for any electronic payment service unavailable for more than 10 minutes, preliminary within 15 minutes and interim within 60 minutes, both from the start. State that the text makes no exception for a deliberate shutdown
   - include the instant payments duty to tell the managing entity and clients about an unplanned outage longer than 30 minutes
   - show when each clock starts, because the 24-hour report runs from occurrence, not detection
-  - tell the CSIRTs apart: National (nCSIRT.Mz, within INTIC), Government (CSIRT.GOV, for public administration) and financial sector (existence and contact `[A CONFIRMAR]`)
+  - tell the CSIRTs apart: National (`ncsirt.mz`, within INTIC; incident form `https://ncsirt.mz/formulario_ncsirt/inicio.php`), Government (`csirt.gov.mz`, for the public administration, run by ATDI) and financial sector. Lei 13/2026, article 36, gives sector regulators the task of creating sector CSIRTs. The National CSIRT lists one for Banco de Moçambique as being created; whether it operates, and its contact, are `[A CONFIRMAR]`
 - **PB-6 Templates**, complete and in both languages, with `[CAMPOS]` to fill in:
   - Regulator: preliminary, interim and final report, consistent with the official template
   - National and sector CSIRT: technical notification with IOCs, ATT&CK techniques and TLP
@@ -299,7 +299,7 @@ The owner has approved reuse of an earlier prototype's code. `docs/THREAT-MODEL.
 
   > **EN:** This site does not store or receive the information you type here. The alert is created only on your device and is shared only when you send it. This page is a tool to help CSIRTs share structured information in their WhatsApp groups. It does not replace mandatory notification to Banco de Moçambique, the sector CSIRT or the National CSIRT.
 
-- **REP-10** Beside the notice, link to the official reporting channels and to `/notificacoes`.
+- **REP-10** Beside the notice, link to the official reporting channels and to `/notificacoes`. The National CSIRT is `ncsirt.mz`, never `csirt.gov.mz`.
 - **REP-11** Explain on the page: once sent, the message is stored by WhatsApp and on recipients' phones; never include client data, card numbers or passwords; do not send TLP:RED to a group; confirm alerts by calling a known number; anyone can fill in the form, so an alert is not proof of origin.
 - **REP-12** `/privacidade` must be accurate: the hosting provider processes ordinary connection data such as IP addresses, but never receives what is typed in the form.
 
@@ -307,7 +307,7 @@ The owner has approved reuse of an earlier prototype's code. `docs/THREAT-MODEL.
 
 ### 11.1 Design
 
-- **DES-1** Reference for look and feel: https://csirt.gov.mz/. View it on desktop and mobile, and record colours, type, spacing, cards, buttons, header and footer in `docs/DESIGN.md`. If you cannot view it, ask me for screenshots.
+- **DES-1** Reference for look and feel only: https://csirt.gov.mz/, the Government CSIRT. It is not the National CSIRT. View it on desktop and mobile, and record colours, type, spacing, cards, buttons, header and footer in `docs/DESIGN.md`. If you cannot view it, ask me for screenshots.
 - **DES-2** Known starting points: dark green-black theme, clear top menu, persistent report button, hero with two actions, an "Está a acontecer agora?" box, service cards, skip link.
 - **DES-3** Take inspiration from its tone and structure, but create an original identity: own name, simple wordmark, palette and icons. The base stays green-black, with a blue accent and no national colours; `docs/DESIGN.md` has the values. A visitor must never confuse the two sites.
 - **DES-4** Mobile first, readable at 360 px. Light and dark modes. Calm and authoritative, with no stock photos, hacker clichés or decorative animation.
@@ -359,7 +359,7 @@ Search the web before writing content. Prefer primary sources, check that each i
 | Aviso n.º 1/GBM/2026 | Instant payments outage notice |
 | IMF Note 2026/005, citing CrowdStrike | Average attacker breakout time of 29 minutes |
 
-Useful starting points: `bancomoc.mz`, `csirt.gov.mz`, `csrc.nist.gov`, `first.org`, `cisa.gov`, `imf.org`.
+Useful starting points: `bancomoc.mz`, `ncsirt.mz` (National CSIRT), `csirt.gov.mz` (Government CSIRT), `csrc.nist.gov`, `first.org`, `cisa.gov`, `imf.org`.
 
 - **RES-5** Mark anything unconfirmed `[A CONFIRMAR]` and list it on `/recursos`.
 
