@@ -14,12 +14,12 @@ export const confidence: { name: Text; signs: Text; allows: Text }[] = [
   {
     name: t('Alta', 'High'),
     signs: t('Dois sinais independentes, ou uma regra já testada sem falsos alertas', 'Two independent signals, or a rule already tested with no false alerts'),
-    allows: t('Corte automático em N1, e em N2 já testado e aprovado. Uma pessoa decide N3. Duas pessoas decidem N4 e N5', 'Automatic cut at N1, and at N2 if already tested and approved. One person decides N3. Two people decide N4 and N5'),
+    allows: t('Corte automático em N1, e em N2 já testado e aprovado. Uma pessoa decide N3. Duas pessoas decidem N4, N5 e os cortes mais sensíveis', 'Automatic cut at N1, and at N2 if already tested and approved. One person decides N3. Two people decide N4, N5 and the most sensitive cuts'),
   },
   {
     name: t('Média', 'Medium'),
     signs: t('Um sinal forte, ainda sem confirmação', 'One strong signal, not yet confirmed'),
-    allows: t('Uma pessoa pode cortar N1 e N2. Para N3 ou mais, procure o segundo sinal enquanto prepara o corte', 'A person may cut N1 and N2. For N3 or above, look for the second signal while preparing the cut'),
+    allows: t('Uma pessoa pode cortar N1 e N2, salvo os cortes mais sensíveis. Para N3 ou mais, procure o segundo sinal enquanto prepara o corte', 'One person may cut N1 and N2, except the most sensitive cuts. For N3 or above, look for the second signal while preparing the cut'),
   },
   {
     name: t('Baixa', 'Low'),

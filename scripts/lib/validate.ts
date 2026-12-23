@@ -9,6 +9,8 @@ export interface Data {
   duties: Record<string, Duty>;
   sources: Record<string, Source>;
   levels: Record<string, Level>;
+  /** Cuts below N4 that need two people, and who they are. */
+  twoPersonCuts: { endpoints: readonly string[]; authority: Text; noReply: Text };
   stages: Record<string, Stage>;
   examples: Example[];
   /** Sources cited at the end of each page. */
@@ -41,6 +43,8 @@ function levelProblems(d: Data): string[] {
   const problems: string[] = [];
   if (Object.keys(d.levels).join() !== levelIds.join()) problems.push('levels: must be N1 to N5, in order');
   if (Object.keys(d.stages).join() !== stageIds.join()) problems.push('stages: missing or out of order');
+  for (const v of [d.twoPersonCuts.authority, d.twoPersonCuts.noReply]) if (!textSchema.safeParse(v).success) problems.push('two-person cuts: text missing');
+  for (const id of d.twoPersonCuts.endpoints) if (!d.endpoints.some((e) => e.id === id)) problems.push(`two-person cuts: unknown endpoint ${id}`);
   let previous = 0;
   for (const [id, x] of Object.entries(d.levels)) {
     if (![x.scope, x.trigger, x.authority, x.noReply].every((v) => textSchema.safeParse(v).success)) problems.push(`level ${id}: text missing`);
@@ -119,11 +123,12 @@ export function validateData(d: Data): string[] {
     const level = Object.hasOwn(d.levels, e.level) ? d.levels[e.level] : undefined;
     if (level) {
       if (e.targetMinutes > level.maxMinutes) problems.push(`${e.id}: target is above the maximum for ${e.level}`);
-      if (e.authorises.pt !== level.authority.pt || e.authorises.en !== level.authority.en) problems.push(`${e.id}: authority does not match ${e.level}`);
+      const authority = d.twoPersonCuts.endpoints.includes(e.id) ? d.twoPersonCuts.authority : level.authority;
+      if (e.authorises.pt !== authority.pt || e.authorises.en !== authority.en) problems.push(`${e.id}: authority does not match ${e.level}`);
     }
     // Automatic cuts: N1, or N2 already tested. N3 and above always need a person (KS-4).
     if (e.approval === 'automatic' && !(e.level === 'N1' || (e.level === 'N2' && e.testResult === 'pass'))) problems.push(`${e.id}: may not be automatic`);
-    if ((e.approval === 'executive') !== (e.level === 'N4' || e.level === 'N5')) problems.push(`${e.id}: approval does not match ${e.level}`);
+    if ((e.approval === 'executive') !== (e.level === 'N4' || e.level === 'N5' || d.twoPersonCuts.endpoints.includes(e.id))) problems.push(`${e.id}: approval does not match ${e.level}`);
     for (const a of e.address.split(',')) if (!isReservedAddress(a)) problems.push(`${e.id}: address is not reserved for examples`);
     // The address and dates have their own checks above.
     if (texts({ ...e, address: '', lastReview: '', lastTest: '' }).some((s) => looksReal.test(s))) problems.push(`${e.id}: text looks like a real address or number`);

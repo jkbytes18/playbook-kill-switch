@@ -1,0 +1,12 @@
+---
+import { endpointHref } from '../data/display.ts';
+import { twoPersonCuts } from '../data/levels.ts';
+import { endpoints } from '../data/registers.ts';
+import type { Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<ul class="card-index">{endpoints.filter((e) => twoPersonCuts.endpoints.includes(e.id)).map((e) => <li><a href={endpointHref(e, lang)}>{e.name[lang]}</a></li>)}</ul>

@@ -1,7 +1,7 @@
 ---
 title: Decision and authority
 summary: >-
-  Whoever is on duty can cut, without waiting for executives.
+  Whoever is on duty can make almost any cut, without waiting for executives.
   Authority is given before the incident, in writing and by level.
 ---
 
@@ -9,6 +9,7 @@ import Section from '../../components/Section.astro';
 import Label from '../../components/Label.astro';
 import DecisionTree from '../../components/DecisionTree.astro';
 import Confidence from '../../components/Confidence.astro';
+import TwoPeople from '../../components/TwoPeople.astro';
 import NoReply from '../../components/NoReply.astro';
 import PageSources from '../../components/PageSources.astro';
 
@@ -28,6 +29,17 @@ Stop at the first "yes". If that cut does not stop the attack, go down one line.
 <Confidence lang="en" />
 
 An automatic cut always has a button to undo it, a limit on targets per hour and an immediate alert to a person.
+
+</Section>
+<Section id="duas-pessoas" title="Cuts that always need two people">
+
+<Label kind="proposal" lang="en" />
+
+A wrong cut on these endpoints stops payments or the whole Institution. The level is therefore not enough: the CSIRT on-duty lead and the on-duty executive authorise together.
+
+<TwoPeople lang="en" />
+
+Prepare these cuts while you call both people.
 
 </Section>
 <Section id="sem-resposta" title="If nobody replies">

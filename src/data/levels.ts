@@ -1,4 +1,4 @@
-import { t, type Level, type levelIds } from './types.ts';
+import { t, type Level, type levelIds, type Text } from './types.ts';
 import { role } from './vocabulary.ts';
 
 /** The five levels (KS-2). Triggers, authority and times are proposals; `authorises` in the registers comes from here. */
@@ -28,6 +28,15 @@ export const levels: Record<(typeof levelIds)[number], Level> = {
     trigger: t('O atacante controla identidades ou sistemas de gestão e continua a alastrar', 'The attacker controls identities or management systems and is still spreading'),
     authority: role.leadAndExecutive, noReply: t('Um segundo responsável de turno substitui o administrador. São sempre duas pessoas', 'A second on-duty lead replaces the executive. Always two people'), maxMinutes: 60,
   },
+};
+
+/**
+ * Cuts below N4 that still need two people, because a wrong cut stops payments or the whole Institution (KS-4).
+ * This list sets both the approval and the authority shown in the registers. A proposal.
+ */
+export const twoPersonCuts: { endpoints: readonly string[]; authority: Text; noReply: Text } = {
+  endpoints: ['EXT-018', 'EXT-019', 'EXT-020', 'EXT-021', 'EXT-022', 'INT-001', 'INT-005', 'INT-008'],
+  authority: role.leadAndExecutive, noReply: levels.N5.noReply,
 };
 
 /** How long to wait for a reply before the rule above applies (KS-4). A proposal. */

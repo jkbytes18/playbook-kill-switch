@@ -57,7 +57,7 @@ export const endpointSchema = z.strictObject({
   testResult: z.enum(testResults),
 });
 export type Endpoint = z.infer<typeof endpointSchema>;
-/** `neededBy` comes from the dependencies and `authorises` from the level, so neither can disagree. */
+/** `neededBy` comes from the dependencies and `authorises` from the level or the two-person list, so neither can disagree. */
 export type EndpointInput = Omit<Endpoint, 'neededBy' | 'authorises'>;
 
 export const cardSchema = z.strictObject({

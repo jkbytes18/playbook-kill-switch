@@ -7,7 +7,7 @@ import { citations } from '../../src/data/citations.ts';
 import { duties } from '../../src/data/duties.ts';
 import { clocksAt, examples } from '../../src/data/examples.ts';
 import { groups } from '../../src/data/groups.ts';
-import { levels } from '../../src/data/levels.ts';
+import { levels, twoPersonCuts } from '../../src/data/levels.ts';
 import { endpoints } from '../../src/data/registers.ts';
 import { sources } from '../../src/data/sources.ts';
 import { stages, totalMinutes } from '../../src/data/stages.ts';
@@ -15,7 +15,7 @@ import { threats } from '../../src/data/threats.ts';
 import type { Endpoint, Example } from '../../src/data/types.ts';
 import { columnName, sha256, workbook } from '../../src/tools/xlsx.ts';
 
-const good: Data = { endpoints, cards, pendingCards, groups, threats, duties, sources, levels, stages, examples, citations };
+const good: Data = { endpoints, cards, pendingCards, groups, threats, duties, sources, levels, twoPersonCuts, stages, examples, citations };
 /** The real data with one endpoint changed. */
 const change = (id: string, patch: Record<string, unknown>): Data => ({
   ...good, endpoints: endpoints.map((e) => (e.id === id ? ({ ...e, ...patch } as Endpoint) : e)),
@@ -59,6 +59,9 @@ const faults: [string, Data, RegExp][] = [
   ['automatic N3 cut', change('EXT-012', { approval: 'automatic' }), /EXT-012: may not be automatic/],
   ['automatic N2 cut that was not tested', change('INT-006', { testResult: 'not-tested' }), /INT-006: may not be automatic/],
   ['two-person approval below N4', change('EXT-003', { approval: 'executive' }), /EXT-003: approval/],
+  ['sensitive cut with only one person', change('EXT-019', { approval: 'human' }), /EXT-019: approval/],
+  ['sensitive cut with the authority of its level', change('INT-001', { authorises: levels.N3.authority }), /INT-001: authority/],
+  ['two-person rule for an unknown endpoint', { ...good, twoPersonCuts: { ...twoPersonCuts, endpoints: [...twoPersonCuts.endpoints, 'EXT-999'] } }, /unknown endpoint EXT-999/],
   ['levels out of order', { ...good, levels: { ...levels, N5: { ...levels.N5, maxMinutes: 1 } } }, /level N5: maximum/],
   ['example with an unknown endpoint', changeExample((x) => ({ steps: x.steps.map((s) => ({ ...s, endpoints: ['EXT-999'] })) })), /unknown endpoint EXT-999/],
   ['example with times out of order', changeExample((x) => ({ steps: [...x.steps].reverse() })), /times are out of order/],
@@ -124,6 +127,12 @@ test('the workbook writer escapes text and names columns correctly', () => {
 test('KS-3 every interface has a finished card', () => {
   expect(pendingCards).toEqual([]);
   expect(cards.map((c) => c.id).sort()).toEqual(Object.keys(groups).sort());
+});
+
+test('KS-4 the eight most sensitive cuts need two people, one of them an executive', () => {
+  const two = endpoints.filter((e) => e.approval === 'executive');
+  expect(two.map((e) => e.id)).toEqual(['EXT-018', 'EXT-019', 'EXT-020', 'EXT-021', 'EXT-022', 'INT-001', 'INT-005', 'INT-008']);
+  for (const e of two) expect(e.authorises.en).toBe('CSIRT on-duty lead and on-duty executive');
 });
 
 test('KS-5 the targets add up to less than the published breakout time', () => {

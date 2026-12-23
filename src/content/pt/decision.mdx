@@ -1,7 +1,7 @@
 ---
 title: Decisão e autoridade
 summary: >-
-  Quem está de turno pode cortar, sem esperar pela administração.
+  Quem está de turno pode cortar quase tudo, sem esperar pela administração.
   A autoridade é dada antes do incidente, por escrito e por nível.
 ---
 
@@ -9,6 +9,7 @@ import Section from '../../components/Section.astro';
 import Label from '../../components/Label.astro';
 import DecisionTree from '../../components/DecisionTree.astro';
 import Confidence from '../../components/Confidence.astro';
+import TwoPeople from '../../components/TwoPeople.astro';
 import NoReply from '../../components/NoReply.astro';
 import PageSources from '../../components/PageSources.astro';
 
@@ -28,6 +29,17 @@ Pare na primeira resposta "sim". Se esse corte não travar o ataque, desça uma 
 <Confidence lang="pt" />
 
 Um corte automático tem sempre um botão para o anular, um limite de alvos por hora e um aviso imediato a uma pessoa.
+
+</Section>
+<Section id="duas-pessoas" title="Cortes que exigem sempre duas pessoas">
+
+<Label kind="proposal" lang="pt" />
+
+Um corte errado nestas interfaces pára pagamentos ou toda a Instituição. Por isso, o nível não chega: autorizam o responsável de turno do CSIRT e o administrador de turno.
+
+<TwoPeople lang="pt" />
+
+Prepare estes cortes enquanto liga às duas pessoas.
 
 </Section>
 <Section id="sem-resposta" title="Se ninguém responder">

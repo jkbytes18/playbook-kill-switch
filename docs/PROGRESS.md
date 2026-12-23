@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 3 built. Waiting for the owner's review before milestone 4 starts.**
+**Current state: milestone 3 approved. Milestone 4 (alert tool) in progress.**
 
 ## Done
 
@@ -64,11 +64,12 @@ Nothing has been pushed or deployed.
 | 2026-12-23 | "Needed by" is worked out from "Depends on", so the two cannot disagree |
 | 2026-12-23 | The internal register has no zone filter, because all its entries are in one zone |
 | 2026-12-23 | Milestone 3 plan approved, with local commit |
-| 2026-12-23 | Authority: N1 and N2 on-duty analyst, N3 CSIRT lead, N4 two on-duty leads, N5 one on-duty lead and one executive. It now comes from the level, so a register entry cannot disagree |
+| 2026-12-23 | Authority: N1 and N2 on-duty analyst, N3 CSIRT lead, N4 two on-duty leads, N5 one on-duty lead and one executive. It now comes from the level, so a register entry cannot disagree. Eight sensitive cuts are an exception, see below |
 | 2026-12-23 | No reply in 5 minutes: the on-duty lead goes ahead; N4 and N5 always need two people |
 | 2026-12-23 | Total target 20 minutes, against an average breakout of 29. The site says "seconds" for extreme cases, as the IMF does, because the IMF note does not give the 27-second figure |
 | 2026-12-23 | Automatic cuts only at N1, and at N2 once tested and approved |
 | 2026-12-23 | Maximum times per level (15, 15, 30, 30, 60 minutes) are our proposal, set so that no existing target had to change |
+| 2026-12-23 | Two people, the CSIRT on-duty lead and an executive, for eight cuts below N4: instant payments, interbank settlement, national payment network, SWIFT, card schemes, core banking, central databases and integration layer. No reply in 5 minutes: a second on-duty lead replaces the executive |
 
 ## Conditions for milestone 1
 
@@ -103,7 +104,7 @@ Nothing has been pushed or deployed.
 | 11 | Any duty to report to the police or prosecutor | Legal counsel |
 | 12 | Sources known only second-hand: Microsoft report, ISO/IEC 27035, SWIFT CSP v2026 | Next research pass |
 | 13 | A primary source for credential attacks. The matrix shows `[A CONFIRMAR]` | Next research pass |
-| 14 | Target times, levels, approvals, sequence and card steps. Check first whether one on-duty analyst should be able to cut databases, settlement, instant payments and the integration layer (N2), and whether the CSIRT lead alone should isolate core banking (N3) | Someone with operational experience |
+| 14 | Target times, levels, approvals, sequence and card steps. Check first the eight cuts that need two people | Someone with operational experience |
 
 ## Not done, stated plainly
 
