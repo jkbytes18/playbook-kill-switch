@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** The same in both languages, so the language switch can keep the reader's place. */
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-t`}>
+  <h2 id={`${id}-t`}>{title}</h2>
+  <slot />
+</section>

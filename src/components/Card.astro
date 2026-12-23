@@ -1,0 +1,31 @@
+---
+import type { PageId } from '../data/routes.ts';
+import { isAvailable, pathOf, type Lang } from '../i18n/index.ts';
+import Icon from './Icon.astro';
+import Label from './Label.astro';
+
+interface Props {
+  page: PageId;
+  lang: Lang;
+  name: string;
+  detail?: string;
+}
+const { page, lang, name, detail } = Astro.props;
+---
+
+<li class="card">
+  {
+    isAvailable(page) ? (
+      <a href={pathOf(page, lang)}>
+        <span class="card-name">{name}</span>
+        <Icon name="arrow" />
+      </a>
+    ) : (
+      <span class="card-row">
+        <span class="card-name">{name}</span>
+        <Label kind="inPreparation" lang={lang} />
+      </span>
+    )
+  }
+  {detail && <span class="card-detail">{detail}</span>}
+</li>

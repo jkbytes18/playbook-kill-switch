@@ -1,0 +1,25 @@
+---
+import { htmlLang, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+  /** Address of this page in the other language. */
+  alternate: string;
+}
+const { lang, alternate } = Astro.props;
+const t = strings(lang);
+---
+
+<div class="lang" role="group" aria-label={t.language}>
+  {
+    (['pt', 'en'] as const).map((code) =>
+      code === lang ? (
+        <span class="lang-item" aria-current="true"><span>{code.toUpperCase()}</span><span class="sr">&nbsp;{t.currentLanguage}</span></span>
+      ) : (
+        <a class="lang-item" id="lang-switch" href={alternate} hreflang={htmlLang[code]} lang={htmlLang[code]}><span>{code.toUpperCase()}</span><span class="sr">&nbsp;{t.otherLanguage}</span></a>
+      ),
+    )
+  }
+</div>
+<script>
+  import '../scripts/lang-switch.ts';
+</script>

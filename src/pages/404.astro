@@ -1,0 +1,21 @@
+---
+// The host serves one error page for every address, so it carries both languages, Portuguese first (LANG-3).
+import { htmlLang, pathOf, strings } from '../i18n/index.ts';
+import Base from '../layouts/Base.astro';
+const pt = strings('pt');
+const en = strings('en');
+---
+
+<Base lang="pt" title={pt.notFoundTitle} description={pt.notFoundText}>
+  <h1>{pt.notFoundTitle}</h1>
+  <p class="summary">{pt.notFoundText}</p>
+  <p><a class="button primary" href={pathOf('home', 'pt')}>{pt.goHome}</a></p>
+  <section lang={htmlLang.en} aria-labelledby="en-t">
+    <h2 id="en-t">{en.notFoundTitle}</h2>
+    <p>{en.notFoundText}</p>
+    <p class="actions">
+      <a class="button" href={pathOf('home', 'en')}>{en.goHome}</a>
+      <a class="button alarm" href={pathOf('emergency', 'en')}>{en.underAttack}</a>
+    </p>
+  </section>
+</Base>

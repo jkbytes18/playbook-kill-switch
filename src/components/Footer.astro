@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site.ts';
+import { formatDate, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = strings(lang);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="independence">{t.independence}</p>
+    <p>
+      {t.version} {site.version}. {t.reviewed} <time datetime={site.reviewed}>{formatDate(site.reviewed, lang)}</time>.{' '}
+      {t.licence} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>.
+    </p>
+  </div>
+</footer>

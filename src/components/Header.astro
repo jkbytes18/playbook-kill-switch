@@ -1,0 +1,37 @@
+---
+import { pageIds, type PageId } from '../data/routes.ts';
+import { isAvailable, pathOf, strings, type Lang } from '../i18n/index.ts';
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  lang: Lang;
+  page?: PageId | undefined;
+  alternate: string;
+}
+const { lang, page, alternate } = Astro.props;
+const t = strings(lang);
+---
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href={pathOf('home', lang)}>
+      <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" focusable="false"><path d="M1 17h11M28 17h11M12 17 25 7"></path></svg>
+      <span>{t.siteName}</span>
+    </a>
+    <a class="button alarm" href={pathOf('emergency', lang)} aria-current={page === 'emergency' ? 'page' : undefined}>
+      <Icon name="alert" />{t.underAttack}
+    </a>
+    <LangSwitch lang={lang} alternate={alternate} />
+    <details class="menu">
+      <summary><Icon name="menu" /><span class="menu-text">{t.menu}</span></summary>
+      <nav aria-label={t.mainNav}>
+        <ul>
+          {pageIds.filter(isAvailable).map((id) => (
+            <li><a href={pathOf(id, lang)} aria-current={page === id ? 'page' : undefined}>{t.pages[id]}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

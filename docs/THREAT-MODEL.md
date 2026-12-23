@@ -83,11 +83,11 @@ Risk is the level left **after** the planned controls.
 
 ## 5. Draft headers
 
-To be proven in milestone 1 against `preview:secure`.
+In `vercel.json` since milestone 1, and tested against `preview:secure`.
 
 ```
 Content-Security-Policy (all pages):
-  default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:;
+  default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
   font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';
   base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none';
   require-trusted-types-for 'script'; trusted-types ks-sw; upgrade-insecure-requests
@@ -110,12 +110,17 @@ Content-Security-Policy (/reportar and /en/share-alert), differences:
 | Cross-Origin-Resource-Policy | `same-origin`, but `cross-origin` for link preview images | Otherwise previews may not load in other apps |
 | X-Robots-Tag | `noindex` on previews only | Production is to be indexed |
 
-**To verify in milestone 1:**
-- How the host treats two rules that set the same header. If both are sent, the browser applies both policies and the stricter wins, which is safe here.
+**Results of milestone 1:**
+- The host's documentation does not say what happens when two rules set the same header. The patterns therefore never overlap, and a test checks that each address gets one value of each header.
+- `blob:` and `data:` images were removed from the general policy, because no ordinary page needs them.
+- WebKit applies `upgrade-insecure-requests` to `localhost`, so its tests use a local server without that one directive. A test proves it is the only difference. The published policy keeps it.
+
+**Still to verify:**
+- At milestone 4: an unusual spelling of the alert tool's address, such as an encoded letter, might get the general policy from the host. The page should also carry `connect-src 'none'` in its own HTML.
 - That `img-src 'self'` on the alert tool cannot be used to carry data in an image address. If icons can be drawn without it, remove `'self'`.
 - Browsers without Trusted Types support ignore that line, so safe output code must stand on its own.
 - CSP does not stop a page from navigating elsewhere. The code review and TST-4 must cover that.
-- Any headers the host adds by default.
+- On the approved preview: headers the host adds by default, and `noindex` on previews.
 
 ## 6. Service worker
 

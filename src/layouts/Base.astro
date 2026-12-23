@@ -1,0 +1,54 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { routes, type PageId } from '../data/routes.ts';
+import { htmlLang, otherLang, pathOf, strings, type Lang } from '../i18n/index.ts';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Leave out only for the error page, which has no address of its own. */
+  page?: PageId;
+}
+const { lang, title, description, page } = Astro.props;
+const t = strings(lang);
+const status: string | undefined = page && routes[page].status;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const alternate = pathOf(page ?? 'home', otherLang(lang));
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page === 'home' ? `${t.siteName}: ${title}` : `${title} | ${t.siteName}`}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F8F6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C1613" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    {status !== 'ready' && <meta name="robots" content="noindex" />}
+    {
+      page && (
+        <>
+          <link rel="canonical" href={absolute(pathOf(page, lang))} />
+          <link rel="alternate" hreflang="pt-MZ" href={absolute(pathOf(page, 'pt'))} />
+          <link rel="alternate" hreflang="en" href={absolute(pathOf(page, 'en'))} />
+          <link rel="alternate" hreflang="x-default" href={absolute(pathOf(page, 'pt'))} />
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{t.skip}</a>
+    <Header lang={lang} page={page} alternate={alternate} />
+    <main id="conteudo" class="wrap" tabindex="-1">
+      {status === 'draft' && <p class="notice" role="note">{t.draftNotice}</p>}
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

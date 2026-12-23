@@ -1,0 +1,10 @@
+---
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  kind: 'recommendation' | 'inPreparation';
+  lang: Lang;
+}
+const { kind, lang } = Astro.props;
+---
+
+<span class:list={['label', `label-${kind}`]}>{strings(lang)[kind]}</span>

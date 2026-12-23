@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 0 delivered. Milestone 1 is being planned. Nothing is installed and no site code exists until the owner approves the plan and the package list.**
+**Current state: milestone 1 delivered. Waiting for the owner's review before milestone 2 starts.**
 
 ## Done
 
@@ -12,7 +12,16 @@ Read this first in every session. Last updated: 23 December 2026.
 - [x] `DESIGN.md`: reference site recorded, original direction, colours, wireframes
 - [x] `.gitignore` and `.neutrality-terms` created early, so the terms cannot be committed by accident
 
-No site code, packages, commits or deployments exist. A `.git` folder appeared in the project during this milestone; the owner created it.
+Milestone 1:
+
+- [x] Project settings that ask before any push, repository creation or deploy; forced pushes and skipped hooks are refused
+- [x] Nine approved packages plus `@types/node`, exact versions, install scripts off
+- [x] Strict headers in `vercel.json`; `preview:secure` serves the build with them
+- [x] One route list for the menu, language switch, `hreflang` and checks
+- [x] Design system, home page and error page in both languages; emergency page as a marked draft
+- [x] All scripts named in `CLAUDE.md`
+
+Nothing has been pushed or deployed.
 
 ## Decisions
 
@@ -27,9 +36,13 @@ No site code, packages, commits or deployments exist. A `.git` folder appeared i
 | 2026-12-23 | Its code may be reused |
 | 2026-12-23 | `SPEC.md` 1.1: payment outage and instant payments duties, CSIRT distinction, `reportingDuties` field. References to the earlier app removed from `SPEC.md` and `CLAUDE.md` |
 | 2026-12-23 | Green-black base colour with a blue accent |
+| 2026-12-23 | Milestone 1 plan, packages, Playwright browsers and local commits approved |
+| 2026-12-23 | Fixed versions of `css-what`, `css-select` and `domutils` forced through `overrides`, because Astro's `svgo` pulled in versions with known vulnerabilities. Remove once Astro updates |
+| 2026-12-23 | Pages that do not exist yet appear without a link. `npm run gate` fails while any page is unfinished |
+| 2026-12-23 | One error page carries both languages, Portuguese first |
 | 2026-12-23 | Use the owner's git repository and its `CSIRT Playbook` identity |
 
-## Before milestone 1 starts
+## Conditions for milestone 1
 
 - [x] The earlier prototype was moved out of the project folder. An empty `Documents/` folder is left; the owner may delete it
 - [x] Bank and group names added to `.neutrality-terms`. Scan rerun with the full list on 23 December 2026: no matches
@@ -39,8 +52,10 @@ No site code, packages, commits or deployments exist. A `.git` folder appeared i
 
 ## Later
 
+- Set the real public address in `src/data/site.ts`; it is a placeholder and blocks release
+- Add a second secret scanner at milestone 7
+- "Partilhar alerta" on every page (NAV-2) at milestone 4; link preview images (NAV-5) at milestone 6
 - `gh` and `vercel` were not found on this computer. Needed at milestone 8; the owner installs them and logs in
-- Build output must be scanned for local folder paths, which contain a user name (SEC-7)
 - Recheck the law at milestone 5 and again before release
 
 ## [A CONFIRMAR]
@@ -66,4 +81,6 @@ No site code, packages, commits or deployments exist. A `.git` folder appeared i
 - G7 and SIFMA papers were read in extracts, not in full
 - 43 links in `RESEARCH.md` were checked. Three refused the automated check: ISO and SWIFT (never opened, marked SECONDARY) and the IMF PDF (downloaded and read earlier the same day)
 - Licence terms of third-party frameworks were not reviewed
-- No security test has been run, because there is nothing to test yet
+- Lighthouse (TEC-7) has not been run; it needs a tool that is not installed
+- Not tested on a real phone, with a screen reader, or on the real host
+- One `astro check` run during milestone 1 had telemetry on by mistake, so anonymous usage data may have been sent to Astro. The npm scripts turn it off

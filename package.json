@@ -1,0 +1,40 @@
+{
+  "name": "playbook-kill-switch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bilingual cyber incident response playbook centred on the kill switch",
+  "license": "CC-BY-4.0",
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "node scripts/check-parity.ts && ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-output.ts",
+    "preview:secure": "node scripts/preview-secure.ts",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && eslint . && node scripts/check-data.ts && npm run build",
+    "test": "playwright test --project=unit --project=chromium --project=chromium-360 --project=webkit-360",
+    "test:security": "playwright test --project=security",
+    "scan": "node scripts/scan.ts",
+    "gate": "node scripts/clean.ts && npm ci --ignore-scripts && npm run check && npm test && npm run test:security && npm run scan && node scripts/check-release.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/mdx": "8.2.1",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "astro": "7.5.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0",
+      "css-select": "7.0.0"
+    },
+    "domutils": "4.1.2"
+  }
+}
