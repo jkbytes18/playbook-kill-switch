@@ -44,6 +44,7 @@ All sources were checked on **23 December 2026** unless a row says otherwise. Th
 | L-11 | Aviso n.º 6/GBM/2026, de 18 de Agosto: processing and storage of data | BR I Série n.º 166, 31 Aug 2026 | 60 days: 30 Oct 2026 | CONFIRMED |
 | L-12 | Aviso n.º 1/GBM/2024, de 15 de Março: own funds and prudential limits of payment service companies | BR I Série n.º 54, 15 Mar 2024 | 90 days: June 2024 | CONFIRMED for article 26. No later revocation was found |
 | L-13 | Circular n.º 03/EFI/2025, de 19 de Novembro: cyber risk self-assessment | Regulator's page only | n/a | Page CONFIRMED: credit institutions and financial companies submit a self-assessment report and a remediation plan. Full text not found: [A CONFIRMAR] |
+| L-14 | nCSIRT.Mz, list of CSIRTs in the national network | Undated page, read 23 Dec 2026 | n/a | CONFIRMED: lists as being created "CSIRT do Banco de Moçambique" and, as a separate item, "CSIRT dos sectores das Telecomunicações, Energia e Financeiro" |
 
 ### Links
 
@@ -57,6 +58,7 @@ All sources were checked on **23 December 2026** unless a row says otherwise. Th
 - L-08: https://ncsirt.mz/wp-content/uploads/2026/08/RFC_2350_nCSIRT_Mz.pdf
 - L-09: https://aimnews.org/2026/10/08/governo-reforca-medidas-de-seguranca-cibernetica-em-mocambique/
 - L-10: https://intic.gov.mz/?s=dados+pessoais and https://ceadigilaw.org/en/blog/mozambique-parliament-approves-data-protection-bill/
+- L-14: https://ncsirt.mz/csirts/
 - L-11: https://www.bancomoc.mz/media/j2fgaf3a/aviso-6_gbm_2026-de-18-de-agosto_-br_166_i_série_2026_31-de-agosto.pdf
 
 ### Deadlines and duties
@@ -130,7 +132,7 @@ These are duties to plan, contain and test. **None of them requires a "kill swit
 | Banco de Moçambique, payment outages | snp_incidentes@bancomoc.mz | CONFIRMED (L-05) |
 | nCSIRT.Mz | https://ncsirt.mz/formulario_ncsirt/inicio.php or reportar@csirt.mz; out-of-hours phone (+258) 21 49 87 86/7; normal hours 07:30 to 15:30 | CONFIRMED (L-08). The ncsirt.mz home page shows a different address, ncsirt@ncsirt.mz: [A CONFIRMAR] |
 | CSIRT.GOV | https://csirt.gov.mz/ serves public administration | Not a channel for private institutions |
-| Financial-sector CSIRT | None found | [A CONFIRMAR] |
+| Financial-sector CSIRT | None found. Being created (L-14). Sector regulators must create sector CSIRTs: Lei 13/2026 art. 36 n.º 1, read in the official text | [A CONFIRMAR] |
 
 ---
 

@@ -24,7 +24,7 @@ Totals of the full run after the fixes: 1,308 passed, 0 failed, 129 skipped (tes
 | ID | Severity | Where | What could happen | Fix | Retest | Status |
 |---|---|---|---|---|---|---|
 | M-1 | Medium | `src/tools/reportar/text.ts` | A link with a combining accent, an emoji or an Indian script before or after the dot was not made harmless. A pasted phishing address could stay tappable in the group | The rule now accepts marks and symbols in any part of a domain | `alert.spec.ts`, five new addresses | Fixed |
-| M-2 | Medium (release, not visitors) | `scripts/check-output.ts` | The leak check looked for the computer's user name. On a build host that name is "root", an ordinary word, so the build would fail and someone might weaken the check | General account names are skipped. The home and project folders are still checked | Build. Confirmed on the host in section 4 | Fixed |
+| M-2 | Medium (release, not visitors) | `scripts/check-output.ts` | The leak check looked for the computer's user name. On a build host that name is "root", an ordinary word, so the build would fail and someone might weaken the check | General account names are skipped. The home and project folders are still checked | Build on this computer. Still to be confirmed on the host | Fixed |
 | L-1 | Low | `text.ts`, card check | A card number next to a letter ("nº4111..."), with unusual separators or in other digits was not caught, nor was a 15-digit card after "+" | Any one to three signs between groups, digits of every script, no letter limits. Dates and times in logs are excluded, to avoid false alarms | `alert.spec.ts`, ten new numbers and six new non-cards | Fixed |
 | L-2 | Low | `src/offline/sw.js` | If the host answered "refused", "too many requests" or "not found", the reader saw that error although a good copy was on the device | Any answer other than success now gives the copy, with the notice | `offline.spec.ts`: page removed from the server | Fixed |
 | L-3 | Low | `src/layouts/Base.astro` | Without connection, the alert page did not say that its contacts might be out of date | A notice that only asks the browser if there is a connection. No request is made | `offline.spec.ts` | Fixed |
@@ -49,7 +49,7 @@ Totals of the full run after the fixes: 1,308 passed, 0 failed, 129 skipped (tes
 
 ## 4. The real host
 
-See the end of this file once milestone 8 has run.
+Not tested yet: the site is not on the host. Still to check there: headers and TLS, the encoded alert address (I-6), the build with the general account name (M-2), the offline copy, and that no address shows a personal name.
 
 ## 5. Not tested
 

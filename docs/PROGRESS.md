@@ -74,6 +74,41 @@ Milestone 7 (milestone 6 approved on 23 December 2026):
 - [x] Software bill of materials with `npm run sbom` (SEC-5)
 - [ ] TST-8 on real phones, by the owner
 
+Milestone 8:
+
+- [x] Full gate passed on a clean copy of commit `f6a7726`: check, 1,308 tests, scan and release check
+- [x] New private GitHub repository `playbook-kill-switch`, with dependency alerts on. Branch protection and secret scanning are not offered for private repositories on the free plan
+- [ ] Vercel preview. **Blocked:** the Vercel account is not connected to GitHub, and there is no Vercel login on this computer. The owner has to connect one of them
+- [ ] Retest on the preview, then production, live check and rollback instructions
+
+Not published yet.
+
+Milestone 8 (release), in progress:
+
+- [ ] Section 14 boxes confirmed by the owner, with "aprovado" written in chat
+- [ ] GitHub repository, protected preview, retest, production: each approved separately. Nothing has been pushed or deployed: no remote is configured
+- [ ] Vercel command line not found on this computer
+
+Mind maps (`SPEC-MINDMAPS.md`), preparation only:
+
+- [x] Data file at `src/data/mindmaps.json`; visual references in `docs/reference/`, ignored by git
+- [x] "Corrections to SPEC.md" applied: `SPEC.md` 1.2, `/notificacoes`, `/modelos`, and through the shared channel list `/reportar` and `/recursos`. Article 36 read in the official text
+- [ ] M1 to M5 start after milestone 8, as the owner asked on 23 December 2026. Later than section 12 of that file says, so the security tests of milestone 7 must be run again for the maps
+
+Differences between the map data and official texts or the site, to fix in M1:
+
+| Node | Difference |
+|---|---|
+| `inc-reg` | The payment outage reports to Banco de Moçambique (L-04, L-05) are missing. `/notificacoes` and `/emergencia` have them (MAP-40) |
+| `inc-reg1` to `inc-reg3`, `inc-hora`, `fin-8`, `fin-c1` | Marked "Por confirmar", but the official texts were read (L-02, L-03). Only the start of the final report count is open (C-1) |
+| `inc-nac` | "Pendente", but the duty is in force. Only the deadline is pending |
+| `dev-not` | Cites article 59, for critical infrastructure. Article 60 covers essential service operators, which include credit institutions |
+| `dev-aud` | Article 75 c) speaks of whoever is responsible for critical infrastructure, not every institution |
+| `lei-dados` | Says approved by parliament. Research found approval in detail on 18 December 2026, but no final vote (C-9) |
+| `csirt-fin`, `inc-sect` | The National CSIRT lists the Banco de Moçambique team and the financial-sector team separately (L-14) |
+| `fin` | Missing: Aviso 1/GBM/2026, Aviso 2/GBM/2026 and the circular of 2 November 2026 |
+| 24 links | To `leiciber.co.mz`, an unofficial copy of the law. The official text is L-07 |
+
 ## Decisions
 
 | Date | Decision |
@@ -123,6 +158,7 @@ Milestone 7 (milestone 6 approved on 23 December 2026):
 | 2026-12-23 | The emergency button bar stays on screen on phones only. On a wide screen it covered other buttons |
 | 2026-12-23 | The PDF is not part of the offline copy, because of its size (about 4 MB). The offline copy has the pages, search, Word and Excel files |
 | 2026-12-23 | Added to the site map: `/pesquisa` and `/en/search` |
+| 2026-12-23 | The mind maps are the final scope, after milestone 8 |
 
 ## Conditions for milestone 1
 
@@ -135,7 +171,7 @@ Milestone 7 (milestone 6 approved on 23 December 2026):
 ## Later
 
 - A second secret scanner, if the owner installs one
-- `gh` and `vercel` were not found on this computer. Needed at milestone 8; the owner installs them and logs in
+- `gh` is installed and logged in. `vercel` was not found; the owner installs it and logs in
 - Recheck the law again before release, above all after 28 December 2026
 
 ## [A CONFIRMAR]
