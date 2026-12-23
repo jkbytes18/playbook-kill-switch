@@ -1,0 +1,69 @@
+# Progress
+
+Read this first in every session. Last updated: 23 December 2026.
+
+**Current state: milestone 0 delivered. Milestone 1 is being planned. Nothing is installed and no site code exists until the owner approves the plan and the package list.**
+
+## Done
+
+- [x] Section 16 questions answered
+- [x] `RESEARCH.md`: all eight RES-4 leads checked, 12 source conflicts listed
+- [x] `THREAT-MODEL.md`: threats, controls, tests, draft headers, review of the earlier prototype
+- [x] `DESIGN.md`: reference site recorded, original direction, colours, wireframes
+- [x] `.gitignore` and `.neutrality-terms` created early, so the terms cannot be committed by accident
+
+No site code, packages, commits or deployments exist. A `.git` folder appeared in the project during this milestone; the owner created it.
+
+## Decisions
+
+| Date | Decision |
+|---|---|
+| 2026-12-23 | Project name: `playbook-kill-switch`. URL availability not checked |
+| 2026-12-23 | Neutrality scan starts with author terms; the owner adds bank and group names |
+| 2026-12-23 | No `security.txt` for now |
+| 2026-12-23 | Production indexed by search engines; previews hidden |
+| 2026-12-23 | CC BY 4.0 for content and code, credited to the project name |
+| 2026-12-23 | The owner moves the earlier prototype out of the project folder |
+| 2026-12-23 | Its code may be reused |
+| 2026-12-23 | `SPEC.md` 1.1: payment outage and instant payments duties, CSIRT distinction, `reportingDuties` field. References to the earlier app removed from `SPEC.md` and `CLAUDE.md` |
+| 2026-12-23 | Green-black base colour with a blue accent |
+| 2026-12-23 | Use the owner's git repository and its `CSIRT Playbook` identity |
+
+## Before milestone 1 starts
+
+- [x] The earlier prototype was moved out of the project folder. An empty `Documents/` folder is left; the owner may delete it
+- [x] Bank and group names added to `.neutrality-terms`. Scan rerun with the full list on 23 December 2026: no matches
+- [x] Git identity set by the owner
+- [x] Node: upgraded on 23 December 2026 from v22.22.2 to v26.15.1, the current LTS (TEC-6), with npm 11.21.3. Astro 7.5.3 needs v22.23.4 or later. Pin `26.x` in `package.json` in milestone 1
+- [x] Indirect author references removed from `SPEC.md` and `CLAUDE.md`
+
+## Later
+
+- `gh` and `vercel` were not found on this computer. Needed at milestone 8; the owner installs them and logs in
+- Build output must be scanned for local folder paths, which contain a user name (SEC-7)
+- Recheck the law at milestone 5 and again before release
+
+## [A CONFIRMAR]
+
+| # | Item | Who can confirm |
+|---|---|---|
+| 1 | Final report: 30 working days from the interim (Aviso) or the preliminary report (form) | Banco de Moçambique, Departamento de Supervisão Prudencial |
+| 2 | Incidents resolved in under 24 hours: calendar or working days, and counted from when | Same |
+| 3 | Severity: is one criterion enough, or must they be combined | Same |
+| 4 | Do low-severity cyber incidents still need a report under Aviso 2/GBM/2024 | Same |
+| 5 | Does a deliberate, precautionary shutdown count as "indisponibilidade" for the 15 and 60 minute reports. The text makes no exception, so the site will assume yes | Banco de Moçambique, Gabinete de Fiscalização de Sistemas de Pagamentos |
+| 6 | Correct number of the 2 November 2026 circular | Same |
+| 7 | Deadline for notifying the sector and National CSIRT; the regulation of Lei 13/2026 is due by 28 December 2026 | INTIC, Boletim da República |
+| 8 | Does a financial-sector CSIRT exist yet, and its contact | Banco de Moçambique, INTIC |
+| 9 | Current nCSIRT.Mz email: `reportar@csirt.mz` or `ncsirt@ncsirt.mz` | nCSIRT.Mz |
+| 10 | Personal data protection law: final vote, publication, and duty to notify clients | Assembleia da República, Boletim da República |
+| 11 | Any duty to report to the police or prosecutor | Legal counsel |
+| 12 | Sources known only second-hand: Microsoft report, ISO/IEC 27035, SWIFT CSP v2026 | Next research pass |
+
+## Not done, stated plainly
+
+- The reference site was not seen at 360 px, only at 500 px
+- G7 and SIFMA papers were read in extracts, not in full
+- 43 links in `RESEARCH.md` were checked. Three refused the automated check: ISO and SWIFT (never opened, marked SECONDARY) and the IMF PDF (downloaded and read earlier the same day)
+- Licence terms of third-party frameworks were not reviewed
+- No security test has been run, because there is nothing to test yet

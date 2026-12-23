@@ -1,0 +1,146 @@
+# Threat model
+
+Version 0.1, 23 December 2026. Written before any code, as section 13 of the spec requires. Nothing here has been tested yet: the controls are designs, and the tests are plans.
+
+## 1. What we protect
+
+| ID | Asset | Why it matters |
+|---|---|---|
+| A1 | What a user types in `/reportar` | Details of a live incident. A leak could help the attacker or harm the institution |
+| A2 | Integrity of the guidance | A changed step, deadline, phone number or address could cause a wrong shutdown or a missed report |
+| A3 | Availability during an incident | The emergency page and cards must work on a phone, offline |
+| A4 | Downloads | Staff open them on work computers |
+| A5 | Neutrality and anonymity | No bank, group or author may be identifiable |
+| A6 | Users' trust | The site must not be mistaken for an authority, or be easy to imitate |
+| A7 | Release accounts (GitHub, Vercel) and the build computer | Whoever controls them controls the site |
+
+## 2. Attackers
+
+Automated scanners that use AI to find and chain weaknesses; criminals who want to misdirect a CSIRT; a malicious or invented npm package; someone who sends a crafted link; someone who posts false alerts; a person trying to identify the author. A compromised phone or browser is **out of scope**: the site cannot protect typed text there.
+
+## 3. Trust boundaries and data flow
+
+```
+Build computer --(approved release)--> GitHub --> Vercel --(HTTPS)--> Browser
+  npm packages enter here                                  static files only
+
+/reportar, entirely inside the browser:
+  keyboard -> form fields (memory) -> clean + defang -> canvas -> PNG in memory
+                                                          |-> phone's share menu -> WhatsApp
+                                                          |-> save to device
+                                   clean + defang -> text -> clipboard
+```
+
+The only exits for A1 are the share menu, a saved file and the clipboard, each started by the user. After that, WhatsApp, the device and the recipients hold the data, not this site.
+
+### Places where typed data could leak
+
+| Path | Control |
+|---|---|
+| Network request (fetch, beacon, image, form) | No such code; CSP on `/reportar` blocks connections; `form-action 'none'` |
+| URL, history or referrer | Fields have no submit target; nothing is written to the URL; `no-referrer` |
+| WhatsApp link | The button opens WhatsApp empty (REP-4) |
+| Cookies, `localStorage`, `sessionStorage`, IndexedDB | Not used; a test fails if any appear (REP-7) |
+| Cache | The service worker handles only a fixed list of site files; it never stores blobs (REP-8) |
+| Browser form restoration and back/forward cache | `autocomplete="off"`, form reset on `pagehide` and again on `pageshow` |
+| Console, error messages | No logging; errors never include field values |
+| Object URLs left in memory | Revoked after use and on `pagehide` |
+| File name of the image | Neutral name without institution or severity |
+| Browser extensions, keyboards, screenshots, clipboard history | **Cannot be controlled.** Say so on the page |
+
+## 4. Threats, controls and tests
+
+Risk is the level left **after** the planned controls.
+
+| ID | Threat | Controls | Tests | Risk left |
+|---|---|---|---|---|
+| TM-01 | Script injection through a field, URL or search term | SEC-2: strict CSP, Trusted Types, text-only output, length limits | TST-1, TST-3 | Low |
+| TM-02 | Typed incident data leaves the device | REP-4, REP-7, REP-8, section 3 above | TST-4 | Low |
+| TM-03 | Hidden or reversed characters disguise a link in an alert | SEC-2: remove control, zero-width and direction characters; defang links | TST-3 | Low |
+| TM-04 | False alert in an institution's name | REP-11 notice; "confirm by a number you already know" on every image | TST-6 | **Medium, accepted by design.** The tool cannot prove who sent an alert |
+| TM-05 | Card number or client data in an alert | Card check on **every** text field, including contact and phone; warning text | TST-3, TST-4 | Medium: free text cannot be fully checked |
+| TM-06 | Framing or clickjacking | SEC-3: `frame-ancestors 'none'`, `X-Frame-Options: DENY` | TST-3, TST-5 | Low |
+| TM-07 | Open redirect or malicious link | SEC-1: no redirects from input; allowed-domain list checked in the build | TST-3, TST-6 | Low |
+| TM-08 | Poisoned service worker or cache; users stuck on old guidance | SEC-4: same-origin fixed file list, versioned cache, visible "copy may be out of date" notice, documented kill switch for the worker | TST-3, TST-6 | Low to medium: an offline device can show an old deadline |
+| TM-09 | Malicious or invented npm package | SEC-5: check each package, exact versions, `--ignore-scripts`, lockfile, SBOM | TST-2 | Medium: a trusted package can still be compromised |
+| TM-10 | Macros, external links or author data in downloads | SEC-1, TEC-5: generated at build, neutral properties, SHA-256 published | TST-2 | Low |
+| TM-11 | Author or bank identified through text, metadata, commits, file paths or URLs | NEU-1, SEC-7: scan of files, history, build and downloads; neutral git identity | TST-2 | Medium: a private repository and hosting account still belong to a person |
+| TM-12 | Secrets exposed | SEC-8: none exist; scan anyway | TST-2 | Low |
+| TM-13 | Source maps, comments or internal paths in the build | SEC-7 | TST-5 | Low |
+| TM-14 | GitHub or Vercel account taken over | Two-step login, branch protection, separate approval for each release (section 14) | Manual check at release | Medium: depends on the account owner |
+| TM-15 | A copy of the site used for phishing | Published canonical address; no login or data request anywhere, so a copy that asks for one is false | None possible | Medium |
+| TM-16 | Hidden instructions aimed at AI assistants, in pages or in material read during development | SEC-6: scan for hidden text; outside material treated as data | TST-1, TST-2 | Low |
+| TM-17 | Wrong legal deadline or contact | One source file, build check, `[A CONFIRMAR]` label, review date on each page | `npm run check`, TST-6 | **Medium: the law is changing now** |
+| TM-18 | The playbook helps an attacker predict a response | Generic, fictional data only; NEU-4 and REG-10 warnings | Content review | Low |
+| TM-19 | Someone enters real register data | No register input on the site; warning (REG-10) | TST-6 | Low |
+| TM-20 | Site unavailable or under heavy traffic | Static hosting, offline copy, PDF and print | TST-6 | Low |
+| TM-21 | Impersonation of an authority | NEU-2, NEU-3, DES-3 | Visual review | Low |
+| TM-22 | Weak or missing TLS | SEC-3: HTTPS and HSTS from the host | TST-5, on the preview only | Low |
+
+`SEC-9` (`security.txt`): not published, because there is no contact. Consequence: a researcher who finds a flaw has no way to report it. This is an accepted gap, open to change.
+
+**Tests that cover the whole:** TST-7 (independent review) and TST-8 (real iPhone and Android) apply to every row.
+
+## 5. Draft headers
+
+To be proven in milestone 1 against `preview:secure`.
+
+```
+Content-Security-Policy (all pages):
+  default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:;
+  font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self';
+  base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none';
+  require-trusted-types-for 'script'; trusted-types ks-sw; upgrade-insecure-requests
+
+Content-Security-Policy (/reportar and /en/share-alert), differences:
+  connect-src 'none'; img-src 'self' blob:
+```
+
+| Header | Value | Reason |
+|---|---|---|
+| `connect-src 'self'` | Most pages | The search index is fetched from the same site |
+| `connect-src 'none'` | Alert tool | The browser itself blocks fetch and beacon calls, even if a bug tried to make one. Search on this page must therefore open a separate page |
+| `trusted-types ks-sw` | One policy | Needed only to register the service worker |
+| Strict-Transport-Security | `max-age=63072000` | `preload` and `includeSubDomains` make no sense on a shared hosting domain |
+| X-Content-Type-Options | `nosniff` | SEC-3 |
+| X-Frame-Options | `DENY` | Older browsers |
+| Referrer-Policy | `no-referrer` | SEC-3 |
+| Permissions-Policy | camera, microphone, geolocation, payment, usb off; `web-share=(self), clipboard-write=(self)` | Sharing and copying must work |
+| Cross-Origin-Opener-Policy | `same-origin` | SEC-3 |
+| Cross-Origin-Resource-Policy | `same-origin`, but `cross-origin` for link preview images | Otherwise previews may not load in other apps |
+| X-Robots-Tag | `noindex` on previews only | Production is to be indexed |
+
+**To verify in milestone 1:**
+- How the host treats two rules that set the same header. If both are sent, the browser applies both policies and the stricter wins, which is safe here.
+- That `img-src 'self'` on the alert tool cannot be used to carry data in an image address. If icons can be drawn without it, remove `'self'`.
+- Browsers without Trusted Types support ignore that line, so safe output code must stand on its own.
+- CSP does not stop a page from navigating elsewhere. The code review and TST-4 must cover that.
+- Any headers the host adds by default.
+
+## 6. Service worker
+
+- Caches only a list of files produced by the build. Everything else goes to the network.
+- Never handles POST requests, blobs or addresses with query strings.
+- A new version deletes older caches of this site only.
+- **How to disable it:** publish a replacement `sw.js` that deletes its caches and unregisters itself. This is written and tested in milestone 6, before it is needed.
+
+## 7. Review of the earlier prototype
+
+Read only. It was not changed or run. The owner has approved reuse of its code.
+
+**Keep, after porting to TypeScript and adding tests:** removal of hidden and direction characters; defanging of links, domains, IPv4 and IPv6; card-number check; drawing the image in the browser; preparing the image before the tap, so the share menu can open; text-only output; service worker limited to a fixed file list.
+
+| ID | Finding | Action | Requirement |
+|---|---|---|---|
+| OA-1 | Saves language, institution, contact name and phone in `localStorage` | Remove completely | REP-7 |
+| OA-2 | The example uses a real institution and a real public IP address | Fictional institution, documentation address range | REP-5, REG-5 |
+| OA-3 | The card check skips the contact and phone fields | Check all fields, and test for false alarms on phone numbers | REP-2 |
+| OA-4 | Nothing clears the form when the browser restores the page | Reset on `pagehide` and `pageshow` | REP-7 |
+| OA-5 | The image file name contains severity, date and time | Neutral name | REP-11 |
+| OA-6 | `connect-src 'self'` on the form page | `'none'` | REP-7 |
+| OA-7 | Placeholder text refers to a bank | "a Instituição" | Neutrality |
+| OA-8 | TLP:RED only shows a warning | Keep the warning, and require a confirmation before sharing | REP-11 |
+
+## 8. What this model does not cover
+
+Physical access to a user's device, the security of WhatsApp, the host's internal security, and each institution's own implementation of a kill switch.

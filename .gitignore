@@ -1,0 +1,19 @@
+# Never commit
+.neutrality-terms
+.DS_Store
+.env*
+*.pem
+*.key
+.vercel/
+.claude/settings.local.json
+
+# Unrelated material that must stay outside this repository
+/Documents/
+
+# Generated
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+*.log
