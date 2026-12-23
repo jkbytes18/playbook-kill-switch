@@ -9,8 +9,20 @@ export interface Limit {
 
 const segments = (s: string): string[] => [...s];
 
+/** Digits of every script as 0 to 9, so that none can hide a card number. Digits always come in blocks of ten. */
+const plainDigits = (s: string): string => s.replace(/(?![0-9])\p{Nd}/gu, (c) => {
+  const code = c.codePointAt(0) ?? 0;
+  let n = 0;
+  while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(code - n - 1))) n++;
+  return String(n);
+});
+
+/** Letters written from right to left. They would change the order of an address on the screen. */
+const rightToLeft = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefe\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/gu;
+
 /**
  * Removes characters that hide text or change its direction, which can disguise a link (TM-03).
+ * Letters from right to left are shown by their code, and an asterisk cannot make bold text in WhatsApp.
  * Also limits stacked accents, length and lines, so that no input can break the image.
  */
 export function clean(input: string, { max, lines }: Limit): string {
@@ -23,6 +35,9 @@ export function clean(input: string, { max, lines }: Limit): string {
     .replace(/(?!\n)[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{DI}]/gu, '')
     .replace(/[^\S\n]|\u2800/gu, ' ')
     .replace(/(\p{M}{2})\p{M}+/gu, '$1')
+    .replace(/(?:(?![0-9])\p{Nd})+/gu, plainDigits)
+    .replace(rightToLeft, (c) => `[U+${(c.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')}]`)
+    .replaceAll('*', '\u2217')
     .replace(/ {2,}/g, ' ');
   const parts = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const kept = [...parts.slice(0, lines - 1), parts.slice(lines - 1).join(' ')].filter(Boolean).join('\n');
@@ -52,7 +67,7 @@ export function defang(input: string): string {
     .replace(/([a-z][a-z0-9+.-]*):\/\//gi, '$1[:]//')
     .replace(/\b(mailto|tel|sms|javascript|data|whatsapp|intent|file):(?=\S)/gi, '$1[:]')
     .replace(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g, dots)
-    .replace(/(?<![\p{L}\p{N}_-])(?:[\p{L}\p{N}_-]+\.)+\p{L}[\p{L}\p{N}-]+/gu, (m) => (fileName.test(m) ? m : dots(m)))
+    .replace(/(?<![\p{L}\p{N}\p{M}\p{S}_-])(?:[\p{L}\p{N}\p{M}\p{S}_-]+\.)+\p{L}[\p{L}\p{N}\p{M}-]+/gu, (m) => (fileName.test(m) ? m : dots(m)))
     .replace(/(?<=\S)@(?=\S)/g, '[@]')
     .replace(/(?<![\p{L}\p{N}:])[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}(?![\p{L}\p{N}:])/giu, (m) =>
       m.includes('::') || m.split(':').length === 8 ? m.replaceAll(':', '[:]') : m);
@@ -72,16 +87,19 @@ const cardShape = /^(?:3\d{13,18}|[456]\d{12,18}|2(?:22[1-9]|2[3-9]\d|[3-6]\d\d|
 
 /** True if the text holds something that looks like a card number, however its digits are grouped. */
 export function hasCard(input: string): boolean {
-  const text = input.normalize('NFKC')
-    .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (c) => String((c.codePointAt(0) ?? 0) & 15))
-    .replace(/[\p{Pd}\u2212]/gu, '-')
+  const text = plainDigits(input.normalize('NFKC'))
+    // Several dates and times in a row, as in a log, have as many digits as a card.
+    .replace(/(?<!\d)20\d\d-[01]\d-[0-3]\d(?!\d)|(?<!\d)(?:0[1-9]|[12]\d|3[01])\/[01]\d\/20\d\d(?!\d)/g, 'D')
+    .replace(/(?<![\d:])[0-2]\d:[0-5]\d(?::[0-5]\d)?(?![\d:])/g, 'T')
     // Two IP addresses in a row have as many digits as a card.
     .replace(/(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.]*\d)/g, 'IP');
-  // A run of digits in groups. A line break does not hide a number.
-  for (const { 0: run, index } of text.matchAll(/(?<![\p{L}\p{N}])\d+(?:[ \n._/-]{1,3}\d+)*(?![\p{L}\p{N}])/gu)) {
+  // A run of digits in groups, with up to three signs or spaces between them. A letter next to it or a line break does not hide it.
+  // A plus sign starts a new number.
+  for (const { 0: run, index } of text.matchAll(/\d+(?:[^\p{L}\p{N}+]{1,3}\d+)*/gu)) {
     const groups = run.split(/\D+/);
     // An international phone number has at most 15 digits.
-    const phone = text[index - 1] === '+' && groups.join('').length <= 15;
+    const all = groups.join('');
+    const phone = text[index - 1] === '+' && all.length <= 15 && !/^3[47]\d{13}$/.test(all);
     if (phone) continue;
     for (let from = 0; from < groups.length; from++) {
       let digits = '';

@@ -11,7 +11,8 @@ export const fold = (s: string): string => [...s].map((c) => {
   return plain.length === c.length ? plain : c;
 }).join('');
 
-export const terms = (query: string): string[] => fold(query).split(/[^\p{L}\p{N}+]+/u).filter(Boolean);
+/** At most eight different words from the first 80 characters, so that no input can slow the page. */
+export const terms = (query: string): string[] => [...new Set(fold(query.slice(0, 80)).split(/[^\p{L}\p{N}+]+/u).filter(Boolean))].slice(0, 8);
 
 /** Sections with every word, the ones with the words in a title first (NAV-1). */
 export function find(entries: readonly { entry: Entry; folded: readonly string[] }[], query: string): Hit[] {

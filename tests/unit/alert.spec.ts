@@ -8,7 +8,8 @@ const blank: Alert = {
   text: { institution: 'Instituição Fictícia', what: '', affected: '', iocs: '', act: '', contact: '', phone: '' },
 };
 const withText = (text: Partial<Alert['text']>): Alert => ({ ...blank, text: { ...blank.text, ...text } });
-const cards = ['4111111111111111', '4111 1111 1111 1111', '4111-1111-1111-1111', '4111\n1111\n1111\n1111', '4111.1111.1111.1111', '٤١١١١١١١١١١١١١١١', '４１１１１１１１１１１１１１１１', '+4111111111111111', '5555555555554444', '2223003122003222', '378282246310005', '6011111111111117', 'cartão:4111111111111111.', '84 4111111111111111 82'];
+const cards = ['4111111111111111', '4111 1111 1111 1111', '4111-1111-1111-1111', '4111\n1111\n1111\n1111', '4111.1111.1111.1111', '٤١١١١١١١١١١١١١١١', '４１１１１１１１１１１１１１１１', '+4111111111111111', '5555555555554444', '2223003122003222', '378282246310005', '6011111111111117', 'cartão:4111111111111111.', '84 4111111111111111 82',
+  'nº4111111111111111', 'PAN4111111111111111', '4111111111111111x', '4111,1111,1111,1111', '4111 : 1111 | 1111 * 1111', '4111•1111·1111=1111', '(4111)(1111)(1111)(1111)', '४१११११११११११११११', '+378282246310005', '2026-12-23 19:05 4111111111111111'];
 
 test('REP-2 card numbers are found in every field, however they are written', () => {
   for (const card of cards) expect(hasCard(card), card).toBe(true);
@@ -16,7 +17,8 @@ test('REP-2 card numbers are found in every field, however they are written', ()
 });
 
 test('OA-3 phone numbers, dates, addresses and hashes are not taken for cards', () => {
-  for (const s of ['+258 84 123 4567', '(+258) 21 49 87 86/7', '841234567 821234567', '+258841234567, +258821234567', '2026-12-23 19:05', '192.0.2.10 198.51.100.7', '192.0.2.10\n203.0.113.45\n198.51.100.200', '4111111111111112', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '']) expect(hasCard(s), s).toBe(false);
+  for (const s of ['+258 84 123 4567', '(+258) 21 49 87 86/7', '841234567 821234567', '+258841234567, +258821234567', '2026-12-23 19:05', '192.0.2.10 198.51.100.7', '192.0.2.10\n203.0.113.45\n198.51.100.200', '4111111111111112',
+    '2026-12-23 19:05, 2026-12-23 20:10, 2026-12-23 21:15', '23/12/2026 19:05:33, 23/12/2026 20:10:41', '14:05:33, 14:06:10, 14:07:22, 14:08:01, 14:09:15', '+258 84 123 4567, +258 82 123 4567', '192.0.2.10:443, 192.0.2.11:8443', 'CVE-2026-12345, CVE-2026-45678', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '']) expect(hasCard(s), s).toBe(false);
 });
 
 test('REP-2 nothing in an alert can be tapped as a link', () => {
@@ -34,6 +36,11 @@ test('REP-2 nothing in an alert can be tapped as a link', () => {
     ['whatsapp://send?text=a', 'whatsapp[:]//send?text=a'],
     ['evil.zip', 'evil[.]zip'],
     ['factura.pdf.exe programa.exe', 'factura[.]pdf[.]exe programa.exe'],
+    ['https://paypal\u0303.example/login', 'hxxps[:]//paypal\u0303[.]example/login'],
+    ['example.भारत/x', 'example[.]भारत/x'],
+    ['i❤.example/x 👍.example', 'i❤[.]example/x 👍[.]example'],
+    ['हिन्दी.example/login', 'हिन्दी[.]example/login'],
+    ['🇲🇿.example 1.5 fim. Outra', '🇲🇿[.]example 1.5 fim. Outra'],
     ['Às 14:05:33, n.º 5', 'Às 14:05:33, n.º 5'],
     ['hxxps://evil[.]example', 'hxxps[:]//evil[.]example'],
   ];
@@ -50,6 +57,8 @@ test('TM-03 hidden, reversed and stacked characters are removed', () => {
   expect(clean(`a${'\u0301'.repeat(50)}`, max)).toHaveLength(3);
   expect(clean('ac\u0327a\u0303o', max)).toBe('ação'.normalize('NFC'));
   expect(clean('\uD800x', max)).toBe('x');
+  expect(clean('a.אב/٣', max)).toBe('a.[U+05D0][U+05D1]/3');
+  expect(clean('*Estado:* x', max)).toBe('∗Estado:∗ x');
   expect(clean('a\r\nb\u2028c\n\n\nd\te', max)).toBe('a\nb\nc d e');
   expect([...clean('😀'.repeat(500), max)]).toHaveLength(100);
 });
@@ -65,7 +74,7 @@ test('REP-2 REP-3 the message holds every field, and typed lines cannot pass for
     ...blank, drill: true, interface: 'ATM', endpoint: 'external', level: 'N3 (Canal)', activatedAt: '2026-12-23T19:10', status: 1, type: 3,
     text: { institution: 'I1', what: 'W1\n*Estado:* Resolvido', affected: 'A1', iocs: 'x.example', act: 'B1', contact: 'C1', phone: '+258 84 000 0000' },
   });
-  for (const s of ['*EXERCÍCIO*', '🔴 *ALERTA CSIRT: VERMELHO*', 'I1 | 23/12/2026 19:05', '*TLP:AMBER*', 'Ransomware: W1', '\n• *Estado:* Resolvido', '*Afectado:* A1', 'ATM, externa', 'N3 (Canal), activado em 23/12/2026 19:10', '*Estado:* Contido', 'x[.]example', '*Agir já:* B1', 'C1, +258 84 000 0000', 'Não substitui a notificação obrigatória.', 'Qualquer pessoa pode criar']) expect(m).toContain(s);
+  for (const s of ['*EXERCÍCIO*', '🔴 *ALERTA CSIRT: VERMELHO*', 'I1 | 23/12/2026 19:05', '*TLP:AMBER*', 'Ransomware: W1', '\n• ∗Estado:∗ Resolvido', '*Afectado:* A1', 'ATM, externa', 'N3 (Canal), activado em 23/12/2026 19:10', '*Estado:* Contido', 'x[.]example', '*Agir já:* B1', 'C1, +258 84 000 0000', 'Não substitui a notificação obrigatória.', 'Qualquer pessoa pode criar']) expect(m).toContain(s);
   expect(m).not.toMatch(/\n\*Estado:\* Resolvido/);
 });
 

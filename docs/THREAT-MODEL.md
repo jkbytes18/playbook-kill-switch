@@ -105,7 +105,7 @@ Repeated inside the HTML of those two pages:
 |---|---|---|
 | `connect-src 'self'` | Most pages | The search index is fetched from the same site |
 | `connect-src 'none'` | Alert tool | The browser itself blocks fetch and beacon calls, even if a bug tried to make one. Search on this page must therefore open a separate page |
-| `trusted-types ks-sw` | One policy | Needed only to register the service worker |
+| `trusted-types ks-sw` | One policy | Needed only to register the service worker. The alert tool has `'none'` |
 | Strict-Transport-Security | `max-age=63072000` | `preload` and `includeSubDomains` make no sense on a shared hosting domain |
 | X-Content-Type-Options | `nosniff` | SEC-3 |
 | X-Frame-Options | `DENY` | Older browsers |
@@ -140,8 +140,8 @@ Repeated inside the HTML of those two pages:
 
 - It answers only for listed paths. Requests with a query string, another method or another site go straight to the network.
 - Files enter the copy only while a version is being installed. No page visited, form text, image or later answer can enter it (REP-8).
-- Pages come from the network first, and from the copy after 4 seconds, a server error or no connection. The headers are kept with each page, so the alert tool keeps its strict policy offline.
-- A page compares its own version with `version.json`, which is never kept, and says when it is a copy or out of date. The alert tool connects to nothing, so it shows no such notice.
+- Pages come from the network first, and from the copy after 4 seconds, with no connection, or on any answer other than success. The headers are kept with each page, so the alert tool keeps its strict policy offline.
+- A page compares its own version with `version.json`, which is never kept, and says when it is a copy or out of date. The alert tool connects to nothing, so its notice only follows what the browser says about the connection.
 - The copy shows anyone with access to the device that the site was visited. `/privacidade` says so.
 
 **How to switch it off.** Set `offline: false` in `src/data/site.ts`, build and publish. `sw.js` then deletes the copies and removes itself on the next visit. Keep it published for some months: a missing file also removes the worker in most browsers, but not at once. A device that stays offline keeps its old copy.

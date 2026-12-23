@@ -37,6 +37,7 @@ test('REP-7 the alert tool addresses have the stricter policy', async ({ request
     const csp = policy((await request.get(path)).headers()['content-security-policy'] ?? '');
     expect(csp.get('connect-src'), path).toBe("'none'");
     expect(csp.get('img-src'), path).toBe('blob:');
+    expect(csp.get('trusted-types'), path).toBe("'none'");
   }
 });
 

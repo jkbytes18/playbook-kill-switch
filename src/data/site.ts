@@ -5,9 +5,9 @@ import { join } from 'node:path';
 export const site = {
   /**
    * Public address, used for canonical and hreflang links.
-   * Placeholder until the hosting project exists (milestone 8); the release check blocks it.
+   * After changing it: build, npm run pdf, build.
    */
-  origin: 'https://playbook-kill-switch.invalid',
+  origin: 'https://playbook-kill-switch.vercel.app',
   version: '0.1.0',
   reviewed: '2026-12-23',
   /**

@@ -12,7 +12,7 @@ const show = (which: string | null): void => {
 async function check(): Promise<void> {
   try {
     const answer = await fetch('/version.json', { cache: 'no-store', credentials: 'omit' });
-    if (!answer.ok) return;
+    if (!answer.ok) throw new Error('no version');
     const { build } = (await answer.json()) as { build?: unknown };
     show(typeof build === 'string' && build !== note?.dataset['build'] ? 'old' : null);
   } catch {

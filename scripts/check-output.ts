@@ -122,7 +122,9 @@ for (const lang of ['pt', 'en'] as const) if (!files.includes(`og/${lang}.png`))
 for (const file of pages) for (const p of strayDeadlines(pageText(read(file)))) problems.push(`${file}: ${p}`);
 
 // Leaks (SEC-7)
-const local = [homedir(), root.replace(/\/$/, ''), userInfo().username].map((s) => s.toLowerCase());
+// Build computers use general account names, which are also ordinary words.
+const general = ['root', 'vercel', 'runner', 'node', 'user', 'ubuntu'];
+const local = [`${homedir()}/`, root.replace(/\/$/, ''), ...[userInfo().username].filter((n) => !general.includes(n))].map((s) => s.toLowerCase());
 for (const file of files) {
   if (file.endsWith('.map')) problems.push(`source map: ${file}`);
   const text = read(file).toLowerCase();

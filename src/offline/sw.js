@@ -41,8 +41,8 @@ async function answer(event, path) {
   const slow = new Promise((done) => { setTimeout(done, 4000); });
   try {
     const first = await Promise.race([network, slow]);
-    // A server error is no better than no answer.
-    if (first && first.status < 500) return first;
+    // Every listed file exists. Any other answer means that the host is blocked, paused or failing.
+    if (first && first.ok) return first;
   } catch {
     // No connection: use the copy.
   }

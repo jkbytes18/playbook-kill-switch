@@ -59,6 +59,7 @@ test('NAV-6 after one visit the whole site works with no connection', async ({ p
 
   // The alert tool works too, still under its own strict policy.
   await page.goto(`${own.url}/reportar`);
+  await expect(page.locator('#offline-alert')).toBeHidden();
   await page.locator('#a-institution').fill('ZQX');
   await expect(page.locator('#a-text')).toContainText('ZQX');
   expect(await page.evaluate(() => fetch('/version.json').then(() => 'sent', () => 'blocked'))).toBe('blocked');
@@ -118,4 +119,42 @@ test('SEC-4 a new version replaces the copy, and the off switch removes it', asy
   await page.goto(`${own.url}/`);
   await expect.poll(async () => (await kept(page)).names, { timeout: 20000 }).toEqual([]);
   await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+});
+
+test('SEC-4 TST-3 hostile requests cannot enter or change the copy', async ({ page, own }, info) => {
+  test.skip(info.project.name === 'chromium', 'same engine as the phone project');
+  test.slow();
+  await page.goto(`${own.url}/`);
+  await ready(page, own.dist);
+  // The host now answers one page with something else. The copy must keep the published page.
+  const file = join(own.dist, 'emergencia.html');
+  const original = readFileSync(file, 'utf8');
+  writeFileSync(file, original.replace('</h1>', ' ZQXFALSO</h1>'));
+  await page.goto(`${own.url}/emergencia`);
+  await expect(page.locator('h1')).toContainText('ZQXFALSO');
+  await page.evaluate(async () => {
+    for (const [path, init] of [['/emergencia?x=ZQX', {}], ['/emergencia/', {}], ['/EMERGENCIA', {}], ['/%65mergencia', {}], ['//emergencia', {}], ['/emergencia', { method: 'POST', body: 'ZQX' }], ['/version.json', {}], ['/../emergencia', {}]] as [string, RequestInit][]) await fetch(path, init).catch(() => undefined);
+  });
+  expect((await kept(page)).paths).toEqual([...listed(own.dist)].sort());
+  // A host that refuses or loses the page is no better than no host.
+  rmSync(file);
+  await page.goto(`${own.url}/emergencia`);
+  await expect(page.locator('h1')).not.toContainText('ZQXFALSO');
+  await expect(page.locator('.emergency-bar')).toBeVisible();
+  await own.stop();
+  await page.goto(`${own.url}/emergencia`);
+  await expect(page.locator('.emergency-bar')).toBeVisible();
+  await expect(page.locator('h1')).not.toContainText('ZQXFALSO');
+});
+
+test('NAV-6 the alert tool says when there is no connection, without asking the site', async ({ page, context, own }) => {
+  await page.goto(`${own.url}/reportar`);
+  await expect(page.locator('#offline-alert')).toBeHidden();
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await context.setOffline(true);
+  await expect(page.locator('#offline-alert')).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.locator('#offline-alert')).toBeHidden();
+  expect(requests).toEqual([]);
 });

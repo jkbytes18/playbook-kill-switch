@@ -1,0 +1,15 @@
+---
+import { site } from '../data/site.ts';
+import { formatDate, strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<div class="offline-note wrap" id="offline-note">
+  <p class="notice" id="offline-alert" hidden>{strings(lang).offline.copy.replace('{date}', formatDate(site.reviewed, lang))}</p>
+</div>
+<script>
+  import '../scripts/offline-alert.ts';
+</script>

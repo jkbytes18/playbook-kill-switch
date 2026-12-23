@@ -2,6 +2,7 @@
 import { alertPolicy } from '../../scripts/lib/html.ts';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import OfflineAlertNote from '../components/OfflineAlertNote.astro';
 import OfflineNote from '../components/OfflineNote.astro';
 import PageTools from '../components/PageTools.astro';
 import { routes, type PageId } from '../data/routes.ts';
@@ -67,8 +68,8 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
   <body>
     <a class="skip" href="#conteudo">{t.skip}</a>
     <Header lang={lang} page={page} alternate={alternate} />
-    {/* The alert tool connects to nothing, so it cannot check for a newer version. */}
-    {page !== 'shareAlert' && site.offline && <OfflineNote lang={lang} />}
+    {/* The alert tool connects to nothing. Its notice only asks the browser if there is a connection. */}
+    {site.offline && (page === 'shareAlert' ? <OfflineAlertNote lang={lang} /> : <OfflineNote lang={lang} />)}
     <main id="conteudo" class="wrap" tabindex="-1">
       {status === 'draft' && <p class="notice" role="note">{t.draftNotice}</p>}
       <slot />

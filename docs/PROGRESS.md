@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 6 built. Waiting for the owner's review before milestone 7 starts.**
+**Current state: milestone 7 done, milestone 8 (release) in progress.** The owner approved both in one message on 23 December 2026, without further stops.
 
 ## Done
 
@@ -66,7 +66,13 @@ Milestone 6 (milestone 5 approved on 23 December 2026):
 - [x] Full playbook as a PDF in each language, 133 pages in Portuguese and 132 in English, one page per shutdown card (NAV-4)
 - [x] Law reread for the new pages. One duty added: payment service companies (L-12), so the list has 12 deadlines and 8 legal duties
 
-Nothing has been pushed or deployed.
+Milestone 7 (milestone 6 approved on 23 December 2026):
+
+- [x] All tests of section 13 that can run here, with an independent review (TST-7). Results in `SECURITY-REPORT.md`
+- [x] 13 findings: none critical or high. All fixed, except two known limits of the design
+- [x] New attack tests: every address, the search box, a tampered index and the offline copy
+- [x] Software bill of materials with `npm run sbom` (SEC-5)
+- [ ] TST-8 on real phones, by the owner
 
 ## Decisions
 
@@ -128,8 +134,7 @@ Nothing has been pushed or deployed.
 
 ## Later
 
-- Set the real public address in `src/data/site.ts`; it is a placeholder and blocks release
-- Add a second secret scanner at milestone 7
+- A second secret scanner, if the owner installs one
 - `gh` and `vercel` were not found on this computer. Needed at milestone 8; the owner installs them and logs in
 - Recheck the law again before release, above all after 28 December 2026
 
