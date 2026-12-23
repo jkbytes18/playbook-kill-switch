@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 23 December 2026.
 
-**Current state: milestone 7 done, milestone 8 (release) in progress.** The owner approved both in one message on 23 December 2026, without further stops.
+**Current state: published on 23 December 2026** at `https://playbook-kill-switch.vercel.app`, from commit `a046088`. The owner approved milestones 7 and 8, and then publishing, in chat.
 
 ## Done
 
@@ -76,12 +76,14 @@ Milestone 7 (milestone 6 approved on 23 December 2026):
 
 Milestone 8:
 
-- [x] Full gate passed on a clean copy of commit `f6a7726`: check, 1,308 tests, scan and release check
-- [x] New private GitHub repository `playbook-kill-switch`, with dependency alerts on. Branch protection and secret scanning are not offered for private repositories on the free plan
-- [ ] Vercel preview. **Blocked:** the Vercel account is not connected to GitHub, and there is no Vercel login on this computer. The owner has to connect one of them
-- [ ] Retest on the preview, then production, live check and rollback instructions
+- [x] Full gate on a clean copy: check, 1,309 tests, scan and release check
+- [x] New private GitHub repository `playbook-kill-switch`, with dependency alerts. Branch protection and secret scanning are not offered for private repositories on the free plan
+- [x] New Vercel project. Preview behind a login, then production
+- [x] Live check: see section 4 of `SECURITY-REPORT.md`
 
-Not published yet.
+**How to publish a change.** Run the gate, push to GitHub, then create the deployment from the owner's Vercel account. A push alone does not publish: the host refuses commits whose author it cannot match to an account, and ours are neutral on purpose.
+
+**How to roll back.** In Vercel: project, Deployments, open an earlier production deployment, "Instant Rollback". The first release has no earlier version. To take the site down, delete or pause the project; to clear the copies on devices first, use the off switch in section 6 of `THREAT-MODEL.md`.
 
 Mind maps (`SPEC-MINDMAPS.md`), preparation only:
 
@@ -167,7 +169,6 @@ Differences between the map data and official texts or the site, to fix in M1:
 ## Later
 
 - A second secret scanner, if the owner installs one
-- `vercel` was not found on this computer. See milestone 8
 - Recheck the law again before release, above all after 28 December 2026
 
 ## [A CONFIRMAR]

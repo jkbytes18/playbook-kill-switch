@@ -1,8 +1,8 @@
 # Security report
 
-Milestone 7. Date: 23 December 2026. Version tested: 0.1.0, production build with the headers of `vercel.json`, on this computer only.
+Milestones 7 and 8. Date: 23 December 2026. Version tested: 0.1.0, commit `a046088`, on this computer and on the live site.
 
-**Result: no critical or high finding. Two medium, four low and seven informational findings. Every one is fixed and retested, except two limits that come with the design (I-6, I-7).**
+**Result: no critical or high finding. Three medium, four low and eight informational findings. Every one is fixed and retested, except three limits that come with the design or the host (I-6, I-7, I-8).**
 
 ## 1. What was done
 
@@ -17,14 +17,15 @@ Milestone 7. Date: 23 December 2026. Version tested: 0.1.0, production build wit
 | TST-7 Independent review | A fresh agent with only the code and the specification, told to prove the site unsafe | Findings M-1, M-2, L-1 to L-3, I-1 to I-7 |
 | TST-8 Real phones | **Not done.** The owner does it with `DEVICE-CHECKLIST.md` | Open |
 
-Totals of the full run after the fixes: 1,308 passed, 0 failed, 129 skipped (tests that need another browser).
+Totals of the full run after the fixes: 1,309 passed, 0 failed, 129 skipped (tests that need another browser).
 
 ## 2. Findings
 
 | ID | Severity | Where | What could happen | Fix | Retest | Status |
 |---|---|---|---|---|---|---|
 | M-1 | Medium | `src/tools/reportar/text.ts` | A link with a combining accent, an emoji or an Indian script before or after the dot was not made harmless. A pasted phishing address could stay tappable in the group | The rule now accepts marks and symbols in any part of a domain | `alert.spec.ts`, five new addresses | Fixed |
-| M-2 | Medium (release, not visitors) | `scripts/check-output.ts` | The leak check looked for the computer's user name. On a build host that name is "root", an ordinary word, so the build would fail and someone might weaken the check | General account names are skipped. The home and project folders are still checked | Build on this computer. Still to be confirmed on the host | Fixed |
+| M-2 | Medium (release, not visitors) | `scripts/check-output.ts` | The leak check looked for the computer's user name. On a build host that name is "root", an ordinary word, so the build would fail and someone might weaken the check | General account names are skipped. The home and project folders are still checked | Build on the host | Fixed |
+| M-3 | Medium (release, not visitors) | `src/tools/package.ts` | Found by the first build on the host. Word and Excel files were compressed during the build, with other bytes on the host's processors. The SHA-256 printed in the PDFs would not have matched the published files. The build stopped by itself and nothing was published | Files are stored without compression, so the bytes are the same everywhere | `data.spec.ts`, and all 167 live files compared with the tested build | Fixed |
 | L-1 | Low | `text.ts`, card check | A card number next to a letter ("nº4111..."), with unusual separators or in other digits was not caught, nor was a 15-digit card after "+" | Any one to three signs between groups, digits of every script, no letter limits. Dates and times in logs are excluded, to avoid false alarms | `alert.spec.ts`, ten new numbers and six new non-cards | Fixed |
 | L-2 | Low | `src/offline/sw.js` | If the host answered "refused", "too many requests" or "not found", the reader saw that error although a good copy was on the device | Any answer other than success now gives the copy, with the notice | `offline.spec.ts`: page removed from the server | Fixed |
 | L-3 | Low | `src/layouts/Base.astro` | Without connection, the alert page did not say that its contacts might be out of date | A notice that only asks the browser if there is a connection. No request is made | `offline.spec.ts` | Fixed |
@@ -35,6 +36,7 @@ Totals of the full run after the fixes: 1,308 passed, 0 failed, 129 skipped (tes
 | I-4 | Info | `text.ts` | Hebrew or Arabic letters could change the order of an address in the image | Shown by their code, such as `[U+05D0]` | `alert.spec.ts` | Fixed |
 | I-5 | Info | `text.ts` | Typed asterisks could make a line look like a heading in WhatsApp | Replaced by a similar sign that has no effect | `alert.spec.ts` | Fixed |
 | I-6 | Info | Host rules | An encoded form of the alert address, such as `/%72eportar`, may get the general header policy | None needed: the page carries its own strict policy, and a test serves it with the general one | `share-alert.spec.ts` | Covered |
+| I-8 | Info | Host | The host adds `Access-Control-Allow-Origin: *`, so other sites can read these files | None needed: everything published is public and there is no login or cookie | Live headers | Known limit |
 | I-7 | Info | Alert tool | Anyone can type the name of an authority or institution | Cannot be prevented without accounts. The page and every alert say that an alert does not prove its origin. Part of the accepted limits in `THREAT-MODEL.md` since milestone 0 | None | Known limit |
 
 ## 3. Attacked without success
@@ -49,7 +51,21 @@ Totals of the full run after the fixes: 1,308 passed, 0 failed, 129 skipped (tes
 
 ## 4. The real host
 
-Not tested yet: the site is not on the host. Still to check there: headers and TLS, the encoded alert address (I-6), the build with the general account name (M-2), the offline copy, and that no address shows a personal name.
+**Preview**, behind the host's login: version number, headers, alert policy, missing pages and `noindex` were checked on three addresses. The full browser tests were not run on the preview, because that needs an access link. They were run on the live site right after publishing.
+
+**Live site**, `https://playbook-kill-switch.vercel.app`:
+
+| Check | Result |
+|---|---|
+| All 167 files compared with the tested build | Identical |
+| Security headers on every file, no cookies, no `noindex` | Passed |
+| HTTP goes to HTTPS; TLS 1.3 works, TLS 1.1 is refused; certificate valid | Passed |
+| Source, settings and repository files, traversal | 404 or 400 |
+| `//example.org` | Stays on this site |
+| Encoded alert address `/%72eportar` (I-6) | Gets the general header, as expected. The page's own policy blocks requests and images there |
+| 175 browser, privacy and attack tests, in Chromium and WebKit | Passed, 1 skipped |
+| Offline copy | 159 files kept. Pages open without connection, with the notice |
+| Other addresses made by the host | They contain the account name, and ask for the host's login |
 
 ## 5. Not tested
 
