@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { strings, type Lang } from '../i18n/index.ts';
 import Base from '../layouts/Base.astro';
+import Notice from './Notice.astro';
 interface Props {
   lang: Lang;
 }
@@ -14,7 +15,7 @@ if (!entry) throw new Error(`Missing content: ${lang}/search`);
 <Base lang={lang} page="search" title={entry.data.title} description={entry.data.summary}>
   <h1>{entry.data.title}</h1>
   <p class="summary">{entry.data.summary}</p>
-  <noscript><p class="notice">{t.noScript}</p></noscript>
+  <noscript><Notice>{t.noScript}</Notice></noscript>
   <div role="search" class="field site-search" id="site-search" data-index={`/search/${lang}.json`} data-loading={t.loading} data-failed={t.failed} data-none={t.none} data-found={t.found} data-more={t.more} hidden>
     <label for="q">{t.label}</label>
     <input id="q" type="search" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="q-hint" />

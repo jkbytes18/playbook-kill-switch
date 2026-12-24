@@ -1,6 +1,7 @@
 ---
 import { answers, results, selfAssessment } from '../data/exercises.ts';
 import { pathOf, strings, type Lang } from '../i18n/index.ts';
+import Notice from './Notice.astro';
 interface Props {
   lang: Lang;
 }
@@ -9,7 +10,7 @@ const t = strings(lang);
 const best = selfAssessment.length * 2;
 ---
 
-<noscript><p class="notice">{t.assessment.noScript}</p></noscript>
+<noscript><Notice>{t.assessment.noScript}</Notice></noscript>
 <div id="assessment">
   <ol class="questions-list">
     {

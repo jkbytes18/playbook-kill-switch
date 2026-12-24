@@ -1,19 +1,48 @@
 ---
+import { channels } from '../data/channels.ts';
+import type { PageId } from '../data/routes.ts';
 import { site } from '../data/site.ts';
-import { formatDate, strings, type Lang } from '../i18n/index.ts';
+import { formatDate, pathOf, strings, type Lang } from '../i18n/index.ts';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = strings(lang);
+const national = channels.find((c) => c.id === 'national')?.link;
+const explore: PageId[] = ['killSwitch', 'response', 'templates', 'shareAlert'];
+const related: PageId[] = ['resources', 'maps', 'implement', 'privacy'];
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="independence">{t.independence}</p>
-    <p>
-      {t.version} {site.version}. {t.reviewed} <time datetime={site.reviewed}>{formatDate(site.reviewed, lang)}</time>.{' '}
-      {t.licence} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>.
-    </p>
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <a class="wordmark" href={pathOf('home', lang)}>
+          <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" focusable="false"><path d="M1 17h11M28 17h11M12 17 25 7"></path></svg>
+          <span>{t.siteName}</span>
+        </a>
+        <p>{t.fullTitle}</p>
+      </div>
+      <nav aria-labelledby="f-channels">
+        <h2 id="f-channels">{t.nav.channels}</h2>
+        <ul>
+          <li><a href={`${pathOf('notifications', lang)}#canais`}>{t.nav.channelsLink}</a></li>
+          {national && <li><a href={national.url} target="_blank" rel="noopener noreferrer">{national.name[lang]}</a></li>}
+        </ul>
+      </nav>
+      {([['explore', explore], ['related', related]] as const).map(([name, ids]) => (
+        <nav aria-labelledby={`f-${name}`}>
+          <h2 id={`f-${name}`}>{t.nav[name]}</h2>
+          <ul>{ids.map((id) => <li><a href={pathOf(id, lang)}>{t.pages[id]}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="footer-end">
+      <p class="independence">{t.independence}</p>
+      <p>
+        {t.version} {site.version}. {t.reviewed} <time datetime={site.reviewed}>{formatDate(site.reviewed, lang)}</time>.{' '}
+        {t.licence} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>.
+      </p>
+    </div>
   </div>
 </footer>

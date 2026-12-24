@@ -8,7 +8,7 @@ test('TEC-7 the home page is usable within 5 seconds on slow 3G', async ({ page,
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 2000, downloadThroughput: 50_000, uploadThroughput: 50_000 });
   const start = Date.now();
   await page.goto('/', { waitUntil: 'commit' });
-  await expect(page.locator('.site-header .alarm')).toBeVisible();
+  await expect(page.locator('.strip')).toBeVisible();
   await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0);
   const seconds = (Date.now() - start) / 1000;
   console.log(`slow 3G: ${seconds.toFixed(1)} s`);

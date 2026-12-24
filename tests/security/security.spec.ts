@@ -96,7 +96,12 @@ test('SEC-2 eval is blocked, and the same test sees it work without the policy',
 });
 
 test('SEC-1 nothing from the address reaches the page', async ({ page }) => {
-  const clean = async () => page.evaluate(() => new XMLSerializer().serializeToString(document.body));
+  const clean = async () => page.evaluate(() => {
+    // The bar changes between clear and solid when an address scrolls the page. Nothing else may differ.
+    const body = document.body.cloneNode(true) as HTMLElement;
+    body.querySelector('#site-header')?.classList.remove('is-clear');
+    return new XMLSerializer().serializeToString(body);
+  });
   await page.goto('/');
   const expected = await clean();
   for (const attack of ['?q=<script>alert(1)</script>', '#<img src=x onerror=alert(1)>', '#"onclick="alert(1)', '?next=https://example.org', '#__proto__', '#conteudo', '#fichas-t']) {

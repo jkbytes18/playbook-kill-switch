@@ -13,6 +13,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import Channels from './Channels.astro';
 import Label from './Label.astro';
 import Section from './Section.astro';
+import Notice from './Notice.astro';
 
 interface Props {
   lang: Lang;
@@ -45,7 +46,7 @@ const quiet = { autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', wr
       </li>
     </ul>
   </div>
-  <noscript><p class="notice">{a.noScript}</p></noscript>
+  <noscript><Notice>{a.noScript}</Notice></noscript>
 
   <div
     id="alert-tool" hidden spellcheck="false"

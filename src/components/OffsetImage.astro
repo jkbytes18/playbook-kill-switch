@@ -1,0 +1,22 @@
+---
+// The photo, with a darker crop behind it from 768 px. Phones get their own upright picture and never the large files.
+interface Props {
+  alt: string;
+}
+const set = (type: string) => [480, 800, 1200, 1600].map((w) => `/brand/feature-padlock-${w}.${type} ${w}w`).join(', ');
+const phone = (type: string) => [480, 800].map((w) => `/brand/feature-padlock-mobile-${w}.${type} ${w}w`).join(', ');
+const sizes = '(min-width: 64rem) 36rem, 92vw';
+---
+
+<div class="offset">
+  <picture>
+    <source media="(min-width: 48rem)" type="image/avif" srcset="/brand/feature-padlock-behind.avif" />
+    <img class="behind" src="/brand/feature-padlock-behind.webp" width="640" height="400" alt="" loading="lazy" decoding="async" />
+  </picture>
+  <picture>
+    <source media="(min-width: 48rem)" type="image/avif" srcset={set('avif')} sizes={sizes} width="1600" height="1000" />
+    <source media="(min-width: 48rem)" type="image/webp" srcset={set('webp')} sizes={sizes} width="1600" height="1000" />
+    <source type="image/avif" srcset={phone('avif')} sizes="92vw" />
+    <img src="/brand/feature-padlock-mobile-800.webp" srcset={phone('webp')} sizes="92vw" width="800" height="1000" alt={Astro.props.alt} loading="lazy" decoding="async" />
+  </picture>
+</div>

@@ -12,6 +12,7 @@ import LevelBadge from './LevelBadge.astro';
 import PrevNext from './PrevNext.astro';
 import Parts from './Parts.astro';
 import Section from './Section.astro';
+import Notice from './Notice.astro';
 
 interface Props {
   lang: Lang;
@@ -33,7 +34,7 @@ const register = linked[0]?.register === 'internal' ? 'registerInternal' : 'regi
   <article class="shutdown-card">
     <h1>{card.title[lang]}</h1>
     <p class="summary">{card.summary[lang]}</p>
-    <p class="notice" role="note">{t.exampleNotice}</p>
+    <Notice role="note">{t.exampleNotice}</Notice>
     <div class="card-columns">
       <Section id="accionar" title={t.card.trigger}><ul>{card.trigger.map((x) => <li>{x[lang]}.</li>)}</ul></Section>
       <Section id="provas" title={t.card.evidence}><ul>{card.evidenceFirst.map((x) => <li>{x[lang]}.</li>)}</ul></Section>

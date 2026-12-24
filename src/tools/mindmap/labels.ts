@@ -16,7 +16,7 @@ export function rank(s: Pick<Spot, 'role' | 'hovered' | 'near' | 'item' | 'depth
 const clampDepth = (d: number): number => Math.min(9e4, Math.max(0, d));
 
 /** Finds a free place for each label, best first. A label that finds none is left out. */
-export function placeLabels<T extends { width: number; height: number; x: number; y: number; r: number }>(wanted: readonly T[], blocked: readonly Box[], area: Box, nodes: readonly { x: number; y: number; r: number; weight?: number }[] = []): { of: T; box: Box }[] {
+export function placeLabels<T extends { width: number; height: number; x: number; y: number; r: number; /** Place to keep, measured from the node. */ stay?: { x: number; y: number } | undefined }>(wanted: readonly T[], blocked: readonly Box[], area: Box, nodes: readonly { x: number; y: number; r: number; weight?: number }[] = []): { of: T; box: Box }[] {
   const taken: Box[] = [...blocked], placed: { of: T; box: Box }[] = [];
   for (const w of wanted) {
     const left = w.x - w.width / 2, gap = 5;
@@ -29,8 +29,9 @@ export function placeLabels<T extends { width: number; height: number; x: number
     ];
     // The usual place is above. Another one wins only if it covers fewer nodes.
     const cost = (b: Box, i: number): number => i * 0.22 + nodes.filter((n) => n.x > b.x - n.r * 0.5 && n.x < b.x + b.width + n.r * 0.5 && n.y > b.y - n.r * 0.5 && n.y < b.y + b.height + n.r * 0.5).reduce((sum, n) => sum + (n.weight ?? 1), 0);
+    if (w.stay) tries.unshift([w.x + w.stay.x, w.y + w.stay.y]);
     const box = tries.map(([x, y]) => ({ x, y, width: w.width, height: w.height }))
-      .map((b, i) => ({ b, cost: cost(b, i) })).sort((a, b) => a.cost - b.cost).map(({ b }) => b)
+      .map((b, i) => ({ b, cost: w.stay && i === 0 ? -1 : cost(b, i) })).sort((a, b) => a.cost - b.cost).map(({ b }) => b)
       .find((b) => b.x >= area.x && b.y >= area.y && b.x + b.width <= area.x + area.width && b.y + b.height <= area.y + area.height && !taken.some((t) => overlap(b, t)));
     if (!box) continue;
     taken.push(box);
@@ -46,7 +47,7 @@ export class Labels {
   readonly svg = draw('svg', { class: 'mm-labels', 'aria-hidden': 'true' });
   private readonly made = new Map<string, Made>();
   private readonly hold = draw('circle', { class: 'mm-hold', r: 30, fill: 'none', pathLength: 100 });
-  private boxes: { item: Item; box: Box }[] = [];
+  private boxes: { item: Item; box: Box; from: { x: number; y: number } }[] = [];
   private readonly statusText: (item: Item) => string;
   private readonly lang: 'pt' | 'en';
 
@@ -96,7 +97,10 @@ export class Labels {
   }
 
   update(spots: Spot[], nodes: ReadonlyMap<string, { x: number; y: number; r: number; weight: number }>, width: number, height: number, inset: { left: number; right: number; top: number; bottom: number }): void {
-    const wanted = spots.sort((a, b) => rank(a) - rank(b)).map((s) => ({ ...s, ...this.pick(this.build(s)) }));
+    const wanted = spots.sort((a, b) => rank(a) - rank(b)).map((s) => ({
+      // A label must not move away from the pointer that is on it.
+      ...s, ...this.pick(this.build(s)), stay: s.hovered ? this.boxes.find((b) => b.item === s.item)?.from : undefined,
+    }));
     // The spheres of the focused node and its children stay uncovered.
     const blocked = spots.filter((s) => s.role === 'focus').map((s) => { const r = (s.r / haloScale) * 1.1; return { x: s.x - r, y: s.y - r, width: 2 * r, height: 2 * r }; });
     const placed = placeLabels(wanted, blocked, { x: inset.left + 4, y: inset.top + 4, width: width - inset.left - inset.right - 8, height: height - inset.top - inset.bottom - 8 }, [...nodes.values()]);
@@ -108,7 +112,7 @@ export class Labels {
       keep.add(of.group);
     }
     for (const m of this.made.values()) if (m.group.isConnected && !keep.has(m.group)) m.group.remove();
-    this.boxes = placed.map(({ of, box }) => ({ item: of.item, box }));
+    this.boxes = placed.map(({ of, box }) => ({ item: of.item, box, from: { x: box.x - of.x, y: box.y - of.y } }));
   }
   private pick({ group, width, height }: Made): { group: SVGGElement; width: number; height: number } { return { group, width, height }; }
 

@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<section class="banner" aria-labelledby="banner-t">
+  <picture>
+    <source media="(min-width: 48rem)" srcset="/brand/wave-banner.svg" width="2400" height="600" />
+    <img src="/brand/wave-banner-mobile.svg" width="800" height="600" alt="" loading="lazy" />
+  </picture>
+  <div class="wrap"><h2 id="banner-t">{title}</h2><p>{text}</p><slot /></div>
+</section>

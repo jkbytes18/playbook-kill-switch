@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<div class="hero">
+  <picture class="art">
+    <source media="(min-width: 48rem)" srcset="/brand/wave-hero.svg" width="2400" height="1200" />
+    <img src="/brand/wave-hero-mobile.svg" width="800" height="1200" alt="" />
+  </picture>
+  <h1>{title}</h1>
+  <p class="summary">{text}</p>
+  <p class="actions"><slot /></p>
+</div>

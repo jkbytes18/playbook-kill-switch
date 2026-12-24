@@ -1,0 +1,19 @@
+---
+import type { IconName } from '../data/icons.ts';
+import Icon from './Icon.astro';
+interface Props {
+  icon: IconName;
+  title: string;
+  text: string;
+  href?: string;
+}
+const { href, icon, title, text } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<li>
+  <Tag class="sector" href={href}>
+    <span class="circle"><Icon name={icon} fill /></span>
+    <div><h3>{title}</h3><p>{text}</p></div>
+  </Tag>
+</li>

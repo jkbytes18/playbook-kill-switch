@@ -1,0 +1,16 @@
+---
+import type { IconName } from '../data/icons.ts';
+import Icon from './Icon.astro';
+interface Props {
+  icon: IconName;
+  title: string;
+  /** Only for the most important item of the three. */
+  first?: boolean;
+}
+const { icon, title, first = false } = Astro.props;
+---
+
+<li class:list={['framework', first && 'first']}>
+  <span class="tile"><Icon name={icon} fill /></span>
+  <div><h3>{title}</h3><p><slot /></p></div>
+</li>

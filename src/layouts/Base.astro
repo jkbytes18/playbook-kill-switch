@@ -4,11 +4,14 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import OfflineAlertNote from '../components/OfflineAlertNote.astro';
 import OfflineNote from '../components/OfflineNote.astro';
+import Notice from '../components/Notice.astro';
 import PageTools from '../components/PageTools.astro';
 import { routes, type PageId } from '../data/routes.ts';
 import { notShared } from '../data/share.ts';
 import { site } from '../data/site.ts';
+import { themeColor } from '../data/theme.ts';
 import { htmlLang, otherLang, pathOf, strings, type Lang } from '../i18n/index.ts';
+import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -36,14 +39,15 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
   <head>
     <meta charset="utf-8" />
     {page === 'shareAlert' && <meta http-equiv="Content-Security-Policy" content={alertPolicy} />}
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F8F6" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C1613" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="preload" fetchpriority="low" href={jost} as="font" type="font/woff2" crossorigin />
     {/* The alert tool allows no image from any address, not even this site's. */}
     {page !== 'shareAlert' && <link rel="icon" href="/icon.svg" type="image/svg+xml" />}
+    {page !== 'shareAlert' && <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />}
     {status !== 'ready' && <meta name="robots" content="noindex" />}
     {
       paths && (
@@ -67,17 +71,19 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
       )
     }
   </head>
-  <body>
+  <body class={page === 'home' ? 'has-hero' : undefined}>
     <a class="skip" href="#conteudo">{t.skip}</a>
     <Header lang={lang} page={page} alternate={alternate} />
     {/* The alert tool connects to nothing. Its notice only asks the browser if there is a connection. */}
     {site.offline && (page === 'shareAlert' ? <OfflineAlertNote lang={lang} /> : <OfflineNote lang={lang} />)}
     <main id="conteudo" class={Astro.props.wide ? 'wrap wide' : 'wrap'} tabindex="-1">
-      {status === 'draft' && <p class="notice" role="note">{t.draftNotice}</p>}
+      {status === 'draft' && <Notice role="note">{t.draftNotice}</Notice>}
       <slot />
       {paths && !(page && notShared.includes(page)) && <PageTools lang={lang} title={title} address={absolute(paths[lang])} />}
       {paths && <slot name="after" />}
     </main>
+    {/* Full width, so outside the column. */}
+    <slot name="banner" />
     <Footer lang={lang} />
   </body>
 </html>

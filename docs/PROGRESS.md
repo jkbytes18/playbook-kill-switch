@@ -1,6 +1,6 @@
 # Progress
 
-Read this first in every session. Last updated: 23 December 2026.
+Read this first in every session. Last updated: 24 December 2026.
 
 **Current state: published on 23 December 2026** at `https://playbook-kill-switch.vercel.app`, from commit `a046088`. The owner approved milestones 7 and 8, and then publishing, in chat.
 
@@ -101,7 +101,12 @@ Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not pu
 
 - [x] `SPEC.md`, `CLAUDE.md` and `SPEC-MINDMAPS.md` agree with the brief. The maps keep their level colours; phones open the list first
 - [x] Section 1: screenshots of every page in both languages in `design/before/` (kept out of git, 136 MB) and the written audit
-- [ ] Owner's approval of the audit, including the new packages. **STOP**
+- [x] Owner approved the audit, three packages (Jost, IBM Plex Mono, Phosphor icons) and Lighthouse on 24 December 2026
+- [x] Phase 1, foundation: colours, letters and icons in one place, served from this site, with their licences linked on `/recursos`
+- [x] Phase 2, shared parts: header, phone menu, red strip, buttons, cards, forms, footer. `/styleguide` exists only in `npm run dev`
+- [x] Phase 3, artwork: made by the scripts in `scripts/brand/`, each with its own phone version. The padlock is a 3D render; the flat fallback was not needed. The photos are left out of the offline copy
+- [ ] Owner's approval of the style guide and artwork, before phase 4. **STOP**
+- [ ] Phases 4 to 7: home page, inner pages, clean-up, verification with Lighthouse
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
 

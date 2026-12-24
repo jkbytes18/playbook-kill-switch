@@ -1,6 +1,8 @@
 ---
-import { pageIds, type PageId } from '../data/routes.ts';
-import { isAvailable, pathOf, strings, type Lang } from '../i18n/index.ts';
+import { barLinks, menuGroups, menuTop, type MenuGroup } from '../data/menu.ts';
+import type { PageId } from '../data/routes.ts';
+import type { IconName } from '../data/icons.ts';
+import { pathOf, strings, type Lang } from '../i18n/index.ts';
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
 
@@ -11,31 +13,45 @@ interface Props {
 }
 const { lang, page, alternate } = Astro.props;
 const t = strings(lang);
+const here = (id: PageId) => (page === id ? 'page' : undefined);
+const topIcons: Partial<Record<PageId, IconName>> = { shareAlert: 'share', search: 'search' };
+const groups = Object.entries(menuGroups) as [MenuGroup, readonly PageId[]][];
 ---
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="wordmark" href={pathOf('home', lang)}>
-      <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" focusable="false"><path d="M1 17h11M28 17h11M12 17 25 7"></path></svg>
-      <span>{t.siteName}</span>
-    </a>
-    <div class="header-actions">
-      <a class="button alarm" href={pathOf('emergency', lang)} aria-current={page === 'emergency' ? 'page' : undefined}>
-        <Icon name="alert" />{t.underAttack}
+<header class="site-header" id="site-header">
+  <div class="header-bar">
+    <div class="wrap header-row">
+      <a class="wordmark" href={pathOf('home', lang)}>
+        <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" focusable="false"><path d="M1 17h11M28 17h11M12 17 25 7"></path></svg>
+        <span>{t.siteName}</span>
       </a>
-      <a class="button share" href={pathOf('shareAlert', lang)} aria-current={page === 'shareAlert' ? 'page' : undefined}>{t.pages.shareAlert}</a>
+      <ul class="header-links">
+        {barLinks.map(({ id, more }) => <li class={more ? 'more' : undefined}><a class={id === 'shareAlert' ? 'share' : undefined} href={pathOf(id, lang)} aria-current={here(id)}>{id === 'response' ? t.nav.response : t.pages[id]}</a></li>)}
+      </ul>
+      <a class="search-link" href={pathOf('search', lang)} aria-current={here('search')}><Icon name="search" /><span class="sr">{t.search.open}</span></a>
+      <LangSwitch lang={lang} alternate={alternate} />
+      <a class="button alarm" href={pathOf('emergency', lang)} aria-current={here('emergency')}><Icon name="alert" />{t.underAttack}</a>
+      <details class="menu" id="menu">
+        <summary><span class="when-closed"><Icon name="menu" /></span><span class="when-open"><Icon name="close" /></span><span class="sr">{t.menu}</span></summary>
+        <nav aria-label={t.mainNav}>
+          <div class="menu-scroll">
+            <ul class="menu-top">
+              {menuTop.map((id) => <li><a href={pathOf(id, lang)} aria-current={here(id)}>{topIcons[id] && <Icon name={topIcons[id]} />}{t.pages[id]}</a></li>)}
+            </ul>
+            {groups.map(([group, ids]) => (
+              <div>
+                <p class="menu-title" id={`menu-${group}`}>{t.nav.groups[group]}</p>
+                <ul aria-labelledby={`menu-${group}`}>{ids.map((id) => <li><a href={pathOf(id, lang)} aria-current={here(id)}>{t.pages[id]}</a></li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <div class="menu-end"><a class="button alarm" href={pathOf('emergency', lang)} aria-current={here('emergency')}><Icon name="alert" />{t.underAttack}</a></div>
+        </nav>
+      </details>
     </div>
-    <a class="search-link" href={pathOf('search', lang)} aria-current={page === 'search' ? 'page' : undefined}><Icon name="search" /><span class="sr">{t.search.open}</span></a>
-    <LangSwitch lang={lang} alternate={alternate} />
-    <details class="menu">
-      <summary><Icon name="menu" /><span class="menu-text">{t.menu}</span></summary>
-      <nav aria-label={t.mainNav}>
-        <ul>
-          {pageIds.filter(isAvailable).map((id) => (
-            <li><a href={pathOf(id, lang)} aria-current={page === id ? 'page' : undefined}>{t.pages[id]}</a></li>
-          ))}
-        </ul>
-      </nav>
-    </details>
   </div>
+  <a class="strip" href={pathOf('emergency', lang)} aria-current={here('emergency')}><Icon name="alert" fill />{t.underAttack}</a>
 </header>
+<script>
+  import '../scripts/menu.ts';
+</script>

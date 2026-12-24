@@ -1,0 +1,21 @@
+---
+import type { IconName } from '../data/icons.ts';
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+  icon: IconName;
+  title: string;
+  text: string;
+  /** Shown from 768 px. On phones the arrow stands for it. */
+  action: string;
+}
+const { href, icon, title, text, action } = Astro.props;
+---
+
+<li>
+  <a class="service" href={href}>
+    <span class="circle"><Icon name={icon} fill /></span>
+    <div><h3>{title}</h3><p>{text}</p></div>
+    <span class="go"><span aria-hidden="true">{action}</span><Icon name="arrow" /></span>
+  </a>
+</li>

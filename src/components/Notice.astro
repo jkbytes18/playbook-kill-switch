@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+type Props = HTMLAttributes<'p'>;
+---
+
+<p class="notice" {...Astro.props}><Icon name="alert" fill /><span><slot /></span></p>

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { bookFingerprint, bookOf } from '../../scripts/lib/book.ts';
 import { allIds, attributes } from '../../scripts/lib/html.ts';
@@ -9,10 +10,12 @@ import { calendar, plan, results, scenarios, selfAssessment } from '../../src/da
 import { furtherReading } from '../../src/data/further.ts';
 import { glossary } from '../../src/data/glossary.ts';
 import { openPoints } from '../../src/data/open-points.ts';
+import { barLinks, menuGroups, menuTop } from '../../src/data/menu.ts';
 import playbook from '../../src/data/playbook.json' with { type: 'json' };
 import { incidentFlow, phases, severity, tools } from '../../src/data/response.ts';
 import { raci, roles } from '../../src/data/roles.ts';
 import { whatsAppShare } from '../../src/data/share.ts';
+import { pageIds } from '../../src/data/routes.ts';
 import { site } from '../../src/data/site.ts';
 import { threats } from '../../src/data/threats.ts';
 import { formatDate } from '../../src/i18n/index.ts';
@@ -101,3 +104,26 @@ for (const lang of ['pt', 'en'] as const) {
     expect(playbook[lang].source).toBe(bookFingerprint(lang));
   });
 }
+
+test('the menu holds every page once', () => {
+  const inMenu = [...menuTop, 'emergency', ...Object.values(menuGroups).flat()];
+  expect([...inMenu].sort()).toEqual([...pageIds].sort());
+  for (const { id } of barLinks) expect(inMenu).toContain(id);
+});
+
+test('DES-5 text is readable on every surface, also over the brightest part of the light pools', () => {
+  const css = readFileSync('src/styles/tokens.css', 'utf8');
+  const light = (name: string): number => {
+    const hex = new RegExp(`--${name}: #([0-9A-F]{6});`).exec(css)?.[1];
+    if (!hex) throw new Error(`no --${name}`);
+    const [r = 0, g = 0, b = 0] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const weak: string[] = [];
+  for (const ink of ['text', 'text-muted', 'text-subtle', 'accent', 'critical', 'warning', 'success']) for (const paper of ['bg', 'surface', 'surface-raised', 'glow']) {
+    const [a, b] = [light(ink), light(paper)].sort((x, y) => y - x) as [number, number];
+    const ratio = (a + 0.05) / (b + 0.05);
+    if (ratio < 4.5) weak.push(`${ink} on ${paper}: ${ratio.toFixed(2)}`);
+  }
+  expect(weak).toEqual([]);
+});

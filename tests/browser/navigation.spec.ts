@@ -134,6 +134,6 @@ test('the emergency page keeps the cards and the notifications one tap away', as
 test('NAV-4 printing leaves out what only works on a screen', async ({ page }) => {
   await page.goto('/emergencia');
   await page.emulateMedia({ media: 'print' });
-  for (const s of ['.page-tools', '.emergency-bar', '.around', '.search-link', '.menu', '.section-share', '.breadcrumbs']) await expect(page.locator(s).first(), s).toBeHidden();
+  for (const s of ['.page-tools', '.emergency-bar', '.around', '.search-link', '.strip', '.menu', '.section-share', '.breadcrumbs']) await expect(page.locator(s).first(), s).toBeHidden();
   await expect(page.locator('h1')).toBeVisible();
 });

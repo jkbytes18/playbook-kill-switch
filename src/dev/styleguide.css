@@ -1,0 +1,9 @@
+.sg-colours, .sg-icons { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.sg-chip { display: block; height: 3.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); }
+.sg--bg { background: var(--bg); } .sg--surface { background: var(--surface); } .sg--surface-raised { background: var(--surface-raised); } .sg--glow { background: var(--glow); }
+.sg--line { background: var(--line); } .sg--line-strong { background: var(--line-strong); } .sg--text { background: var(--text); } .sg--text-muted { background: var(--text-muted); }
+.sg--text-subtle { background: var(--text-subtle); } .sg--accent { background: var(--accent); } .sg--accent-well { background: var(--accent-well); } .sg--on-action { background: var(--on-action); }
+.sg--critical { background: var(--critical); } .sg--critical-solid { background: var(--critical-solid); } .sg--critical-solid-hover { background: var(--critical-solid-hover); } .sg--warning { background: var(--warning); } .sg--success { background: var(--success); }
+.sg-icons li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.sg-icons li > span:last-child { flex-basis: 100%; font-size: 0.9375rem; }
+.sg-focus { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -1,0 +1,13 @@
+---
+/** An illustration with its own phone version (REDESIGN_PROMPT.md section 8). */
+interface Props {
+  name: 'illustration-response' | 'illustration-network';
+  alt: string;
+}
+const { name, alt } = Astro.props;
+---
+
+<picture class="art">
+  <source media="(min-width: 48rem)" srcset={`/brand/${name}.svg`} width="1000" height="800" />
+  <img src={`/brand/${name}-mobile.svg`} width="640" height="640" alt={alt} loading="lazy" decoding="async" />
+</picture>

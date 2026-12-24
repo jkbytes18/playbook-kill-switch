@@ -100,6 +100,10 @@ test('Section 6, mouse: hover, click, empty space, hold and double-click', async
   await page.mouse.move(p.x, p.y);
   await expect(page.locator('#mm-stage')).toHaveClass(/is-over/);
   await expect(hint).not.toHaveText(quiet ?? '');
+  // The label stays under the pointer.
+  await page.waitForTimeout(300);
+  const now = await middle(page, branch.id);
+  expect(Math.hypot(now.x - p.x, now.y - p.y)).toBeLessThan(3);
   await expect.poll(async () => { let n = 0; for (const c of branch.children) n += await label(page, c.id).count(); return n; }).toBeGreaterThan(0);
 
   await page.mouse.click(p.x, p.y);
