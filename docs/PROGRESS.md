@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 24 December 2026.
 
-**Current state: redesign published on 24 December 2026** at `https://playbook-kill-switch.vercel.app`, from commit `5743adf`. First published on 23 December 2026 from commit `a046088`. The owner approved milestones 7 and 8, and then publishing, in chat.
+**Current state: redesign published on 24 December 2026** at `https://playbook-kill-switch.vercel.app`, from commit `ada902a`. First published on 23 December 2026 from commit `a046088`. The owner approved milestones 7 and 8, and then publishing, in chat.
 
 ## Done
 
@@ -115,7 +115,7 @@ Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not pu
 - [x] Private preview of commit `c4a7bfa`, 24 December 2026, approved by the owner: all 210 files match the tested build, headers present on every one, hidden from search engines, 3D map and alert text work
 - [ ] On the private preview only, search, the offline copy and the connection check do not work: they send no cookies, so the host's login refuses them. Checked on the live site after publishing: all three work
 - [x] Redesign published after the owner wrote "aprovado", 24 December 2026. Live check: 210 files match the tested build, headers present, no errors on nine pages, 3D map, alert text, search and offline copy work. To go back: Instant Rollback in Vercel to the deployment of commit `28a19bd`
-- [ ] Files under `/_astro/` are kept by browsers for a year, and the host sends the same rule with a 404. During the seconds of a release, a visitor can keep a missing stylesheet until the offline copy is saved or the browser data is cleared. Proposal: a shorter period. Needs a decision and a release
+- [x] Browsers now keep files under `/_astro/` for 5 minutes, not a year, so a missing file during a release does not stay missing. Published on 24 December 2026 from commit `ada902a`, after a full gate (1,411 passed). To go back: Instant Rollback to the deployment of commit `5743adf`
 - [ ] Owner: check the live site by hand on a real Android phone and iPhone, including opening it from WhatsApp
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
