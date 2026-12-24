@@ -53,7 +53,7 @@ export const situations: Situation[] = [
   {
     id: 'suspensao',
     title: t('Suspensão por precaução', 'Precautionary suspension'),
-    use: t('Primeira mensagem, logo que a suspensão esteja confirmada. Use "por precaução" só se for verdade.', 'First message, as soon as the shutdown is confirmed. Say "as a precaution" only if it is true.'),
+    use: t('Primeira mensagem, logo que a suspensão esteja confirmada. Use "por precaução" só se for verdade.', 'First message, as soon as the suspension is confirmed. Say "as a precaution" only if it is true.'),
     sms: t('{institution}: suspendemos temporariamente {service} por precaução. Use {channels}. Nova informação até às {time}.', '{institution}: we have temporarily suspended {service} as a precaution. Please use {channels}. Next update by {time}.'),
     email: {
       subject: t('Suspendemos temporariamente {service}', 'We have temporarily suspended {service}'),
@@ -185,7 +185,7 @@ export const situations: Situation[] = [
   {
     id: 'clientes-afectados',
     title: t('Dados ou dinheiro de clientes afectados', 'Client data or money affected'),
-    use: t('Só para os clientes afectados, e logo que esteja confirmado. Comunique com clareza e sem demora. Valide previamente com o Jurídico e confirme que coincide com o que foi comunicado ao regulador.', 'Only for the clients affected, and as soon as it is confirmed. Say it clearly and early. Validate it with legal first and check that it matches what the regulator has been told.'),
+    use: t('Só para os clientes afectados, e logo que esteja confirmado. Comunique com clareza e sem demora. Valide previamente com o Jurídico e confirme que coincide com o que foi comunicado ao regulador.', 'Only for the clients affected, and as soon as it is confirmed. Communicate clearly and without delay. Validate it with legal first and check that it matches what the regulator has been told.'),
     sms: t('{institution}: um incidente afectou {affected}. {action}. Ligue {phone} ou vá a um balcão. Nunca pedimos PIN.', '{institution}: an incident affected {affected}. {action}. Call {phone} or visit us. We never ask for your PIN.'),
     email: {
       subject: t('Informação importante sobre a sua conta', 'Important information about your account'),
@@ -227,7 +227,7 @@ export const sayThis: { say: Text; not: Text; why: Text }[] = [
   { say: t('Suspendemos temporariamente a aplicação como medida de precaução.', 'We have temporarily suspended the app as a precautionary measure.'), not: t('Fomos alvo de um ataque informático.', 'We were hit by a cyber attack.'), why: t('O cliente precisa de saber o que parou e o que fazer, não o método.', 'Clients need to know what stopped and what to do, not the method.') },
   { say: t('Estamos a verificar. Só damos informação confirmada.', 'We are checking. We only give confirmed information.'), not: t('É só uma falha técnica.', 'It is just a technical fault.'), why: t('Se não for verdade, destrói a confiança quando se souber.', 'If untrue, it destroys trust when the truth comes out.') },
   { say: t('Se algo afectar a sua conta, contactamo-lo directamente.', 'If anything affects your account, we will contact you directly.'), not: t('Os seus dados e o seu dinheiro estão seguros.', 'Your data and money are safe.'), why: t('Não prometa antes de estar confirmado.', 'Do not promise before it is confirmed.') },
-  { say: t('Voltaremos a informar até às 18h30.', 'We will give you another update by 18:30.'), not: t('Voltamos em breve.', 'We will be back soon.'), why: t('Uma hora certa tranquiliza. E tem de ser cumprida.', 'A definite time is calming. And it must be kept.') },
+  { say: t('Voltaremos a informar até às 18h30.', 'We will give you another update by 18:30.'), not: t('Voltamos em breve.', 'We will be back soon.'), why: t('Uma hora certa tranquiliza. E tem de ser cumprida.', 'A definite time reassures people. And it must be kept.') },
   { say: t('Pode continuar a utilizar ATM, POS e balcões.', 'You can continue to use ATMs, POS and branches.'), not: t('Todos os outros sistemas não foram comprometidos.', 'No other systems were compromised.'), why: t('Diga o que funciona, sem falar de sistemas.', 'Say what works, without mentioning systems.') },
   { say: t('Um incidente afectou o seu nome e contacto. Mude a palavra-passe.', 'An incident affected your name and contact. Change your password.'), not: t('Alguns utilizadores poderão ter sido impactados.', 'Some users may have been impacted.'), why: t('Se o cliente tem de agir, diga-o claramente.', 'If the client must act, say so clearly.') },
   { say: t('Lamentamos o incómodo.', 'We are sorry for the inconvenience.'), not: t('A culpa é do fornecedor.', 'It is the vendor\'s fault.'), why: t('Não aponte culpados. A investigação ainda decorre.', 'Do not blame anyone. The investigation is still under way.') },
@@ -248,7 +248,7 @@ export const approvals: { who: Text; checks: Text[] }[] = [
     t('Não tem palavras alarmantes, causas, sistemas, números nem culpados', 'It has no alarming words, causes, systems, numbers or blame'),
     t('Lembra que nunca pedimos PIN, palavras-passe ou códigos', 'It reminds clients that we never ask for PINs, passwords or codes'),
     t('O SMS não tem links e cabe em 160 caracteres', 'The SMS has no links and fits in 160 characters'),
-    t('Balcões e centro de contacto receberam o guião antes dos clientes', 'Branches and the contact centre got the script before clients'),
+    t('Balcões e centro de contacto receberam o guião antes dos clientes', 'Branches and the contact centre received the script before clients'),
   ] },
 ];
 

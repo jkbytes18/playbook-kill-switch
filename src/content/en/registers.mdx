@@ -1,8 +1,8 @@
 ---
 title: Interface registers
 summary: >-
-  If an endpoint is not in a register, the team cannot shut it down quickly.
-  The two registers are the single source of truth for the cards and the shutdown sequence.
+  If an endpoint is not in a register, the team cannot isolate it quickly.
+  The two registers are the single source of truth for the cards and the isolation sequence.
 ---
 
 import Section from '../../components/Section.astro';
@@ -14,10 +14,10 @@ import TemplateDownload from '../../components/TemplateDownload.astro';
 
 - [External register](/en/kill-switch/registers/external): everything reachable from outside the Institution.
 - [Internal register](/en/kill-switch/registers/internal): everything reachable only from inside.
-- [Shutdown sequence](/en/kill-switch/sequence): from register to action, and in which order.
+- [Isolation sequence](/en/kill-switch/sequence): from register to action, and in what order.
 
 </Section>
-<Section id="mapa" title="Map of endpoints and cuts">
+<Section id="mapa" title="Map of endpoints and isolations">
 
 <Label kind="recommendation" lang="en" />
 
@@ -64,7 +64,7 @@ No single source shows everything. Combine several:
 A completed register is a map for attackers.
 
 - Classify it as TLP:AMBER+STRICT or stricter. This label limits sharing to the Institution itself.
-- Limit access to incident responders and keep a history of access.
+- Limit access to incident responders and keep an access history.
 - Keep an encrypted copy off the network. Test that it opens when the network is down.
 - **Never enter real data on this site.** Fill in the template only on the Institution's devices.
 

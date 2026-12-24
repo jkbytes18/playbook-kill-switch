@@ -48,5 +48,5 @@ export const console_ = {
   cloud: t('Consola da nuvem, com conta de emergência', 'Cloud console, with break-glass account'),
   payments: t('Consola de pagamentos', 'Payments console'),
   virtual: t('Consola de virtualização', 'Virtualisation console'),
-  devices: t('Consola de protecção de postos e servidores', 'Endpoint protection console'),
+  devices: t('Consola de protecção de postos e servidores', 'Workstation and server protection console'),
 };

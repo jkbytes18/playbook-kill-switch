@@ -1,8 +1,8 @@
 ---
 title: Who to notify, when and how
 summary: >-
-  A shutdown can start a deadline of minutes.
-  First see which clock is already running. Then follow the list by recipient.
+  An isolation can start a deadline measured in minutes.
+  First see which deadlines are already running. Then follow the list by recipient.
 ---
 
 import Section from '../../components/Section.astro';
@@ -13,14 +13,14 @@ import Notifications from '../../components/Notifications.astro';
 import Channels from '../../components/Channels.astro';
 import Sources from '../../components/Sources.astro';
 
-<Section id="relogios" title="Which clock is already running">
+<Section id="relogios" title="Which deadlines are already running">
 
 <Label kind="legalDuty" lang="en" />
 
-Write down two times now: **when it occurred** and **when you cut**. The deadlines count from different moments.
+Record two times immediately: **the time of the occurrence** and **the time of the isolation**. The deadlines count from different moments.
 
-- **Has a payment service stopped?** The clock counts from the start of the outage, even if the Institution made the cut. The official text makes no exception for a deliberate shutdown.
-- **Is there an incident?** The clock counts from when it occurred, not from when it was detected. If you detected it late, you have already lost time.
+- **Has a payment service stopped?** The deadline counts from the start of the outage, even if the Institution itself suspended the service. The official text makes no exception for a deliberate suspension.
+- **Is there an incident?** The deadline counts from when it occurred, not from when it was detected. If you detected it late, you have already lost time.
 
 <NoticeTimeline lang="en" />
 
@@ -28,7 +28,7 @@ Write down two times now: **when it occurred** and **when you cut**. The deadlin
 
 <Label kind="recommendation" lang="en" />
 
-Start the preliminary report in the minute you cut a payment service. Do not wait to see if the outage passes the threshold: very little time is left after that.
+Start the preliminary report the minute you suspend a payment service. Do not wait to see if the outage passes the threshold: very little time is left after that.
 
 This page keeps the official Portuguese names of laws and bodies: an *Aviso* is a notice from the central bank, and a *Lei* is a law. The Portuguese texts prevail.
 
@@ -42,7 +42,7 @@ The deadlines come from the law and the regulator. Who prepares and who approves
 </Section>
 <Section id="boas-praticas" title="Good practice">
 
-No timing in this list comes from the law. Contracts may set others: check them before an incident.
+No deadline in this list comes from the law. Contracts may impose others: check them before an incident.
 
 <Notifications kind="practice" lang="en" />
 
@@ -51,7 +51,7 @@ No timing in this list comes from the law. Contracts may set others: check them 
 
 - **National CSIRT, nCSIRT.Mz.** Part of INTIC, the Instituto Nacional de Tecnologias de Informação e Comunicação (National Institute of Information and Communication Technologies). This is the one a financial institution notifies.
 - **Government CSIRT, CSIRT.GOV.** Serves the public administration. It is not the channel for a private institution.
-- **Financial-sector CSIRT.** Article 36 of Lei n.º 13/2026 requires sector regulators to create the sector CSIRTs. The National CSIRT lists as being created a CSIRT of Banco de Moçambique and, separately, one for the telecommunications, energy and financial sectors. <Label kind="toConfirm" lang="en" /> Which of them receives notifications, when it starts operating and its contact are still to be confirmed.
+- **Financial-sector CSIRT.** Article 36 of Lei n.º 13/2026 requires sector regulators to create the sector CSIRTs. The National CSIRT lists two as being created: a CSIRT of Banco de Moçambique and, separately, one for the telecommunications, energy and financial sectors. <Label kind="toConfirm" lang="en" /> Which of them receives notifications, when it starts operating and its contact details are still to be confirmed.
 
 <Sources ids={['L-07', 'L-08', 'L-14']} />
 
@@ -67,7 +67,7 @@ No timing in this list comes from the law. Contracts may set others: check them 
 
 <div class="checklist">
 
-- Access to the BSA portal is tested, with two people per shift.
+- Access to the BSA portal has been tested, with two people per shift.
 - The preliminary report can be sent at night and at weekends, with prior authorisation from the CIO or the CISO, and is reviewed the same day.
 - Contacts are also kept outside the Institution's systems.
 - Deadlines from contracts, the insurer and card schemes are in a single list.
@@ -83,9 +83,9 @@ Use the [templates](/en/templates) to prepare each notification, and the [client
 
 <Label kind="toConfirm" lang="en" />
 
-Position checked on 23 December 2026:
+Situation as checked on 23 December 2026:
 
-- **Deadline for notifying the CSIRTs.** The regulation of Lei n.º 13/2026 was not found.
+- **Deadline for notifying the CSIRTs.** The implementing regulation of Lei n.º 13/2026 was not found.
 - **Personal data protection.** The law is not in force yet. The final vote and publication are still pending. It may create a duty to notify clients.
 
 Check the Boletim da República (official gazette) before using these deadlines.

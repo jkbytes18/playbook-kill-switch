@@ -6,7 +6,7 @@ import { builtPages } from '../pages.ts';
 
 for (const { path, query, hit, none } of [
   { path: '/pesquisa', query: 'accao', hit: /acção/i, none: 'Sem resultados' },
-  { path: '/en/search', query: 'shutdown', hit: /shutdown/i, none: 'No results' },
+  { path: '/en/search', query: 'isolation', hit: /isolation/i, none: 'No results' },
 ]) {
   test(`NAV-1 ${path}: finds pages and sections, and keeps what is typed on the page`, async ({ page }) => {
     const requests: string[] = [];

@@ -2,20 +2,20 @@
 
 [Português](README.md) | **English**
 
-A static website, in Portuguese and English, that helps a CSIRT stop a cyber attack quickly with the smallest cut possible. It was written for institutions in Mozambique, mainly in the financial sector, and any organisation can copy and adapt it.
+A static website, in Portuguese and English, that helps a CSIRT contain a cyber attack quickly, with the smallest isolation possible. It was written for institutions in Mozambique, mainly in the financial sector, and any organisation can copy and adapt it.
 
-It is a reference playbook. It rests on a corporate governance model with an enterprise risk management framework (ERMF), for each institution to adapt.
+It is a reference playbook. It is based on a corporate governance model with an enterprise risk management framework (ERMF), for each institution to adapt.
 
 **See the site:** <https://playbook-kill-switch.vercel.app/en/>
 
 > [!IMPORTANT]
 > This is an independent resource with no warranty. It is not an official site, it is not legal advice, and it does not replace mandatory notification. The systems, addresses and times in the registers are invented. Read the [full disclaimer](DISCLAIMER.md#english) before you use it.
 
-![Home page, with the title "Cut the attack in minutes"](docs/images/home-en.webp)
+![Home page, with the title "Contain the attack in minutes"](docs/images/home-en.webp)
 
 ## What a kill switch is
 
-It is an action approved in advance, tested and reversible, that isolates a service, an interface, an identity or a network segment. The playbook helps you prepare those actions before an attack: what to cut, in what order, who authorises it, how to confirm the cut and how to restore the service.
+It is an action approved in advance, tested and reversible, that isolates a service, an interface, an identity or a network segment. The playbook helps you prepare those actions before an attack: what to isolate, in what order, who authorises it, how to confirm the isolation and how to restore the service.
 
 ## What is included
 
@@ -23,8 +23,8 @@ It is an action approved in advance, tested and reversible, that isolates a serv
 |---|---|
 | Emergency | The first 15 minutes, in six steps |
 | Registers | 42 example interfaces, 26 external and 16 internal, with search, filters and an Excel template |
-| Shutdown cards | 30 cards, each on one A4 page: when to activate, steps, evidence to keep, confirmation and restoration |
-| Decision | Five levels of cut, a sequence from S0 to S6, and two-person approval rules |
+| Isolation cards | 30 cards, each on one A4 page: when to activate, steps, evidence to keep, confirmation and restoration |
+| Decision | Five levels of isolation, a sequence from S0 to S6, and two-person approval rules |
 | Governance | Corporate model with an ERMF: three lines of defence, CIO and CISO mandates, board duties, RACI, escalation and segregation of duties |
 | Incident response | Four phases, exercises and a 90-day plan |
 | Notifications | Who to notify in Mozambique, when and how, with the official sources |
@@ -35,9 +35,9 @@ It is an action approved in advance, tested and reversible, that isolates a serv
 
 ## Screenshots
 
-| Interface register | Shutdown card |
+| Interface register | Isolation card |
 |---|---|
-| ![List of interfaces with level, sequence, criticality and target time](docs/images/register-en.webp) | ![Card for cutting the mobile banking APIs](docs/images/card-en.webp) |
+| ![List of interfaces with level, sequence, criticality and target time](docs/images/register-en.webp) | ![Card for suspending the mobile banking APIs](docs/images/card-en.webp) |
 
 | Who to notify | Maps in 3D |
 |---|---|
@@ -72,7 +72,7 @@ npm run preview:secure
 ## Adapt it to your organisation
 
 > [!WARNING]
-> **Do not put real data in a public copy.** A fork of a public repository is public too. Addresses, contacts, thresholds and shutdown times help an attacker. Keep them only in internal documents.
+> **Do not put real data in a public copy.** A fork of a public repository is public too. Addresses, contacts, thresholds and isolation times help an attacker. Keep them only in internal documents.
 
 1. Make a fork, or a private copy.
 2. Change the name, address and colours.
@@ -122,7 +122,7 @@ It is built with [Astro](https://astro.build/), TypeScript and plain CSS. The ma
 - The only storage in the browser is the copy of the site for offline use.
 - As with any site, the hosting service sees the IP address of its visitors.
 
-There is more in the [threat model](docs/THREAT-MODEL.md) and the [security report](docs/SECURITY-REPORT.md). The report also says what was not tested.
+There is more in the [threat model](docs/THREAT-MODEL.md) and the [security report](docs/SECURITY-REPORT.md). The report also states what was not tested.
 
 **Found a mistake?** Open an issue in this repository. Do not include data from a real incident, internal contacts, or details that would let someone exploit a flaw.
 
@@ -132,7 +132,7 @@ The text and code are under the [Creative Commons Attribution 4.0](LICENSE) lice
 
 > Based on "Playbook Kill Switch", <https://playbook-kill-switch.vercel.app>, CC BY 4.0. Adapted by [your organisation].
 
-The lettering, icons and Three.js have [their own licences](public/licencas/), which you must keep. The packages used to build the site have theirs too.
+The fonts, icons and Three.js have [their own licences](public/licencas/), which you must keep. The packages used to build the site have theirs too.
 
 ## Disclaimer
 

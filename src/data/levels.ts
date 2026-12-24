@@ -11,7 +11,7 @@ export const levels: Record<(typeof levelIds)[number], Level> = {
   },
   N2: {
     scope: t('Aplicação ou interface', 'Application or interface'),
-    trigger: t('O abuso atinge toda a aplicação, ou o isolamento N1 não o conteve', 'The abuse affects the whole application, or the N1 cut did not stop it'),
+    trigger: t('O abuso atinge toda a aplicação, ou o isolamento N1 não o conteve', 'The abuse affects the whole application, or the N1 isolation did not contain it'),
     authority: role.soc, accountable: roles.cio.name, noReply: t('O analista decide sozinho e avisa o responsável de turno, que revê a decisão até ao fim do turno', 'The analyst decides alone and tells the on-duty lead, who reviews the decision by the end of the shift'), maxMinutes: 15,
   },
   N3: {
@@ -22,7 +22,7 @@ export const levels: Record<(typeof levelIds)[number], Level> = {
   N4: {
     scope: t('Toda a conectividade externa', 'All external connectivity'),
     trigger: t('Não se sabe por onde entra o ataque, ou os dados saem por vários caminhos', 'Nobody knows where the attack is coming in, or data is leaving by several routes'),
-    authority: role.leads, accountable: roles.cio.name, noReply: t('O substituto de quem não responde. São sempre duas pessoas, e nenhuma delas executa', 'The deputy of whoever does not reply. Always two people, and neither carries it out'), maxMinutes: 30,
+    authority: role.leads, accountable: roles.cio.name, noReply: t('O substituto de quem não responde. São sempre duas pessoas, e nenhuma delas executa', 'The deputy of the person who does not reply. Always two people, and neither of them carries it out'), maxMinutes: 30,
   },
   N5: {
     scope: t('Isolamento total da Instituição', 'Full institutional isolation'),

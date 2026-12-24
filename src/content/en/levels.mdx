@@ -1,8 +1,8 @@
 ---
 title: Levels N1 to N5
 summary: >-
-  Five sizes of cut, from one account to the whole Institution.
-  Each level says when to use it, who authorises it and how fast.
+  Five scopes of isolation, from one account to the whole Institution.
+  Each level states when to use it, who authorises it and how quickly.
 ---
 
 import Section from '../../components/Section.astro';
@@ -13,17 +13,17 @@ import Levels from '../../components/Levels.astro';
 
 <Label kind="recommendation" lang="en" />
 
-- Start at the lowest level that stops the attack.
-- Go up a level as soon as the cut does not work. Do not repeat the same cut.
+- Start at the lowest level that contains the attack.
+- If the isolation has no effect, go up one level at once. Do not repeat the same action.
 - You can use different levels at the same time, on different endpoints.
-- The level measures the size of the cut, not the severity of the incident.
+- The level measures the scope of the isolation, not the severity of the incident.
 
 </Section>
 <Section id="niveis" title="The five levels">
 
 <Label kind="proposal" lang="en" />
 
-The maximum time runs from the decision to the cut being in place. It is a limit, not the target: each endpoint has its own target in the register, shorter or equal.
+The maximum time runs from the decision until the isolation is in place. It is a limit, not the target: each endpoint has its own target in the register, which is shorter or equal.
 
 <Levels lang="en" />
 
@@ -32,9 +32,9 @@ The maximum time runs from the decision to the cut being in place. It is a limit
 
 <Label kind="recommendation" lang="en" />
 
-These cuts do not belong to a single endpoint. Prepare them separately:
+These isolations do not belong to a single endpoint. Prepare them separately:
 
-1. Write the list of external connections to close, and the order.
+1. Write the list of external connections to disconnect, and their order.
 2. Make sure the response team can communicate without the Institution's network.
 3. Keep the cards, contacts and break-glass accounts off the network.
 4. Decide how branches work without central systems.

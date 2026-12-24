@@ -1,7 +1,7 @@
 ---
-title: Shutdown sequence
+title: Isolation sequence
 summary: >-
-  From alert to confirmed cut, and in which order.
+  From the alert to the confirmed isolation, and in which order.
   Groups S0 to S6 are a recommendation: adapt them and test them in the Institution.
 ---
 
@@ -34,20 +34,20 @@ The endpoints in each group come from the sample registers.
 
 - **Go straight to S3** if the same account or tool already appears on several systems.
 - **Go straight to S4** if fraudulent payment orders are going out. Warn the operator at once.
-- **Go straight to S6** only if the earlier cuts failed, or if you do not know where the attacker is.
-- **Do not wait for S1** to start S2. Different people can run both at the same time.
+- **Go straight to S6** only if the earlier isolations failed, or if you do not know where the attacker is.
+- **Do not wait for S1** to start S2. Different people can carry out both at the same time.
 
 S0 is never skipped.
 
 </Section>
-<Section id="nunca-primeiro" title="What never to cut first">
+<Section id="nunca-primeiro" title="What never to isolate first">
 
 <Label kind="recommendation" lang="en" />
 
 - The response team's alternative channel.
 - Monitoring and event logs.
-- The break-glass account and the clean workstation used to run the cut.
-- The console that makes the next cuts.
+- The break-glass account and the clean workstation used to carry out the isolation.
+- The console that carries out the next isolations.
 - The last clean directory controller.
 
 Do not power off a compromised device: you lose evidence held in memory. Isolate it from the network.

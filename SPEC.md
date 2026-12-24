@@ -228,7 +228,7 @@ This section and section 6 should be about 40% of all content.
 - **KS-5 Reducing time:** split into detect, triage, decide, execute, verify. For each, give a target, the usual cause of delay and the mechanism: current registers, SOAR, pre-approved emergency changes, pre-staged rules, a single activation console, break-glass accounts, out-of-band communication, on-call cover, vendor SLAs with shutdown clauses, drills. Compare targets with published attacker breakout times. Label targets as proposals to validate by testing.
 - **KS-6 Securing it:** dual control for N4 and N5, MFA, immutable logs, out-of-band access, call-back and code word against deepfake requests, limits on automated decisions.
 - **KS-7 Restoration:** criteria, order, approvals, heightened monitoring, transaction reconciliation, rollback if the attack resumes.
-- **KS-8 KPIs:** MTTD, time to decide, time to kill, verification time, false activation rate, percentage of registered endpoints with a tested kill switch.
+- **KS-8 KPIs:** MTTD, time to decide, time to isolate, verification time, false activation rate, percentage of registered endpoints with a tested kill switch.
 - **KS-9 Two minute-by-minute examples** that start from the registers: an AI-driven attack on mobile banking APIs, and a compromised privileged account spreading in the network. Both must show the reporting clocks running, including the 15 and 60 minute payment outage reports where they apply.
 
 ## 8. Other playbook content
@@ -299,7 +299,7 @@ The owner has approved reuse of an earlier prototype's code. `docs/THREAT-MODEL.
 - **REP-3** Also include: endpoint type (external or internal), interface affected, level activated (N1 to N5 or none), time of activation. Warn users not to include internal addresses or register IDs.
 - **REP-4** Share the image through the phone's native share menu. Where that is unavailable, offer save image and copy text, then a button that opens WhatsApp **empty**. Never place alert text in a WhatsApp link or any URL. The user always chooses the group and presses send.
 - **REP-5** The built-in example must use a clearly fictional institution and a documentation address range.
-- **REP-6** Style the page to match this site (section 11.1). Do not change the generated image, its TLP and severity logic, or the sharing flow. One exception, approved by the owner on 24 December 2026: the Portuguese label "Corte" reads "Nível".
+- **REP-6** Style the page to match this site (section 11.1). Do not change the generated image, its TLP and severity logic, or the sharing flow. Exceptions, approved by the owner on 24 December 2026, all to wording: the label "Corte" / "Cut" reads "Nível" / "Level", "Grave ou a alastrar" reads "Grave ou em propagação", and "Vigiar os registos" reads "Monitorizar os registos".
 
 ### 10.2 Nothing is saved
 

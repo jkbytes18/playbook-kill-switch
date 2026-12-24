@@ -10,10 +10,10 @@ export const lines: Record<LineId, { name: Text; does: Text }> = {
   governance: { name: t('Conselho de Administração', 'Board of directors'), does: t('Orienta, aprova e fiscaliza. Responde em última instância', 'Directs, approves and oversees. Ultimately accountable') },
   management: { name: t('Comissão Executiva', 'Executive committee'), does: t('Executa a estratégia, distribui os meios e decide os casos mais graves', 'Carries out the strategy, assigns resources and decides the most serious cases') },
   first: { name: t('Primeira linha: opera e é responsável pelo risco', 'First line: operates and owns the risk'), does: t('Gere os serviços, aplica os controlos, detecta, isola e repõe', 'Runs the services, applies the controls, detects, isolates and restores') },
-  second: { name: t('Segunda linha: supervisiona e questiona', 'Second line: oversees and challenges'), does: t('Define políticas, acompanha o risco e dá parecer independente das operações', 'Sets policies, follows the risk and gives an opinion independent of operations') },
+  second: { name: t('Segunda linha: supervisiona e questiona', 'Second line: oversees and challenges'), does: t('Define políticas, acompanha o risco e dá parecer independente das operações', 'Sets policies, monitors the risk and gives an opinion independent of operations') },
   third: { name: t('Terceira linha: avalia com independência', 'Third line: assesses independently'), does: t('Verifica se as outras duas funcionam e reporta ao Conselho de Administração', 'Checks that the other two work, and reports to the board') },
   support: { name: t('Funções de apoio', 'Support functions'), does: t('Aconselham e comunicam. Não são um controlo de segunda linha', 'Advise and communicate. They are not a second-line control') },
-  external: { name: t('Partes externas', 'Outside parties'), does: t('Executam o que lhes foi confiado. A responsabilização permanece na Instituição', 'Carry out what was entrusted to them. Accountability stays with the Institution') },
+  external: { name: t('Partes externas', 'External parties'), does: t('Executam o que lhes foi confiado. A responsabilização permanece na Instituição', 'Carry out what was entrusted to them. Accountability stays with the Institution') },
 };
 
 /** Whom the text names. A duty of "as instituições" is not presented as a duty of the board. */
@@ -37,11 +37,11 @@ export const legalDuties: LegalDuty[] = [
   { holder: 'board', source: 'L-01', article: art('13, n.º 1 b)'), duty: t('Fiscaliza a gestão do risco cibernético. Pode delegar esta função num comité, existente ou criado para o efeito.', 'Oversees cyber risk management. It may delegate this function to a committee, existing or created for the purpose.') },
   { holder: 'board', source: 'L-01', article: art('11, n.º 1'), duty: t('Aprova a estratégia de segurança cibernética, alinhada com as estratégias globais. A estratégia inclui o apetite ao risco cibernético (n.º 2 e).', 'Approves the cyber security strategy, aligned with the overall strategies. The strategy includes the cyber risk appetite (n.º 2 e).') },
   { holder: 'board', source: 'L-01', article: art('13, n.º 2 a)'), duty: t('Assegura, com a gestão de topo, uma estratégia e um quadro de segurança cibernética sólidos, e a sua implementação.', 'Ensures, with top management, a sound cyber security strategy and framework, and their implementation.') },
-  { holder: 'board', source: 'L-01', article: art('13, n.º 2 b)'), duty: t('Garante que a gestão de topo colabora com outras partes interessadas, conforme for relevante e apropriado, para assegurar a resiliência cibernética.', 'Ensures that top management works with other stakeholders, as relevant and appropriate, to secure cyber resilience.') },
+  { holder: 'board', source: 'L-01', article: art('13, n.º 2 b)'), duty: t('Garante que a gestão de topo colabora com outras partes interessadas, conforme for relevante e apropriado, para assegurar a resiliência cibernética.', 'Ensures that top management works with other stakeholders, as relevant and appropriate, to ensure cyber resilience.') },
   { holder: 'board', source: 'L-01', article: art('13, n.º 2 c)'), duty: t('Assegura que as responsabilidades de segurança estão claras nos contratos ou acordos de nível de serviço com prestadores terceirizados.', 'Ensures that security responsibilities are clear in contracts or service level agreements with outsourced providers.') },
   { holder: 'board', source: 'L-01', article: art('13, n.º 2 d)'), duty: t('Assegura a realização da auto-avaliação do risco cibernético.', 'Ensures that the cyber risk self-assessment is carried out.') },
   { holder: 'board', source: 'L-01', article: art('13, n.º 2 e)'), duty: t('Assegura a eficácia e a eficiência da auditoria interna na avaliação dos processos sujeitos a risco cibernético, ou no acompanhamento de auditorias e certificações externas.', 'Ensures that internal audit is effective and efficient in assessing processes exposed to cyber risk, or in following up external audits and certifications.') },
-  { holder: 'board', source: 'L-01', article: art('53'), duty: t('É informado dos resultados de testes que mostrem deficiências de controlo que não possam ser corrigidas em tempo útil.', 'Is told of test results that show control deficiencies which cannot be corrected in good time.') },
+  { holder: 'board', source: 'L-01', article: art('53'), duty: t('É informado dos resultados de testes que mostrem deficiências de controlo que não possam ser corrigidas em tempo útil.', 'Is informed of test results that show control deficiencies which cannot be corrected in good time.') },
 
   { holder: 'management', source: 'L-01', article: art('14, n.º 1'), duty: t('Garante que um executivo sénior é responsável pela implementação da estratégia e da estrutura de gestão do risco e resiliência cibernética.', 'Ensures that a senior executive is responsible for implementing the strategy and structure for cyber risk management and resilience.') },
   { holder: 'management', source: 'L-01', article: art('14, n.º 3'), duty: t('Garante que esse executivo actua com independência, tem acesso directo ao órgão de administração e tem competências, conhecimento e experiência adequados na matéria.', 'Ensures that this executive acts independently, has direct access to the board and has suitable skills, knowledge and experience in the subject.') },
@@ -54,7 +54,7 @@ export const legalDuties: LegalDuty[] = [
   { holder: 'institution', source: 'L-01', article: art('10 c)'), duty: t('Estabelece uma função de segurança cibernética com recursos, autoridade e acesso ao órgão de administração, sempre que aplicável.', 'Establishes a cyber security function with resources, authority and access to the board, whenever applicable.') },
   { holder: 'institution', source: 'L-01', article: art('11, n.º 3'), duty: t('Revê a estratégia de segurança cibernética, pelo menos, uma vez por ano.', 'Reviews the cyber security strategy at least once a year.') },
   { holder: 'institution', source: 'L-01', article: art('12, n.º 1'), duty: t('Define e quantifica, pelo menos uma vez por ano, a tolerância ao risco cibernético, e assegura que é coerente com a estratégia e o apetite ao risco.', 'Defines and quantifies its tolerance for cyber risk at least once a year, and ensures that it is consistent with the strategy and the risk appetite.') },
-  { holder: 'institution', source: 'L-01', article: art('12, n.º 2'), duty: t('Estabelece métricas para relatórios técnicos e executivos sobre o seu programa de gestão do risco cibernético.', 'Sets measures for technical and executive reports on its cyber risk management programme.') },
+  { holder: 'institution', source: 'L-01', article: art('12, n.º 2'), duty: t('Estabelece métricas para relatórios técnicos e executivos sobre o seu programa de gestão do risco cibernético.', 'Sets metrics for technical and executive reports on its cyber risk management programme.') },
   { holder: 'institution', source: 'L-01', article: art('16, n.º 1 j)'), duty: t('Mantém a governação e a fiscalização da função de segurança cibernética independentes das operações no seu reporte, para segregar funções e evitar conflitos de interesses.', 'Keeps the governance and oversight of the cyber security function independent of operations in its reporting, to segregate duties and avoid conflicts of interest.') },
   { holder: 'institution', source: 'L-01', article: art('31, n.º 1 b)'), duty: t('Define processos, papéis e responsabilidades para as operações de segurança.', 'Defines processes, roles and responsibilities for security operations.') },
   { holder: 'institution', source: 'L-01', article: art('33'), duty: t('Estabelece um processo de escalonamento atempado para as partes interessadas, sobre actividades suspeitas ou anómalas do sistema ou do comportamento do utilizador.', 'Establishes a timely escalation process to stakeholders, for suspicious or unusual system activity or user behaviour.') },
@@ -72,9 +72,9 @@ export const boardModel: Text[] = [
   t('Aprova o quadro de delegações: quem pode isolar em cada nível, sem esperar por autorização', 'Approves the delegation framework: who may isolate at each level, without waiting for authorisation'),
   t('Aprova, por escrito, a protecção de quem isola de boa-fé', 'Approves, in writing, the protection of whoever isolates in good faith'),
   t('Fixa o apetite ao risco e o limite a partir do qual uma excepção lhe é apresentada', 'Sets the risk appetite and the limit above which an exception is brought to it'),
-  t('Delega o acompanhamento do risco cibernético num comité, existente ou novo, com mandato escrito, reunião trimestral e actas. Participam o CISO, a Gestão de Risco e a Auditoria Interna', 'Delegates the follow-up of cyber risk to a committee, existing or new, with written terms of reference, a quarterly meeting and minutes. The CISO, risk management and internal audit attend'),
-  t('Recebe todos os trimestres os indicadores e as acções em atraso', 'Receives the measures and overdue actions every quarter'),
-  t('É informado na primeira hora de um isolamento N4, N5 ou dos mais sensíveis, ou de um incidente crítico', 'Is told within the first hour of an N4, N5 or most sensitive isolation, or a critical incident'),
+  t('Delega o acompanhamento do risco cibernético num comité, existente ou novo, com mandato escrito, reunião trimestral e actas. Participam o CISO, a Gestão de Risco e a Auditoria Interna', 'Delegates the monitoring of cyber risk to a committee, existing or new, with written terms of reference, a quarterly meeting and minutes. The CISO, risk management and internal audit attend'),
+  t('Recebe todos os trimestres os indicadores e as acções em atraso', 'Receives the indicators and the overdue actions every quarter'),
+  t('É informado na primeira hora de um isolamento N4, N5 ou dos mais sensíveis, ou de um incidente crítico', 'Is informed, within the first hour, of an N4, N5 or most sensitive isolation, or of a critical incident'),
   t('Ouve o CISO e a Auditoria Interna sem a presença do CIO, pelo menos uma vez por ano', 'Hears the CISO and internal audit without the CIO present, at least once a year'),
   t('Participa num exercício por ano', 'Takes part in one exercise a year'),
 ];
@@ -89,10 +89,10 @@ export const mandates: { cio: Mandate; ciso: Mandate } = {
   cio: {
     oversight: {
       executive: t('Supervisiona a operação e a continuidade da tecnologia, e os controlos de primeira linha', 'Oversees technology operations and continuity, and first-line controls'),
-      delegated: t('As equipas técnicas mantêm os registos, as fichas e as consolas, e verificam os seus próprios controlos', 'Technical teams keep the registers, cards and consoles, and check their own controls'),
+      delegated: t('As equipas técnicas mantêm os registos, as fichas e as consolas, e verificam os seus próprios controlos', 'Technical teams maintain the registers, cards and consoles, and check their own controls'),
     },
     coordination: {
-      executive: t('Assegura equipas, meios e fornecedores durante um incidente', 'Secures teams, resources and vendors during an incident'),
+      executive: t('Assegura equipas, meios e fornecedores durante um incidente', 'Ensures that teams, resources and vendors are available during an incident'),
       delegated: t('O comandante do incidente coordena a resposta, minuto a minuto', 'The incident commander coordinates the response, minute by minute'),
     },
     approval: {
@@ -100,21 +100,21 @@ export const mandates: { cio: Mandate; ciso: Mandate } = {
       delegated: t('O pessoal de turno decide de N1 a N4, cada um no seu nível, sem esperar pelo CIO. Os isolamentos mais sensíveis precisam de um administrador executivo', 'On-duty staff decide from N1 to N4, each at their own level, without waiting for the CIO. The most sensitive isolations need an executive'),
     },
     reporting: {
-      executive: t('Responde pelo relatório de indisponibilidade de pagamentos. Informa a Comissão Executiva sobre serviço e continuidade', 'Is accountable for the payment outage report. Informs the executive committee on service and continuity'),
+      executive: t('Responde pelo relatório de indisponibilidade de pagamentos. Informa a Comissão Executiva sobre serviço e continuidade', 'Is accountable for the payment outage report. Informs the executive committee about service and continuity'),
       delegated: t('Os Pagamentos preparam o relatório. O responsável de turno do CSIRT envia-o, com autorização prévia', 'Payments prepares the report. The CSIRT on-duty lead sends it, with prior authorisation'),
     },
     escalation: {
-      executive: t('Leva à Comissão Executiva o N5, os isolamentos mais sensíveis e a falta de meios', 'Brings N5, the most sensitive isolations and any lack of resources to the executive committee'),
+      executive: t('Leva à Comissão Executiva o N5, os isolamentos mais sensíveis e a falta de meios', 'Takes N5, the most sensitive isolations and any lack of resources to the executive committee'),
       delegated: t('O responsável de turno avisa o CIO de imediato, em N3 ou acima, nos isolamentos mais sensíveis e se um serviço de pagamentos parar', 'The on-duty lead tells the CIO at once, at N3 or above, for the most sensitive isolations and if a payment service stops'),
     },
   },
   ciso: {
     oversight: {
       executive: t('Supervisiona o risco cibernético com independência das operações: políticas, testes e eficácia dos controlos', 'Oversees cyber risk independently of operations: policies, tests and how well controls work'),
-      delegated: t('O CSIRT entrega registos e indicadores. O CISO consulta os dados directamente, sem pedir autorização ao CIO', 'The CSIRT provides logs and measures. The CISO reads the data directly, without asking the CIO'),
+      delegated: t('O CSIRT entrega registos e indicadores. O CISO consulta os dados directamente, sem pedir autorização ao CIO', 'The CSIRT provides logs and indicators. The CISO reads the data directly, without asking the CIO for authorisation'),
     },
     coordination: {
-      executive: t('Responde pela implementação da estratégia e do quadro de gestão do risco cibernético. Coordena os exercícios e a relação com o regulador e os CSIRTs', 'Answers for implementing the cyber risk strategy and framework. Coordinates the exercises and the relationship with the regulator and the CSIRTs'),
+      executive: t('Responde pela implementação da estratégia e do quadro de gestão do risco cibernético. Coordena os exercícios e a relação com o regulador e os CSIRTs', 'Is accountable for implementing the cyber risk strategy and framework. Coordinates the exercises and the relationship with the regulator and the CSIRTs'),
       delegated: t('O CSIRT segue os métodos e as normas do CISO. As equipas do CIO aplicam os controlos e asseguram a operação diária', "The CSIRT follows the CISO's methods and standards. The CIO's teams apply the controls and run daily operations"),
     },
     approval: {
@@ -126,7 +126,7 @@ export const mandates: { cio: Mandate; ciso: Mandate } = {
       delegated: t('O responsável de turno prepara os relatórios de incidente. A Conformidade revê-os e controla os prazos', 'The on-duty lead prepares the incident reports. Compliance reviews them and tracks deadlines'),
     },
     escalation: {
-      executive: t('Leva ao Conselho, sem passar pelo CIO, o risco acima do apetite e as falhas sem correcção em tempo útil', 'Brings risk above appetite, and flaws that cannot be fixed in time, to the board without going through the CIO'),
+      executive: t('Leva ao Conselho, sem passar pelo CIO, o risco acima do apetite e as falhas sem correcção em tempo útil', 'Takes risk above appetite, and flaws that cannot be fixed in time, to the board without going through the CIO'),
       delegated: t('O responsável de turno avisa o CISO de imediato, em N2 ou acima, nos isolamentos mais sensíveis ou se um isolamento for recusado ou atrasado', 'The on-duty lead tells the CISO at once, at N2 or above, for the most sensitive isolations, or if an isolation is refused or delayed'),
     },
   },
@@ -140,17 +140,17 @@ export const escalation: { trigger: Text; from: RoleId; to: RoleId[]; when: Text
   { trigger: t('Isolamento N4, N5 ou dos mais sensíveis, ou incidente crítico', 'N4, N5 or most sensitive isolation, or a critical incident'), from: 'commander', to: ['executives', 'cio', 'ciso', 'owner', 'compliance'], when: t('De imediato', 'At once') },
   { trigger: t('Os mesmos casos, para o Conselho', 'The same cases, to the board'), from: 'executives', to: ['board'], when: t('Na primeira hora', 'Within the first hour') },
   { trigger: t('Um isolamento é recusado ou atrasado', 'An isolation is refused or delayed'), from: 'commander', to: ['ciso', 'cio', 'executives'], when: t('De imediato', 'At once') },
-  { trigger: t('Prazo de reporte em risco', 'Reporting deadline at risk'), from: 'compliance', to: ['ciso', 'executives'], when: t('Logo que o risco seja identificado', 'As soon as the risk is seen') },
+  { trigger: t('Prazo de reporte em risco', 'Reporting deadline at risk'), from: 'compliance', to: ['ciso', 'executives'], when: t('Logo que o risco seja identificado', 'As soon as the risk is identified') },
   { trigger: t('Risco residual acima do limite do responsável de negócio', "Residual risk above the business owner's limit"), from: 'owner', to: ['executives', 'ciso', 'risk'], when: t('Antes de repor', 'Before restoring') },
   { trigger: t('Risco acima do apetite, ou desacordo entre CIO e CISO por resolver', 'Risk above appetite, or an unresolved disagreement between CIO and CISO'), from: 'ciso', to: ['executives', 'board'], when: t('Sem esperar pela reunião seguinte', 'Without waiting for the next meeting') },
   { trigger: t('Teste com falhas que não se corrigem em tempo útil', 'Test with flaws that cannot be fixed in time'), from: 'ciso', to: ['board'], when: t('Logo que se conheça o resultado', 'As soon as the result is known') },
-  { trigger: t('Um fornecedor isola, falha ou suspeita de um ataque', 'A vendor isolates, fails or suspects an attack'), from: 'vendors', to: ['commander'], when: t('De imediato, pela linha de urgência', 'At once, by the emergency line') },
+  { trigger: t('Um fornecedor isola, falha ou suspeita de um ataque', 'A vendor isolates, fails or suspects an attack'), from: 'vendors', to: ['commander'], when: t('De imediato, pela linha de urgência', 'At once, through the emergency line') },
 ];
 
 /** Duties that one person may not hold together (GOV-7). The build stops if the two sides share a role. */
 export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRoles: RoleId[]; safeguard: Text }[] = [
   {
-    one: t('Autorizar N4, N5 ou um isolamento dos mais sensíveis', 'Authorise N4, N5 or a most sensitive isolation'), oneRoles: ['commander', 'executives'],
+    one: t('Autorizar N4, N5 ou um isolamento dos mais sensíveis', 'Authorise an N4, N5 or most sensitive isolation'), oneRoles: ['commander', 'executives'],
     other: t('Executá-lo', 'Carry it out'), otherRoles: ['infrastructure', 'applications', 'vendors'],
     safeguard: t('Em N4, o responsável de turno da infra-estrutura autoriza e outro técnico executa. Em N3, o responsável de turno do CSIRT autoriza e a equipa técnica executa. Em N1 e N2, o analista pode fazer as duas coisas, e o responsável de turno revê até ao fim do turno', 'At N4, the infrastructure on-duty lead authorises and another engineer carries it out. At N3, the CSIRT on-duty lead authorises and the technical team carries it out. At N1 and N2, the analyst may do both, and the on-duty lead reviews it by the end of the shift'),
   },
@@ -162,7 +162,7 @@ export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRol
   {
     one: t('Escrever uma regra automática', 'Write an automatic rule'), oneRoles: ['csirt'],
     other: t('Aprová-la', 'Approve it'), otherRoles: ['ciso'],
-    safeguard: t('A regra fica com autor, aprovador e data', 'The rule keeps its author, approver and date'),
+    safeguard: t('A regra fica com autor, aprovador e data', 'The rule records its author, approver and date'),
   },
   {
     one: t('Preparar um relatório de incidente', 'Prepare an incident report'), oneRoles: ['commander', 'csirt'],
@@ -172,7 +172,7 @@ export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRol
   {
     one: t('Operar sistemas e responder ao incidente', 'Run systems and respond to the incident'), oneRoles: ['cio', 'commander', 'csirt', 'infrastructure', 'applications'],
     other: t('Supervisionar o risco', 'Oversee the risk'), otherRoles: ['ciso', 'risk', 'compliance'],
-    safeguard: t('O CISO não reporta ao CIO e não entra na escala do CSIRT. Responde pela implementação da estratégia, mas são as equipas do CIO que aplicam os controlos', "The CISO does not report to the CIO and is not on the CSIRT rota. The CISO answers for the strategy being carried out, but the CIO's teams apply the controls"),
+    safeguard: t('O CISO não reporta ao CIO e não entra na escala do CSIRT. Responde pela implementação da estratégia, mas são as equipas do CIO que aplicam os controlos', "The CISO does not report to the CIO and is not on the CSIRT rota. The CISO is accountable for implementing the strategy, but the CIO's teams apply the controls"),
   },
   {
     one: t('Aceitar o risco', 'Accept the risk'), oneRoles: ['owner'],
@@ -188,7 +188,7 @@ export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRol
 
 /** Who may accept a residual risk (GOV-8). The limits belong to each Institution. */
 export const riskAcceptance: { risk: Text; decides: RoleId; opinion: RoleId[]; record: Text }[] = [
-  { risk: t('Dentro da tolerância do serviço', "Within the service's tolerance"), decides: 'owner', opinion: ['csirt'], record: t('Registo de riscos, com data de reavaliação', 'Risk register, with a date to assess it again') },
-  { risk: t('Acima da tolerância, mas dentro do apetite', 'Above tolerance, but within appetite'), decides: 'executives', opinion: ['ciso', 'risk'], record: t('Acta da Comissão Executiva, com plano e prazo', 'Executive committee minutes, with a plan and a date') },
+  { risk: t('Dentro da tolerância do serviço', "Within the service's tolerance"), decides: 'owner', opinion: ['csirt'], record: t('Registo de riscos, com data de reavaliação', 'Risk register, with a reassessment date') },
+  { risk: t('Acima da tolerância, mas dentro do apetite', 'Above tolerance, but within appetite'), decides: 'executives', opinion: ['ciso', 'risk'], record: t('Acta da Comissão Executiva, com plano e prazo', 'Executive committee minutes, with a plan and a deadline') },
   { risk: t('Acima do apetite', 'Above appetite'), decides: 'board', opinion: ['ciso', 'risk', 'executives'], record: t('Acta do Conselho ou do seu comité, com limite de tempo', 'Minutes of the board or its committee, with a time limit') },
 ];

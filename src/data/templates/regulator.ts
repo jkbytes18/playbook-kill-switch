@@ -26,7 +26,7 @@ const pickOther = (pt: string, en: string, a: string, b: string) => pick(pt, en,
 export const outageReport: Template = {
   title: t('Banco de Moçambique: indisponibilidade de pagamentos', 'Banco de Moçambique: payment outage'),
   file: t('reporte-indisponibilidade-pagamentos.docx', 'payment-outage-report.docx'),
-  use: t('Comece a preencher no minuto do isolamento. Aos 10 minutos de indisponibilidade, restam só 5 para enviar o preliminar.', 'Start filling it in the minute you cut. Once the outage reaches 10 minutes, only 5 are left to send the preliminary report.'),
+  use: t('Comece a preencher no minuto do isolamento. Aos 10 minutos de indisponibilidade, restam só 5 para enviar o preliminar.', 'Start filling it in the minute you isolate. Once the outage reaches 10 minutes, only 5 are left to send the preliminary report.'),
   ...signoff.outage,
   sharing, deadlines: ['outage-preliminary', 'outage-interim'], channel: 'bdm-outage',
   blocks: [
@@ -37,7 +37,7 @@ export const outageReport: Template = {
     fields(
       f('1. Plataforma, sistema ou infra-estrutura afectada', '1. Platform, system or infrastructure affected', '[SISTEMA]', '[SYSTEM]'),
       f('2. Data e hora de início da ocorrência', '2. Date and time the event started', '[DD/MM/AAAA HH:MM]', '[DD/MM/YYYY HH:MM]'),
-      f('3. Breve descrição da anomalia ou indisponibilidade', '3. Short description of the anomaly or outage', '[SERVIÇO] está indisponível desde as [HORA]. [SUSPENSÃO PREVENTIVA DECIDIDA PELA INSTITUIÇÃO, OU FALHA].', '[SERVICE] has been unavailable since [TIME]. [PRECAUTIONARY SHUTDOWN DECIDED BY THE INSTITUTION, OR FAILURE].'),
+      f('3. Breve descrição da anomalia ou indisponibilidade', '3. Short description of the anomaly or outage', '[SERVIÇO] está indisponível desde as [HORA]. [SUSPENSÃO PREVENTIVA DECIDIDA PELA INSTITUIÇÃO, OU FALHA].', '[SERVICE] has been unavailable since [TIME]. [PRECAUTIONARY SUSPENSION DECIDED BY THE INSTITUTION, OR FAILURE].'),
       f('4. Impacto preliminar da ocorrência', '4. Preliminary impact of the event', '[CANAIS PARADOS]. Continuam a funcionar: [CANAIS DISPONÍVEIS].', '[CHANNELS DOWN]. Still working: [AVAILABLE CHANNELS].'),
     ),
     h('II. Reporte intermédio', 'II. Interim report'),
@@ -63,7 +63,7 @@ export const outageReport: Template = {
 export const incidentPreliminary: Template = {
   title: t('Banco de Moçambique: relatório preliminar do incidente', 'Banco de Moçambique: preliminary incident report'),
   file: t('incidente-relatorio-preliminar.docx', 'incident-preliminary-report.docx'),
-  use: t('Incidentes de nível médio, alto ou crítico. Escreva só o que está confirmado e indique o que falta apurar.', 'Incidents at medium, high or critical level. Write only what is confirmed, and say what is still unknown.'),
+  use: t('Incidentes de nível médio, alto ou crítico. Escreva só o que está confirmado e indique o que falta apurar.', 'Incidents at medium, high or critical level. Write only what is confirmed, and state what is still unknown.'),
   ...signoff.preliminary,
   sharing, deadlines: ['incident-preliminary'], channel: 'bdm-incident',
   blocks: [
@@ -138,7 +138,7 @@ export const incidentFinal: Template = {
         'Obsolete equipment|Software not updated|Poor patch management|Poor privileged account management|Poor email or browser protection|Poor malware defences|Poor access management|Insecure hardware configuration|Insecure software configuration|Badly configured security perimeter|Poor control of ports, protocols and services|Inadequate backups|Insecure network devices|Poor application security|Poor DDoS defence|Inadequate penetration and security testing|Poor network segmentation|Lack of staff awareness or compliance|Poor log maintenance and monitoring|Lack of staff|Weak cryptography'),
       f('1.5. Foi escalado à gestão de topo ou ao grupo', '1.5. It was escalated to top management or the group', '☐ Não\n☐ Sim: [A QUEM E COM QUE PAPEL]', '☐ No\n☐ Yes: [TO WHOM AND IN WHICH ROLE]'),
       f('1.6. Partes interessadas informadas ou envolvidas', '1.6. Stakeholders informed or involved', '☐ Não\n☐ Sim: [QUEM E COMO]', '☐ No\n☐ Yes: [WHO AND HOW]'),
-      f('1.7. Medidas de escalonamento, aprovações pedidas e razões', '1.7. Escalation measures, approvals requested and reasons', '[MEDIDAS, INCLUINDO O ISOLAMENTO E QUEM AUTORIZOU]', '[MEASURES, INCLUDING THE SHUTDOWN AND WHO AUTHORISED IT]'),
+      f('1.7. Medidas de escalonamento, aprovações pedidas e razões', '1.7. Escalation measures, approvals requested and reasons', '[MEDIDAS, INCLUINDO O ISOLAMENTO E QUEM AUTORIZOU]', '[MEASURES, INCLUDING THE ISOLATION AND WHO AUTHORISED IT]'),
       f('1.8. Obrigou a activar a gestão de crise', '1.8. It required crisis management', '☐ Não\n☐ Sim: ☐ Plano de resposta a incidentes ☐ Seguros ☐ Plano de emergência ☐ Outros: [ESPECIFICAR]', '☐ No\n☐ Yes: ☐ Incident response plan ☐ Insurance ☐ Emergency plan ☐ Other: [SPECIFY]'),
       pickOther('1.9. Quem lidera a investigação', '1.9. Who leads the investigation', 'A instituição|Provedor do serviço|Autoridades policiais ou outras agências de segurança', 'The institution|Service provider|Police or other security agencies'),
       pickOther('1.10. Quem lidera a remediação', '1.10. Who leads the remediation', 'A instituição|Provedor do serviço', 'The institution|Service provider'),
@@ -165,7 +165,7 @@ export const incidentFinal: Template = {
 };
 
 export const instantNotice: Template = {
-  title: t('Entidade gestora: pagamentos instantâneos parados', 'Managing entity: instant payments down'),
+  title: t('Entidade gestora: pagamentos instantâneos parados', 'Managing entity: instant payment outage'),
   file: t('aviso-pagamentos-instantaneos.docx', 'instant-payments-notice.docx'),
   use: t('Indisponibilidade imprevista por mais de 30 minutos. Só para participantes no sistema de pagamentos instantâneos.', 'Unplanned outage of more than 30 minutes. Only for participants in the instant payment system.'),
   ...signoff.instant,
@@ -175,7 +175,7 @@ export const instantNotice: Template = {
       f('Instituição', 'Institution', '[INSTITUIÇÃO]', '[INSTITUTION]'),
       f('Serviço indisponível', 'Service unavailable', '[SERVIÇO]', '[SERVICE]'),
       f('Início', 'Start', '[DD/MM/AAAA HH:MM]', '[DD/MM/YYYY HH:MM]'),
-      pick('Tipo', 'Type', 'Falta de conectividade dos sistemas|Indisponibilidade aplicacional|Suspensão preventiva decidida pela Instituição', 'Loss of system connectivity|Application unavailable|Precautionary shutdown decided by the Institution'),
+      pick('Tipo', 'Type', 'Falta de conectividade dos sistemas|Indisponibilidade aplicacional|Suspensão preventiva decidida pela Instituição', 'Loss of system connectivity|Application unavailable|Precautionary suspension decided by the Institution'),
       f('Operações pendentes', 'Pending operations', '[COMO ESTÃO A SER TRATADAS]', '[HOW THEY ARE BEING HANDLED]'),
       f('Reposição prevista', 'Expected restoration', '[HORA] ou "ainda sem previsão"', '[TIME] or "no estimate yet"'),
       f('Próxima actualização', 'Next update', '[HORA]', '[TIME]'),

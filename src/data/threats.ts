@@ -5,7 +5,7 @@ export const threats: Record<string, Threat> = {
   'vulnerability-exploitation': {
     name: t('Exploração automática de vulnerabilidades', 'Automated vulnerability exploitation'),
     what: t('Agentes de IA analisam correcções publicadas, descobrem a falha e exploram servidores expostos sem intervenção humana.', 'AI agents analyse published fixes, work out the flaw and exploit exposed servers with no human intervention.'),
-    signs: [t('Exploração de uma falha poucas horas depois de publicada a correcção', 'Exploitation of a flaw within hours of the fix coming out'), t('Muitos pedidos parecidos, com pequenas variações e sem pausas', 'Many similar requests, with small variations and no pauses'), t('Processos novos num servidor exposto à Internet', 'New processes on a server exposed to the Internet')],
+    signs: [t('Exploração de uma falha poucas horas depois de publicada a correcção', 'Exploitation of a flaw within hours of the fix being published'), t('Muitos pedidos parecidos, com pequenas variações e sem pausas', 'Many similar requests, with small variations and no pauses'), t('Processos novos num servidor exposto à Internet', 'New processes on a server exposed to the Internet')],
     cards: ['websites', 'public-apis', 'servers'],
     sources: ['T-01'], first: ['S0', 'S2'], ifSpreading: ['S3', 'S4', 'S5', 'S6'],
   },
@@ -33,7 +33,7 @@ export const threats: Record<string, Threat> = {
   'ai-phishing': {
     name: t('Phishing escrito por IA', 'AI-written phishing'),
     what: t('Mensagens sem erros, adaptadas a cada pessoa, e conversas que se ajustam às respostas.', 'Messages with no mistakes, adapted to each person, and conversations that adjust to the answers.'),
-    signs: [t('Mensagem correcta e pessoal, mas com um pedido invulgar', 'Correct and personal message, but with an unusual request'), t('Vários colaboradores com mensagens diferentes que levam ao mesmo sítio', 'Several staff with different messages leading to the same site'), t('Início de sessão estranho imediatamente depois de abrir um link', 'Strange login right after opening a link')],
+    signs: [t('Mensagem correcta e pessoal, mas com um pedido invulgar', 'Correct and personal message, but with an unusual request'), t('Vários colaboradores com mensagens diferentes que levam ao mesmo sítio', 'Several staff members with different messages that lead to the same website'), t('Início de sessão estranho imediatamente depois de abrir um link', 'Unusual login right after opening a link')],
     cards: ['email', 'workstations', 'identity'],
     sources: ['T-06'], first: ['S0', 'S1', 'S2'], ifSpreading: ['S3'],
   },
@@ -48,7 +48,7 @@ export const threats: Record<string, Threat> = {
   'ai-system-attacks': {
     name: t('Ataques aos sistemas de IA da Instituição', "Attacks on the Institution's own AI systems"),
     what: t('Instruções escondidas ou permissões excessivas levam o assistente ou o agente da Instituição a revelar dados ou a agir contra ela.', "Hidden instructions or excessive permissions lead the Institution's assistant or agent to reveal data or act against it."),
-    signs: [t('Respostas com dados que o utilizador não devia ver', 'Answers with data the user should not see'), t('O agente chama ferramentas ou sistemas fora da sua função', 'The agent calls tools or systems outside its job'), t('Aumento súbito de custos ou de pedidos do sistema de IA', 'Sudden rise in the cost or requests of the AI system')],
+    signs: [t('Respostas com dados que o utilizador não devia ver', 'Answers with data the user should not see'), t('O agente chama ferramentas ou sistemas fora da sua função', 'The agent calls tools or systems outside its function'), t('Aumento súbito de custos ou de pedidos do sistema de IA', 'Sudden rise in the cost or requests of the AI system')],
     cards: ['ai-assistants', 'ai-agents', 'build-pipeline'],
     sources: ['T-09'], first: ['S0', 'S1', 'S2'], ifSpreading: ['S3', 'S5'],
   },

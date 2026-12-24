@@ -4,10 +4,10 @@ import { t, type ShutdownCard } from '../types.ts';
 export const clientCards: ShutdownCard[] = [
   {
     id: 'mobile-money',
-    title: t('Suspender USSD e carteiras móveis', 'Cut USSD and mobile money'),
+    title: t('Suspender USSD e carteiras móveis', 'Suspend USSD and mobile money'),
     summary: t(
       'Interrompe o canal USSD ou a ligação às carteiras, sem alterar as contas. Suspenda só o que é alvo de abuso.',
-      'Stops the USSD channel or the mobile money link without touching accounts. Cut only what is being abused.',
+      'Interrupts the USSD channel or the mobile money link without changing accounts. Suspend only what is being abused.',
     ),
     trigger: [
       t('Muitas transferências pequenas para as mesmas carteiras', 'Many small transfers to the same wallets'),
@@ -26,7 +26,7 @@ export const clientCards: ShutdownCard[] = [
     ],
     order: t(
       'O USSD depende do operador de telecomunicações. Suspenda primeiro na Instituição: é mais rápido e não depende de terceiros.',
-      'USSD depends on the telecom operator. Cut at the Institution first: it is faster and does not depend on others.',
+      'USSD depends on the telecom operator. Suspend at the Institution first: it is faster and does not depend on third parties.',
     ),
     evidenceFirst: [
       t('Registos das sessões USSD e das transferências', 'USSD session and transfer logs'),
@@ -37,7 +37,7 @@ export const clientCards: ShutdownCard[] = [
   },
   {
     id: 'atm',
-    title: t('Suspender a rede de ATM', 'Cut the ATM network'),
+    title: t('Suspender a rede de ATM', 'Suspend the ATM network'),
     summary: t(
       'Coloca as máquinas fora de serviço antes que o atacante retire dinheiro. Comece pela zona afectada.',
       'Takes the machines out of service before the attacker withdraws cash. Start with the affected area.',
@@ -58,24 +58,24 @@ export const clientCards: ShutdownCard[] = [
     ],
     order: t(
       'Se o problema vier da rede nacional ou dos cartões, use também essas fichas. Suspender os ATM não pára as compras.',
-      'If the problem comes from the national network or from cards, use those cards too. Cutting ATMs does not stop purchases.',
+      'If the problem comes from the national network or from cards, use those isolation cards too. Suspending ATMs does not stop purchases.',
     ),
     evidenceFirst: [
       t('Registos das máquinas e da consola de gestão', 'Logs from the machines and the management console'),
       t('Imagens de vídeo do local', 'Video footage from the site'),
       t('Disco e memória da máquina afectada', 'Disk and memory of the affected machine'),
     ],
-    clientImpact: t('Não podem fazer levantamentos nas máquinas suspensas. Podem usar POS, balcões e canais digitais.', 'They cannot withdraw cash at the machines that were cut. They can use POS, branches and digital channels.'),
+    clientImpact: t('Não podem fazer levantamentos nas máquinas suspensas. Podem usar POS, balcões e canais digitais.', 'They cannot withdraw cash at the suspended machines. They can use POS, branches and digital channels.'),
   },
   {
     id: 'cards',
-    title: t('Suspender POS e cartões', 'Cut POS and cards'),
+    title: t('Suspender POS e cartões', 'Suspend POS and cards'),
     summary: t(
       'Contém a fraude com cartões no menor âmbito possível: primeiro cartões ou séries, depois terminais e, só no fim, a rede.',
-      'Stops card fraud with the smallest cut: first cards or ranges, then terminals, and only last the scheme.',
+      'Contains card fraud with the narrowest possible scope: first cards or ranges, then terminals, and the scheme only as a last step.',
     ),
     trigger: [
-      t('Autorizações em série para valores pequenos ou países novos', 'Serial authorisations for small amounts or new countries'),
+      t('Autorizações em série para valores pequenos ou países novos', 'Many authorisations in a row for small amounts or new countries'),
       t('Terminal ou comerciante com recusas anormais', 'Terminal or merchant with unusual refusals'),
       t('Lista de cartões da Instituição à venda', "List of the Institution's cards for sale"),
     ],
@@ -89,18 +89,18 @@ export const clientCards: ShutdownCard[] = [
     ],
     order: t(
       'Suspender a rede internacional é o último passo. As compras já autorizadas são liquidadas mesmo depois da suspensão.',
-      'Suspending the international scheme is the last step. Purchases already authorised are settled even after the cut.',
+      'Suspending the international scheme is the last step. Purchases already authorised are settled even after the suspension.',
     ),
     evidenceFirst: [
       t('Autorizações suspeitas, com hora, comerciante e resposta', 'Suspicious authorisations, with time, merchant and response'),
       t('Regras de fraude activas e quem as alterou', 'Active fraud rules and who changed them'),
       t('Registos dos terminais afectados', 'Logs from the affected terminals'),
     ],
-    clientImpact: t('Só os titulares dos cartões bloqueados ficam sem poder pagar. Suspender terminais ou a rede atinge mais pessoas.', 'Only holders of blocked cards cannot pay. Cutting terminals or the scheme affects more people.'),
+    clientImpact: t('Só os titulares dos cartões bloqueados ficam sem poder pagar. Suspender terminais ou a rede atinge mais pessoas.', 'Only holders of blocked cards cannot pay. Suspending terminals or the scheme affects more people.'),
   },
   {
     id: 'contact-centre',
-    title: t('Suspender operações no centro de contacto', 'Cut contact centre operations'),
+    title: t('Suspender operações no centro de contacto', 'Suspend contact centre operations'),
     summary: t(
       'Suspende as operações por voz e mantém a informação. Impede pedidos feitos com vozes falsas (deepfake).',
       'Suspends operations by voice and keeps information available. Stops requests made with fake voices (deepfake).',
@@ -112,8 +112,8 @@ export const clientCards: ShutdownCard[] = [
     ],
     steps: [
       t('Avise os supervisores: a partir de agora só se dá informação geral.', 'Tell the supervisors: from now on, give general information only.'),
-      t('Na consola, suspenda as operações por voz e as do atendimento automático.', 'Suspend operations by voice and in automated answering on the console.'),
-      t('Bloqueie a conta do operador, se for a origem.', "Suspend the agent's account, if that is the source."),
+      t('Na consola, suspenda as operações por voz e as do atendimento automático.', 'On the console, suspend transactions by voice and through automated answering.'),
+      t('Bloqueie a conta do operador, se for a origem.', "Block the agent's account, if that is the source."),
       t('Se a consola falhar, encaminhe as chamadas para a mensagem gravada.', 'If the console fails, send calls to the recorded message.'),
       t('Ligue de fora e tente iniciar uma operação.', 'Call from outside and try to start an operation.'),
       t('Confirme as operações do dia com os clientes, pelo número já registado.', "Confirm the day's operations with clients, on the number already on file."),
@@ -121,7 +121,7 @@ export const clientCards: ShutdownCard[] = [
     ],
     order: t(
       'Mantenha as chamadas de informação: os clientes vão ligar mais durante o incidente. Prepare a mensagem antes da suspensão.',
-      'Keep information calls open: clients will call more during the incident. Prepare the message before you cut.',
+      'Keep information calls open: clients will call more during the incident. Prepare the message before the suspension.',
     ),
     evidenceFirst: [
       t('Gravações das chamadas suspeitas', 'Recordings of the suspicious calls'),
@@ -160,7 +160,7 @@ export const clientCards: ShutdownCard[] = [
       t('Instruções e configuração em uso', 'Instructions and configuration in use'),
       t('Pedidos feitos às APIs internas', 'Requests made to the internal APIs'),
     ],
-    clientImpact: t('Baixo. Usam as perguntas frequentes ou o centro de contacto.', 'Low. They use the frequent questions or the contact centre.'),
+    clientImpact: t('Baixo. Usam as perguntas frequentes ou o centro de contacto.', 'Low. They use the frequently asked questions or the contact centre.'),
   },
   {
     id: 'social',

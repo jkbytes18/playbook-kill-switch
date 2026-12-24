@@ -4,10 +4,10 @@ import { t, type ShutdownCard } from '../types.ts';
 export const partnerCards: ShutdownCard[] = [
   {
     id: 'interbank',
-    title: t('Suspender pagamentos interbancários', 'Cut interbank payments'),
+    title: t('Suspender pagamentos interbancários', 'Suspend interbank payments'),
     summary: t(
       'Retém ordens de saída antes de se tornarem definitivas. Avise o operador: a suspensão também o afecta.',
-      'Holds outgoing orders before they become final. Warn the operator: the cut affects them too.',
+      'Holds outgoing orders before they become final. Warn the operator: the suspension affects them too.',
     ),
     trigger: [
       t('Ordens de saída sem pedido de origem correspondente', 'Outgoing orders with no matching original request'),
@@ -19,14 +19,14 @@ export const partnerCards: ShutdownCard[] = [
       t('Recuse novas ordens de saída na gateway de pagamentos.', 'Refuse new outgoing orders on the payment gateway.'),
       t('Retenha o envio de ordens de liquidação.', 'Hold the sending of settlement orders.'),
       t('Se as ordens falsas continuarem, suspenda a sessão com a rede nacional.', 'If false orders continue, suspend the session with the national network.'),
-      t('Se a sessão não terminar, feche a rota da ligação dedicada na firewall.', 'If the session does not close, close the dedicated link route on the firewall.'),
+      t('Se a sessão não terminar, feche a rota da ligação dedicada na firewall.', 'If the session does not end, close the route of the dedicated link on the firewall.'),
       t('Confirme com o operador que não chegam mensagens nem ordens novas.', 'Confirm with the operator that no new messages or orders arrive.'),
       t('Peça a devolução das ordens fraudulentas já aceites.', 'Ask for fraudulent orders already accepted to be returned.'),
       t('Registe as horas e comece a reconciliação com o operador.', 'Record the times and start reconciling with the operator.'),
     ],
     order: t(
       'Suspenda primeiro a saída e mantenha a entrada, se for segura. Suspender a rede nacional pára também os ATM e os POS que dela dependem.',
-      'Cut outgoing first and keep incoming, if it is safe. Suspending the national network also stops the ATMs and POS that depend on it.',
+      'Suspend outgoing orders first and keep incoming ones, if it is safe. Suspending the national network also stops the ATMs and POS that depend on it.',
     ),
     evidenceFirst: [
       t('Ordens enviadas e recebidas desde o início', 'Orders sent and received since the start'),
@@ -37,7 +37,7 @@ export const partnerCards: ShutdownCard[] = [
   },
   {
     id: 'swift',
-    title: t('Isolar a zona SWIFT', 'Cut the SWIFT zone'),
+    title: t('Isolar a zona SWIFT', 'Isolate the SWIFT zone'),
     summary: t(
       'Pára o envio de mensagens de pagamento e isola a zona segura. Peça de imediato o cancelamento do que já saiu.',
       'Stops payment messages being sent and isolates the secure zone. Ask at once for anything already sent to be cancelled.',
@@ -52,7 +52,7 @@ export const partnerCards: ShutdownCard[] = [
       t('Feche as sessões de todos os operadores.', 'Close the sessions of all operators.'),
       t('Se não conseguir parar a interface, isole a zona segura na firewall.', 'If you cannot stop the interface, isolate the secure zone on the firewall.'),
       t('Compare as mensagens enviadas com as ordens reais, uma a uma.', 'Compare the messages sent with the real orders, one by one.'),
-      t('Peça o cancelamento das mensagens falsas e ligue aos correspondentes pelo contacto já registado.', 'Ask for the false ones to be cancelled and call the correspondents on the contact already on file.'),
+      t('Peça o cancelamento das mensagens falsas e ligue aos correspondentes pelo contacto já registado.', 'Ask for the false messages to be cancelled and call the correspondents on the contact already on file.'),
       t('Confirme zero sessões e zero mensagens novas.', 'Confirm zero sessions and zero new messages.'),
       t('Avise o apoio da rede de mensagens e registe as horas.', "Tell the messaging network's support and record the times."),
     ],
@@ -65,11 +65,11 @@ export const partnerCards: ShutdownCard[] = [
       t('Mensagens enviadas, recebidas e apagadas', 'Messages sent, received and deleted'),
       t('Registos de entrada dos operadores', 'Operator login records'),
     ],
-    clientImpact: t('Os pagamentos ao estrangeiro atrasam-se. Os pagamentos nacionais não são afectados por este isolamento.', 'Payments abroad are delayed. Domestic payments are not affected by this cut.'),
+    clientImpact: t('Os pagamentos ao estrangeiro atrasam-se. Os pagamentos nacionais não são afectados por este isolamento.', 'Payments abroad are delayed. Domestic payments are not affected by this isolation.'),
   },
   {
     id: 'telecoms',
-    title: t('Interromper a ligação a um operador de telecomunicações', 'Cut a telecom operator'),
+    title: t('Interromper a ligação a um operador de telecomunicações', 'Disconnect a telecom operator'),
     summary: t(
       'Fecha a rota de SMS e USSD de um operador comprometido ou usado de forma abusiva. Os códigos por SMS deixam de chegar.',
       'Closes the SMS and USSD route of a compromised or abused operator. SMS codes stop arriving.',
@@ -90,7 +90,7 @@ export const partnerCards: ShutdownCard[] = [
     ],
     order: t(
       'Passe os códigos para outro canal antes de interromper a rota, ou os clientes ficam sem poder confirmar operações. O USSD e o centro de contacto dependem deste operador.',
-      'Move the codes before cutting the route, or clients cannot confirm operations. USSD and the contact centre depend on this operator.',
+      'Move the codes to another channel before interrupting the route, or clients cannot confirm operations. USSD and the contact centre depend on this operator.',
     ),
     evidenceFirst: [
       t('Exemplos dos SMS falsos, com hora e remetente', 'Samples of the fake SMS, with time and sender'),
@@ -101,10 +101,10 @@ export const partnerCards: ShutdownCard[] = [
   },
   {
     id: 'group-links',
-    title: t('Interromper ligações a empresas do grupo', 'Cut connections to group companies'),
+    title: t('Interromper ligações a empresas do grupo', 'Disconnect group companies'),
     summary: t(
       'Separa a Instituição de uma empresa ligada que foi comprometida, ou protege essa empresa de um ataque na Instituição.',
-      'Separates the Institution from a connected company that was compromised, or protects it from an attack on the Institution.',
+      'Separates the Institution from a connected company that was compromised, or protects that company from an attack on the Institution.',
     ),
     trigger: [
       t('Empresa ligada comunica um ataque', 'Connected company reports an attack'),
@@ -117,12 +117,12 @@ export const partnerCards: ShutdownCard[] = [
       t('Feche a rota da ligação na firewall.', 'Close the connection route on the firewall.'),
       t('Desactive a confiança entre directórios, se existir.', 'Disable the trust between directories, if there is one.'),
       t('Teste a ligação nos dois sentidos e confirme que falha.', 'Test the connection in both directions and confirm that it fails.'),
-      t('Bloqueie as contas da outra empresa que tenham acesso interno.', "Suspend the other company's accounts that have internal access."),
+      t('Bloqueie as contas da outra empresa que tenham acesso interno.', "Block the other company's accounts that have internal access."),
       t('Marque o próximo contacto e registe as horas.', 'Agree when you will speak again and record the times.'),
     ],
     order: t(
       'Avise antes de interromper a ligação, mas não espere por resposta. Passe os serviços partilhados para modo local, se houver tempo.',
-      'Warn before cutting, but do not wait for a reply. Move shared services to local mode if there is time.',
+      'Warn the company before disconnecting, but do not wait for a reply. Move shared services to local mode if there is time.',
     ),
     evidenceFirst: [
       t('Registos de tráfego da ligação', 'Traffic logs for the connection'),

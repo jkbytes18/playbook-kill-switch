@@ -93,7 +93,7 @@ const tokens = [...readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'u
       <div class="field"><label for="sg-1">Instituição</label><input id="sg-1" autocomplete="off" /><span class="hint">O nome que os outros CSIRTs conhecem.</span></div>
       <div class="field"><label for="sg-2">TLP</label><select id="sg-2" autocomplete="off"><option>TLP:AMBER</option></select></div>
       <div class="field"><label for="sg-3">Campo com erro</label><input id="sg-3" aria-invalid="true" aria-describedby="sg-3e" autocomplete="off" /><span class="field-error" id="sg-3e"><Icon name="alert" fill />Escreva o nome da Instituição.</span></div>
-      <fieldset class="choices"><legend>Gravidade</legend><label class="choice severity-0"><input type="radio" name="sg" checked /><span><strong>Vermelho</strong> Grave ou a alastrar: agir já</span></label><label class="choice severity-1"><input type="radio" name="sg" /><span><strong>Amarelo</strong> Ameaça credível: verificar hoje</span></label><label class="choice severity-2"><input type="radio" name="sg" /><span><strong>Verde</strong> Só para informação</span></label></fieldset>
+      <fieldset class="choices"><legend>Gravidade</legend><label class="choice severity-0"><input type="radio" name="sg" checked /><span><strong>Vermelho</strong> Grave ou em propagação: agir já</span></label><label class="choice severity-1"><input type="radio" name="sg" /><span><strong>Amarelo</strong> Ameaça credível: verificar hoje</span></label><label class="choice severity-2"><input type="radio" name="sg" /><span><strong>Verde</strong> Só para informação</span></label></fieldset>
     </div>
   </section>
 

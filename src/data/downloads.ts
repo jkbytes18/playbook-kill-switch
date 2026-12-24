@@ -28,7 +28,7 @@ const words = {
       ['Where to keep it', 'In a place with limited and logged access, plus an encrypted copy that opens without the network.'],
       ['Never write', 'Passwords, keys, codes or client data.'],
       ['How to fill it in', 'One row per endpoint. Select a cell to see the help for that field.'],
-      ['Main rule', 'If an endpoint is not in the register, the team cannot shut it down quickly.'],
+      ['Main rule', 'If an endpoint is not in the register, the team cannot isolate it quickly.'],
       ['Validation', 'The legal and compliance teams must validate the content before adopting it.'],
       ['Origin', 'Independent resource. Not an official document. Licence CC BY 4.0.'],
     ],

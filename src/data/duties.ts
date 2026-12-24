@@ -4,7 +4,7 @@ import { t, type Duty } from './types.ts';
 export const duties: Record<string, Duty> = {
   'payment-outage': {
     name: t('Indisponibilidade de pagamentos electrónicos', 'Electronic payment outage'),
-    short: t('Pagamentos parados', 'Payments down'),
+    short: t('Pagamentos parados', 'Payment outage'),
     when: t('Serviço de pagamento electrónico indisponível por mais de 10 minutos', 'Electronic payment service unavailable for more than 10 minutes'),
     deadline: t(
       'Ao Banco de Moçambique: relatório preliminar em 15 minutos e intermédio em 60 minutos, contados do início',
@@ -15,7 +15,7 @@ export const duties: Record<string, Duty> = {
     sources: ['L-04', 'L-05'],
     toConfirm: t(
       'O texto não prevê excepção para uma suspensão deliberada. Assuma que também conta.',
-      'The text makes no exception for a deliberate shutdown. Assume that it counts too.',
+      'The text makes no exception for a deliberate suspension. Assume that it counts too.',
     ),
   },
   'incident-24h': {
@@ -42,13 +42,13 @@ export const duties: Record<string, Duty> = {
     toConfirm: null,
   },
   'national-csirt': {
-    name: t('Notificação ao CSIRT sectorial e ao CSIRT Nacional', 'Notification to the sector and National CSIRT'),
-    short: t('CSIRT sectorial e Nacional', 'Sector and National CSIRT'),
+    name: t('Notificação ao CSIRT sectorial e ao CSIRT Nacional', 'Notification to the sector and National CSIRTs'),
+    short: t('CSIRT sectorial e Nacional', 'Sector and National CSIRTs'),
     when: t('Incidente cibernético abrangido pela lei', 'Cyber incident covered by the law'),
     deadline: t('Prazo por definir em regulamento', 'Deadline to be set by regulation'),
     outageOver: null,
     reports: [],
     sources: ['L-07'],
-    toConfirm: t('O regulamento da lei ainda não foi encontrado.', 'The regulation of the law has not been found yet.'),
+    toConfirm: t('O regulamento da lei ainda não foi encontrado.', 'The regulation that implements the law has not been found yet.'),
   },
 };

@@ -19,7 +19,7 @@ Never put real data in a public copy. A fork of a public repository is public, a
 
 - The build deliberately refuses addresses and numbers that look real. The rule is in `isReservedAddress` and `looksReal`, in `scripts/lib/validate.ts`. Change it only in the private copy.
 - Set `offline: false` in `src/data/site.ts`. Otherwise each device keeps a copy of the site, which can be opened without a login.
-- Change the notices `example` and `exampleNotice` in `src/i18n/pt.ts` and `src/i18n/en.ts`, which say that the data is invented.
+- Change the notices `example` and `exampleNotice` in `src/i18n/pt.ts` and `src/i18n/en.ts`, which state that the data is invented.
 - Remember that the PDF and the search file contain that data too.
 - The project has no login. You must add one at the hosting service and test it.
 - Keep a copy on paper or on another system. In an attack, the internal site may be unreachable too.
@@ -62,7 +62,7 @@ Also create a file called `.neutrality-terms` in the root, with one term per lin
 | Symbol beside the name | `src/components/Header.astro`, `Footer.astro` and `scripts/brand/previews.ts` |
 | Version history | `src/data/versions.ts` |
 
-The independence statement says that the site is not official. Keep it, unless your organisation is the authority in question.
+The independence statement makes clear that the site is not official. Keep it, unless your organisation is the authority in question.
 
 **After changing the name or colours**, create the images again:
 
@@ -84,8 +84,8 @@ Every text exists in Portuguese and English. In the data files it is written as 
 |---|---|
 | Interfaces in the registers | `src/data/endpoints/external.ts` and `internal.ts` |
 | Types of interface | `src/data/groups.ts` |
-| Shutdown cards | `src/data/cards/` |
-| Levels, maximum times and cuts that need two people | `src/data/levels.ts` |
+| Isolation cards | `src/data/cards/` |
+| Levels, maximum times and isolations that need two people | `src/data/levels.ts` |
 | Sequence S0 to S6 | `src/data/sequence.ts` |
 | Roles and responsibility matrix | `src/data/roles.ts` and `src/data/vocabulary.ts` |
 | Mandates, duties, lines of defence, escalation and segregation | `src/data/governance.ts` |
@@ -98,7 +98,7 @@ Every text exists in Portuguese and English. In the data files it is written as 
 | Glossary | `src/data/glossary.ts` |
 | Page text | `src/content/pt/` and `src/content/en/` |
 
-**Add an interface.** Copy a register entry and give it a new number, `EXT-` or `INT-`. Set its type, level, target time, dependencies and restoration order. Each type of interface needs a shutdown card. The build names anything missing or inconsistent, such as a time above the maximum for the level.
+**Add an interface.** Copy a register entry and give it a new number, `EXT-` or `INT-`. Set its type, level, target time, dependencies and restoration order. Each type of interface needs an isolation card. The build names anything missing or inconsistent, such as a time above the maximum for the level.
 
 **Adapt the governance.** Change the titles in `roles.ts` and keep the keys (`cio`, `ciso`, `owner`). The build stops if an activity does not have exactly one accountable role, if part of a mandate is missing, if the same role is on both sides of a segregated pair, or if a template and the notification table name different people. Do not change the legal duties without reading the article.
 
@@ -111,7 +111,7 @@ The legal rules in the project are only those of Mozambique. Replace these files
 | What to change | Where |
 |---|---|
 | Legal deadlines | `src/data/deadlines.ts` |
-| Duties and clocks | `src/data/duties.ts` |
+| Duties and how deadlines are counted | `src/data/duties.ts` |
 | Who to notify | `src/data/notifications.ts` |
 | Official contacts | `src/data/channels.ts` |
 | Laws and other sources, and where they are cited | `src/data/sources.ts` and `src/data/citations.ts` |
@@ -144,7 +144,7 @@ See the result with `npm run preview:secure`. Check both languages, on a 360 px 
 npm run gate
 ```
 
-Some tests check texts, numbers of entries or rules specific to Mozambique. If one fails because of a change you made, update the test. Do not switch off the security and privacy tests.
+Some tests check texts, numbers of entries or rules specific to Mozambique. If one fails because of a change you made, update the test. Do not disable the security and privacy tests.
 
 ## 6. Publish
 
@@ -160,7 +160,7 @@ After publishing:
 - [ ] Fill in an example alert and confirm that no network request is made
 - [ ] Open the site on an Android phone and an iPhone, using the [checklist](DEVICE-CHECKLIST.md)
 - [ ] Test without Internet, after the first visit
-- [ ] Set a date to review the laws, contacts and shutdown tests
+- [ ] Set a date to review the laws, contacts and isolation tests
 
 ## 7. Receive improvements later
 

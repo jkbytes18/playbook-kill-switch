@@ -108,10 +108,13 @@ Governance model and Mozambican Portuguese, on the local branch `governance-pt-m
 - [x] Update 2, Mozambican Portuguese (LANG): all the Portuguese text read and revised, in pages, registers, cards, templates, client messages, maps, PDF, `README.md`, `DISCLAIMER.md` and `docs/PERSONALIZAR.md`. "Corte" is now "isolamento", and each verb fits its object (conter, isolar, suspender, bloquear, interromper). No legal deadline, figure, article or approver changed. The emergency page now gives the 5-minute limit that the decision page already had, instead of "a few minutes"
 - [x] Three independent readings of the result: 68 findings, all acted on, a few with other wording than the reader proposed. The English changed only where the same sentence could be misread there too: the payment trigger and the 5-minute limit on the emergency page, the N5 test, the client and regulator rule, read-only file shares, the outage page, "Where to act" in the sequence, and a few template and open-point lines
 - [x] Full test run afterwards: 1,426 passed, 0 failed. Secrets, neutrality and dependency scans passed. No sideways scroll on the 60 Portuguese pages at 320 and 1280 px
+- [x] STOP 2: the owner approved the Portuguese text, changed two alert phrases and the English alert label (REP-6), and asked for a review of the English, 24 December 2026
+- [x] English review: all English read against the Portuguese. One name for the action ("isolation"), and each verb fits its object. A fresh reader found no changed figure, deadline, article or duty strength; its wording points are fixed. Full test run: 1,426 passed. Afterwards only the English link preview image changed; build and scan passed
 - [ ] A native Mozambican reader confirms "isolamento", the client messages, "exercício de mesa", "regime de disponibilidade", "palavra de código", "contas de passagem", "contas usurpadas", "alvo" and "compilação"
-- [ ] Owner decides: the alert tool still says "Grave ou a alastrar" and "Vigiar os registos" (locked by REP-6), and its English label is still "Cut"
-- [ ] Owner decides: English still mixes "cut", "shutdown" and "isolation"
-- [ ] STOP 2, then version 0.2.0, the full gate and STOP 3 before publishing
+- [ ] Owner decides: the English alert action "Watch the logs" (locked by REP-6); suggested "Monitor the logs"
+- [ ] `[A CONFIRMAR]` with legal: `duties.ts` says the CSIRT notification deadline is set "by regulation" for an "incident covered by the law"; `deadlines.ts` and `RESEARCH.md` say the Autoridade Nacional de Segurança Cibernética sets it, for an incident "with significant impact"
+- [ ] Owner decides: the remote access card says "um local ou dispositivo impossível"; a device cannot be impossible. Suggested "um local impossível ou um dispositivo desconhecido"
+- [ ] Version 0.2.0, the full gate and STOP 3 before publishing
 
 Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Published on 24 December 2026:
 

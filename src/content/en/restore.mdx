@@ -1,8 +1,8 @@
 ---
 title: Controlled restoration
 summary: >-
-  Cutting is urgent. Restoring is not.
-  Restore in parts, in the order given in the register, and be ready to cut again.
+  Isolating is urgent. Restoring is not.
+  Restore in parts, in the order given in the register, and be ready to isolate again.
 ---
 
 import Section from '../../components/Section.astro';
@@ -19,11 +19,11 @@ Go ahead only if every answer is "yes":
 <div class="checklist">
 
 - Do you know how the attacker got in?
-- Is that way in closed and tested?
+- Is that entry point closed and tested?
 - Have exposed accounts, keys and secrets been renewed?
 - Have the systems been checked, or rebuilt from a clean copy?
 - Is the evidence saved?
-- Can the cut be made again within minutes?
+- Can the isolation be applied again within minutes?
 - Are the card's conditions to restore met?
 
 </div>
@@ -33,16 +33,16 @@ Go ahead only if every answer is "yes":
 
 <Label kind="recommendation" lang="en" />
 
-Whoever cuts does not decide to restore. These are two different decisions:
+The person who isolates does not decide to restore. These are two different decisions:
 
-1. **The CSIRT** states in writing what risk remains and what monitoring is needed.
-2. **The business owner** of the endpoint accepts the remaining risk and decides to restore, up to N3.
-3. **For N4, N5 and [cuts that need two people](/en/kill-switch/decision#duas-pessoas)**, the on-duty executive decides, with a written opinion from the CISO. The same opinion is needed if the business owner leads the team that cut.
-4. **If the risk is above tolerance**, the decision goes up to the executive committee, with a written opinion from the CISO. Above appetite, it goes to the board.
+1. **The CSIRT** states in writing what residual risk exists and what monitoring is needed.
+2. **The business owner** of the endpoint accepts the residual risk and decides to restore, up to N3.
+3. **For N4, N5 and [isolations that need two people](/en/kill-switch/decision#duas-pessoas)**, the on-duty executive decides, with a written opinion from the CISO. The same opinion is needed if the business owner leads the team that isolated.
+4. **If the risk is above tolerance**, the decision goes up to the executive committee, with a written opinion from the CISO. Above appetite, it goes up to the board.
 5. **The CIO** is accountable for the technical restoration.
 6. **The operator or partner** confirms, if the connection is theirs.
 
-Record the decision on the [authorisation template](/en/templates#m-restore-authorisation). Confirm the identity of whoever asks to restore, with a call-back and the code word. See [who accepts the risk](/en/roles#risco).
+Record the decision on the [authorisation template](/en/templates#m-restore-authorisation). Confirm the identity of the person asking to restore, with a call-back and the code word. See [who accepts the risk](/en/roles#risco).
 
 </Section>
 <Section id="passos" title="Restore in parts">
@@ -80,10 +80,10 @@ The order comes from the sample registers: each endpoint returns only after thos
 
 <Label kind="recommendation" lang="en" />
 
-1. List the transactions in flight at the time of the cut.
+1. List the transactions in flight at the time of the isolation.
 2. Sort them: completed, refused and unanswered.
 3. Compare the unanswered ones with the operator or partner, one by one.
-4. Correct duplicates and return anything overcharged.
+4. Correct duplicates and refund anything overcharged.
 5. Confirm that balances match before opening to everyone.
 6. Contact affected clients, with no links in the message.
 
@@ -92,13 +92,13 @@ The order comes from the sample registers: each endpoint returns only after thos
 
 <Label kind="recommendation" lang="en" />
 
-Cut again, without another meeting, if any of these happens:
+Isolate again, without another meeting, if any of these happens:
 
 - An indicator of the attack reappears.
 - An account or permission appears that nobody asked for.
 - Transactions depart from normal and nobody can explain why.
 
-After the new cut, go back to the top of this page. The criterion that failed needs more evidence.
+After the new isolation, go back to the top of this page. The criterion that failed needs more evidence.
 
 </Section>
 <Section id="fontes" title="Sources">

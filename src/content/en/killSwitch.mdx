@@ -1,8 +1,8 @@
 ---
 title: Kill switch
 summary: >-
-  Cut fast, cut little, and be able to go back.
-  Start with the registers: what is not registered cannot be cut in time.
+  Isolate quickly, as narrowly as possible, and reversibly.
+  Start with the registers: what is not registered cannot be isolated in time.
 ---
 
 import Section from '../../components/Section.astro';
@@ -16,40 +16,40 @@ import PageSources from '../../components/PageSources.astro';
 
 <Label kind="recommendation" lang="en" />
 
-A kill switch is a shutdown action that isolates a service, interface, identity or network segment. It only deserves the name if it is:
+A kill switch is an action that isolates a service, interface, identity or network segment. It only deserves the name if it is:
 
 - **Pre-approved:** nobody asks for permission to use it within their level.
 - **Tested:** you know how long it takes and what it stops.
-- **Reversible:** there is a written way to restore.
+- **Reversible:** there is a written procedure to restore.
 
 Banco de Moçambique's guidelines ask for immediate measures to contain an attack, a plan to isolate the threat and changes approved in advance. They do not use the term "kill switch": the model on this page is a recommendation.
 
 </Section>
-<Section id="menor-corte" title="The smallest cut that stops the attack">
+<Section id="menor-corte" title="The smallest isolation that contains the attack">
 
 <Label kind="recommendation" lang="en" />
 
-1. First cut the account, workstation or key.
-2. If that is not enough, cut the application.
-3. Only then cut the channel or network segment.
-4. Leave full isolation for last.
+1. First, block the account, isolate the workstation or revoke the key.
+2. If that is not enough, suspend the application.
+3. Only then suspend the channel or isolate the network segment.
+4. Leave full isolation until last.
 
-Too large a cut does harm too: it stops clients, hides the attacker and may start a reporting deadline.
+An isolation that is too wide also does harm: it interrupts the service to clients, hides the attacker and may start a reporting deadline.
 
-<div class="figure"><Picture name="illustration-network" alt="Institutions connected in a network. One is isolated: its connection has been cut and the others stay connected." /></div>
+<div class="figure"><Picture name="illustration-network" alt="Institutions connected in a network. One is isolated: its connection has been interrupted and the others stay connected." /></div>
 
 </Section>
 <Section id="quando-nao" title="When not to use it">
 
 <Label kind="recommendation" lang="en" />
 
-- The signal is weak and may have another explanation. Watch and assess again.
-- The cut would stop monitoring, communication or the team's emergency access.
+- The signal is weak and may have another explanation. Monitor and assess again.
+- The isolation would stop monitoring, communication or the team's emergency access.
 - Payments are in flight and nobody has dealt with them. Exception: the attacker is altering them right now.
-- A smaller cut is enough.
+- A narrower isolation is enough.
 - It is a fault with no sign of an attack. Use the continuity plan.
 
-**If you hesitate between two cuts, make the smaller one now** and prepare the larger one.
+**If you hesitate between two isolations, carry out the narrower one now** and prepare the wider one.
 
 </Section>
 <Section id="paginas" title="All about the kill switch">
@@ -57,7 +57,7 @@ Too large a cut does harm too: it stops clients, hides the attacker and may star
 <KillSwitchPages lang="en" />
 
 </Section>
-<Section id="fichas" title="All the shutdown cards">
+<Section id="fichas" title="All the isolation cards">
 
 Each card fits on one A4 page. Print yours and keep them off the network.
 

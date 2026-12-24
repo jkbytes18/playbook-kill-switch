@@ -9,7 +9,7 @@ const pt = {
   drillNote: 'Isto é um exercício. Não há incidente real.',
   head: 'ALERTA CSIRT',
   severity: ['Vermelho', 'Amarelo', 'Verde'],
-  severityMeans: ['Grave ou a alastrar: agir já', 'Ameaça credível: verificar hoje', 'Só para informação'],
+  severityMeans: ['Grave ou em propagação: agir já', 'Ameaça credível: verificar hoje', 'Só para informação'],
   tlp: {
     'TLP:RED': 'Só para quem recebeu. Não partilhar.',
     'TLP:AMBER+STRICT': 'Só dentro da sua organização, a quem precisa de saber.',
@@ -20,7 +20,7 @@ const pt = {
   types: ['Phishing', 'Fraude', 'Malware', 'Ransomware', 'DDoS', 'Roubo de dados', 'Acesso não autorizado', 'Abuso de API', 'Ataque com IA', 'Falha de fornecedor', 'Outro'],
   status: ['Activo', 'Contido', 'Resolvido'],
   endpoint: { external: 'externa', internal: 'interna' },
-  actions: ['Bloquear os IOCs', 'Aplicar as correcções', 'Repor palavras-passe', 'Vigiar os registos', 'Alertar os clientes'],
+  actions: ['Bloquear os IOCs', 'Aplicar as correcções', 'Repor palavras-passe', 'Monitorizar os registos', 'Alertar os clientes'],
   labels: { incident: 'Incidente', affected: 'Afectado', interface: 'Interface', level: 'Nível', status: 'Estado', iocs: 'IOCs', act: 'Agir já', contact: 'Contacto' },
   activated: 'activado em',
   noInstitution: '[Instituição]',
@@ -30,7 +30,7 @@ const pt = {
   exampleInstitution: 'Instituição Fictícia',
   exampleWhat: 'Página falsa imita o portal e pede o código de confirmação',
   exampleAffected: 'Clientes do canal móvel. Nenhum sistema interno',
-  exampleAct: 'Bloquear os IOCs\nVigiar os registos',
+  exampleAct: 'Bloquear os IOCs\nMonitorizar os registos',
   exampleContact: 'Responsável de turno (fictício)',
 };
 export type Words = typeof pt;
@@ -52,7 +52,7 @@ const en: Words = {
   status: ['Active', 'Contained', 'Resolved'],
   endpoint: { external: 'external', internal: 'internal' },
   actions: ['Block the IOCs', 'Apply the fixes', 'Reset passwords', 'Watch the logs', 'Alert clients'],
-  labels: { incident: 'Incident', affected: 'Affected', interface: 'Endpoint', level: 'Cut', status: 'Status', iocs: 'IOCs', act: 'Act now', contact: 'Contact' },
+  labels: { incident: 'Incident', affected: 'Affected', interface: 'Endpoint', level: 'Level', status: 'Status', iocs: 'IOCs', act: 'Act now', contact: 'Contact' },
   activated: 'activated on',
   noInstitution: '[Institution]',
   noType: '[Incident type]',

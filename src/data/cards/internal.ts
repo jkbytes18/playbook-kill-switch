@@ -7,7 +7,7 @@ export const internalCards: ShutdownCard[] = [
     title: t('Isolar o core banking', 'Isolate core banking'),
     summary: t(
       'Protege os saldos e as transacções. Pára quase todos os canais: use só se os isolamentos anteriores não bastarem.',
-      'Protects balances and transactions. Stops almost every channel: use it only if earlier cuts are not enough.',
+      'Protects balances and transactions. Stops almost every channel: use it only if earlier isolations are not enough.',
     ),
     trigger: [
       t('Saldos ou movimentos alterados sem origem conhecida', 'Balances or entries changed with no known origin'),
@@ -15,7 +15,7 @@ export const internalCards: ShutdownCard[] = [
       t('Malware num sistema vizinho, sem barreira entre os dois', 'Malware on a neighbouring system, with no barrier in between'),
     ],
     steps: [
-      t('Confirme que suspender os canais ou a integração não é suficiente.', 'Confirm that cutting the channels or the integration layer is not enough.'),
+      t('Confirme que suspender os canais ou a integração não é suficiente.', 'Confirm that suspending the channels or the integration layer is not enough.'),
       t('Avise os pagamentos, a tesouraria e os operadores ligados.', 'Warn payments, treasury and the connected operators.'),
       t('Congele novas ordens e deixe liquidar as aceites.', 'Freeze new orders and let accepted ones settle.'),
       t('Feche o lote e faça uma cópia dos saldos.', 'Close the batch and take a copy of the balances.'),
@@ -33,18 +33,18 @@ export const internalCards: ShutdownCard[] = [
       t('Cópia dos saldos e do lote do dia', "Copy of balances and the day's batch"),
       t('Sessões e contas de administração activas', 'Active sessions and admin accounts'),
     ],
-    clientImpact: t('Muito alto. A maioria dos canais pára. Prepare a mensagem aos clientes antes do isolamento.', 'Very high. Most channels stop. Prepare the message to clients before the cut.'),
+    clientImpact: t('Muito alto. A maioria dos canais pára. Prepare a mensagem aos clientes antes do isolamento.', 'Very high. Most channels stop. Prepare the message to clients before the isolation.'),
   },
   {
     id: 'virtualisation',
-    title: t('Bloquear a gestão da virtualização', 'Cut virtualisation management'),
+    title: t('Bloquear a gestão da virtualização', 'Block virtualisation management'),
     summary: t(
       'Fecha as consolas que controlam muitos servidores ao mesmo tempo. As máquinas continuam a funcionar.',
       'Closes the consoles that control many servers at once. The machines keep working.',
     ),
     trigger: [
       t('Entrada desconhecida na consola de virtualização', 'Unknown login to the virtualisation console'),
-      t('Máquinas desligadas, copiadas ou cifradas em série', 'Machines powered off, copied or encrypted in series'),
+      t('Máquinas desligadas, copiadas ou cifradas em série', 'Machines powered off, copied or encrypted one after another'),
       t('Interface de gestão acessível fora da sua rede', 'Management interface reachable from outside its network'),
     ],
     steps: [
@@ -59,21 +59,21 @@ export const internalCards: ShutdownCard[] = [
     ],
     order: t(
       'Isole primeiro as cópias de segurança: quem controla a virtualização tenta apagá-las. Não desligue os servidores de virtualização.',
-      'Isolate the backups beforehand: whoever controls virtualisation tries to delete them. Do not power off the hosts.',
+      'Isolate the backups first: an attacker who controls virtualisation will try to delete them. Do not power off the hosts.',
     ),
     evidenceFirst: [
       t('Registos da consola e dos servidores de virtualização', 'Console and host logs'),
       t('Memória das máquinas afectadas', 'Memory of the affected machines'),
       t('Lista de contas com acesso à gestão', 'List of accounts with management access'),
     ],
-    clientImpact: t('Nenhum, se for bloqueada só a gestão. Suspender uma máquina pára o serviço que nela corre.', 'None when only management is cut. Suspending a machine stops the service it runs.'),
+    clientImpact: t('Nenhum, se for bloqueada só a gestão. Suspender uma máquina pára o serviço que nela corre.', 'None if only management is blocked. Suspending a machine stops the service it runs.'),
   },
   {
     id: 'data-stores',
-    title: t('Bloquear o acesso a bases de dados e ficheiros', 'Cut databases and file shares'),
+    title: t('Bloquear o acesso a bases de dados e ficheiros', 'Block access to databases and file shares'),
     summary: t(
       'Impede o roubo ou a cifra de dados. As partilhas passam a só de leitura; nas bases de dados, o acesso é bloqueado conta a conta.',
-      'Stops data being stolen or encrypted. Shares become read-only; databases are cut account by account.',
+      'Stops data being stolen or encrypted. Shares become read-only; database access is blocked account by account.',
     ),
     trigger: [
       t('Muitos ficheiros alterados ou renomeados em segundos', 'Many files changed or renamed within seconds'),
@@ -86,7 +86,7 @@ export const internalCards: ShutdownCard[] = [
       t('Na base de dados, revogue só os acessos da aplicação ou conta afectada.', 'On the database, revoke only the access of the affected application or account.'),
       t('Se não souber qual é a conta, feche o segmento das bases de dados.', 'If you do not know which account it is, close the database segment.'),
       t('Tente gravar um ficheiro de teste e confirme a recusa.', 'Try to save a test file and confirm the refusal.'),
-      t('Confirme zero ligações activas das contas afectadas.', 'Confirm zero active connections from the revoked accounts.'),
+      t('Confirme zero ligações activas das contas afectadas.', 'Confirm zero active connections from the affected accounts.'),
       t('Determine que dados saíram, com os registos de tráfego.', 'Work out what data left, using the traffic logs.'),
       t('Registe as horas e avise os responsáveis das aplicações.', 'Record the times and tell the application owners.'),
     ],
@@ -99,14 +99,14 @@ export const internalCards: ShutdownCard[] = [
       t('Exemplos de ficheiros alterados e nota do atacante', "Samples of altered files and the attacker's note"),
       t('Volume de dados enviado para fora', 'Volume of data sent out'),
     ],
-    clientImpact: t('Nenhum ao passar as partilhas a modo só de leitura. Bloquear uma conta da base de dados pára o canal que a usa.', 'None when shares go read-only. Revoking a database account stops the channel that uses it.'),
+    clientImpact: t('Nenhum ao passar as partilhas a modo só de leitura. Bloquear uma conta da base de dados pára o canal que a usa.', 'None when shares go read-only. Blocking a database account stops the channel that uses it.'),
   },
   {
     id: 'backups',
     title: t('Proteger as cópias de segurança', 'Protect the backups'),
     summary: t(
       'Desliga o repositório da rede para o proteger, não para o parar. Faça-o cedo: sem cópias, não há recuperação.',
-      'Takes the repository off the network to save it, not to stop it. Do it early: without backups there is no recovery.',
+      'Takes the repository off the network to protect it, not to stop it. Do it early: without backups there is no recovery.',
     ),
     trigger: [
       t('Suspeita de ransomware ou de conta de administração comprometida', 'Suspected ransomware or compromised admin account'),
@@ -117,14 +117,14 @@ export const internalCards: ShutdownCard[] = [
       t('Bloqueie a eliminação e a alteração de cópias.', 'Block the deletion and alteration of backups.'),
       t('Desligue o repositório da rede.', 'Take the repository off the network.'),
       t('Confirme que nenhum servidor chega ao repositório.', 'Confirm that no server can reach the repository.'),
-      t('Confirme onde está a cópia desligada e quem pode aceder a ela.', 'Confirm where the offline copy is and who can handle it.'),
+      t('Confirme onde está a cópia desligada e quem pode aceder a ela.', 'Confirm where the offline copy is and who can access it.'),
       t('Anote a última cópia feita antes do início do ataque.', 'Write down the last backup made before the attack began.'),
-      t('Bloqueie as contas da consola, excepto a de emergência.', 'Suspend the console accounts, except the break-glass one.'),
+      t('Bloqueie as contas da consola, excepto a de emergência.', 'Block the console accounts, except the break-glass one.'),
       t('Registe as horas e as cópias em falta.', 'Record the times and any missing backups.'),
     ],
     order: t(
       'Pertence ao grupo S0: faça-o ao mesmo tempo que os primeiros isolamentos. Não reponha dados antes de confirmar que o atacante saiu.',
-      'Belongs to group S0: do it at the same time as the first cuts. Do not restore data before confirming that the attacker is gone.',
+      'Belongs to group S0: do it at the same time as the first isolations. Do not restore data before confirming that the attacker is gone.',
     ),
     evidenceFirst: [
       t('Registos da consola de cópias', 'Backup console logs'),
@@ -135,13 +135,13 @@ export const internalCards: ShutdownCard[] = [
   },
   {
     id: 'integration',
-    title: t('Interromper rotas da camada de integração', 'Cut integration layer routes'),
+    title: t('Interromper rotas da camada de integração', 'Interrupt integration layer routes'),
     summary: t(
       'Fecha só as rotas do canal atacado. Parar a camada inteira pára quase todos os canais.',
       'Closes only the routes of the attacked channel. Stopping the whole layer stops almost every channel.',
     ),
     trigger: [
-      t('Canal já suspenso, mas os pedidos continuam por outra rota', 'Channel already cut, but requests continue by another route'),
+      t('Canal já suspenso, mas os pedidos continuam por outra rota', 'Channel already suspended, but requests continue by another route'),
       t('Serviço interno a chamar APIs que não costuma usar', 'Internal service calling APIs it does not normally use'),
       t('Segredo de uma conta de serviço exposto', 'Secret of a service account exposed'),
     ],
@@ -150,20 +150,20 @@ export const internalCards: ShutdownCard[] = [
       t('Desactive só as rotas do canal afectado.', 'Disable only the routes of the affected channel.'),
       t('Revogue o segredo da conta de serviço usada nessa rota.', 'Revoke the secret of the service account used on that route.'),
       t('Se o abuso continuar, pare a entrada de mensagens e mantenha as filas.', 'If abuse continues, stop incoming messages and keep the queues.'),
-      t('Confirme que as filas não crescem com pedidos da rota interrompida.', 'Confirm that the queues do not grow with requests from the cut route.'),
+      t('Confirme que as filas não crescem com pedidos da rota interrompida.', 'Confirm that the queues do not grow with requests from the interrupted route.'),
       t('Separe as mensagens suspeitas antes de tratar a fila.', 'Set aside suspicious messages before processing the queue.'),
       t('Registe as horas, as rotas e o tamanho das filas.', 'Record the times, the routes and the size of the queues.'),
     ],
     order: t(
       'Suspenda primeiro o canal. Use esta ficha se isso falhar. Parar tudo afecta portais, APIs, USSD, ATM, POS e pagamentos.',
-      'Cut at the channel first. Use this card if that fails. Stopping everything affects portals, APIs, USSD, ATMs, POS and payments.',
+      'Suspend the channel first. Use this card if that fails. Stopping everything affects portals, APIs, USSD, ATMs, POS and payments.',
     ),
     evidenceFirst: [
       t('Registos dos pedidos por rota e por conta de serviço', 'Request logs by route and by service account'),
       t('Cópia das mensagens em fila', 'Copy of the queued messages'),
       t('Alterações recentes às rotas', 'Recent changes to the routes'),
     ],
-    clientImpact: t('Pára só o canal da rota interrompida. Se parar a camada inteira, param quase todos.', 'Only the channel on the cut route stops. If the whole layer stops, almost all of them do.'),
+    clientImpact: t('Pára só o canal da rota interrompida. Se parar a camada inteira, param quase todos.', 'Only the channel on the interrupted route stops. If the whole layer stops, almost all channels stop.'),
   },
   {
     id: 'branches',
@@ -202,7 +202,7 @@ export const internalCards: ShutdownCard[] = [
     title: t('Isolar postos de trabalho', 'Isolate workstations'),
     summary: t(
       'Separa o posto da rede em segundos e guarda as provas. Pode ser automático, porque atinge uma só pessoa.',
-      'Separates the workstation from the network in seconds and keeps the evidence. It can be automatic, because it affects one person.',
+      'Separates the workstation from the network in seconds and keeps the evidence. It can be automatic, because it affects only one person.',
     ),
     trigger: [
       t('Alerta de malware com execução confirmada', 'Malware alert with confirmed execution'),
@@ -212,7 +212,7 @@ export const internalCards: ShutdownCard[] = [
     steps: [
       t('Isole o posto pela ferramenta de protecção, sem o desligar.', 'Isolate the workstation with the protection tool, without powering it off.'),
       t('Se a ferramenta não responder, retire o cabo e desligue a rede sem fios.', 'If the tool does not respond, remove the cable and switch off wireless.'),
-      t('Termine as sessões da conta usada no posto.', 'Revoke the sessions of the account used on the workstation.'),
+      t('Termine as sessões da conta usada no posto.', 'End the sessions of the account used on the workstation.'),
       t('Confirme que o posto só comunica com a consola de protecção.', 'Confirm that the workstation talks only to the protection console.'),
       t('Procure os mesmos sinais nos outros postos.', 'Look for the same signs on the other workstations.'),
       t('Fale com o colaborador sem o culpar: pergunte o que viu e quando.', 'Talk to the staff member without blame: ask what they saw and when.'),
@@ -220,7 +220,7 @@ export const internalCards: ShutdownCard[] = [
     ],
     order: t(
       'Isole o posto e bloqueie a conta ao mesmo tempo. Se houver mais de cinco postos afectados, isole o segmento e veja a ficha de identidades.',
-      'Cut the workstation and the account at the same time. If more than five are affected, isolate the segment and see the identity card.',
+      'Isolate the workstation and block the account at the same time. If more than five workstations are affected, isolate the segment and see the isolation card for identities.',
     ),
     evidenceFirst: [
       t('Memória do posto', "The workstation's memory"),
@@ -234,7 +234,7 @@ export const internalCards: ShutdownCard[] = [
     title: t('Isolar servidores', 'Isolate servers'),
     summary: t(
       'Separa da rede o servidor comprometido e mantém o serviço noutro, se existir. Nunca o desligue da corrente.',
-      'Separates the compromised server from the network and keeps the service on another, if there is one. Never cut its power.',
+      'Separates the compromised server from the network and keeps the service on another, if there is one. Never power it off.',
     ),
     trigger: [
       t('Programa ou tarefa desconhecida num servidor', 'Unknown program or task on a server'),
@@ -272,46 +272,46 @@ export const internalCards: ShutdownCard[] = [
     trigger: [
       t('Publicação feita sem revisão ou fora do horário', 'Release made without review or outside hours'),
       t('Pacote externo comprometido usado no código', 'Compromised external package used in the code'),
-      t('Chave de publicação exposta', 'Publishing key exposed'),
+      t('Chave de publicação exposta', 'Release key exposed'),
     ],
     steps: [
       t('Pare todas as publicações em curso e agendadas.', 'Stop all running and scheduled releases.'),
-      t('Revogue as chaves de publicação.', 'Revoke the publishing keys.'),
+      t('Revogue as chaves de publicação.', 'Revoke the release keys.'),
       t('Se a consola estiver comprometida, bloqueie o acesso do CI/CD à produção.', 'If the console is compromised, block CI/CD access to production.'),
       t('Tente uma publicação de teste e confirme a recusa.', 'Try a test release and confirm the refusal.'),
       t('Liste o que foi publicado desde a primeira alteração suspeita.', 'List what was released since the first suspicious change.'),
-      t('Reponha a última versão limpa nos serviços afectados.', 'Put back the last clean version on the affected services.'),
+      t('Reponha a última versão limpa nos serviços afectados.', 'Restore the last clean version on the affected services.'),
       t('Renove os segredos a que o CI/CD tinha acesso.', 'Renew the secrets CI/CD had access to.'),
       t('Registe as horas e as versões.', 'Record the times and the versions.'),
     ],
     order: t(
       'Pare as publicações antes de repor versões. Durante a suspensão, as correcções urgentes são feitas manualmente, por duas pessoas.',
-      'Stop releases before putting versions back. During the cut, urgent fixes are made by hand, by two people.',
+      'Stop releases before restoring versions. During the suspension, urgent fixes are made manually, by two people.',
     ),
     evidenceFirst: [
       t('Registos das publicações', 'Release logs'),
       t('Alterações ao código e quem as aprovou', 'Code changes and who approved them'),
       t('Cópia dos pacotes usados', 'Copy of the packages used'),
     ],
-    clientImpact: t('Nenhum directo. Repor uma versão pode parar um canal por alguns minutos.', 'None directly. Putting back a version may stop a channel for a few minutes.'),
+    clientImpact: t('Nenhum directo. Repor uma versão pode parar um canal por alguns minutos.', 'No direct impact. Restoring a version may stop a channel for a few minutes.'),
   },
   {
     id: 'monitoring',
     title: t('Proteger a monitorização', 'Protect monitoring'),
     summary: t(
       'Não suspenda a monitorização: é com ela que a equipa vê o ataque. Bloqueie o acesso de quem não faz parte da resposta.',
-      'Do not cut monitoring: it is how the team sees the attack. Cut access for anyone who is not part of the response.',
+      'Do not suspend monitoring: it is how the team sees the attack. Block access for anyone who is not part of the response.',
     ),
     trigger: [
       t('Registos em falta, apagados ou com horas alteradas', 'Logs missing, deleted or with altered times'),
-      t('Regra de alerta desactivada sem pedido', 'Alert rule switched off without a request'),
+      t('Regra de alerta desactivada sem pedido', 'Alert rule disabled without a request'),
       t('Entrada desconhecida na consola do SIEM', 'Unknown login to the SIEM console'),
     ],
     steps: [
       t('Limite o acesso às contas da equipa de resposta.', "Limit access to the response team's accounts."),
       t('Termine todas as outras sessões.', 'End all other sessions.'),
       t('Copie os registos para um local só de escrita.', 'Copy the logs to a write-only location.'),
-      t('Reactive as regras de alerta que foram desactivadas.', 'Switch back on the alert rules that were turned off.'),
+      t('Reactive as regras de alerta que foram desactivadas.', 'Re-enable the alert rules that were disabled.'),
       t('Se um agente ou servidor de recolha estiver comprometido, isole só esse.', 'If an agent or collection server is compromised, isolate only that one.'),
       t('Confirme que as contas normais não entram e que os eventos chegam.', 'Confirm that normal accounts cannot log in and that events arrive.'),
       t('Procure falhas nos registos desde o início do ataque.', 'Look for gaps in the logs since the attack began.'),
@@ -319,7 +319,7 @@ export const internalCards: ShutdownCard[] = [
     ],
     order: t(
       'É o primeiro passo do grupo S0. Sem registos fiáveis, não consegue confirmar nenhum isolamento. Se o SIEM falhar, use os registos locais.',
-      'It is the first step of group S0. Without reliable logs you cannot confirm any cut. If the SIEM fails, use local logs.',
+      'It is the first step of group S0. Without reliable logs you cannot confirm any isolation. If the SIEM fails, use local logs.',
     ),
     evidenceFirst: [
       t('Registo de acessos à própria consola', 'Access log of the console itself'),
@@ -352,7 +352,7 @@ export const internalCards: ShutdownCard[] = [
     ],
     order: t(
       'Revogue as chaves antes de parar as tarefas: assim o agente não conclui a acção em curso. Inclua as contas de serviço que ele usa.',
-      'Revoke the keys before stopping the tasks: that way the agent cannot finish the current action. The service accounts it uses count too.',
+      'Revoke the keys before stopping the tasks: that way the agent cannot finish the current action. Include the service accounts it uses.',
     ),
     evidenceFirst: [
       t('Histórico de instruções, decisões e acções do agente', "History of the agent's instructions, decisions and actions"),

@@ -16,22 +16,22 @@ import PageSources from '../../components/PageSources.astro';
 
 <Label kind="proposal" lang="en" />
 
-This is a reference playbook. It rests on a corporate governance model with an **enterprise risk management framework (ERMF)**: cyber risk is managed like the Institution's other risks, with a defined appetite, limits and owners. Each institution adapts it to its size and structure.
+This is a reference playbook. It is based on a corporate governance model with an **enterprise risk management framework (ERMF)**: cyber risk is managed like the Institution's other risks, with a defined appetite, limits and owners. Each institution adapts it to its size and structure.
 
 It separates three things:
 
 - **Executive accountability:** who answers for the result to the executive committee, the board and the regulator. It cannot be delegated.
 - **Operational responsibility:** who does the work, with authority delegated before the incident.
-- **Oversight:** who directs, follows and assesses, without operating.
+- **Oversight:** who sets direction, monitors and assesses, without running operations.
 
 It also separates two types of role:
 
-- **Operational role:** carries out and directs the daily work. This is the case of the CIO, the incident commander, the SOC, the CSIRT and the technical teams.
-- **Functional role:** sets rules and methods, advises and follows up, without giving execution orders. This is the case of the CISO, risk management and compliance.
+- **Operational role:** carries out and directs the daily work. This is the role of the CIO, the incident commander, the SOC, the CSIRT and the technical teams.
+- **Functional role:** sets rules and methods, advises and monitors, without giving operational orders. This is the role of the CISO, risk management and compliance.
 
 One team may have both links. The SOC and the CSIRT have a **hierarchical line** to the CIO, for daily work, and a **functional line** to the CISO, for methods, standards and access to data.
 
-The main governance duties set by the law and the regulator are in [Legal duties](#deveres). The model on this page is our proposal.
+The main governance duties imposed by the law and the regulator are in [Legal duties](#deveres). The model on this page is our proposal.
 
 </Section>
 <Section id="linhas" title="Three lines of defence">
@@ -47,7 +47,7 @@ The regulator requires the responsibilities of the lines of defence to be define
 
 <Label kind="legalDuty" lang="en" />
 
-Unless stated otherwise, the articles are from the guidelines approved by Aviso n.º 2/GBM/2024 (notice of the central bank), which applies to credit institutions and financial companies. Lei n.º 13/2026 covers public administration and the private sector. The duties are grouped by whom the text names. This summary is not exhaustive and does not replace reading the official text, which is in Portuguese.
+Unless stated otherwise, the articles are from the guidelines approved by Aviso n.º 2/GBM/2024 (notice of the central bank), which applies to credit institutions and financial companies. Lei n.º 13/2026 covers public administration and the private sector. The duties are grouped by the party that the text names. This summary is not exhaustive and does not replace reading the official text, which is in Portuguese.
 
 <Governance part="duties" lang="en" />
 
@@ -78,7 +78,7 @@ The chief information officer is in the first line. The CIO answers for technolo
 
 The chief information security officer is in the second line. The CISO reports to the executive committee administratively and to the board functionally, with direct access. The CISO does not report to the CIO.
 
-We propose the CISO as the senior executive of article 14, who answers for implementing the strategy, and also as the person responsible for security under Lei n.º 13/2026, articles 48 and 50. Confirm this with legal.
+We propose the CISO as the senior executive of article 14, who answers for implementing the strategy, and also as the person responsible for security under Lei n.º 13/2026, articles 48 and 50. Confirm this with the legal team.
 
 <Governance part="ciso" lang="en" />
 
@@ -89,7 +89,7 @@ The notice does not expressly forbid the CISO from reporting to the CIO. In our 
 
 <Label kind="proposal" lang="en" />
 
-Every role has a name, a deputy and a number that answers at night. One person may hold several roles, as long as the [segregation](#segregacao) is respected.
+Every role has a name, a deputy and a phone number that is answered at night. One person may hold several roles, as long as the [segregation](#segregacao) is respected.
 
 <Roles lang="en" />
 
@@ -98,9 +98,9 @@ Every role has a name, a deputy and a number that answers at night. One person m
 
 <Label kind="proposal" lang="en" />
 
-RACI says who does the work (Responsible), who answers for the result (Accountable), who is consulted (Consulted) and who is told (Informed). Only one role answers for each activity. It is always an executive role, except for those of the board and internal audit. Some activities are [legal duties](#deveres): only the split of roles is a proposal.
+RACI shows who does the work (Responsible), who answers for the result (Accountable), who is consulted (Consulted) and who is informed (Informed). Only one role answers for each activity. It is always an executive role, except for those of the board and internal audit. Some activities are [legal duties](#deveres): only the split of roles is a proposal.
 
-From N1 to N4, on-duty staff decide without waiting, except for the [most sensitive isolations](/en/kill-switch/decision#duas-pessoas), which need an executive at any level. The CIO answers for the result, because the team acts with authority delegated by the CIO, within the framework approved by the board.
+From N1 to N4, on-duty staff decide without waiting, except for the [most sensitive isolations](/en/kill-switch/decision#duas-pessoas), which need an executive, whatever the level. The CIO answers for the result, because the team acts with authority delegated by the CIO, within the framework approved by the board.
 
 <Raci lang="en" />
 
@@ -111,7 +111,7 @@ The list of who prepares and approves each notice is in [Notifications](/en/noti
 
 <Label kind="proposal" lang="en" />
 
-Article 33 requires a timely escalation process for suspicious or unusual activity. The cases, recipients and timings below are a proposal. Escalation informs and asks for decisions: it does not suspend an isolation that is already authorised.
+Article 33 requires a timely escalation process for suspicious or unusual activity. The cases, recipients and timings below are a proposal. Escalation informs and asks for decisions: it does not hold up an isolation that is already authorised.
 
 <Governance part="escalation" lang="en" />
 
@@ -140,17 +140,17 @@ The business owner of the endpoint is the risk owner. Whoever gives an opinion d
 
 An automated attack does not wait for the morning. Choose the model you can sustain every day of the year:
 
-- **Own shifts:** someone awake at any hour. The fastest and the most expensive.
+- **Own shifts:** someone is on duty at any hour. The fastest and the most expensive.
 - **On call:** an analyst and an engineer respond within minutes, with secure remote access.
-- **Contracted SOC:** a vendor monitors and cuts at N1 and N2, with written authority in the contract. The CIO still answers for the result, and every cut is reported to the on-duty lead at once.
+- **Contracted SOC:** a vendor monitors and isolates at N1 and N2, with written authority in the contract. The CIO still answers for the result, and every isolation is reported to the on-duty lead at once.
 - **Shared:** several small institutions split one service. Access and logs stay separate.
 
 <div class="checklist">
 
 - The rota has a holder and a deputy for every critical role
-- Two executives can always be reached, the holder and the second
+- Two executives can always be reached, the holder and the deputy
 - Numbers are tested every week, out of hours
-- The rota is printed and off the network
+- The rota is printed and kept off the network
 - Public holidays, leave and strikes are covered
 - Nobody runs an incident for more than 12 hours in a row
 
@@ -163,20 +163,20 @@ An automated attack does not wait for the morning. Choose the model you can sust
 
 Four people are enough to begin, each with a deputy:
 
-1. **Whoever leads:** commander, and link to the executive committee.
-2. **Whoever cuts:** infrastructure, applications and payments, with vendor support.
-3. **Whoever reports:** compliance and legal.
-4. **Whoever speaks:** clients, staff and media.
+1. **Who leads:** commander, and link to the executive committee.
+2. **Who isolates:** infrastructure, applications and payments, with vendor support.
+3. **Who reports:** compliance and legal.
+4. **Who speaks:** clients, staff and media.
 
-Whoever leads should not be the one cutting. A person doing both loses sight of the whole.
+The person who leads should not be the person who isolates. Anyone doing both loses sight of the whole picture.
 
-The CISO role is a fifth function. It may be held by an executive from outside IT, or by a shared or contracted person, but never by whoever leads or cuts.
+The CISO role is a fifth function. It may be held by an executive from outside IT, or by a shared or contracted person, but never by the person who leads or the person who isolates.
 
 If you cannot separate everything, compensate:
 
 - An executive reviews, on the next working day, whatever one person both decided and carried out.
 - Someone outside the team reads each report before it is sent, or on the same day if it is urgent.
-- The independent assessment may be contracted, but never to whoever runs the systems.
+- The independent assessment may be contracted, but never to those who run the systems.
 - The board approves in writing each case of combined roles, and reviews it every year.
 
 </Section>
@@ -190,7 +190,7 @@ If you cannot separate everything, compensate:
 4. Set the tolerance and appetite limits, and who decides above each one.
 5. Check the segregation pairs against the real rota.
 6. Ask for the opinion of legal, compliance and internal audit.
-7. Name the committee that follows cyber risk, with written terms of reference.
+7. Name the committee that monitors cyber risk, with written terms of reference.
 8. Take the delegation framework to the board and schedule the yearly review.
 
 </Section>

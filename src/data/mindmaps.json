@@ -591,7 +591,7 @@
                 },
                 "description": {
                   "pt": "Acompanha os sistemas e investiga alertas.",
-                  "en": "Watches systems and investigates alerts."
+                  "en": "Monitors systems and investigates alerts."
                 },
                 "children": [
                   {
@@ -716,7 +716,7 @@
                 },
                 "description": {
                   "pt": "Suspende rapidamente um serviço, bloqueia uma conta ou interrompe uma ligação sob ataque.",
-                  "en": "Quickly cuts off a service, account or connection under attack."
+                  "en": "Quickly suspends a service, blocks an account or disconnects a link under attack."
                 },
                 "page": "/kill-switch",
                 "children": [
@@ -724,7 +724,7 @@
                     "id": "seg-kill-1",
                     "label": {
                       "pt": "Registos de interfaces",
-                      "en": "Endpoint registers"
+                      "en": "Interface registers"
                     },
                     "children": []
                   },
@@ -732,7 +732,7 @@
                     "id": "seg-kill-2",
                     "label": {
                       "pt": "Fichas de isolamento",
-                      "en": "Shutdown cards"
+                      "en": "Isolation cards"
                     },
                     "children": []
                   }
@@ -832,7 +832,7 @@
                 "id": "seg-forn",
                 "label": {
                   "pt": "Risco de fornecedores",
-                  "en": "Supplier risk"
+                  "en": "Vendor risk"
                 },
                 "description": {
                   "pt": "Avalia e controla quem presta serviços à Instituição.",
@@ -984,7 +984,7 @@
                 },
                 "description": {
                   "pt": "Entra na Instituição através de um fornecedor ou software.",
-                  "en": "Reaches the Institution through a supplier or software."
+                  "en": "Reaches the Institution through a vendor or software."
                 },
                 "children": []
               },
@@ -996,7 +996,7 @@
                 },
                 "description": {
                   "pt": "Uso indevido de acessos por alguém de dentro da Instituição.",
-                  "en": "Misuse of access by someone on the inside."
+                  "en": "Misuse of access by someone inside the Institution."
                 },
                 "children": []
               }
@@ -1298,7 +1298,7 @@
                 },
                 "description": {
                   "pt": "Os mínimos estão na lei. O detalhe é remetido para regulamento.",
-                  "en": "The minimum is in the law. Details follow in regulation."
+                  "en": "The minimum is in the law. The detail is left to regulation."
                 },
                 "status": "pending",
                 "links": [
@@ -2134,7 +2134,7 @@
             },
             "description": {
               "pt": "Coordenação e governação, sob presidência do Primeiro-Ministro. A lei cria-o; não foi confirmado se já funciona.",
-              "en": "Coordination and governance, chaired by the Prime Minister. The law creates it; whether it is working yet has not been confirmed."
+              "en": "Coordination and governance, chaired by the Prime Minister. The law creates it; whether it is already operating has not been confirmed."
             },
             "status": "to-confirm",
             "links": [
@@ -2878,7 +2878,7 @@
                 },
                 "description": {
                   "pt": "Aplicar o menor isolamento que contenha o ataque.",
-                  "en": "Use the smallest cut that stops the attack."
+                  "en": "Use the smallest isolation that contains the attack."
                 },
                 "page": "/kill-switch",
                 "children": []
@@ -2891,7 +2891,7 @@
                 },
                 "description": {
                   "pt": "Guardar registos antes de alterar sistemas, sempre que for seguro.",
-                  "en": "Keep logs before changing systems, whenever it is safe."
+                  "en": "Save logs before changing systems, whenever it is safe."
                 },
                 "children": []
               },
@@ -2928,7 +2928,7 @@
             },
             "description": {
               "pt": "Duas contagens de prazo: uma para pagamentos parados, em minutos, e outra para incidentes de nível médio, alto ou crítico.",
-              "en": "Two clocks: one for payment outages, counted in minutes, and one for incidents at medium, high or critical level."
+              "en": "Two sets of deadlines: one for payment outages, counted in minutes, and one for incidents at medium, high or critical level."
             },
             "status": "in-force",
             "links": [
@@ -3201,7 +3201,7 @@
             },
             "description": {
               "pt": "Se houver suspeita de crime. Envolver a área jurídica. Notificar o CSIRT Nacional não substitui a participação às autoridades.",
-              "en": "If a crime is suspected. Involve legal advisers. Notifying the National CSIRT does not replace reporting to the authorities."
+              "en": "If a crime is suspected. Involve the legal team. Notifying the National CSIRT does not replace reporting to the authorities."
             },
             "links": [
               {

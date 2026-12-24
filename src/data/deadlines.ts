@@ -31,7 +31,7 @@ export const deadlines = {
   'outage-preliminary': {
     recipient: bank, report: t('Pagamentos indisponíveis por mais de 10 minutos: relatório preliminar', 'Payments unavailable for more than 10 minutes: preliminary report'),
     limit: t('15 minutos', '15 minutes'), from: start, minutes: 15, duty: 'payment-outage', sources: ['L-05'],
-    toConfirm: t('O texto não prevê excepção para uma suspensão deliberada. Assuma que também conta.', 'The text makes no exception for a deliberate shutdown. Assume that it counts too.'),
+    toConfirm: t('O texto não prevê excepção para uma suspensão deliberada. Assuma que também conta.', 'The text makes no exception for a deliberate suspension. Assume that it counts too.'),
   },
   'outage-interim': {
     recipient: bank, report: t('Pagamentos indisponíveis por mais de 10 minutos: relatório intermédio', 'Payments unavailable for more than 10 minutes: interim report'),
@@ -71,8 +71,8 @@ export const deadlines = {
   },
   'incident-short': {
     recipient: bank, report: t('Incidente resolvido em menos de 24 horas: relatórios intermédio e final', 'Incident resolved in under 24 hours: interim and final reports'),
-    limit: t('5 dias', '5 days'), from: t('O aviso não indica', 'The notice does not say'), minutes: null, duty: null, sources: ['L-02'],
-    toConfirm: t('O texto não indica se são dias úteis nem desde quando contam. Conte dias de calendário a partir do relatório preliminar.', 'The text does not say if these are working days, or when they start. Count calendar days from the preliminary report.'),
+    limit: t('5 dias', '5 days'), from: t('O aviso não indica', 'Not stated in the notice'), minutes: null, duty: null, sources: ['L-02'],
+    toConfirm: t('O texto não indica se são dias úteis nem desde quando contam. Conte dias de calendário a partir do relatório preliminar.', 'The text does not state whether these are working days, or when the count starts. Count calendar days from the preliminary report.'),
   },
   'csirt-notice': {
     recipient: csirts, report: t('Incidente cibernético com impacto significativo', 'Cyber incident with a significant impact'),
@@ -80,11 +80,11 @@ export const deadlines = {
   },
   'csirt-monthly': {
     recipient: csirts, report: t('Relatório da resposta e resolução do incidente', 'Report on the response to and resolution of the incident'),
-    limit: t('Mensal', 'Monthly'), from: t('A lei não indica', 'The law does not say'), minutes: null, duty: null, sources: ['L-07'], toConfirm: null,
+    limit: t('Mensal', 'Monthly'), from: t('A lei não indica', 'Not stated in the law'), minutes: null, duty: null, sources: ['L-07'], toConfirm: null,
   },
   'quarterly': {
     recipient: bank, report: t('Relação agregada dos incidentes do trimestre', 'Aggregate list of the incidents in the quarter'),
-    limit: t('Até ao dia 15 do mês seguinte', 'By day 15 of the following month'), from: t('Fim do trimestre', 'End of the quarter'),
+    limit: t('Até ao dia 15 do mês seguinte', 'By the 15th of the following month'), from: t('Fim do trimestre', 'End of the quarter'),
     minutes: null, duty: null, sources: ['L-02', 'L-03'], toConfirm: null,
   },
 } as const satisfies Record<string, Deadline>;
