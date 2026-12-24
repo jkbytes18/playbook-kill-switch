@@ -137,3 +137,41 @@ test('NAV-4 printing leaves out what only works on a screen', async ({ page }) =
   for (const s of ['.page-tools', '.emergency-bar', '.around', '.search-link', '.strip', '.menu', '.section-share', '.breadcrumbs']) await expect(page.locator(s).first(), s).toBeHidden();
   await expect(page.locator('h1')).toBeVisible();
 });
+
+test('DES-5 the contents list is a sheet on phones and a column on computers', async ({ page }) => {
+  await page.goto('/notificacoes');
+  const button = page.locator('.toc-button'), list = page.locator('#toc-list'), link = list.locator('a').nth(2);
+  if ((page.viewportSize()?.width ?? 0) < 1024) {
+    await expect(list).toBeHidden();
+    await button.click();
+    await expect(list).toBeVisible();
+    const small = await list.locator('a').evaluateAll((all) => all.filter((a) => a.getBoundingClientRect().height < 43.5).length);
+    expect(small).toBe(0);
+    await link.click();
+    await expect(list).toBeHidden();
+  } else {
+    await expect(button).toBeHidden();
+    await expect(list).toBeVisible();
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'true');
+  }
+  // The heading is not covered by the bars on top.
+  const id = new URL(page.url()).hash.slice(1);
+  await expect.poll(() => page.evaluate((at) => {
+    const box = document.getElementById(at)?.querySelector('h2')?.getBoundingClientRect();
+    return box ? document.elementFromPoint(box.left + 10, box.top + box.height / 2)?.closest('h2') !== null : false;
+  }, id)).toBe(true);
+});
+
+test('DES-5 long entries fold on phones and are always open on wider screens', async ({ page, browserName }) => {
+  await page.goto('/en/notifications');
+  const fold = page.locator('.fold').first(), inside = fold.locator('dd').first();
+  if ((page.viewportSize()?.width ?? 0) < 768) {
+    await expect(inside).toBeHidden();
+    await fold.locator('summary').click();
+    await expect(inside).toBeVisible();
+  } else if (browserName === 'chromium') {
+    await expect(fold.locator('summary')).toBeHidden();
+    await expect(inside).toBeVisible();
+  }
+});

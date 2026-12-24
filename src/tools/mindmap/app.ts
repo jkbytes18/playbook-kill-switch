@@ -16,7 +16,7 @@ function start(app: HTMLElement): void {
   const stage = get('#mm-stage'), scene = get('#mm-scene'), panel = get('#mm-panel'), panelBody = get('#mm-panel-body'), hint = get('#mm-hint'), path = get('#mm-path'), live = get('#mm-live'), why = get('#mm-why'), whyText = get('#mm-why-text');
   const legend = get<HTMLDetailsElement>('#mm-legend'), exploreButton = get<HTMLButtonElement>('#mm-explore');
   const act = (name: string) => get<HTMLButtonElement>(`[data-do="${name}"]`);
-  const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 63.99rem)'), coarse = matchMedia('(pointer: coarse)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 63.99rem)'), phone = matchMedia('(max-width: 47.99rem)'), coarse = matchMedia('(pointer: coarse)');
 
   const states = new Map<string, MapState>();
   const first = readHash(location.hash);
@@ -49,7 +49,8 @@ function start(app: HTMLElement): void {
   const webgl = canDo3d();
   let view: ViewName = '3d';
   let reason = '';
-  if (!webgl) { view = '2d'; reason = w.noWebgl; } else if (still.matches) { view = '2d'; reason = w.reducedMotion; } else if (lessData) { view = '2d'; reason = w.reducedData; }
+  // Phones start with the list. The 3D code is not even fetched until the reader asks for the map.
+  if (phone.matches) view = 'list'; else if (!webgl) { view = '2d'; reason = w.noWebgl; } else if (still.matches) { view = '2d'; reason = w.reducedMotion; } else if (lessData) { view = '2d'; reason = w.reducedData; }
 
   const list = new ListView(get('#lista'), maps.flatMap((m) => stateOf(m).index.items), lang, w, {
     focus: (item, keyboard) => { focus(item, keyboard ? 'list' : null); },
@@ -60,10 +61,10 @@ function start(app: HTMLElement): void {
 
   // Space taken by the panels, so that the subject stays clear of them (MAP-21) --------------------------------------
   const inset = (): Inset => {
-    const phone = narrow.matches, open = !panel.hidden && view !== 'list', bar = get('.mm-controls');
+    const small = narrow.matches, open = !panel.hidden && view !== 'list', bar = get('.mm-controls');
     return {
-      left: phone || !legend.open ? 0 : legend.offsetWidth + 16, right: !phone && open ? panel.offsetWidth + 16 : 0,
-      top: phone ? 52 : 8, bottom: phone && open ? panel.offsetHeight : bar.offsetHeight + 12,
+      left: small || !legend.open ? 0 : legend.offsetWidth + 16, right: !small && open ? panel.offsetWidth + 16 : 0,
+      top: small && !phone.matches ? 52 : 8, bottom: small && open ? panel.offsetHeight : bar.offsetHeight + 12,
     };
   };
   const options = (): DrawingOptions => ({
@@ -75,6 +76,7 @@ function start(app: HTMLElement): void {
   async function draw(): Promise<void> {
     const mine = ++ticket;
     if (view === 'list') { drop(); return; }
+    if (view === '3d' && !webgl) { fall(w.noWebgl); return; }
     if (drawing && drawn === view) return;
     drop();
     if (view === '2d') { drawing = new View2d(options()); drawn = '2d'; } else {
@@ -122,7 +124,8 @@ function start(app: HTMLElement): void {
     act('rotate').title = turning ? w.pause : w.play;
     act('rotate').setAttribute('aria-pressed', String(turning));
     legend.hidden = view === 'list';
-    exploreButton.hidden = !touch || view === 'list';
+    // In the full-screen map of a phone there is no page to scroll, so one finger always moves the map.
+    exploreButton.hidden = !touch || view === 'list' || phone.matches;
     exploreButton.textContent = exploring ? w.leave : view === '3d' ? w.explore : w.explore2d;
     exploreButton.setAttribute('aria-pressed', String(exploring));
     say();
@@ -134,7 +137,7 @@ function start(app: HTMLElement): void {
     const h = w.hint, over = moment.hover !== null;
     hint.classList.toggle('is-over', over);
     hint.textContent = moment.hold ? h.holding : touch
-      ? (view === '2d' ? h.touch2d : exploring ? h.touchExplore : state.focus ? h.touchFocus : h.touch)
+      ? (phone.matches ? (view === '2d' ? h.full2d : h.full3d) : view === '2d' ? h.touch2d : exploring ? h.touchExplore : state.focus ? h.touchFocus : h.touch)
       : (over ? h.mouseNode : view === '2d' ? h.mouse2d : state.focus ? h.mouseFocus : h.mouse);
   }
 
@@ -190,10 +193,11 @@ function start(app: HTMLElement): void {
     if (next === view) return;
     if (next !== '2d') reason = '';
     view = next;
-    exploring = false;
+    exploring = phone.matches && next !== 'list';
     show({ instant: true });
     void draw();
     if (next === 'list') list.reveal();
+    if (phone.matches && app.classList.contains('is-full') !== (next !== 'list')) full();
   }
   function stopTurning(): void { if (!turning) return; turning = false; drawing?.rotate(false); act('rotate').setAttribute('aria-pressed', 'false'); act('rotate').setAttribute('aria-label', w.play); }
   function setExploring(on: boolean): void { exploring = on; drawing?.explore(on || !touch); show({ move: false }); }
@@ -205,6 +209,7 @@ function start(app: HTMLElement): void {
     expand: () => { expandAll(state); show(); },
     collapse: () => { collapseAll(state); show(); },
     full: () => { full(); },
+    leave: () => { full(); },
     link: () => {
       const address = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? '';
       navigator.clipboard.writeText(address + hashOf(state.index.map, lang, state.focus?.id ?? null)).then(() => { tell(w.copied); }, () => { tell(w.copyFailed); });
@@ -212,6 +217,7 @@ function start(app: HTMLElement): void {
     rotate: () => { turning = !turning; drawing?.rotate(turning); show({ move: false }); },
     explore: () => { setExploring(!exploring); },
     try3d: () => { setView('3d'); },
+    open3d: () => { setView('3d'); stage.focus({ preventScroll: true }); },
     list: () => { setView('list'); list.enter(); },
     close,
     tall: () => { panel.classList.toggle('is-tall'); drawing?.show(state); },
@@ -241,6 +247,8 @@ function start(app: HTMLElement): void {
     b.setAttribute('aria-pressed', String(on));
     drawing?.resize();
     if (drawing) drawing.show(state, { instant: true });
+    // Leaving the map on a phone leads back to the list.
+    if (!on && phone.matches && view !== 'list') { setView('list'); act('open3d').focus(); }
   }
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && app.classList.contains('is-full')) setFull(false); });
 
@@ -400,6 +408,7 @@ function start(app: HTMLElement): void {
   if (first?.id) setFocus(state, state.index.byId.get(first.id) ?? null);
   app.classList.add('is-on');
   for (const el of app.querySelectorAll<HTMLElement>('[data-script]')) el.hidden = false;
+  act('open3d').hidden = !webgl;
   legend.open = !narrow.matches;
   const asked = location.hash !== '' && first !== null;
   show({ instant: true });

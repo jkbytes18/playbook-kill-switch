@@ -57,7 +57,7 @@ export class Labels {
     const defs = draw('defs');
     for (let level = 1; level <= 6; level++) {
       const gradient = draw('linearGradient', { id: `mm-g${level}`, x1: 0, y1: 0, x2: 1, y2: 1 });
-      gradient.append(draw('stop', { offset: 0, 'stop-color': colourOf(level) }), draw('stop', { offset: 0.5, 'stop-color': '#dfe8f5', 'stop-opacity': 0.75 }), draw('stop', { offset: 1, 'stop-color': colourOf(level) }));
+      gradient.append(draw('stop', { offset: 0, 'stop-color': colourOf(level) }), draw('stop', { offset: 0.5, 'stop-color': 'var(--map-text)', 'stop-opacity': 0.75 }), draw('stop', { offset: 1, 'stop-color': colourOf(level) }));
       defs.append(gradient);
     }
     this.hold.setAttribute('visibility', 'hidden');
@@ -78,16 +78,16 @@ export class Labels {
     const statusWidth = status ? widthOf(status, 13, 500) + 19 : 0;
     const width = Math.ceil(Math.max(text, statusWidth)) + 22, height = lines.length * line + (status ? 18 : 0) + 12;
     const group = draw('g', { class: 'mm-label', 'data-id': item.id });
-    group.append(draw('rect', { width, height, rx: 9, fill: '#070b16', 'fill-opacity': 0.88, stroke: `url(#mm-g${Math.min(6, item.level)})`, 'stroke-width': big ? 2 : 1.25 }));
+    group.append(draw('rect', { width, height, rx: 9, fill: 'var(--map-node)', 'fill-opacity': 0.88, stroke: `url(#mm-g${Math.min(6, item.level)})`, 'stroke-width': big ? 2 : 1.25 }));
     lines.forEach((words, i) => {
-      const t = draw('text', { x: width / 2, y: 6 + line * i + size * 0.98, 'text-anchor': 'middle', 'font-size': size, 'font-weight': 650, 'font-family': fontFamily, fill: '#fff' });
+      const t = draw('text', { x: width / 2, y: 6 + line * i + size * 0.98, 'text-anchor': 'middle', 'font-size': size, 'font-weight': 600, 'font-family': fontFamily, fill: 'var(--map-text)' });
       t.textContent = words;
       group.append(t);
     });
     if (status && item.node.status) {
       const x = (width - statusWidth) / 2, y = 6 + line * lines.length + 1;
-      const icon = draw('path', { d: statusPaths[item.node.status], transform: `translate(${x} ${y + 1}) scale(.875)`, fill: 'none', stroke: '#d5deeb', 'stroke-width': 1.6 });
-      const t = draw('text', { x: x + 19, y: y + 12, 'font-size': 13, 'font-weight': 500, 'font-family': fontFamily, fill: '#d5deeb' });
+      const icon = draw('path', { d: statusPaths[item.node.status], transform: `translate(${x} ${y + 1}) scale(.875)`, fill: 'none', stroke: 'var(--map-text-soft)', 'stroke-width': 1.6 });
+      const t = draw('text', { x: x + 19, y: y + 12, 'font-size': 13, 'font-weight': 500, 'font-family': fontFamily, fill: 'var(--map-text-soft)' });
       t.textContent = status;
       group.append(icon, t);
     }

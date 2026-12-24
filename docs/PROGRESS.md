@@ -105,8 +105,11 @@ Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not pu
 - [x] Phase 1, foundation: colours, letters and icons in one place, served from this site, with their licences linked on `/recursos`
 - [x] Phase 2, shared parts: header, phone menu, red strip, buttons, cards, forms, footer. `/styleguide` exists only in `npm run dev`
 - [x] Phase 3, artwork: made by the scripts in `scripts/brand/`, each with its own phone version. The padlock is a 3D render; the flat fallback was not needed. The photos are left out of the offline copy
-- [ ] Owner's approval of the style guide and artwork, before phase 4. **STOP**
-- [ ] Phases 4 to 7: home page, inner pages, clean-up, verification with Lighthouse
+- [x] Owner's approval of the style guide and artwork, 24 December 2026
+- [x] Phase 4, home page
+- [x] Phase 5, inner pages: contents list as a sheet on phones and a column from 1024 px, long entries folded on phones, network illustration on the kill switch page, maps as a list first on phones with the 3D map in the whole window on request, empty tick boxes on paper
+- [ ] Phase 6, clean-up
+- [ ] Phase 7, verification with Lighthouse, screenshots and report
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
 

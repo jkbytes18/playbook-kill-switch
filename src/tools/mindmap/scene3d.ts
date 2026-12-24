@@ -86,7 +86,7 @@ export class Scene3d implements Drawing {
     this.labels = new Labels(o.lang, o.statusText);
     this.density = Math.min(2, devicePixelRatio || 1);
     this.renderer = new WebGLRenderer({ canvas: this.canvas, antialias: true, stencil: false, powerPreference: 'low-power' });
-    this.renderer.setClearColor(0x000000, 1);
+    this.renderer.setClearColor(0x03080b, 1);
     this.canvas.setAttribute('aria-hidden', 'true');
     o.host.append(this.canvas, this.labels.svg);
     this.controls = new OrbitControls(this.camera, this.canvas);

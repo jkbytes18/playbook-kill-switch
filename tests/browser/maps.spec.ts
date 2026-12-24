@@ -8,8 +8,11 @@ const label = (page: Page, id: string) => page.locator(`#mm-scene [data-id="${id
 const lit = async (page: Page, id: string) => { await expect(app(page)).toHaveAttribute('data-focus', id); };
 /** Waits until the camera has arrived. */
 const still = async (page: Page) => { await expect(page.locator('#mm-scene')).toHaveAttribute('data-moving', 'false', { timeout: 15000 }); };
+const isPhone = (page: Page): boolean => (page.viewportSize()?.width ?? 0) < 768;
+/** Phones start with the list, so the map is opened first (MAP-19). */
 const open = async (page: Page, address: string, view: '3d' | '2d' | 'list' = '3d') => {
   await page.goto(address);
+  if (isPhone(page)) { await expect(app(page)).toHaveAttribute('data-view', 'list'); await page.locator('[data-do="open3d"]').click(); }
   await expect(page.locator('#mm-scene')).toHaveAttribute('data-frames', /\d/, { timeout: 15000 });
   if (view !== '3d') await page.locator(`[data-view-name="${view}"]`).click();
   await expect(app(page)).toHaveAttribute('data-view', view);
@@ -30,6 +33,31 @@ const empty = async (page: Page) => {
 };
 const mouseOnly = (name: string) => { test.skip(name !== 'chromium', 'mouse and keyboard on a computer'); };
 const touchOnly = (name: string) => { test.skip(name !== 'chromium-360', 'touch, through the browser\'s own input'); };
+
+test('MAP-19 MAP-20 MAP-42 phones start with the list, and the map opens in the whole window on request', async ({ page }) => {
+  test.skip(!isPhone(page), 'phone layout');
+  const asked: string[] = [];
+  page.on('request', (r) => asked.push(r.url()));
+  await page.goto('/mapas#leis');
+  await expect(app(page)).toHaveAttribute('data-view', 'list');
+  await page.waitForLoadState('networkidle');
+  expect(asked.filter((u) => u.includes('scene3d'))).toEqual([]);
+  await expect(page.locator('#mm-stage')).toBeHidden();
+  const start = page.locator('[data-do="open3d"]'), leave = page.locator('[data-do="leave"]'), reset = page.locator('[data-do="reset"]');
+  await expect(leave).toBeHidden();
+  await start.click();
+  await expect(app(page)).toHaveClass(/is-full/);
+  await expect(page.locator('#mm-scene canvas')).toHaveCount(1, { timeout: 15000 });
+  for (const button of [leave, reset]) { await expect(button).toBeInViewport({ ratio: 1 }); const b = await button.boundingBox(); expect(Math.min(b?.width ?? 0, b?.height ?? 0)).toBeGreaterThanOrEqual(43.5); }
+  await expect(page.locator('#mm-explore')).toBeHidden();
+  await leave.click();
+  await expect(app(page)).toHaveAttribute('data-view', 'list');
+  await expect(app(page)).not.toHaveClass(/is-full/);
+  await expect(start).toBeFocused();
+  await expect(page.locator('#mm-scene canvas')).toHaveCount(0);
+  // The page scrolls again.
+  await expect(page.locator('html')).not.toHaveClass(/mm-locked/);
+});
 
 test('MAP-1 MAP-31 opens in 3D, with a button per map', async ({ page }) => {
   await open(page, '/mapas');
@@ -226,9 +254,10 @@ test('Section 6, keyboard: every action works, and only while the map has the fo
   await expect(page.locator('#q')).toHaveValue(root.label.pt);
 });
 
-test('Section 6, touch: tap, empty space, hold, and one finger only after asking', async ({ page }, info) => {
+test('Section 6, touch on a tablet: tap, empty space, hold, and one finger only after asking', async ({ page }, info) => {
   touchOnly(info.project.name);
   test.slow();
+  await page.setViewportSize({ width: 820, height: 900 });
   await open(page, '/mapas#leis');
   const map = maps.find((m) => m.slug.pt === 'leis'), root = map?.root;
   if (!root) throw new Error('No map');
@@ -292,6 +321,29 @@ test('Section 6, touch: tap, empty space, hold, and one finger only after asking
   await lit(page, root.id);
   await page.locator('[data-do="close"]').click();
   await lit(page, '');
+});
+
+test('MAP-20 in the full-screen map of a phone one finger rotates and a tap focuses', async ({ page }, info) => {
+  touchOnly(info.project.name);
+  test.slow();
+  await open(page, '/mapas#leis');
+  const root = maps.find((m) => m.slug.pt === 'leis')?.root;
+  if (!root) throw new Error('No map');
+  const cdp = await page.context().newCDPSession(page), from = await middle(page, root.id), was = await place(page, root.id);
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...touchPoints: { x: number; y: number }[]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await expect(page.locator('#mm-hint')).toHaveText(mapWords.pt.hint.full3d);
+  const other = await label(page, root.children?.[0]?.id ?? '').boundingBox();
+  await send('touchStart', from);
+  for (let i = 1; i <= 8; i++) await send('touchMove', { x: from.x + i * 11, y: from.y + i * 3 });
+  await send('touchEnd');
+  await expect.poll(async () => { const now = await label(page, root.children?.[0]?.id ?? '').boundingBox(); return `${await place(page, root.id)} ${Math.round(now?.x ?? -1)}`; }).not.toBe(`${was} ${Math.round(other?.x ?? -1)}`);
+  await lit(page, '');
+  await page.locator('[data-do="reset"]').click();
+  await still(page);
+  const t = await middle(page, root.id);
+  await page.touchscreen.tap(t.x, t.y);
+  await lit(page, root.id);
+  await expect(page.locator('#mm-panel')).toBeVisible();
 });
 
 test('MAP-19 the sheet has a handle and a close button, and the legend starts closed', async ({ page }, info) => {
@@ -358,6 +410,7 @@ test('MAP-31 without WebGL the map opens in 2D and says why', async ({ page }) =
   const asked: string[] = [];
   page.on('request', (r) => asked.push(r.url()));
   await page.goto('/en/maps#laws/lei-13');
+  if (isPhone(page)) { await expect(page.locator('[data-do="open3d"]')).toBeHidden(); await page.locator('[data-view-name="3d"]').click(); }
   await expect(app(page)).toHaveAttribute('data-view', '2d');
   await expect(page.locator('#mm-why')).toContainText(mapWords.en.noWebgl);
   await expect(page.locator('[data-do="try3d"]')).toBeHidden();
@@ -368,9 +421,12 @@ test('MAP-31 without WebGL the map opens in 2D and says why', async ({ page }) =
 test('MAP-31 MAP-33 with reduced motion the map opens in 2D, and 3D has no flight', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/mapas#leis');
-  await expect(app(page)).toHaveAttribute('data-view', '2d');
-  await expect(page.locator('#mm-why')).toContainText(mapWords.pt.reducedMotion);
-  await page.locator('[data-do="try3d"]').click();
+  if (isPhone(page)) await page.locator('[data-do="open3d"]').click();
+  else {
+    await expect(app(page)).toHaveAttribute('data-view', '2d');
+    await expect(page.locator('#mm-why')).toContainText(mapWords.pt.reducedMotion);
+    await page.locator('[data-do="try3d"]').click();
+  }
   await expect(app(page)).toHaveAttribute('data-view', '3d');
   await expect(label(page, 'lei-13')).toHaveCount(0);
   await expect(page.locator('#mm-scene canvas')).toHaveCount(1, { timeout: 15000 });
@@ -437,9 +493,9 @@ test('MAP-16 MAP-17 buttons: expand, collapse, zoom, legend, rotation, full scre
     await expect(page.locator('#toast')).toHaveText(mapWords.pt.copied);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/mapas#organizacao$/);
   }
-  await act('full').click();
+  if (!isPhone(page)) await act('full').click();
   await expect(app(page)).toHaveClass(/is-full/);
-  await act('full').click();
+  await act(isPhone(page) ? 'leave' : 'full').click();
   await expect(app(page)).not.toHaveClass(/is-full/);
 });
 

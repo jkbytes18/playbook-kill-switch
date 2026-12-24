@@ -39,6 +39,8 @@ const pt = {
   play: 'Rodar devagar',
   fullOn: 'Ecrã inteiro',
   fullOff: 'Sair do ecrã inteiro',
+  open3d: 'Abrir o mapa em 3D',
+  leaveMap: 'Fechar o mapa',
   hint: {
     mouse: 'Passe o cursor para ver as ligações · Clique para focar · Prima 1 segundo para expandir · Duplo clique para pesquisar',
     mouseFocus: 'Arraste para rodar · Roda do rato para aproximar · Clique no espaço vazio para subir um nível',
@@ -48,6 +50,8 @@ const pt = {
     touchFocus: 'Toque no espaço vazio para subir um nível · "Explorar em 3D" para rodar',
     touchExplore: 'Um dedo roda · Dois dedos movem e aproximam · "Sair da exploração" para voltar à página',
     touch2d: 'Toque num ponto para focar · "Mover o mapa" para usar um dedo',
+    full3d: 'Um dedo roda · Dois dedos movem e aproximam · Toque num ponto para focar',
+    full2d: 'Um dedo move · Dois dedos aproximam · Toque num ponto para focar',
     holding: 'Continue a premir para expandir ou recolher',
   },
 };
@@ -92,6 +96,8 @@ const en: MapWords = {
   play: 'Rotate slowly',
   fullOn: 'Full screen',
   fullOff: 'Leave full screen',
+  open3d: 'Open the 3D map',
+  leaveMap: 'Close the map',
   hint: {
     mouse: 'Hover to see links · Click to focus · Hold 1 second to expand · Double-click to search',
     mouseFocus: 'Drag to rotate · Mouse wheel to zoom · Click empty space to go up one level',
@@ -101,6 +107,8 @@ const en: MapWords = {
     touchFocus: 'Tap empty space to go up one level · "Explore in 3D" to rotate',
     touchExplore: 'One finger rotates · Two fingers move and zoom · "Stop exploring" to return to the page',
     touch2d: 'Tap a point to focus · "Move the map" to use one finger',
+    full3d: 'One finger rotates · Two fingers move and zoom · Tap a point to focus',
+    full2d: 'One finger moves · Two fingers zoom · Tap a point to focus',
     holding: 'Keep holding to expand or collapse',
   },
 };

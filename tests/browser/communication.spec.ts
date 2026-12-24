@@ -65,7 +65,7 @@ test('CC-7 the copy button copies exactly the text shown', async ({ page, contex
 test('CC-7 if copying is refused, the text is selected instead', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('no')) } }); });
   await page.goto('/modelos');
-  await page.locator('#m-staff-alert summary').click();
+  await page.locator('#m-staff-alert .message summary').click();
   await page.locator('#m-staff-alert button').click();
   await expect(page.locator('#m-staff-alert .copy-state')).toContainText('copie-o à mão');
   expect(await page.evaluate(() => String(getSelection()))).toContain('Colegas,');

@@ -135,6 +135,7 @@ export const en: Strings = {
     failed: 'Could not copy. The text is selected: copy it by hand.',
   },
   notice: {
+    more: 'See channel, content and people responsible',
     to: 'To',
     from: 'Counted from',
     trigger: 'When it applies',
@@ -165,6 +166,7 @@ export const en: Strings = {
     max: 'In an SMS, up to {n} characters.',
   },
   template: {
+    more: 'See who prepares, who approves and the channel',
     word: 'Download for Word',
     see: 'See and copy the text',
     download: 'Download the Excel template',

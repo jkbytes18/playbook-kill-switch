@@ -45,8 +45,10 @@ const controls = [
           <button type="button" data-view-name="list" aria-pressed="false">{t.list}</button>
         </div>
         <button type="button" class="mm-reset" data-do="reset">{t.reset}</button>
+        <button type="button" class="mm-leave" data-do="leave" aria-label={w.leaveMap}><svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
       </div>
     </div>
+    <button type="button" class="button primary mm-open" data-do="open3d" data-script hidden>{w.open3d}</button>
     <p class="mm-why" id="mm-why" hidden><span id="mm-why-text"></span> <button type="button" data-do="try3d">{w.try3d}</button></p>
     <a class="mm-aslist" href="#lista" data-do="list" data-script hidden>{t.asList}</a>
     <div class="mm-body">

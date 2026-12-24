@@ -22,7 +22,7 @@ export function statusBadge(status: Status, text: string): HTMLElement {
 }
 
 let pen: CanvasRenderingContext2D | null = null;
-export const fontFamily = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+export const fontFamily = '"Jost", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 export function widthOf(text: string, size: number, weight: number): number {
   pen ??= document.createElement('canvas').getContext('2d');
   if (!pen) return text.length * size * 0.56;

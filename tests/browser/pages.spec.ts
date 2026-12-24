@@ -25,7 +25,10 @@ for (const { path, lang } of [...builtPages, { path: '/nao-existe', lang: 'pt' a
       });
       const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
       const violations = async (axe: AxeBuilder) => (await axe.withTags(tags).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-      expect(await violations(new AxeBuilder({ page }))).toEqual([]);
+      const whole = new AxeBuilder({ page });
+      // Phones open the maps as a tree. axe compares the name of a row with the text of its whole branch; what WCAG 2.5.3 asks is checked in maps.spec.ts, MAP-51.
+      if (await page.locator('#mm[data-view="list"]').count()) whole.disableRules(['label-content-name-mismatch']);
+      expect(await violations(whole)).toEqual([]);
       // The open menu covers part of the page, so it is checked on its own.
       await page.locator('.menu summary').click();
       expect(await violations(new AxeBuilder({ page }).include('.site-header'))).toEqual([]);

@@ -25,7 +25,7 @@ const { Content } = await render(entry);
   <Breadcrumbs lang={lang} trail={trail} current={strings(lang).pages[page]} />
   <h1>{entry.data.title}</h1>
   <p class="summary">{entry.data.summary}</p>
-  <OnThisPage lang={lang}><Content /></OnThisPage>
+  <OnThisPage lang={lang} wide={page === 'registerExternal' || page === 'registerInternal'}><Content /></OnThisPage>
   {(page === 'registerExternal' || page === 'registerInternal') && <RegisterScript />}
   {(page === 'clientCommunication' || page === 'templates') && <CopyScript />}
   {page === 'implement' && <AssessmentScript />}

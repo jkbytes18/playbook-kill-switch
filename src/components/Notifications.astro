@@ -42,6 +42,10 @@ const list = kind === 'legal' ? legalNotifications : practiceNotifications;
             ) : (
               <><div><dt>{t.suggested}</dt><dd>{n.timing.suggested[lang]}</dd></div><div><dt>{t.from}</dt><dd>{n.timing.from[lang]}</dd></div></>
             )}
+          </dl>
+          <details class="fold">
+            <summary>{t.more}<span class="sr">: {n.recipient[lang]}</span></summary>
+          <dl class="two">
             <div>
               <dt>{t.channel}</dt>
               <dd>
@@ -66,6 +70,7 @@ const list = kind === 'legal' ? legalNotifications : practiceNotifications;
               </div>
             )}
           </dl>
+          </details>
           {n.toConfirm && <p><Label kind="toConfirm" lang={lang} /> {n.toConfirm[lang]}</p>}
           {n.sources.length > 0 && <Sources ids={n.sources} />}
         </li>

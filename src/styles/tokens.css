@@ -38,6 +38,10 @@
   --warning: #F5B83D;
   --success: #4CC38A;
 
+  /* The six levels of the maps, and the dark sheet of a printed map */
+  --level-1: #4F74E8; --level-2: #3B82D6; --level-3: #D9962F; --level-4: #5FA58A; --level-5: #B9588F; --level-6: #9A5CC0;
+  --map-paper: #03080B; --map-node: #0B161A; --map-node-focus: #1C3941; --map-text: #F2F8F9; --map-text-soft: #C9D8DC;
+
   /* Shape */
   --radius-sm: 6px;
   --radius-md: 8px;

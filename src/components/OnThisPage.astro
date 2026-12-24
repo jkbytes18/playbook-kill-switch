@@ -2,8 +2,11 @@
 // Lists the sections of whatever is placed inside, then shows it. The list cannot go out of date.
 // Do not put components with a <script> inside: the script would be attached to the first, discarded rendering.
 import { strings, type Lang } from '../i18n/index.ts';
+import Icon from './Icon.astro';
 interface Props {
   lang: Lang;
+  /** Pages with wide tables keep the list on top. */
+  wide?: boolean;
 }
 const html = await Astro.slots.render('default');
 const plain = (s: string) =>
@@ -12,8 +15,17 @@ const sections = [...html.matchAll(/<section[^>]*?\sid="([^"]+)"[^>]*>\s*<h2[^>]
 const heading = strings(Astro.props.lang).onThisPage;
 ---
 
-<nav class="toc" aria-label={heading}>
-  <p class="toc-title" aria-hidden="true">{heading}</p>
-  <ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ul>
-</nav>
-<slot />
+<div class:list={['article', Astro.props.wide && 'is-wide']}>
+  <nav class="toc" aria-label={heading}>
+    {/* On phones the button opens the list as a sheet, without a script. From 1024 px the list is always there. */}
+    <button type="button" class="toc-button" popovertarget="toc-list"><Icon name="menu" />{heading}</button>
+    <div class="toc-list" id="toc-list" popover>
+      <p class="toc-title" aria-hidden="true">{heading}</p>
+      <ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ul>
+    </div>
+  </nav>
+  <div class="article-body"><slot /></div>
+</div>
+<script>
+  import '../scripts/toc.ts';
+</script>

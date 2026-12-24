@@ -135,6 +135,7 @@ export const pt = {
     failed: 'Não foi possível copiar. O texto está seleccionado: copie-o à mão.',
   },
   notice: {
+    more: 'Ver canal, conteúdo e responsáveis',
     to: 'A quem',
     from: 'Conta desde',
     trigger: 'Quando se aplica',
@@ -165,6 +166,7 @@ export const pt = {
     max: 'No SMS, até {n} caracteres.',
   },
   template: {
+    more: 'Ver quem prepara, quem aprova e o canal',
     word: 'Descarregar em Word',
     see: 'Ver e copiar o texto',
     download: 'Descarregar o modelo em Excel',

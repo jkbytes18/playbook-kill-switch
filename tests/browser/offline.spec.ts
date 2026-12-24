@@ -60,6 +60,7 @@ test('NAV-6 after one visit the whole site works with no connection', async ({ p
   // The maps too, 3D code included (MAP-49).
   await page.goto(`${own.url}/mapas#leis/lei-13`);
   await expect(page.locator('#mm')).toHaveAttribute('data-focus', 'lei-13');
+  if ((page.viewportSize()?.width ?? 0) < 768) await page.locator('[data-do="open3d"]').click();
   await expect(page.locator('#mm-scene canvas')).toHaveCount(1, { timeout: 15000 });
 
   // The alert tool works too, still under its own strict policy.

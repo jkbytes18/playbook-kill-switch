@@ -88,15 +88,15 @@ export class View2d implements Drawing {
     const inner = Math.max(text, statusWidth), width = inner + dot * 2 + 30, height = lines.length * line + (status ? 16 : 0) + 8;
     const left = this.tall ? x : item.level === 1 ? x - width / 2 : side > 0 ? x : x - width, top = y - height / 2;
     const group = draw('g', { class: 'mm-node', 'data-id': item.id });
-    group.append(draw('rect', { x: left, y: top, width, height, rx: 10, fill: focus ? '#14264d' : '#0b1222', stroke: colourOf(item.level), 'stroke-width': focus ? 3.5 : 2, ...(isOpen(item.node.status) ? { 'stroke-dasharray': '7 5' } : {}) }),
+    group.append(draw('rect', { x: left, y: top, width, height, rx: 10, fill: focus ? 'var(--map-node-focus)' : 'var(--map-node)', stroke: colourOf(item.level), 'stroke-width': focus ? 3.5 : 2, ...(isOpen(item.node.status) ? { 'stroke-dasharray': '7 5' } : {}) }),
       draw('circle', { cx: left + 11 + dot, cy: y, r: dot + 3, fill: colourOf(item.level), opacity: 0.35 }), draw('circle', { cx: left + 11 + dot, cy: y, r: dot, fill: colourOf(item.level) }));
     const from = left + dot * 2 + 21;
-    lines.forEach((words, i) => { const t = draw('text', { x: from, y: top + 4 + line * i + size * 0.88, 'font-size': size, 'font-weight': 600, 'font-family': fontFamily, fill: '#fff' }); t.textContent = words; group.append(t); });
+    lines.forEach((words, i) => { const t = draw('text', { x: from, y: top + 4 + line * i + size * 0.88, 'font-size': size, 'font-weight': 600, 'font-family': fontFamily, fill: 'var(--map-text)' }); t.textContent = words; group.append(t); });
     if (status && item.node.status) {
       const base = top + 4 + line * lines.length;
-      const t = draw('text', { x: from + 18, y: base + 12, 'font-size': 13, 'font-family': fontFamily, fill: '#d5deeb' });
+      const t = draw('text', { x: from + 18, y: base + 12, 'font-size': 13, 'font-family': fontFamily, fill: 'var(--map-text-soft)' });
       t.textContent = status;
-      group.append(draw('path', { d: statusPaths[item.node.status], transform: `translate(${from} ${base + 1}) scale(.82)`, fill: 'none', stroke: '#d5deeb', 'stroke-width': 1.6 }), t);
+      group.append(draw('path', { d: statusPaths[item.node.status], transform: `translate(${from} ${base + 1}) scale(.82)`, fill: 'none', stroke: 'var(--map-text-soft)', 'stroke-width': 1.6 }), t);
     }
     return { group, item, box: { x: left, y: top, width, height } };
   }

@@ -23,6 +23,8 @@ const w = words[lang];
         <li id={`m-${id}`}>
           <h3>{title}</h3>
           <p>{m.use[lang]}</p>
+          <details class="fold">
+            <summary>{t.more}<span class="sr">: {title}</span></summary>
           <dl class="two">
             <div><dt>{w.prepares}</dt><dd>{m.prepares[lang]}</dd></div>
             <div><dt>{w.approves}</dt><dd>{m.approves[lang]}</dd></div>
@@ -30,6 +32,7 @@ const w = words[lang];
             {m.deadlines.length > 0 && <div class="wide"><dt>{w.deadline}</dt><dd><ul class="parts">{m.deadlines.map((d) => <li>{deadlineText(deadlines[d], lang)}</li>)}</ul></dd></div>}
             {m.channel && <div class="wide"><dt>{w.channel}</dt><dd>{channelText(m.channel, lang).split('\n').map((c) => <span class="contact">{c}</span>)}</dd></div>}
           </dl>
+          </details>
           <p class="actions"><a class="button primary" href={`/downloads/${m.file[lang]}`} download>{t.word}<span class="sr">: {title}</span></a> <span class="hint">.docx, {Math.ceil(wordTemplate(id, lang).length / 1024)} KB</span></p>
           <details class="message">
             <summary>{t.see}</summary>
