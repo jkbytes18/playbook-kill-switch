@@ -301,7 +301,6 @@ export const en: Strings = {
       cleared: 'Form cleared.',
     },
   },
-  cardIndex: 'Cards',
   interfaceGroups: {
     digital: { name: 'Internet and digital channels', detail: 'Portals, mobile apps and APIs' },
     client: { name: 'Client channels', detail: 'ATM, POS and USSD' },

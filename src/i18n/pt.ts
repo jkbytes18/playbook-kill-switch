@@ -301,7 +301,6 @@ export const pt = {
       cleared: 'Formulário limpo.',
     },
   },
-  cardIndex: 'Fichas',
   interfaceGroups: {
     digital: { name: 'Internet e canais digitais', detail: 'Portais, aplicações móveis e APIs' },
     client: { name: 'Canais de clientes', detail: 'ATM, POS e USSD' },

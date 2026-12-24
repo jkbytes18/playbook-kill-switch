@@ -11,7 +11,7 @@
 .mm-l4 { background: var(--level-4); box-shadow: 0 0 0 3px color-mix(in srgb, var(--level-4) 35%, transparent); width: 0.7rem; height: 0.7rem; }
 .mm-l5 { background: var(--level-5); box-shadow: 0 0 0 3px color-mix(in srgb, var(--level-5) 35%, transparent); width: 0.7rem; height: 0.7rem; }
 .mm-l6 { background: var(--level-6); box-shadow: 0 0 0 3px color-mix(in srgb, var(--level-6) 35%, transparent); width: 0.6rem; height: 0.6rem; }
-.mm-status { display: inline-flex; align-items: center; gap: var(--s1); padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: 99px; font-size: 0.9375rem; font-weight: 600; line-height: 1.5rem; white-space: nowrap; }
+.mm-status { display: inline-flex; align-items: center; gap: var(--s1); padding: 0 var(--s2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: 0.9375rem; font-weight: 600; line-height: 1.5rem; white-space: nowrap; }
 /* The map's own tools are drawn with lines, unlike the icons of the site. */
 [data-do] .icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .mm-status svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
@@ -26,7 +26,7 @@
 .mm-maps { flex: 1 1 34rem; min-width: 0; }
 .mm-maps ul { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: thin; padding: 3px; }
 .mm-maps li { flex: 1 0 auto; }
-.mm-maps a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--s1) var(--s4); border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.mm-maps a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--s1) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); color: var(--text); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .mm-maps a:hover { text-decoration: underline; }
 .mm-maps a[aria-current] { background: var(--accent-well); border-color: var(--accent); color: var(--text); }
 .mm-views, .mm-group { display: flex; gap: var(--s2); }
@@ -105,7 +105,7 @@
 
 .mm-foot { padding: var(--s2) var(--s3) var(--s3); border-top: 1px solid var(--line); background: var(--surface); text-align: center; font-size: 0.9375rem; }
 .mm-path { font-weight: 600; }
-.mm-hint { display: inline-block; margin-top: var(--s2); padding: var(--s1) var(--s4); border: 1px solid var(--line); border-radius: 99px; color: var(--text-muted); }
+.mm-hint { display: inline-block; margin-top: var(--s2); padding: var(--s1) var(--s4); border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--text-muted); }
 .mm .mm-hint { margin-top: var(--s2); }
 .mm-hint.is-over { border-color: var(--accent); color: var(--text); }
 .mm-note { margin-top: var(--s4); font-size: 0.9375rem; color: var(--text-muted); }
@@ -142,6 +142,7 @@
   [data-view="list"] .mm-frame { order: 1; }
   [data-view="list"] .mm-panel { position: sticky; top: var(--s3); right: 0; margin: var(--s3); max-height: calc(100vh - 2 * var(--s3)); }
 }
+@media (max-width: 79.99rem) { .mm-maps { flex-basis: 100%; } }
 @media (max-width: 63.99rem) {
   .mm-top { flex-wrap: wrap; }
   .is-on .mm-top { padding: var(--s2); }

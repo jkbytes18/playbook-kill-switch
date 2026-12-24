@@ -49,7 +49,7 @@ const quiet = { autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', wr
   <noscript><Notice>{a.noScript}</Notice></noscript>
 
   <div
-    id="alert-tool" hidden spellcheck="false"
+    id="alert-tool" class="waiting" spellcheck="false"
     data-missing={a.messages.missing} data-card={a.messages.card} data-internal={a.messages.internal} data-red={a.messages.red}
     data-copied={a.messages.copied} data-not-copied={a.messages.notCopied} data-saved={a.messages.saved} data-not-saved={a.messages.notSaved}
     data-not-shared={a.messages.notShared} data-cleared={a.messages.cleared}

@@ -59,7 +59,8 @@ Bilingual static website: a cyber incident response playbook centred on the kill
 
 - **Read `REDESIGN_PROMPT.md` before any interface work.** It is the only source for visual design and mobile layout.
 - Build for phones first: 360 px, then tablet, then desktop. No page may scroll sideways from 320 px up.
-- Use only the colour tokens it defines. No raw hex values in components.
+- Use only the colour tokens it defines, in `src/styles/tokens.css`. No raw hex values in components. Teal points to something useful; red is only for emergencies and critical levels.
+- Corners of 6, 8 or 12 px, touch targets of at least 44 px, text of at least 15 px. Check new parts in `/styleguide` (`npm run dev` only).
 - Use Jost for text, IBM Plex Mono only for real commands and addresses, and Phosphor for icons.
 - No emoji icons, neon glows, glass panels, gradient text or scroll animation.
 - No third-party requests for fonts, icons or images. Serve everything from this site.

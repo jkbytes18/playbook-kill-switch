@@ -27,6 +27,7 @@ function start(app: HTMLElement): void {
   let moment: Moment = { hover: null, hold: null };
   let opener: 'stage' | 'list' | null = null;
   let ticket = 0;
+  let started = false;
 
   function fail(): never { throw new Error('No maps'); }
   /** One state per map, kept while the page is open, so nothing is lost when switching (never stored: MAP-48). */
@@ -113,7 +114,8 @@ function start(app: HTMLElement): void {
       fillPanel(panelBody, state.focus, isExpanded(state, state.focus), lang, w, { go: (i, keyboard) => { focus(i, keyboard ? opener ?? 'stage' : null); }, toggle: flip, search });
     } else { panel.hidden = true; panel.classList.remove('is-tall'); }
     const wanted = hashOf(state.index.map, lang, state.focus?.id ?? null);
-    if (readHash(location.hash)?.map !== state.index.map || location.hash !== wanted) history.replaceState(null, '', wanted);
+    // Not while the page opens: the browser would jump to that part of the list, past the title and the buttons.
+    if (started && (readHash(location.hash)?.map !== state.index.map || location.hash !== wanted)) history.replaceState(null, '', wanted);
     const other = document.querySelector<HTMLAnchorElement>('#lang-switch');
     if (other) other.hash = hashOf(state.index.map, lang === 'pt' ? 'en' : 'pt', state.focus?.id ?? null);
     why.hidden = !reason || view !== '2d';
@@ -412,6 +414,7 @@ function start(app: HTMLElement): void {
   legend.open = !narrow.matches;
   const asked = location.hash !== '' && first !== null;
   show({ instant: true });
+  started = true;
   if (asked) app.scrollIntoView({ block: 'start' });
   addEventListener('hashchange', () => { const to = readHash(location.hash); if (to) openMap(to.map, to.id); else show(); });
   let sizing = 0;

@@ -179,8 +179,8 @@ a.service:active, a.sector:active, .card:has(a:active) { background: var(--surfa
   .services, .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; padding: 28px; }
   .service p { margin-top: var(--s2); }
-  .service .go { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 500; }
-  .service .go span { position: static; width: auto; height: auto; clip-path: none; }
+  .service .go { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 44px; font-weight: 500; }
+  .service .go span { position: static; width: auto; height: auto; clip-path: none; white-space: normal; line-height: 1.25; }
   .sector { padding: 28px; }
   .banner .button { width: auto; }
   .hero { padding-block: var(--s8) calc(var(--s8) + var(--s6)); text-align: center; }
@@ -194,6 +194,11 @@ a.service:active, a.sector:active, .card:has(a:active) { background: var(--surfa
   .footer-brand { order: 0; }
   .offset { position: relative; padding: 32px 32px 0 0; }
   .offset .behind { display: block; position: absolute; top: 0; right: 0; width: calc(100% - 32px); height: calc(100% - 32px); object-fit: cover; filter: brightness(0.6); clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 20px) 100%, calc(100% - 20px) 20px, 0 20px); }
+}
+/* A phone held sideways: the main button stays on the first screen */
+@media (min-width: 30rem) and (max-height: 30rem) {
+  .hero { padding-block: var(--s4) var(--s7); }
+  .hero h1 { max-width: none; font-size: 2.125rem; }
 }
 @media (min-width: 64rem) {
   .strip { display: none; }
@@ -291,6 +296,10 @@ section > .label { margin-top: var(--s2); }
 
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s5); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .filters p { margin: 0; max-width: none; }
+/* In the page from the start, so that nothing jumps. Taken away where scripts do not run. */
+@media (scripting: none) { .filters, .waiting { display: none !important; } }
+/* Keeps its place, but stays out of sight and out of reach until its script is ready. */
+.waiting { visibility: hidden; }
 .field label { display: block; font-weight: 600; font-size: 0.9375rem; }
 .field input, .field select { width: 100%; min-height: 48px; padding: var(--s2) var(--s3); font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
 .search, .filter-state { grid-column: 1 / -1; }
@@ -329,6 +338,7 @@ section > .label { margin-top: var(--s2); }
 .parts { margin: 0 !important; padding: 0; list-style: none; }
 .parts.inline { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
 .parts a { display: inline-block; padding-block: var(--s1); }
+@media (max-width: 63.99rem) { :is(.parts, .privacy-note) a { display: inline-flex; align-items: center; min-height: 44px; } .footer-columns a { min-width: 44px; } }
 
 .method { display: grid; gap: var(--s5); }
 .diagram { width: 100%; max-width: 26rem; height: auto; }
@@ -539,7 +549,7 @@ mark { padding: 0 0.15em; border-radius: 3px; background: var(--surface-raised);
 .emergency-bar .button { flex: 1; }
 .diagram .middle { text-anchor: middle; }
 .diagram .end { text-anchor: end; }
-.diagram .small { font-size: 12px; fill: var(--text-subtle); }
+.diagram .small { font-size: 14px; fill: var(--text-subtle); }
 .diagram .border { stroke-dasharray: 5 4; }
 .numbered .group-id { display: inline-block; min-width: 1.25rem; color: var(--accent); }
 .timeline.two-columns h4 { margin: 0; font-size: 1rem; }

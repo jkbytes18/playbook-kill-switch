@@ -16,7 +16,7 @@ if (!entry) throw new Error(`Missing content: ${lang}/search`);
   <h1>{entry.data.title}</h1>
   <p class="summary">{entry.data.summary}</p>
   <noscript><Notice>{t.noScript}</Notice></noscript>
-  <div role="search" class="field site-search" id="site-search" data-index={`/search/${lang}.json`} data-loading={t.loading} data-failed={t.failed} data-none={t.none} data-found={t.found} data-more={t.more} hidden>
+  <div role="search" class="field site-search waiting" id="site-search" data-index={`/search/${lang}.json`} data-loading={t.loading} data-failed={t.failed} data-none={t.none} data-found={t.found} data-more={t.more}>
     <label for="q">{t.label}</label>
     <input id="q" type="search" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="q-hint" />
     <span class="hint" id="q-hint">{t.hint}</span>

@@ -39,7 +39,6 @@ function reveal(): void {
 }
 
 if (box) {
-  box.hidden = false;
   search?.addEventListener('input', apply);
   for (const s of selects) s.addEventListener('change', apply);
   document.querySelector('#f-clear')?.addEventListener('click', () => {

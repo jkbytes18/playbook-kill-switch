@@ -56,7 +56,7 @@ async function load(): Promise<void> {
 }
 
 if (box && input) {
-  box.hidden = false;
+  box.classList.remove('waiting');
   input.addEventListener('input', show);
   // Browsers may put the old words back when the reader returns to the page.
   addEventListener('pageshow', () => { input.value = ''; show(); void fromMap().then((words) => { if (words && !input.value) { input.value = words; show(); } }); });

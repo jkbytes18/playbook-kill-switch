@@ -47,6 +47,7 @@ const alternate = paths ? paths[otherLang(lang)] : pathOf('home', otherLang(lang
     <link rel="preload" fetchpriority="low" href={jost} as="font" type="font/woff2" crossorigin />
     {/* The alert tool allows no image from any address, not even this site's. */}
     {page !== 'shareAlert' && <link rel="icon" href="/icon.svg" type="image/svg+xml" />}
+    {page !== 'shareAlert' && <link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192" />}
     {page !== 'shareAlert' && <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />}
     {status !== 'ready' && <meta name="robots" content="noindex" />}
     {

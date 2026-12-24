@@ -1,7 +1,7 @@
 /* The full playbook as a PDF. Added after the stylesheet of the site. */
 @page { size: A4; margin: 16mm 14mm 18mm; }
 html { font-size: 9.5pt !important; }
-body.book { background: #fff; font-family: Arial, sans-serif; line-height: 1.45; }
+body.book { background: var(--bg); font-family: Arial, sans-serif; line-height: 1.45; }
 .cover { padding-top: 60mm; break-after: page; }
 .cover h1 { margin-block: 1rem 2rem; font-size: 2.6rem; }
 .contents { break-after: page; }
@@ -12,7 +12,7 @@ body.book { background: #fff; font-family: Arial, sans-serif; line-height: 1.45;
 .chapter section { margin-top: 1.5rem; break-inside: auto; }
 .chapter h2, .chapter h3 { break-after: avoid; }
 .chapter p, .chapter ul, .chapter ol { max-width: none; margin-block: 0.6rem; }
-.chapter a:not(.primary) { color: #1f4fa3; }
+.chapter a:not(.primary) { color: var(--accent); }
 .chapter .diagram { max-width: 11cm; break-inside: avoid; }
 .chapter li, .chapter dl > div { break-inside: avoid; }
 .chapter .groups > li, .chapter .checklist li { break-inside: auto; }

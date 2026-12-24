@@ -108,8 +108,11 @@ Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not pu
 - [x] Owner's approval of the style guide and artwork, 24 December 2026
 - [x] Phase 4, home page
 - [x] Phase 5, inner pages: contents list as a sheet on phones and a column from 1024 px, long entries folded on phones, network illustration on the kill switch page, maps as a list first on phones with the 3D map in the whole window on request, empty tick boxes on paper
-- [ ] Phase 6, clean-up
-- [ ] Phase 7, verification with Lighthouse, screenshots and report
+- [x] Phase 6, clean-up: unused words, sizes and raw colours removed. Raw colours stay in `tokens.css`, the map's level colours (`layout.ts`), the 3D scene and the alert image, which draw on a canvas
+- [x] Phase 7, verification, 24 December 2026. Lighthouse 13.9.1, mobile, on the local build, 15 pages: performance and best practices 100 on all; accessibility 100, except `/en/emergency` 97; SEO 100, except the alert page
+- [ ] Exception to TEC-7: SEO is 92 on `/reportar` and `/en/share-alert`. Lighthouse reads `robots.txt` from inside the page and `connect-src 'none'` blocks it (REP-7). The policy stays
+- [ ] `/en/emergency`: Lighthouse sees card buttons partly under the fixed bottom bar at one scroll position. They are 56 px high and scroll clear of it
+- [ ] Owner: review the redesign, and check it by hand on a real Android phone and iPhone. **STOP: no merge, push or publication before "aprovado"**
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
 

@@ -240,5 +240,5 @@ get('a-save', HTMLButtonElement).classList.toggle('primary', !canShare);
 addEventListener('pagehide', () => { reset(); });
 addEventListener('pageshow', () => {
   reset();
-  tool.hidden = false;
+  tool.classList.remove('waiting');
 });

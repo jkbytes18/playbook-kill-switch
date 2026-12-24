@@ -34,6 +34,15 @@ const empty = async (page: Page) => {
 const mouseOnly = (name: string) => { test.skip(name !== 'chromium', 'mouse and keyboard on a computer'); };
 const touchOnly = (name: string) => { test.skip(name !== 'chromium-360', 'touch, through the browser\'s own input'); };
 
+test('MAP-19 the page opens at its top', async ({ page }) => {
+  for (const path of ['/mapas', '/en/maps']) {
+    await page.goto(path);
+    await expect(app(page)).toHaveClass(/is-on/);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => scrollY), path).toBe(0);
+  }
+});
+
 test('MAP-19 MAP-20 MAP-42 phones start with the list, and the map opens in the whole window on request', async ({ page }) => {
   test.skip(!isPhone(page), 'phone layout');
   const asked: string[] = [];

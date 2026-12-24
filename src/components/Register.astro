@@ -34,7 +34,7 @@ const words = (e: Endpoint) => [e.id, e.name, e.address, e.businessOwner, e.tech
 ---
 
 <Notice role="note">{t.exampleNotice}</Notice>
-<div class="filters" id="filters" role="search" aria-label={t.register.filters} hidden>
+<div class="filters" id="filters" role="search" aria-label={t.register.filters}>
   <p class="field search">
     <label for="f-search">{t.register.search}</label>
     <input id="f-search" type="search" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="f-hint" />

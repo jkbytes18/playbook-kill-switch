@@ -175,3 +175,19 @@ test('DES-5 long entries fold on phones and are always open on wider screens', a
     await expect(inside).toBeVisible();
   }
 });
+
+test('TEC-7 parts that need a script keep their place, unseen until they work, and are gone without scripts', async ({ browser, baseURL, page }) => {
+  await page.route('**/*.js', (r) => r.abort());
+  for (const [path, part] of [['/reportar', '#alert-tool'], ['/pesquisa', '#site-search']] as const) {
+    await page.goto(path);
+    await expect(page.locator(part), 'nobody sees a form that does not work').toBeHidden();
+    expect(await page.locator(part).evaluate((e) => e.getBoundingClientRect().height), path).toBeGreaterThan(60);
+  }
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL ?? '' });
+  const plain = await context.newPage();
+  for (const [path, part] of [['/reportar', '#alert-tool'], ['/pesquisa', '#site-search'], ['/kill-switch/registos/externos', '#filters']] as const) {
+    await plain.goto(path);
+    expect(await plain.locator(part).evaluate((e) => getComputedStyle(e).display), path).toBe('none');
+  }
+  await context.close();
+});
