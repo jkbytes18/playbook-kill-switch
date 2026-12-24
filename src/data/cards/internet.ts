@@ -174,7 +174,7 @@ export const internetCards: ShutdownCard[] = [
       'Closes the ways into the internal network from outside. Start with vendors if they are the source.',
     ),
     trigger: [
-      t('Ligação remota a partir de um local ou dispositivo impossível', 'Remote connection from an impossible location or device'),
+      t('Ligação remota a partir de um local impossível ou de um dispositivo desconhecido', 'Remote connection from an impossible location or an unknown device'),
       t('Falha crítica explorada no equipamento de VPN', 'Critical flaw exploited on the VPN device'),
       t('Fornecedor comunica que foi comprometido', 'Vendor reports that it has been compromised'),
     ],

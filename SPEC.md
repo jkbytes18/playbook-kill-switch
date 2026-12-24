@@ -299,7 +299,7 @@ The owner has approved reuse of an earlier prototype's code. `docs/THREAT-MODEL.
 - **REP-3** Also include: endpoint type (external or internal), interface affected, level activated (N1 to N5 or none), time of activation. Warn users not to include internal addresses or register IDs.
 - **REP-4** Share the image through the phone's native share menu. Where that is unavailable, offer save image and copy text, then a button that opens WhatsApp **empty**. Never place alert text in a WhatsApp link or any URL. The user always chooses the group and presses send.
 - **REP-5** The built-in example must use a clearly fictional institution and a documentation address range.
-- **REP-6** Style the page to match this site (section 11.1). Do not change the generated image, its TLP and severity logic, or the sharing flow. Exceptions, approved by the owner on 24 December 2026, all to wording: the label "Corte" / "Cut" reads "Nível" / "Level", "Grave ou a alastrar" reads "Grave ou em propagação", and "Vigiar os registos" reads "Monitorizar os registos".
+- **REP-6** Style the page to match this site (section 11.1). Do not change the generated image, its TLP and severity logic, or the sharing flow. Exceptions, approved by the owner on 24 December 2026, all to wording: the label "Corte" / "Cut" reads "Nível" / "Level", "Grave ou a alastrar" reads "Grave ou em propagação", "Vigiar os registos" reads "Monitorizar os registos", and "Watch the logs" reads "Monitor the logs".
 
 ### 10.2 Nothing is saved
 

@@ -111,9 +111,10 @@ Governance model and Mozambican Portuguese, on the local branch `governance-pt-m
 - [x] STOP 2: the owner approved the Portuguese text, changed two alert phrases and the English alert label (REP-6), and asked for a review of the English, 24 December 2026
 - [x] English review: all English read against the Portuguese. One name for the action ("isolation"), and each verb fits its object. A fresh reader found no changed figure, deadline, article or duty strength; its wording points are fixed. Full test run: 1,426 passed. Afterwards only the English link preview image changed; build and scan passed
 - [ ] A native Mozambican reader confirms "isolamento", the client messages, "exercício de mesa", "regime de disponibilidade", "palavra de código", "contas de passagem", "contas usurpadas", "alvo" and "compilação"
-- [ ] Owner decides: the English alert action "Watch the logs" (locked by REP-6); suggested "Monitor the logs"
-- [ ] `[A CONFIRMAR]` with legal: `duties.ts` says the CSIRT notification deadline is set "by regulation" for an "incident covered by the law"; `deadlines.ts` and `RESEARCH.md` say the Autoridade Nacional de Segurança Cibernética sets it, for an incident "with significant impact"
-- [ ] Owner decides: the remote access card says "um local ou dispositivo impossível"; a device cannot be impossible. Suggested "um local impossível ou um dispositivo desconhecido"
+- [x] Owner approved three changes, 24 December 2026: "Monitor the logs" (REP-6); the CSIRT notification duty now reads as in `deadlines.ts` and `RESEARCH.md` (significant impact, deadline set by the Autoridade); the remote access trigger names an unknown device
+- [x] Final independent checks of legal statements and role conflicts: 4 legal and 8 governance points, all fixed. Added: Aviso n.º 2/GBM/2024 article 58 (yearly red team for systemically important institutions)
+- [ ] `[A CONFIRMAR]` with legal: whether low-level cyber incidents are reported under article 6 of Aviso n.º 2/GBM/2024
+- [ ] `[A CONFIRMAR]` with legal: that wording of the CSIRT duty, and the deadline itself
 - [ ] Version 0.2.0, the full gate and STOP 3 before publishing
 
 Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Published on 24 December 2026:

@@ -44,11 +44,11 @@ export const duties: Record<string, Duty> = {
   'national-csirt': {
     name: t('Notificação ao CSIRT sectorial e ao CSIRT Nacional', 'Notification to the sector and National CSIRTs'),
     short: t('CSIRT sectorial e Nacional', 'Sector and National CSIRTs'),
-    when: t('Incidente cibernético abrangido pela lei', 'Cyber incident covered by the law'),
-    deadline: t('Prazo por definir em regulamento', 'Deadline to be set by regulation'),
+    when: t('Incidente cibernético com impacto significativo', 'Cyber incident with a significant impact'),
+    deadline: t('Prazo a fixar pela Autoridade Nacional de Segurança Cibernética', 'Deadline to be set by the National Cybersecurity Authority'),
     outageOver: null,
     reports: [],
     sources: ['L-07'],
-    toConfirm: t('O regulamento da lei ainda não foi encontrado.', 'The regulation that implements the law has not been found yet.'),
+    toConfirm: t('Não foi encontrado nenhum prazo publicado.', 'No published deadline was found.'),
   },
 };

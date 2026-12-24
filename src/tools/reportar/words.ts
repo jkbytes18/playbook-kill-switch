@@ -51,7 +51,7 @@ const en: Words = {
   types: ['Phishing', 'Fraud', 'Malware', 'Ransomware', 'DDoS', 'Data theft', 'Unauthorised access', 'API abuse', 'AI-driven attack', 'Vendor failure', 'Other'],
   status: ['Active', 'Contained', 'Resolved'],
   endpoint: { external: 'external', internal: 'internal' },
-  actions: ['Block the IOCs', 'Apply the fixes', 'Reset passwords', 'Watch the logs', 'Alert clients'],
+  actions: ['Block the IOCs', 'Apply the fixes', 'Reset passwords', 'Monitor the logs', 'Alert clients'],
   labels: { incident: 'Incident', affected: 'Affected', interface: 'Endpoint', level: 'Level', status: 'Status', iocs: 'IOCs', act: 'Act now', contact: 'Contact' },
   activated: 'activated on',
   noInstitution: '[Institution]',
@@ -61,7 +61,7 @@ const en: Words = {
   exampleInstitution: 'Fictional Institution',
   exampleWhat: 'Fake page imitates the portal and asks for the confirmation code',
   exampleAffected: 'Mobile channel clients. No internal systems',
-  exampleAct: 'Block the IOCs\nWatch the logs',
+  exampleAct: 'Block the IOCs\nMonitor the logs',
   exampleContact: 'On-duty lead (fictional)',
 };
 export const words: Record<AlertLang, Words> = { pt, en };

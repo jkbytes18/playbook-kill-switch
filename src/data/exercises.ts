@@ -56,7 +56,7 @@ export const scenarios: Scenario[] = [
       t('A camada de integração exige duas pessoas: quem são, a esta hora?', 'The integration layer needs two people: who are they, at this hour?'),
       t('Que prazos de reporte começam a contar, e em que minuto?', 'Which reporting deadlines start to run, and at which minute?'),
     ],
-    good: t('O analista passa a N2 e suspende as APIs públicas com a regra preparada. Chama o substituto do responsável de turno e o administrador executivo de turno, que autorizam o bloqueio da conta de serviço, e inicia o relatório preliminar no minuto da suspensão.', "The analyst moves to N2 and suspends the public APIs with the prepared rule. The analyst calls the on-duty lead's deputy and the on-duty executive, who authorise blocking the service account. The analyst starts the preliminary report the minute the service is suspended."),
+    good: t('O analista passa a N2 e suspende as APIs públicas com a regra preparada. Chama o substituto do responsável de turno e o administrador executivo de turno, que autorizam o bloqueio da conta de serviço, e pede aos Pagamentos que iniciem o relatório preliminar no minuto da suspensão.', "The analyst moves to N2 and suspends the public APIs with the prepared rule. The analyst calls the on-duty lead's deputy and the on-duty executive, who authorise blocking the service account. The analyst asks payments to start the preliminary report the minute the service is suspended."),
     cards: ['public-apis', 'integration', 'identity'], threats: ['autonomous-agents', 'vulnerability-exploitation'],
   },
   {
@@ -121,7 +121,7 @@ export const plan: { id: string; title: Text; result: Text; steps: { text: Text;
 export const selfAssessment: { question: Text; page: PageId }[] = [
   { question: t('As interfaces críticas, externas e internas, estão todas num registo, com o respectivo responsável?', 'Are all critical endpoints, external and internal, in a register with an owner?'), page: 'registers' },
   { question: t('Há uma ficha de isolamento para cada uma?', 'Is there an isolation card for each one?'), page: 'killSwitch' },
-  { question: t('Está escrito que o analista de turno pode isolar em N1 e N2 sem pedir autorização?', 'Is it stated in writing that the on-duty analyst may isolate at N1 and N2 without asking for authorisation?'), page: 'decision' },
+  { question: t('Está escrito que o analista de turno pode isolar em N1 e N2 sem pedir autorização, salvo nos isolamentos mais sensíveis?', 'Is it stated in writing that the on-duty analyst may isolate at N1 and N2 without asking for authorisation, except the most sensitive isolations?'), page: 'decision' },
   { question: t('Há sempre alguém de turno ou em regime de disponibilidade, com substituto?', 'Is there always someone on duty or on call, with a deputy?'), page: 'roles' },
   { question: t('Conhece o tempo medido, do alerta ao isolamento confirmado?', 'Do you know the measured time, from alert to confirmed isolation?'), page: 'reduceTime' },
   { question: t('A consola de isolamento funciona com a rede principal desligada?', 'Does the isolation console work with the main network off?'), page: 'protect' },

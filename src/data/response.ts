@@ -50,7 +50,7 @@ export const severity: { rating: 'critical' | 'high' | 'medium' | 'low'; outage:
     rating: 'low', outage: t('Menos de 50% do RTO', 'Under 50% of the RTO'), clients: t('Menos de 5%', 'Under 5%'),
     resources: t('Mínimo de recursos internos', 'Minimal internal resources'),
     reputation: t('Sem repercussão, com reclamações isoladas', 'No coverage, with isolated complaints'),
-    loss: t('Menos de 0,10%', 'Under 0.10%'), report: t('Não. Documente e guarde para consulta', 'No. Document it and keep it available'),
+    loss: t('Menos de 0,10%', 'Under 0.10%'), report: t('Não, pelo Aviso n.º 8/GBM/2025. Se for cibernético, confirme [A CONFIRMAR]. Documente sempre', 'No, under Aviso n.º 8/GBM/2025. If cyber, confirm [TO CONFIRM]. Always document it'),
   },
 ];
 

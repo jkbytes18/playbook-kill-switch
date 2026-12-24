@@ -1602,8 +1602,8 @@
                   "en": "Keep traffic data"
                 },
                 "description": {
-                  "pt": "Quem processa ou controla dados guardados em redes de comunicações electrónicas deve preservá-los durante pelo menos 1 ano.",
-                  "en": "Whoever processes or controls data stored in electronic communications networks must keep it for at least 1 year."
+                  "pt": "Quem processa ou controla dados guardados em redes de comunicações electrónicas e em sistemas da sociedade da informação deve preservá-los durante pelo menos 1 ano.",
+                  "en": "Whoever processes or controls data stored in electronic communications networks and information society systems must keep it for at least 1 year."
                 },
                 "status": "in-force",
                 "links": [

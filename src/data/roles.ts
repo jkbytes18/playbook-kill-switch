@@ -54,7 +54,7 @@ export const roles = {
   },
   infrastructure: {
     name: t('Infra-estrutura', 'Infrastructure'), line: 'first', answersFor: null,
-    does: t('Isola e repõe redes, servidores, identidades e cópias. Quem autoriza não é quem executa', 'Isolates and restores networks, servers, identities and backups. The person who authorises is not the person who carries it out'),
+    does: t('Isola e repõe redes, servidores, identidades e cópias. O responsável de turno co-autoriza o N4 e tem um substituto nomeado. Quem autoriza não é quem executa', 'Isolates and restores networks, servers, identities and backups. The on-duty lead co-authorises N4 and has a named deputy. The person who authorises is not the person who carries it out'),
     deputy: t('Segundo administrador de sistemas de turno', 'Second on-duty system administrator'),
   },
   applications: {
@@ -91,7 +91,7 @@ export const roles = {
   },
   compliance: {
     name: t('Conformidade', 'Compliance'), line: 'second',
-    answersFor: t('Controlo dos prazos e revisão dos relatórios antes do envio', 'Tracking deadlines and reviewing reports before they are sent'),
+    answersFor: t('Controlo dos prazos e revisão dos relatórios de incidente antes do envio', 'Tracking deadlines and reviewing reports before they are sent'),
     does: t('Interpreta os deveres de reporte, revê os relatórios e guarda a prova do envio', 'Interprets reporting duties, reviews reports and keeps proof of submission'),
     deputy: t('Segundo elemento da Conformidade', 'Second compliance officer'),
   },

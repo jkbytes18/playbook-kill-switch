@@ -79,7 +79,7 @@ export const deadlines = {
     limit: t('[A CONFIRMAR]', '[TO CONFIRM]'), from: t('[A CONFIRMAR]', '[TO CONFIRM]'), minutes: null, duty: 'national-csirt', sources: ['L-07'], toConfirm: byAuthority,
   },
   'csirt-monthly': {
-    recipient: csirts, report: t('Relatório da resposta e resolução do incidente', 'Report on the response to and resolution of the incident'),
+    recipient: csirts, report: t('Operadores de serviços essenciais (como instituições de crédito), de infra-estruturas críticas e provedores de serviços digitais: relatório da resposta e resolução do incidente', 'Essential service operators (such as credit institutions), critical infrastructure operators and digital service providers: report on the response to and resolution of the incident'),
     limit: t('Mensal', 'Monthly'), from: t('A lei não indica', 'Not stated in the law'), minutes: null, duty: null, sources: ['L-07'], toConfirm: null,
   },
   'quarterly': {

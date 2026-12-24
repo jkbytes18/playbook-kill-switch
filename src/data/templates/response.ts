@@ -263,6 +263,7 @@ export const restoreAuthorisation: Template = {
       f('Parecer', 'Opinion', '☐ Repor ☐ Repor com limites: [LIMITES] ☐ Não repor', '☐ Restore ☐ Restore with limits: [LIMITS] ☐ Do not restore'),
       f('Assinatura', 'Signature', '[NOME, FUNÇÃO, DATA E HORA]', '[NAME, ROLE, DATE AND TIME]'),
     ),
+    p('Um parecer contrário leva a decisão ao nível superior.', 'An opinion against it takes the decision one level up.'),
     h('3. Parecer do CISO, em N4, N5, nos isolamentos mais sensíveis, acima da tolerância e se quem decide dirigir a equipa que isolou', '3. Opinion of the CISO, at N4, N5, for the most sensitive isolations, above tolerance and if the decision-maker leads the team that isolated it'),
     fields(
       f('Parecer', 'Opinion', '☐ Favorável ☐ Favorável com condições: [CONDIÇÕES] ☐ Desfavorável', '☐ In favour ☐ In favour with conditions: [CONDITIONS] ☐ Against'),

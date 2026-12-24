@@ -152,7 +152,7 @@ export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRol
   {
     one: t('Autorizar N4, N5 ou um isolamento dos mais sensíveis', 'Authorise an N4, N5 or most sensitive isolation'), oneRoles: ['commander', 'executives'],
     other: t('Executá-lo', 'Carry it out'), otherRoles: ['infrastructure', 'applications', 'vendors'],
-    safeguard: t('Em N4, o responsável de turno da infra-estrutura autoriza e outro técnico executa. Em N3, o responsável de turno do CSIRT autoriza e a equipa técnica executa. Em N1 e N2, o analista pode fazer as duas coisas, e o responsável de turno revê até ao fim do turno', 'At N4, the infrastructure on-duty lead authorises and another engineer carries it out. At N3, the CSIRT on-duty lead authorises and the technical team carries it out. At N1 and N2, the analyst may do both, and the on-duty lead reviews it by the end of the shift'),
+    safeguard: t('Em N4, os responsáveis de turno do CSIRT e da infra-estrutura autorizam em conjunto, e outro técnico executa. Em N3, o responsável de turno do CSIRT autoriza e a equipa técnica executa. Em N1 e N2, o analista pode fazer as duas coisas, e o responsável de turno revê até ao fim do turno', 'At N4, the CSIRT and infrastructure on-duty leads authorise together, and another engineer carries it out. At N3, the CSIRT on-duty lead authorises and the technical team carries it out. At N1 and N2, the analyst may do both, and the on-duty lead reviews it by the end of the shift'),
   },
   {
     one: t('Isolar um serviço', 'Isolate a service'), oneRoles: ['commander', 'csirt', 'infrastructure', 'applications', 'vendors'],

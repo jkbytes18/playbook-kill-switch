@@ -48,7 +48,7 @@ export const legalNotifications: Notification[] = [
   },
   {
     id: 'bdm-incidente', recipient: t('Banco de Moçambique: incidente', 'Banco de Moçambique: incident'),
-    trigger: t('Incidente tecnológico ou cibernético de nível médio, alto ou crítico. Os de nível baixo não se reportam, mas ficam documentados', 'Technology or cyber incident at medium, high or critical level. Low-level incidents are not reported, but are documented'),
+    trigger: t('Incidente tecnológico ou cibernético de nível médio, alto ou crítico. Os de nível baixo não se reportam ao abrigo do Aviso n.º 8/GBM/2025, mas ficam documentados. Se forem cibernéticos, falta confirmar o artigo 6 do Aviso n.º 2/GBM/2024 [A CONFIRMAR]', 'Technology or cyber incident at medium, high or critical level. Low-level incidents are not reported under Aviso n.º 8/GBM/2025, but are documented. For cyber incidents, article 6 of Aviso n.º 2/GBM/2024 is still to be confirmed [TO CONFIRM]'),
     timing: { deadlines: ['incident-preliminary', 'incident-interim', 'incident-final', 'incident-short'] }, channel: { official: 'bdm-incident' },
     content: t('As partes A, B e C do modelo oficial. Actualize o intermédio sempre que houver informação nova relevante', 'Parts A, B and C of the official form. Update the interim report whenever there is relevant new information'),
     responsible: signoff.incident.prepares, approver: signoff.incident.approves,

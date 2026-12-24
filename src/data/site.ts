@@ -8,8 +8,8 @@ export const site = {
    * After changing it: build, npm run pdf, build.
    */
   origin: 'https://playbook-kill-switch.vercel.app',
-  version: '0.1.0',
-  reviewed: '2026-12-23',
+  version: '0.2.0',
+  reviewed: '2026-12-24',
   /**
    * Keeps a copy of the site on the reader's device (NAV-6). To switch it off everywhere, set this to false and publish:
    * the next visit deletes the copy and removes the service worker (SEC-4).
