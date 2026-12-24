@@ -112,6 +112,8 @@ Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not pu
 - [x] Phase 7, verification, 24 December 2026. Lighthouse 13.9.1, mobile, on the local build, 15 pages: performance and best practices 100 on all; accessibility 100, except `/en/emergency` 97; SEO 100, except the alert page
 - [ ] Exception to TEC-7: SEO is 92 on `/reportar` and `/en/share-alert`. Lighthouse reads `robots.txt` from inside the page and `connect-src 'none'` blocks it (REP-7). The policy stays
 - [ ] `/en/emergency`: Lighthouse sees card buttons partly under the fixed bottom bar at one scroll position. They are 56 px high and scroll clear of it
+- [x] Private preview of commit `c4a7bfa`, 24 December 2026, approved by the owner: all 210 files match the tested build, headers present on every one, hidden from search engines, 3D map and alert text work
+- [ ] On the private preview only, search, the offline copy and the connection check do not work: they send no cookies, so the host's login refuses them. Check these three on the live site after publishing
 - [ ] Owner: review the redesign, and check it by hand on a real Android phone and iPhone. **STOP: no merge, push or publication before "aprovado"**
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
