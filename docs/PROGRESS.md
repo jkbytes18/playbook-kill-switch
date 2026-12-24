@@ -81,7 +81,7 @@ Milestone 8:
 - [x] New Vercel project. Preview behind a login, then production
 - [x] Live check: see section 4 of `SECURITY-REPORT.md`
 
-**How to publish a change.** Run the gate, push to GitHub, then create the deployment from the owner's Vercel account. A push alone does not publish: the host refuses commits whose author it cannot match to an account, and ours are neutral on purpose.
+**How to publish a change.** Run the gate, get the owner's "aprovado", then push to `main`. Since the repository became public on 24 December 2026, the host publishes every push to `main` by itself, including a merged pull request. Do not push or merge anything to `main` that has not passed the gate.
 
 **How to roll back.** In Vercel: project, Deployments, open an earlier production deployment, "Instant Rollback". The version before the mind maps is commit `a046088`. To take the site down, delete or pause the project; to clear the copies on devices first, use the off switch in section 6 of `THREAT-MODEL.md`.
 
@@ -119,7 +119,8 @@ Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not pu
 - [x] Repository documents for people who want to copy the project, 24 December 2026: `README.md` and `README.en.md` with screenshots, `docs/PERSONALIZAR.md` and `docs/CUSTOMISING.md`, `DISCLAIMER.md` in both languages, and `LICENSE` with the official CC BY 4.0 text. The steps for name, address, colour, PDF names, offline switch and term list were tried on a separate copy: its unit, Chromium and security tests passed (774) after the change of name, address and colour. No file of the site changed
 - [ ] Owner: legal review of `DISCLAIMER.md`
 - [x] Repository made public on 24 December 2026, at the owner's request. Checked first: no secrets, listed names or personal details in any file or commit, and no issues, releases or keys. Opened and cloned without an account afterwards. Exception to NEU-1, accepted by the owner: the account name is part of the repository's address. It stays out of the site, files and commits
-- [ ] The next push to `main` may publish by itself: the host blocked pushes while the repository was private, and may not do so for a public one. Until this is known, treat every push to `main` as a release
+- [x] Confirmed on 24 December 2026 with commit `92ded16`: a push to `main` now publishes by itself. Live check afterwards: 210 files match the tested build, headers present, no errors on nine pages
+- [x] Protections turned on, approved by the owner: secret scanning, push protection, Dependabot security updates, and no forced pushes or deletion on `main`, also for the owner
 - [ ] Owner: check the live site by hand on a real Android phone and iPhone, including opening it from WhatsApp
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
