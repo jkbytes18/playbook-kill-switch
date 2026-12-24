@@ -97,7 +97,7 @@ Mind maps (`SPEC-MINDMAPS.md`). **Published on 24 December 2026** from commit `2
 - [x] Release gate: 1,382 passed, 0 failed, 143 skipped, all scans passed. Owner's approval given on 24 December 2026
 - [x] Protected preview, production and live check: see section 6 of `SECURITY-REPORT.md`
 
-Governance model and Mozambican Portuguese, on the local branch `governance-pt-mz`. Plan approved by the owner on 24 December 2026. Not published:
+Governance model and Mozambican Portuguese, on the branch `governance-pt-mz`. Plan approved by the owner on 24 December 2026. Published on 24 December 2026:
 
 - [x] Update 1, corporate governance model: `SPEC.md` 1.4 (GOV-1 to GOV-8, KS-4, PB-4). `/funcoes` has the framing, lines of defence, legal duties with their articles, board, CIO and CISO mandates, 22 roles, RACI, escalation, segregation of duties and risk ownership. The other pages, registers, templates, examples and maps follow it
 - [x] Aviso n.º 2/GBM/2024 and Lei n.º 13/2026 reread for this. `RESEARCH.md` corrected and extended. Two sources read and added: F-18 (IIA) and F-19 (COSO)
@@ -116,7 +116,7 @@ Governance model and Mozambican Portuguese, on the local branch `governance-pt-m
 - [ ] `[A CONFIRMAR]` with legal: whether low-level cyber incidents are reported under article 6 of Aviso n.º 2/GBM/2024
 - [ ] `[A CONFIRMAR]` with legal: that wording of the CSIRT duty, and the deadline itself
 - [x] Version 0.2.0 prepared and merged into local `main`. Full gate passed on 24 December 2026 at commit `2d5c850`: 1,158 browser and unit tests, 268 security tests, scans and release check. Tests now run on half the cores, after click time limits failed under load. See section 7 of `SECURITY-REPORT.md`
-- [ ] STOP 3: the owner reads the security report and writes "aprovado". Only then push `main`
+- [x] STOP 3: the owner wrote "aprovado" on 24 December 2026. Published from commit `6c9eb77`; live check passed. To go back: Instant Rollback to the deployment of commit `92ded16`
 
 Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Published on 24 December 2026:
 

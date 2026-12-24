@@ -113,7 +113,7 @@ Not tested: real phones, a screen reader, Firefox, and Lighthouse for this page 
 
 ## 7. Version 0.2.0
 
-Tested on this computer on 24 December 2026, commit `2d5c850`, on a clean build. **Not published.**
+Tested on this computer on 24 December 2026, commit `2d5c850`, on a clean build. Published on 24 December 2026 from commit `6c9eb77`, after the owner's "aprovado"; the live check is at the end of this section.
 
 What changed since the live site: page texts in both languages, new static parts of the roles page, the governance data and its build checks, the alert labels, the PDFs, the link preview images and the test worker count. `vercel.json`, the offline copy code and the list of packages are unchanged. The only package change is the version number.
 
@@ -131,5 +131,16 @@ No new security finding.
 
 The gate failed three times before this run. Each time the only failures were click time limits in NAV-2, on a heavily loaded computer, mostly around the 3D maps pages. The tests now run on half the processor cores instead of three quarters. No test or time limit changed.
 
-Not tested for this version: a new manual security review, real phones, Firefox, screen readers, Lighthouse, and the live site.
+Not tested for this version: a new manual security review, real phones, Firefox, screen readers and Lighthouse.
 
+Live check on 24 December 2026, `https://playbook-kill-switch.vercel.app`:
+
+| Check | Result |
+|---|---|
+| All 210 files compared with the tested build | Identical |
+| Security headers on every file, no cookies, no `noindex` | Passed |
+| HTTP goes to HTTPS; source and settings files | Passed; 404 |
+| Browser and privacy tests, in Chromium and WebKit | 1,011 passed, 0 failed, 164 skipped (they need another browser) |
+| Offline copy | 181 files kept. Roles, emergency and alert pages open without connection |
+
+The attack tests ran on this computer only, on the same files. To go back: Instant Rollback to the deployment of commit `92ded16`.
