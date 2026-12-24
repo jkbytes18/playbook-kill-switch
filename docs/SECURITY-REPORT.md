@@ -110,3 +110,26 @@ Live check on 24 December 2026, `https://playbook-kill-switch.vercel.app`:
 The attack tests (`attacks.spec.ts`) ran on this computer only, on the same files.
 
 Not tested: real phones, a screen reader, Firefox, and Lighthouse for this page (MAP-50).
+
+## 7. Version 0.2.0
+
+Tested on this computer on 24 December 2026, commit `2d5c850`, on a clean build. **Not published.**
+
+What changed since the live site: page texts in both languages, new static parts of the roles page, the governance data and its build checks, the alert labels, the PDFs, the link preview images and the test worker count. `vercel.json`, the offline copy code and the list of packages are unchanged. The only package change is the version number.
+
+| Check | Result |
+|---|---|
+| `npm run gate` | Passed |
+| Browser and unit tests | 1,158 passed, 0 failed, 168 skipped (they need another browser) |
+| Security, attack and privacy tests, in Chromium and WebKit | 268 passed, 0 failed |
+| Secrets and neutrality, in 445 files, 210 built files, office files, PDFs and 40 commits | Passed |
+| Dependencies, 465 packages | Passed |
+| Release readiness | Passed |
+| New lines in the code with a banned call, inline handler, storage or request | None found by search. ESLint passed |
+
+No new security finding.
+
+The gate failed three times before this run. Each time the only failures were click time limits in NAV-2, on a heavily loaded computer, mostly around the 3D maps pages. The tests now run on half the processor cores instead of three quarters. No test or time limit changed.
+
+Not tested for this version: a new manual security review, real phones, Firefox, screen readers, Lighthouse, and the live site.
+

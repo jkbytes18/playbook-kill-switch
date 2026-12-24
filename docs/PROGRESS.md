@@ -115,7 +115,8 @@ Governance model and Mozambican Portuguese, on the local branch `governance-pt-m
 - [x] Final independent checks of legal statements and role conflicts: 4 legal and 8 governance points, all fixed. Added: Aviso n.º 2/GBM/2024 article 58 (yearly red team for systemically important institutions)
 - [ ] `[A CONFIRMAR]` with legal: whether low-level cyber incidents are reported under article 6 of Aviso n.º 2/GBM/2024
 - [ ] `[A CONFIRMAR]` with legal: that wording of the CSIRT duty, and the deadline itself
-- [ ] Version 0.2.0, the full gate and STOP 3 before publishing
+- [x] Version 0.2.0 prepared and merged into local `main`. Full gate passed on 24 December 2026 at commit `2d5c850`: 1,158 browser and unit tests, 268 security tests, scans and release check. Tests now run on half the cores, after click time limits failed under load. See section 7 of `SECURITY-REPORT.md`
+- [ ] STOP 3: the owner reads the security report and writes "aprovado". Only then push `main`
 
 Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Published on 24 December 2026:
 
