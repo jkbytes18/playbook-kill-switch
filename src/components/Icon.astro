@@ -1,16 +1,18 @@
 ---
+// Phosphor Icons (MIT), drawn into the page at build time. Always decorative: the text beside it, or an .sr text, gives the name.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { icons, type IconName } from '../data/icons.ts';
 interface Props {
-  name: 'alert' | 'arrow' | 'menu' | 'search' | 'share';
+  name: IconName;
+  /** Filled for features and cards, regular for the interface. */
+  fill?: boolean;
 }
-const paths = {
-  alert: 'M12 3.5 21.5 20h-19zM12 10v4.5M12 17v.5',
-  arrow: 'M5 12h14M13 6l6 6-6 6',
-  search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20.5 20.5',
-  share: 'M12 15V3.5M8 7.5l4-4 4 4M5 12v8.5h14V12',
-  menu: 'M4 7h16M4 12h16M4 17h16',
-} as const;
+const { name, fill = false } = Astro.props;
+const file = `${icons[name]}${fill ? '-fill' : ''}.svg`;
+const svg = readFileSync(join(process.cwd(), 'node_modules/@phosphor-icons/core/assets', fill ? 'fill' : 'regular', file), 'utf8');
+const paths = [...svg.matchAll(/<path d="([^"]+)"\/>/g)].map((m) => m[1]);
+if (paths.length === 0 || /<(?!\/?(?:svg|path)\b)/.test(svg)) throw new Error(`Icon with an unexpected shape: ${file}`);
 ---
 
-<svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-  <path d={paths[Astro.props.name]}></path>
-</svg>
+<svg class="icon" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true" focusable="false">{paths.map((d) => <path d={d}></path>)}</svg>

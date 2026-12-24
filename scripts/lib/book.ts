@@ -60,4 +60,4 @@ export function bookStyles(dist = join(root, 'dist')): string {
 }
 /** Changes when anything printed in the PDF changes. File names with a hash in them do not count. */
 export const bookFingerprint = (lang: Lang, dist?: string): string =>
-  createHash('sha256').update(bookOf(lang, dist)).update(readFileSync(join(root, 'src/styles/global.css'))).update(readFileSync(join(root, 'src/pdf/book.css'))).digest('hex');
+  createHash('sha256').update(bookOf(lang, dist)).update(readFileSync(join(root, 'src/styles/tokens.css'))).update(readFileSync(join(root, 'src/styles/global.css'))).update(readFileSync(join(root, 'src/pdf/book.css'))).digest('hex');

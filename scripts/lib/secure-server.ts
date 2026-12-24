@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
+import { brotliCompressSync, constants } from 'node:zlib';
 import { root } from './files.ts';
 
 interface HeaderRule {
@@ -22,6 +23,7 @@ const types: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.woff2': 'font/woff2', '.webp': 'image/webp', '.avif': 'image/avif', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json; charset=utf-8',
 };
 
@@ -40,7 +42,13 @@ export function createSecureServer({ dist = join(root, 'dist'), forWebKit = fals
       for (const [k, v] of headersFor(rawPath)) res.setHeader(k, forWebKit ? withoutUpgrade(v) : v);
       for (const [k, v] of Object.entries(extra)) res.setHeader(k, v);
       if (file) res.setHeader('Content-Type', types[extname(file)] ?? 'application/octet-stream');
-      res.writeHead(status).end(file && req.method !== 'HEAD' ? readFileSync(file) : undefined);
+      let body = file && req.method !== 'HEAD' ? readFileSync(file) : undefined;
+      // Text is compressed, as on the host. Without this, speed tests would measure files several times too large.
+      if (body && file && /\.(?:html|css|js|json|svg|txt)$/.test(file) && /\bbr\b/.test(req.headers['accept-encoding'] ?? '')) {
+        body = brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } });
+        res.setHeader('Content-Encoding', 'br');
+      }
+      res.writeHead(status).end(body);
     };
     const rawPath = (req.url ?? '/').split('?')[0] ?? '/';
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, undefined, { Allow: 'GET, HEAD' });
