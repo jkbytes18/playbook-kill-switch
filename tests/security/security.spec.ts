@@ -137,3 +137,13 @@ test('TST-5 no files leak, no traversal, no open redirect', async () => {
   expect((await raw('/', 'POST')).status).toBe(405);
   expect((await raw('/emergencia.html')).location).toBe('/emergencia');
 });
+
+test('SEC-3 browsers keep styles and scripts for minutes, so a missing file during a release does not stay missing', async ({ request }) => {
+  const style = /\/_astro\/[^"]+\.css/.exec(await (await request.get('/')).text())?.[0] ?? '';
+  for (const [path, status] of [[style, 200], ['/_astro/nao-existe.css', 404]] as const) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(status);
+    expect(res.headers()['cache-control'], path).toBe('public, max-age=300, must-revalidate');
+  }
+  expect((await request.get('/')).headers()['cache-control']).toBeUndefined();
+});
