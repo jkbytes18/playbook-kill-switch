@@ -15,5 +15,6 @@ const Tag = href ? 'a' : 'div';
   <Tag class="sector" href={href}>
     <span class="circle"><Icon name={icon} fill /></span>
     <div><h3>{title}</h3><p>{text}</p></div>
+    {href && <Icon name="arrow" />}
   </Tag>
 </li>

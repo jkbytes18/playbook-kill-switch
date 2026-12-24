@@ -26,8 +26,6 @@ export const en: Strings = {
   findCard: 'Find a shutdown card',
   findCardIntro: 'Choose the type of interface affected. Each card explains how to cut, how to confirm and how to restore.',
   prepare: 'Prepare the Institution',
-  prepareIntro: 'The four phases of incident response.',
-  moreAreas: 'Other areas of the playbook',
   independence:
     'Independent resource supporting the CSIRT community. Not an official site of the Government, the National CSIRT or Banco de Moçambique.',
   version: 'Version',

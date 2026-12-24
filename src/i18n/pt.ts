@@ -26,8 +26,6 @@ export const pt = {
   findCard: 'Encontrar uma ficha de corte',
   findCardIntro: 'Escolha o tipo de interface afectada. Cada ficha explica como cortar, como confirmar e como restaurar.',
   prepare: 'Preparar a Instituição',
-  prepareIntro: 'As quatro fases da resposta a incidentes.',
-  moreAreas: 'Outras áreas do playbook',
   independence:
     'Recurso independente de apoio à comunidade de CSIRTs. Não é um sítio oficial do Governo, do CSIRT Nacional nem do Banco de Moçambique.',
   version: 'Versão',
