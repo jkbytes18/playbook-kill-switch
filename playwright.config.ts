@@ -10,7 +10,8 @@ export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
   forbidOnly: true,
-  workers: '75%',
+  // Half the cores: the 3D maps draw in software, and more workers overload the machine until clicks time out.
+  workers: '50%',
   reporter: 'line',
   // The offline copy has its own tests. Elsewhere it would only add 170 requests to every new visitor.
   use: { baseURL: site, actionTimeout: 5000, serviceWorkers: 'block' },
