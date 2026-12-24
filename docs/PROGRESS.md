@@ -97,6 +97,12 @@ Mind maps (`SPEC-MINDMAPS.md`). **Published on 24 December 2026** from commit `2
 - [x] Release gate: 1,382 passed, 0 failed, 143 skipped, all scans passed. Owner's approval given on 24 December 2026
 - [x] Protected preview, production and live check: see section 6 of `SECURITY-REPORT.md`
 
+Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not published:
+
+- [x] `SPEC.md`, `CLAUDE.md` and `SPEC-MINDMAPS.md` agree with the brief. The maps keep their level colours; phones open the list first
+- [x] Section 1: screenshots of every page in both languages in `design/before/` (kept out of git, 136 MB) and the written audit
+- [ ] Owner's approval of the audit, including the new packages. **STOP**
+
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
 
 How the differences between the first data file and the official texts were settled:
