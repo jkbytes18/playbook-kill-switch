@@ -4,5 +4,6 @@ import { join } from 'node:path';
 import { root } from './lib/files.ts';
 
 for (const dir of ['dist', '.astro', 'node_modules', 'test-results', 'playwright-report']) {
-  rmSync(join(root, dir), { recursive: true, force: true });
+  // Editors may write here meanwhile, so a folder that is not empty yet is tried again.
+  rmSync(join(root, dir), { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }
