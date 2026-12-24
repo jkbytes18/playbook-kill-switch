@@ -44,7 +44,7 @@ test('NAV-3 every page can be copied, shared and printed, with its public addres
   const link = new URL((await page.locator('#page-tools a').getAttribute('href')) ?? '');
   expect([link.origin, link.searchParams.get('text')]).toEqual(['https://wa.me', `Níveis N1 a N5\n${site.origin}/kill-switch/niveis`]);
   await page.locator('[data-tool=copy]').click();
-  await expect(page.locator('#toast')).toHaveText('Ligação copiada.');
+  await expect(page.locator('#toast')).toHaveText('Link copiado.');
   if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${site.origin}/kill-switch/niveis`);
   await page.locator('[data-tool=print]').click();
   expect(await page.evaluate(() => (window as unknown as { printed: number }).printed)).toBe(1);

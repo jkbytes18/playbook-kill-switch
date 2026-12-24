@@ -16,7 +16,7 @@ const order: (PageId | 'cards')[] = [
   'response', 'preparation', 'detectionAnalysis', 'containment', 'postIncident', 'roles', 'notifications', 'clientCommunication', 'templates', 'exercises', 'implement', 'resources',
 ];
 const cover = {
-  pt: { contents: 'Índice', cards: 'Fichas de corte', note: 'Os prazos legais podem mudar depois da data de revisão. Confirme-os antes de os usar. As equipas jurídica e de conformidade devem validar o conteúdo.', address: 'Versão em linha' },
+  pt: { contents: 'Índice', cards: 'Fichas de isolamento', note: 'Os prazos legais podem mudar depois da data de revisão. Confirme-os antes de os usar. As equipas jurídica e de conformidade devem validar o conteúdo.', address: 'Versão na Internet' },
   en: { contents: 'Contents', cards: 'Shutdown cards', note: 'Legal deadlines may change after the review date. Check them before use. The legal and compliance teams must validate the content. The Portuguese version prevails.', address: 'Online version' },
 };
 

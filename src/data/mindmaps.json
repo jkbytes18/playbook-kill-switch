@@ -590,7 +590,7 @@
                   "en": "Monitoring and SOC"
                 },
                 "description": {
-                  "pt": "Vigia os sistemas e investiga alertas.",
+                  "pt": "Acompanha os sistemas e investiga alertas.",
                   "en": "Watches systems and investigates alerts."
                 },
                 "children": [
@@ -715,7 +715,7 @@
                   "en": "Kill switch"
                 },
                 "description": {
-                  "pt": "Corta rapidamente um serviço, uma conta ou uma ligação sob ataque.",
+                  "pt": "Suspende rapidamente um serviço, bloqueia uma conta ou interrompe uma ligação sob ataque.",
                   "en": "Quickly cuts off a service, account or connection under attack."
                 },
                 "page": "/kill-switch",
@@ -723,7 +723,7 @@
                   {
                     "id": "seg-kill-1",
                     "label": {
-                      "pt": "Registos de endpoints",
+                      "pt": "Registos de interfaces",
                       "en": "Endpoint registers"
                     },
                     "children": []
@@ -731,7 +731,7 @@
                   {
                     "id": "seg-kill-2",
                     "label": {
-                      "pt": "Fichas de corte",
+                      "pt": "Fichas de isolamento",
                       "en": "Shutdown cards"
                     },
                     "children": []
@@ -896,7 +896,7 @@
                   "en": "Crisis communication"
                 },
                 "description": {
-                  "pt": "Informa clientes, regulador e trabalhadores com clareza.",
+                  "pt": "Informa clientes, regulador e colaboradores com clareza.",
                   "en": "Informs clients, the regulator and staff clearly."
                 },
                 "page": "/comunicacao-clientes",
@@ -911,7 +911,7 @@
               "en": "Common threats"
             },
             "description": {
-              "pt": "Os ataques que estas medidas procuram travar.",
+              "pt": "Os ataques que estas medidas procuram impedir.",
               "en": "The attacks these measures aim to stop."
             },
             "page": "/ameacas-ia",
@@ -995,7 +995,7 @@
                   "en": "Insider threat"
                 },
                 "description": {
-                  "pt": "Uso indevido de acessos por alguém de dentro.",
+                  "pt": "Uso indevido de acessos por alguém de dentro da Instituição.",
                   "en": "Misuse of access by someone on the inside."
                 },
                 "children": []
@@ -1297,7 +1297,7 @@
                   "en": "Security requirements"
                 },
                 "description": {
-                  "pt": "Os mínimos estão na lei. O detalhe segue em regulamento.",
+                  "pt": "Os mínimos estão na lei. O detalhe é remetido para regulamento.",
                   "en": "The minimum is in the law. Details follow in regulation."
                 },
                 "status": "pending",
@@ -1377,7 +1377,7 @@
                   "en": "Cybersecurity fund"
                 },
                 "description": {
-                  "pt": "A lei cria o fundo. As regras de funcionamento seguem em regulamento.",
+                  "pt": "A lei cria o fundo. As regras de funcionamento são remetidas para regulamento.",
                   "en": "The law creates the fund. Its operating rules are left to regulation."
                 },
                 "status": "pending",
@@ -2877,7 +2877,7 @@
                   "en": "Activate the kill switch"
                 },
                 "description": {
-                  "pt": "Usar o corte mais pequeno que trave o ataque.",
+                  "pt": "Aplicar o menor isolamento que contenha o ataque.",
                   "en": "Use the smallest cut that stops the attack."
                 },
                 "page": "/kill-switch",
@@ -2927,7 +2927,7 @@
               "en": "Banco de Moçambique"
             },
             "description": {
-              "pt": "Dois relógios: um para pagamentos parados, contado em minutos, e outro para incidentes de nível médio, alto ou crítico.",
+              "pt": "Duas contagens de prazo: uma para pagamentos parados, em minutos, e outra para incidentes de nível médio, alto ou crítico.",
               "en": "Two clocks: one for payment outages, counted in minutes, and one for incidents at medium, high or critical level."
             },
             "status": "in-force",
@@ -3244,7 +3244,7 @@
               "en": "Inside the Institution"
             },
             "description": {
-              "pt": "Conselho de Administração, Comissão Executiva, jurídico, conformidade, risco, comunicação e trabalhadores.",
+              "pt": "Conselho de Administração, Comissão Executiva, jurídico, conformidade, risco, comunicação e colaboradores.",
               "en": "Board, executive committee, legal, compliance, risk, communications and staff."
             },
             "page": "/funcoes",

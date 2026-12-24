@@ -7,7 +7,7 @@
 1. **É independente.** Recurso independente de apoio à comunidade de CSIRTs. Não é um sítio oficial do Governo, do CSIRT Nacional nem do Banco de Moçambique. Nenhuma autoridade, instituição ou marca aqui mencionada o aprovou ou apoia.
 2. **Não é aconselhamento jurídico.** As leis, os avisos e os prazos foram consultados em Dezembro de 2026 e podem ter mudado. Alguns pontos continuam por confirmar e estão listados na página Recursos. Confirme sempre no texto oficial em vigor.
 3. **Não substitui a notificação obrigatória.** Partilhar um alerta no WhatsApp não cumpre nenhum dever de comunicar um incidente ao regulador, ao CSIRT ou às autoridades.
-4. **Um corte pode causar danos.** Desligar um sistema pode parar pagamentos, prejudicar clientes, perder dados ou provas e iniciar prazos legais. Teste cada corte num ambiente seguro e só o execute com a autorização da sua organização.
+4. **Um isolamento pode causar danos.** Desligar um sistema pode interromper pagamentos, prejudicar clientes, causar a perda de dados ou de provas e iniciar prazos legais. Teste cada isolamento num ambiente seguro e só o execute com a autorização da sua organização.
 5. **Os exemplos são inventados.** Os sistemas, endereços, datas e resultados de testes dos registos são fictícios. Os níveis, tempos, aprovações, funções e passos são propostas nossas, por validar.
 6. **Um alerta não prova quem o enviou.** Qualquer pessoa pode criar um alerta em nome de outra. Confirme por um contacto que já conhece.
 7. **Não há garantia.** O conteúdo e o código são fornecidos tal como estão. Os testes reduzem os erros, mas não provam que não existam. Os limites da garantia e da responsabilidade estão na secção 5 da [licença](LICENSE).

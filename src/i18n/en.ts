@@ -182,7 +182,7 @@ export const en: Strings = {
   sequence: {
     diagram: 'From alert to recording the cut, in seven steps',
     group: 'Group',
-    action: 'What to cut',
+    action: 'Where to act',
     parallel: 'When',
     endpoints: 'Endpoints in the register',
     everything: 'All external endpoints, or all of them',

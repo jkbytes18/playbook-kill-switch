@@ -20,7 +20,7 @@ export const signoff = {
   csirts: { prepares: lead, approves: cisoReviewed },
   clients: { prepares: communications, approves: t('Jurídico e Conformidade, com textos já aprovados', 'Legal and compliance, with texts already approved') },
   staff: { prepares: hr, approves: communications },
-  situation: { prepares: lead, approves: t('Dentro da Instituição, ninguém. Para fora, quem a tabela de notificações indicar', 'Inside the Institution, nobody. Outside, whoever the notification table names') },
+  situation: { prepares: lead, approves: t('Não precisa de aprovação dentro da Instituição. Para fora, aprova quem a tabela de notificações indicar', 'Inside the Institution, nobody. Outside, whoever the notification table names') },
   activation: { prepares: t('Quem executa o isolamento', 'Whoever carries out the isolation'), approves: t('Quem tem autoridade para o nível. Assina depois, se for urgente', 'Whoever has authority for the level. Signs afterwards, if urgent') },
   restore: { prepares: lead, approves: t('Responsável de negócio da interface. Se dirigir a equipa que isolou, precisa do parecer escrito do CISO. Em N4, N5 e nos isolamentos mais sensíveis, o administrador executivo de turno, também com esse parecer. Acima da tolerância, a Comissão Executiva, com o mesmo parecer', 'Business owner of the endpoint. If they lead the team that isolated it, they need a written opinion from the CISO. At N4, N5 and for the most sensitive isolations, the on-duty executive, also with that opinion. Above tolerance, the executive committee, with the same opinion') },
 } as const satisfies Record<string, { prepares: Text; approves: Text }>;

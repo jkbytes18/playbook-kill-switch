@@ -4,28 +4,28 @@ import { t, type ShutdownCard } from '../types.ts';
 export const clientCards: ShutdownCard[] = [
   {
     id: 'mobile-money',
-    title: t('Cortar USSD e carteiras móveis', 'Cut USSD and mobile money'),
+    title: t('Suspender USSD e carteiras móveis', 'Cut USSD and mobile money'),
     summary: t(
-      'Pára o canal USSD ou a ligação às carteiras, sem mexer nas contas. Corte só o que está a ser abusado.',
+      'Interrompe o canal USSD ou a ligação às carteiras, sem alterar as contas. Suspenda só o que é alvo de abuso.',
       'Stops the USSD channel or the mobile money link without touching accounts. Cut only what is being abused.',
     ),
     trigger: [
       t('Muitas transferências pequenas para as mesmas carteiras', 'Many small transfers to the same wallets'),
-      t('Queixas de clientes que perderam o número (troca de SIM)', 'Complaints from clients who lost their number (SIM swap)'),
+      t('Reclamações de clientes que perderam o número (troca de SIM)', 'Complaints from clients who lost their number (SIM swap)'),
       t('Tentativas de PIN em muitas contas', 'PIN attempts on many accounts'),
     ],
     steps: [
       t('Anote a hora e avise o responsável pelos pagamentos por canal alternativo.', 'Write down the time and warn the head of payments over an alternative channel.'),
       t('Suspenda os números e as carteiras de destino suspeitos.', 'Suspend the suspicious numbers and destination wallets.'),
       t('Se o abuso continuar no USSD, desactive o menu na gateway da Instituição.', "If abuse continues on USSD, disable the menu on the Institution's gateway."),
-      t('Se o abuso estiver nas transferências, desactive a rota das carteiras.', 'If the abuse is in transfers, disable the mobile money route.'),
+      t('Se o abuso for nas transferências, desactive a rota das carteiras.', 'If the abuse is in transfers, disable the mobile money route.'),
       t('Se a gateway falhar, peça ao operador a suspensão do código.', 'If the gateway fails, ask the operator to suspend the code.'),
       t('Marque o código em cada operador e tente uma transferência de teste.', 'Dial the code on each operator and try a test transfer.'),
       t('Peça ao operador a retenção do dinheiro que ainda não saiu das carteiras.', 'Ask the operator to hold money that has not yet left the wallets.'),
       t('Registe as horas e a lista de operações por reconciliar.', 'Record the times and the list of operations to reconcile.'),
     ],
     order: t(
-      'O USSD depende do operador de telecomunicações. Corte na Instituição primeiro: é mais rápido e não depende de terceiros.',
+      'O USSD depende do operador de telecomunicações. Suspenda primeiro na Instituição: é mais rápido e não depende de terceiros.',
       'USSD depends on the telecom operator. Cut at the Institution first: it is faster and does not depend on others.',
     ),
     evidenceFirst: [
@@ -33,13 +33,13 @@ export const clientCards: ShutdownCard[] = [
       t('Números, carteiras e valores suspeitos', 'Suspicious numbers, wallets and amounts'),
       t('Trocas de SIM recentes comunicadas pelo operador', 'Recent SIM swaps reported by the operator'),
     ],
-    clientImpact: t('Quem não tem Internet pode perder o único canal remoto. Indique logo agentes, ATM e balcões.', 'People without Internet may lose their only remote channel. Point them to agents, ATMs and branches at once.'),
+    clientImpact: t('Quem não tem Internet pode perder o único canal remoto. Indique de imediato agentes, ATM e balcões.', 'People without Internet may lose their only remote channel. Point them to agents, ATMs and branches at once.'),
   },
   {
     id: 'atm',
-    title: t('Cortar a rede de ATM', 'Cut the ATM network'),
+    title: t('Suspender a rede de ATM', 'Cut the ATM network'),
     summary: t(
-      'Põe as máquinas fora de serviço antes que o atacante retire dinheiro. Comece pela zona afectada.',
+      'Coloca as máquinas fora de serviço antes que o atacante retire dinheiro. Comece pela zona afectada.',
       'Takes the machines out of service before the attacker withdraws cash. Start with the affected area.',
     ),
     trigger: [
@@ -49,15 +49,15 @@ export const clientCards: ShutdownCard[] = [
     ],
     steps: [
       t('Anote a hora e identifique as máquinas ou a zona.', 'Write down the time and identify the machines or area.'),
-      t('Ponha essas máquinas fora de serviço na consola de gestão.', 'Take those machines out of service on the management console.'),
-      t('Se houver sinais noutra zona, ponha fora de serviço toda a rede de ATM.', 'If there are signs in another area, take the whole ATM network out of service.'),
+      t('Coloque essas máquinas fora de serviço na consola de gestão.', 'Take those machines out of service on the management console.'),
+      t('Se houver sinais noutra zona, coloque fora de serviço toda a rede de ATM.', 'If there are signs in another area, take the whole ATM network out of service.'),
       t('Se a consola estiver comprometida, bloqueie o segmento de rede dos ATM.', 'If the console is compromised, block the ATM network segment.'),
       t('Confirme o ecrã de uma máquina por zona e zero transacções.', 'Check the screen of one machine per area and confirm zero transactions.'),
       t('Peça à segurança física que guarde as máquinas afectadas, sem as desligar.', 'Ask physical security to guard the affected machines, without powering them off.'),
       t('Registe as horas e peça a contagem do numerário.', 'Record the times and ask for a cash count.'),
     ],
     order: t(
-      'Se o problema vier da rede nacional ou dos cartões, use também essas fichas. Cortar os ATM não pára as compras.',
+      'Se o problema vier da rede nacional ou dos cartões, use também essas fichas. Suspender os ATM não pára as compras.',
       'If the problem comes from the national network or from cards, use those cards too. Cutting ATMs does not stop purchases.',
     ),
     evidenceFirst: [
@@ -65,13 +65,13 @@ export const clientCards: ShutdownCard[] = [
       t('Imagens de vídeo do local', 'Video footage from the site'),
       t('Disco e memória da máquina afectada', 'Disk and memory of the affected machine'),
     ],
-    clientImpact: t('Ficam sem levantamentos nas máquinas cortadas. Podem usar POS, balcões e canais digitais.', 'They cannot withdraw cash at the machines that were cut. They can use POS, branches and digital channels.'),
+    clientImpact: t('Não podem fazer levantamentos nas máquinas suspensas. Podem usar POS, balcões e canais digitais.', 'They cannot withdraw cash at the machines that were cut. They can use POS, branches and digital channels.'),
   },
   {
     id: 'cards',
-    title: t('Cortar POS e cartões', 'Cut POS and cards'),
+    title: t('Suspender POS e cartões', 'Cut POS and cards'),
     summary: t(
-      'Trava fraude com cartões pelo corte mais pequeno: primeiro cartões ou séries, depois terminais, só no fim a rede.',
+      'Contém a fraude com cartões no menor âmbito possível: primeiro cartões ou séries, depois terminais e, só no fim, a rede.',
       'Stops card fraud with the smallest cut: first cards or ranges, then terminals, and only last the scheme.',
     ),
     trigger: [
@@ -82,13 +82,13 @@ export const clientCards: ShutdownCard[] = [
     steps: [
       t('Bloqueie os cartões ou as séries afectadas.', 'Block the affected cards or ranges.'),
       t('Se a fraude for à distância, recuse as compras sem cartão presente.', 'If the fraud is remote, refuse card-not-present purchases.'),
-      t('Se a origem for um terminal, suspenda-o, ou ao comerciante.', 'If a terminal is the source, suspend it or the merchant.'),
+      t('Se a origem for um terminal, suspenda o terminal ou o comerciante.', 'If a terminal is the source, suspend it or the merchant.'),
       t('Se a fraude vier de fora, recuse as autorizações internacionais ou suspenda a ligação, depois de avisar a rede.', 'If the fraud comes from abroad, refuse international authorisations or suspend the link, after warning the scheme.'),
       t('Teste uma compra com um cartão bloqueado e outra num terminal suspenso.', 'Test a purchase with a blocked card and another on a suspended terminal.'),
       t('Registe as horas, os cartões e as autorizações por reconciliar.', 'Record the times, the cards and the authorisations to reconcile.'),
     ],
     order: t(
-      'Suspender a rede internacional é o último passo. As compras já autorizadas são liquidadas mesmo depois do corte.',
+      'Suspender a rede internacional é o último passo. As compras já autorizadas são liquidadas mesmo depois da suspensão.',
       'Suspending the international scheme is the last step. Purchases already authorised are settled even after the cut.',
     ),
     evidenceFirst: [
@@ -96,13 +96,13 @@ export const clientCards: ShutdownCard[] = [
       t('Regras de fraude activas e quem as alterou', 'Active fraud rules and who changed them'),
       t('Registos dos terminais afectados', 'Logs from the affected terminals'),
     ],
-    clientImpact: t('Só os titulares dos cartões bloqueados ficam sem pagar. Cortar terminais ou a rede atinge mais pessoas.', 'Only holders of blocked cards cannot pay. Cutting terminals or the scheme affects more people.'),
+    clientImpact: t('Só os titulares dos cartões bloqueados ficam sem poder pagar. Suspender terminais ou a rede atinge mais pessoas.', 'Only holders of blocked cards cannot pay. Cutting terminals or the scheme affects more people.'),
   },
   {
     id: 'contact-centre',
-    title: t('Cortar operações no centro de contacto', 'Cut contact centre operations'),
+    title: t('Suspender operações no centro de contacto', 'Cut contact centre operations'),
     summary: t(
-      'Suspende as operações por voz e mantém a informação. Trava pedidos feitos com vozes falsas (deepfake).',
+      'Suspende as operações por voz e mantém a informação. Impede pedidos feitos com vozes falsas (deepfake).',
       'Suspends operations by voice and keeps information available. Stops requests made with fake voices (deepfake).',
     ),
     trigger: [
@@ -112,15 +112,15 @@ export const clientCards: ShutdownCard[] = [
     ],
     steps: [
       t('Avise os supervisores: a partir de agora só se dá informação geral.', 'Tell the supervisors: from now on, give general information only.'),
-      t('Suspenda na consola as operações por voz e no atendimento automático.', 'Suspend operations by voice and in automated answering on the console.'),
-      t('Suspenda a conta do operador, se for a origem.', "Suspend the agent's account, if that is the source."),
+      t('Na consola, suspenda as operações por voz e as do atendimento automático.', 'Suspend operations by voice and in automated answering on the console.'),
+      t('Bloqueie a conta do operador, se for a origem.', "Suspend the agent's account, if that is the source."),
       t('Se a consola falhar, encaminhe as chamadas para a mensagem gravada.', 'If the console fails, send calls to the recorded message.'),
       t('Ligue de fora e tente iniciar uma operação.', 'Call from outside and try to start an operation.'),
       t('Confirme as operações do dia com os clientes, pelo número já registado.', "Confirm the day's operations with clients, on the number already on file."),
       t('Registe as horas e as operações anuladas.', 'Record the times and the operations cancelled.'),
     ],
     order: t(
-      'Mantenha as chamadas de informação: os clientes vão ligar mais durante o incidente. Prepare a mensagem antes de cortar.',
+      'Mantenha as chamadas de informação: os clientes vão ligar mais durante o incidente. Prepare a mensagem antes da suspensão.',
       'Keep information calls open: clients will call more during the incident. Prepare the message before you cut.',
     ),
     evidenceFirst: [
@@ -166,7 +166,7 @@ export const clientCards: ShutdownCard[] = [
     id: 'social',
     title: t('Recuperar mensagens e redes sociais', 'Recover messaging and social media'),
     summary: t(
-      'Tira o atacante das contas oficiais e evita que engane clientes em nome da Instituição.',
+      'Retira o atacante das contas oficiais e evita que engane clientes em nome da Instituição.',
       "Removes the attacker from the official accounts and stops them deceiving clients in the Institution's name.",
     ),
     trigger: [
@@ -181,7 +181,7 @@ export const clientCards: ShutdownCard[] = [
       t('Retire as aplicações e os administradores desconhecidos.', 'Remove unknown applications and administrators.'),
       t('Se perdeu o acesso, peça à plataforma a suspensão da conta.', 'If you have lost access, ask the platform to suspend the account.'),
       t('Confirme que só resta a sessão do responsável.', "Confirm that only the responsible person's session remains."),
-      t('Publique no sítio institucional que a conta não é de confiança por agora.', 'Post on the institutional website that the account is not to be trusted for now.'),
+      t('Publique no sítio institucional que a conta não é de confiança, por enquanto.', 'Post on the institutional website that the account is not to be trusted for now.'),
       t('Apague as publicações falsas e registe as horas.', 'Delete the fake posts and record the times.'),
     ],
     order: t(
@@ -193,6 +193,6 @@ export const clientCards: ShutdownCard[] = [
       t('Lista de sessões e dispositivos', 'List of sessions and devices'),
       t('Mensagens enviadas a clientes', 'Messages sent to clients'),
     ],
-    clientImpact: t('Podem ter recebido mensagens falsas. Diga-lhes que canal usar e que a Instituição nunca pede o PIN.', 'They may have received fake messages. Tell them which channel to use and that the Institution never asks for the PIN.'),
+    clientImpact: t('Podem ter recebido mensagens falsas. Informe-os do canal a usar e de que a Instituição nunca pede o PIN.', 'They may have received fake messages. Tell them which channel to use and that the Institution never asks for the PIN.'),
   },
 ];

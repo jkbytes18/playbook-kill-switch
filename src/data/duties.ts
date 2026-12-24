@@ -14,7 +14,7 @@ export const duties: Record<string, Duty> = {
     reports: [{ name: t('Relatório preliminar', 'Preliminary report'), minutes: 15 }, { name: t('Relatório intermédio', 'Interim report'), minutes: 60 }],
     sources: ['L-04', 'L-05'],
     toConfirm: t(
-      'O texto não prevê excepção para um corte deliberado. Assuma que também conta.',
+      'O texto não prevê excepção para uma suspensão deliberada. Assuma que também conta.',
       'The text makes no exception for a deliberate shutdown. Assume that it counts too.',
     ),
   },

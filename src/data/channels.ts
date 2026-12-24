@@ -31,7 +31,7 @@ export const channels: Channel[] = [
   {
     id: 'national', name: t('CSIRT Nacional: nCSIRT.Mz', 'National CSIRT: nCSIRT.Mz'),
     use: t('Incidentes cibernéticos', 'Cyber incidents'),
-    contacts: [same('reportar@csirt.mz'), t('Fora de horas: (+258) 21 49 87 86/7', 'Out of hours: (+258) 21 49 87 86/7')],
+    contacts: [same('reportar@csirt.mz'), t('Fora do horário de expediente: (+258) 21 49 87 86/7', 'Out of hours: (+258) 21 49 87 86/7')],
     link: { url: 'https://ncsirt.mz/formulario_ncsirt/inicio.php', name: t('Formulário do nCSIRT.Mz', 'nCSIRT.Mz form') },
     sources: ['L-08'], toConfirm: t('A página inicial do nCSIRT.Mz indica outro endereço: ncsirt@ncsirt.mz.', 'The nCSIRT.Mz home page gives a different address: ncsirt@ncsirt.mz.'),
   },

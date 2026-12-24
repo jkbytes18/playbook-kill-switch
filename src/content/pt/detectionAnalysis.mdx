@@ -1,7 +1,7 @@
 ---
 title: Detecção e análise
 summary: >-
-  Decida depressa com o que tem: é real, o que atinge e qual a gravidade. Não espere pela certeza para um corte pequeno.
+  Decida rapidamente com o que tem: é real, o que atinge e qual a gravidade. Não espere pela certeza para um isolamento de âmbito limitado.
 ---
 
 import Section from '../../components/Section.astro';
@@ -17,10 +17,10 @@ import PageSources from '../../components/PageSources.astro';
 1. **É real?** Procure um segundo sinal, noutra ferramenta ou de outra pessoa.
 2. **O que atinge?** Encontre a interface no [registo](/kill-switch/registos).
 3. **Desde quando?** Procure o primeiro sinal, não o primeiro alerta. Os prazos contam da ocorrência.
-4. **Está a alastrar?** Veja contas, postos e servidores vizinhos.
-5. **Qual o menor corte?** Siga a [árvore de decisão](/kill-switch/decisao).
+4. **Está a propagar-se?** Verifique contas, postos e servidores vizinhos.
+5. **Qual é o menor isolamento possível?** Siga a [árvore de decisão](/kill-switch/decisao).
 
-Com um sinal forte, corte em N1 e avalie depois. Um corte N1 desfaz-se em minutos.
+Com um sinal forte, isole em N1 e avalie depois. Um isolamento N1 reverte-se em minutos.
 
 </Section>
 <Section id="gravidade" title="Classificar a gravidade">
@@ -33,20 +33,20 @@ O regulador define quatro níveis. Resumo do Anexo 3 do Aviso n.º 8/GBM/2025:
 
 RTO (Recovery Time Objective) é o tempo máximo previsto para repor um serviço. SLA (Service Level Agreement) é o nível de serviço contratado.
 
-<Label kind="toConfirm" lang="pt" /> O texto não diz se basta um critério ou se são precisos vários.
+<Label kind="toConfirm" lang="pt" /> O texto não indica se basta um critério ou se são necessários vários.
 
 <Label kind="recommendation" lang="pt" />
 
 - Use o critério mais grave.
 - Se o nível puder subir, trate já o incidente pelo nível mais alto.
-- Volte a classificar sempre que souber mais. Escreva a hora e o motivo.
+- Volte a classificar sempre que souber mais. Registe a hora e o motivo.
 
 </Section>
 <Section id="ferramentas" title="Ferramentas de detecção">
 
 <Label kind="recommendation" lang="pt" />
 
-Categorias genéricas, sem marcas. Nenhuma é obrigatória para começar: cada uma tem uma alternativa mais barata.
+Categorias genéricas, sem marcas. Nenhuma é obrigatória para começar: cada uma tem uma alternativa de menor custo.
 
 <Tools lang="pt" />
 
@@ -59,7 +59,7 @@ Artigos das directrizes aprovadas pelo Aviso n.º 2/GBM/2024:
 
 - **Artigo 30:** detectar a tempo de permitir uma contenção proactiva, com o perfil normal das actividades documentado.
 - **Artigo 31:** monitorização e análise contínuas, através de um SOC (centro de operações de segurança) ou equivalente, e protecção dos registos.
-- **Artigo 32:** alertas configurados, vigiados e cruzados entre si.
+- **Artigo 32:** alertas configurados, monitorizados e correlacionados.
 - **Artigo 33:** um processo de escalonamento atempado.
 
 </Section>

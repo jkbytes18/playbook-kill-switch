@@ -13,7 +13,7 @@ export const lines: Record<LineId, { name: Text; does: Text }> = {
   second: { name: t('Segunda linha: supervisiona e questiona', 'Second line: oversees and challenges'), does: t('Define políticas, acompanha o risco e dá parecer independente das operações', 'Sets policies, follows the risk and gives an opinion independent of operations') },
   third: { name: t('Terceira linha: avalia com independência', 'Third line: assesses independently'), does: t('Verifica se as outras duas funcionam e reporta ao Conselho de Administração', 'Checks that the other two work, and reports to the board') },
   support: { name: t('Funções de apoio', 'Support functions'), does: t('Aconselham e comunicam. Não são um controlo de segunda linha', 'Advise and communicate. They are not a second-line control') },
-  external: { name: t('Partes externas', 'Outside parties'), does: t('Executam o que lhes foi confiado. A responsabilização fica na Instituição', 'Carry out what was entrusted to them. Accountability stays with the Institution') },
+  external: { name: t('Partes externas', 'Outside parties'), does: t('Executam o que lhes foi confiado. A responsabilização permanece na Instituição', 'Carry out what was entrusted to them. Accountability stays with the Institution') },
 };
 
 /** Whom the text names. A duty of "as instituições" is not presented as a duty of the board. */
@@ -71,7 +71,7 @@ export const legalDuties: LegalDuty[] = [
 export const boardModel: Text[] = [
   t('Aprova o quadro de delegações: quem pode isolar em cada nível, sem esperar por autorização', 'Approves the delegation framework: who may isolate at each level, without waiting for authorisation'),
   t('Aprova, por escrito, a protecção de quem isola de boa-fé', 'Approves, in writing, the protection of whoever isolates in good faith'),
-  t('Fixa o apetite ao risco e a partir de que limite uma excepção lhe é apresentada', 'Sets the risk appetite and the limit above which an exception is brought to it'),
+  t('Fixa o apetite ao risco e o limite a partir do qual uma excepção lhe é apresentada', 'Sets the risk appetite and the limit above which an exception is brought to it'),
   t('Delega o acompanhamento do risco cibernético num comité, existente ou novo, com mandato escrito, reunião trimestral e actas. Participam o CISO, a Gestão de Risco e a Auditoria Interna', 'Delegates the follow-up of cyber risk to a committee, existing or new, with written terms of reference, a quarterly meeting and minutes. The CISO, risk management and internal audit attend'),
   t('Recebe todos os trimestres os indicadores e as acções em atraso', 'Receives the measures and overdue actions every quarter'),
   t('É informado na primeira hora de um isolamento N4, N5 ou dos mais sensíveis, ou de um incidente crítico', 'Is told within the first hour of an N4, N5 or most sensitive isolation, or a critical incident'),
@@ -105,7 +105,7 @@ export const mandates: { cio: Mandate; ciso: Mandate } = {
     },
     escalation: {
       executive: t('Leva à Comissão Executiva o N5, os isolamentos mais sensíveis e a falta de meios', 'Brings N5, the most sensitive isolations and any lack of resources to the executive committee'),
-      delegated: t('O responsável de turno avisa o CIO de imediato, em N3 ou acima, nos isolamentos mais sensíveis e se um pagamento parar', 'The on-duty lead tells the CIO at once, at N3 or above, for the most sensitive isolations and if a payment service stops'),
+      delegated: t('O responsável de turno avisa o CIO de imediato, em N3 ou acima, nos isolamentos mais sensíveis e se um serviço de pagamentos parar', 'The on-duty lead tells the CIO at once, at N3 or above, for the most sensitive isolations and if a payment service stops'),
     },
   },
   ciso: {
@@ -135,12 +135,12 @@ export const mandates: { cio: Mandate; ciso: Mandate } = {
 /** Who tells whom, and how fast (GOV-6). Times are proposals. */
 export const escalation: { trigger: Text; from: RoleId; to: RoleId[]; when: Text }[] = [
   { trigger: t('Isolamento N1 ou N2', 'N1 or N2 isolation'), from: 'csirt', to: ['commander', 'owner', 'ciso'], when: t('De imediato em N2. Em N1, até ao fim do turno', 'At once for N2. For N1, by the end of the shift') },
-  { trigger: t('Um serviço de pagamentos pára, em qualquer nível', 'A payment service stops, at any level'), from: 'commander', to: ['payments', 'cio', 'compliance', 'owner'], when: t('De imediato: o prazo de reporte conta desde o início da paragem', 'At once: the reporting deadline counts from the start of the outage') },
+  { trigger: t('Um serviço de pagamentos pára, em qualquer nível', 'A payment service stops, at any level'), from: 'commander', to: ['payments', 'cio', 'compliance', 'owner'], when: t('De imediato: o prazo de reporte conta desde o início da indisponibilidade', 'At once: the reporting deadline counts from the start of the outage') },
   { trigger: t('Isolamento N3, ou incidente de nível alto', 'N3 isolation, or a high-level incident'), from: 'commander', to: ['cio', 'ciso', 'executives', 'owner'], when: t('De imediato', 'At once') },
   { trigger: t('Isolamento N4, N5 ou dos mais sensíveis, ou incidente crítico', 'N4, N5 or most sensitive isolation, or a critical incident'), from: 'commander', to: ['executives', 'cio', 'ciso', 'owner', 'compliance'], when: t('De imediato', 'At once') },
   { trigger: t('Os mesmos casos, para o Conselho', 'The same cases, to the board'), from: 'executives', to: ['board'], when: t('Na primeira hora', 'Within the first hour') },
   { trigger: t('Um isolamento é recusado ou atrasado', 'An isolation is refused or delayed'), from: 'commander', to: ['ciso', 'cio', 'executives'], when: t('De imediato', 'At once') },
-  { trigger: t('Prazo de reporte em risco', 'Reporting deadline at risk'), from: 'compliance', to: ['ciso', 'executives'], when: t('Logo que se perceba o risco', 'As soon as the risk is seen') },
+  { trigger: t('Prazo de reporte em risco', 'Reporting deadline at risk'), from: 'compliance', to: ['ciso', 'executives'], when: t('Logo que o risco seja identificado', 'As soon as the risk is seen') },
   { trigger: t('Risco residual acima do limite do responsável de negócio', "Residual risk above the business owner's limit"), from: 'owner', to: ['executives', 'ciso', 'risk'], when: t('Antes de repor', 'Before restoring') },
   { trigger: t('Risco acima do apetite, ou desacordo entre CIO e CISO por resolver', 'Risk above appetite, or an unresolved disagreement between CIO and CISO'), from: 'ciso', to: ['executives', 'board'], when: t('Sem esperar pela reunião seguinte', 'Without waiting for the next meeting') },
   { trigger: t('Teste com falhas que não se corrigem em tempo útil', 'Test with flaws that cannot be fixed in time'), from: 'ciso', to: ['board'], when: t('Logo que se conheça o resultado', 'As soon as the result is known') },
@@ -172,12 +172,12 @@ export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRol
   {
     one: t('Operar sistemas e responder ao incidente', 'Run systems and respond to the incident'), oneRoles: ['cio', 'commander', 'csirt', 'infrastructure', 'applications'],
     other: t('Supervisionar o risco', 'Oversee the risk'), otherRoles: ['ciso', 'risk', 'compliance'],
-    safeguard: t('O CISO não reporta ao CIO e não entra na escala do CSIRT. Responde por a estratégia ser aplicada, mas são as equipas do CIO que aplicam os controlos', "The CISO does not report to the CIO and is not on the CSIRT rota. The CISO answers for the strategy being carried out, but the CIO's teams apply the controls"),
+    safeguard: t('O CISO não reporta ao CIO e não entra na escala do CSIRT. Responde pela implementação da estratégia, mas são as equipas do CIO que aplicam os controlos', "The CISO does not report to the CIO and is not on the CSIRT rota. The CISO answers for the strategy being carried out, but the CIO's teams apply the controls"),
   },
   {
     one: t('Aceitar o risco', 'Accept the risk'), oneRoles: ['owner'],
     other: t('Dar parecer sobre ele', 'Give an opinion on it'), otherRoles: ['csirt', 'ciso', 'risk'],
-    safeguard: t('Um parecer contrário leva a decisão ao nível acima', 'An opinion against it takes the decision one level up'),
+    safeguard: t('Um parecer contrário leva a decisão ao nível superior', 'An opinion against it takes the decision one level up'),
   },
   {
     one: t('Definir e supervisionar controlos', 'Set and oversee controls'), oneRoles: ['ciso', 'risk', 'compliance'],
@@ -188,7 +188,7 @@ export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRol
 
 /** Who may accept a residual risk (GOV-8). The limits belong to each Institution. */
 export const riskAcceptance: { risk: Text; decides: RoleId; opinion: RoleId[]; record: Text }[] = [
-  { risk: t('Dentro da tolerância do serviço', "Within the service's tolerance"), decides: 'owner', opinion: ['csirt'], record: t('Registo de riscos, com data para voltar a avaliar', 'Risk register, with a date to assess it again') },
+  { risk: t('Dentro da tolerância do serviço', "Within the service's tolerance"), decides: 'owner', opinion: ['csirt'], record: t('Registo de riscos, com data de reavaliação', 'Risk register, with a date to assess it again') },
   { risk: t('Acima da tolerância, mas dentro do apetite', 'Above tolerance, but within appetite'), decides: 'executives', opinion: ['ciso', 'risk'], record: t('Acta da Comissão Executiva, com plano e prazo', 'Executive committee minutes, with a plan and a date') },
   { risk: t('Acima do apetite', 'Above appetite'), decides: 'board', opinion: ['ciso', 'risk', 'executives'], record: t('Acta do Conselho ou do seu comité, com limite de tempo', 'Minutes of the board or its committee, with a time limit') },
 ];

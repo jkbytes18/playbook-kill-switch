@@ -13,10 +13,10 @@ const words = {
     title: 'Modelo de registo de interfaces', guide: 'Instruções', external: 'Registo externo', internal: 'Registo interno', topic: 'Tema', text: 'Orientação', field: 'Campo',
     notes: [
       ['Classificação', 'Depois de preenchido, este ficheiro é um mapa para atacantes. Trate-o como TLP:AMBER+STRICT ou mais restrito.'],
-      ['Onde guardar', 'Num local com acesso limitado e registado, mais uma cópia cifrada que se possa abrir sem rede.'],
+      ['Onde guardar', 'Num local com acesso limitado e registado, mais uma cópia cifrada que se possa abrir sem ligação à rede.'],
       ['Nunca escreva', 'Palavras-passe, chaves, códigos ou dados de clientes.'],
       ['Como preencher', 'Uma linha por interface. Seleccione uma célula para ver a ajuda do campo.'],
-      ['Regra principal', 'Se uma interface não está no registo, a equipa não a consegue desligar depressa.'],
+      ['Regra principal', 'Se uma interface não está no registo, a equipa não a consegue isolar rapidamente.'],
       ['Validação', 'As equipas jurídica e de conformidade devem validar o conteúdo antes de o adoptar.'],
       ['Origem', 'Recurso independente. Não é um documento oficial. Licença CC BY 4.0.'],
     ],

@@ -72,7 +72,7 @@ test('SPEC 1 a sample card is three taps or fewer from the home page', async ({ 
   await page.getByRole('link', { name: 'Internet e canais digitais' }).click();
   await expect(page).toHaveURL(`${external}#internet`);
   await page.getByRole('link', { name: /^Abrir ficha\s?: APIs de mobile banking$/ }).click();
-  await expect(page.locator('h1')).toHaveText('Cortar as APIs de mobile banking');
+  await expect(page.locator('h1')).toHaveText('Suspender as APIs de mobile banking');
 });
 
 test('LANG-2 the switch keeps the register entry', async ({ page }) => {

@@ -22,7 +22,7 @@ export const clientMessages: Template = {
       `Example: ${f.example.en}.${f.max === null ? '' : ` In an SMS, up to ${f.max} characters.`}`,
     )]) },
     h('Diga isto, não aquilo', 'Say this, not that'),
-    { kind: 'fields', rows: sayThis.map((s): [Text, Text] => [t(`Diga: ${s.say.pt}`, `Say: ${s.say.en}`), t(`Não diga: ${s.not.pt}\nPorquê: ${s.why.pt}`, `Do not say: ${s.not.en}\nWhy: ${s.why.en}`)]) },
+    { kind: 'fields', rows: sayThis.map((s): [Text, Text] => [t(`Diga: "${s.say.pt}"`, `Say: "${s.say.en}"`), t(`Não diga: ${s.not.pt}\nPorquê: ${s.why.pt}`, `Do not say: ${s.not.en}\nWhy: ${s.why.en}`)]) },
     ...situations.flatMap((s): TextBlock[] => [
       { kind: 'heading', text: s.title }, same(s.use),
       sub('SMS', 'SMS'), same(s.sms),

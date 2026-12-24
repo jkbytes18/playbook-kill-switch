@@ -7,12 +7,12 @@ interface Props {
 }
 const { lang } = Astro.props;
 const text = {
-  pt: `Ligue às duas pessoas ao mesmo tempo. Se em ${noReplyMinutes} minutos não houver resposta, avança a regra do nível:`,
+  pt: `Ligue às duas pessoas ao mesmo tempo. Se em ${noReplyMinutes} minutos não houver resposta, aplica-se a regra do nível:`,
   en: `Call both people at the same time. If there is no reply within ${noReplyMinutes} minutes, the rule for that level applies:`,
 };
-const two = { pt: 'Cortes mais sensíveis', en: 'Most sensitive cuts' };
+const two = { pt: 'Isolamentos mais sensíveis', en: 'Most sensitive cuts' };
 const meanwhile = {
-  pt: 'Enquanto espera, não pare os cortes mais pequenos. Registe cada tentativa de contacto, com a hora.',
+  pt: 'Enquanto espera, continue com os isolamentos de menor âmbito. Registe cada tentativa de contacto, com a hora.',
   en: 'While you wait, do not stop the smaller cuts. Record every attempt to make contact, with the time.',
 };
 ---

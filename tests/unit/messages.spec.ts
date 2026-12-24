@@ -21,7 +21,7 @@ const both = (pt: string, en = 'x') => ({ pt, en });
 const faults: [string, Situation[], RegExp][] = [
   ['alarming word', change({ social: both('Sofremos um ATAQUE. Nunca lhe pedimos PIN') }), /social pt: alarming word/],
   ['alarming word in English', change({ social: both('x', 'We were hacked') }), /social en: alarming word/],
-  ['shutdown level', change({ social: both('Corte N3 activo') }), /social pt: detail/],
+  ['shutdown level', change({ social: both('Isolamento N3 activo') }), /social pt: detail/],
   ['vendor', change({ social: both('x', 'Our vendor is working on it') }), /social en: detail/],
   ['false cause', change({ social: both('Estamos em manutenção') }), /social pt: false cause/],
   ['early promise', change({ social: both('x', 'Your money is safe') }), /social en: false cause or early promise/],

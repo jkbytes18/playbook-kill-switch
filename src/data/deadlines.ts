@@ -31,7 +31,7 @@ export const deadlines = {
   'outage-preliminary': {
     recipient: bank, report: t('Pagamentos indisponíveis por mais de 10 minutos: relatório preliminar', 'Payments unavailable for more than 10 minutes: preliminary report'),
     limit: t('15 minutos', '15 minutes'), from: start, minutes: 15, duty: 'payment-outage', sources: ['L-05'],
-    toConfirm: t('O texto não prevê excepção para um corte deliberado. Assuma que também conta.', 'The text makes no exception for a deliberate shutdown. Assume that it counts too.'),
+    toConfirm: t('O texto não prevê excepção para uma suspensão deliberada. Assuma que também conta.', 'The text makes no exception for a deliberate shutdown. Assume that it counts too.'),
   },
   'outage-interim': {
     recipient: bank, report: t('Pagamentos indisponíveis por mais de 10 minutos: relatório intermédio', 'Payments unavailable for more than 10 minutes: interim report'),
@@ -72,7 +72,7 @@ export const deadlines = {
   'incident-short': {
     recipient: bank, report: t('Incidente resolvido em menos de 24 horas: relatórios intermédio e final', 'Incident resolved in under 24 hours: interim and final reports'),
     limit: t('5 dias', '5 days'), from: t('O aviso não indica', 'The notice does not say'), minutes: null, duty: null, sources: ['L-02'],
-    toConfirm: t('O texto não diz se são dias úteis nem desde quando contam. Conte dias de calendário a partir do relatório preliminar.', 'The text does not say if these are working days, or when they start. Count calendar days from the preliminary report.'),
+    toConfirm: t('O texto não indica se são dias úteis nem desde quando contam. Conte dias de calendário a partir do relatório preliminar.', 'The text does not say if these are working days, or when they start. Count calendar days from the preliminary report.'),
   },
   'csirt-notice': {
     recipient: csirts, report: t('Incidente cibernético com impacto significativo', 'Cyber incident with a significant impact'),

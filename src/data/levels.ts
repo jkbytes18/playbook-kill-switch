@@ -11,13 +11,13 @@ export const levels: Record<(typeof levelIds)[number], Level> = {
   },
   N2: {
     scope: t('Aplicação ou interface', 'Application or interface'),
-    trigger: t('O abuso atinge toda a aplicação, ou o corte N1 não o travou', 'The abuse affects the whole application, or the N1 cut did not stop it'),
+    trigger: t('O abuso atinge toda a aplicação, ou o isolamento N1 não o conteve', 'The abuse affects the whole application, or the N1 cut did not stop it'),
     authority: role.soc, accountable: roles.cio.name, noReply: t('O analista decide sozinho e avisa o responsável de turno, que revê a decisão até ao fim do turno', 'The analyst decides alone and tells the on-duty lead, who reviews the decision by the end of the shift'), maxMinutes: 15,
   },
   N3: {
     scope: t('Canal ou segmento de rede', 'Channel or network segment'),
     trigger: t('O ataque passa de um sistema para outro, ou abusa de um canal inteiro', 'The attack moves from one system to another, or abuses a whole channel'),
-    authority: role.csirtLead, accountable: roles.cio.name, noReply: t('Decide logo o substituto nomeado na escala', 'The deputy named on the rota decides at once'), maxMinutes: 30,
+    authority: role.csirtLead, accountable: roles.cio.name, noReply: t('Decide de imediato o substituto nomeado na escala', 'The deputy named on the rota decides at once'), maxMinutes: 30,
   },
   N4: {
     scope: t('Toda a conectividade externa', 'All external connectivity'),
@@ -26,8 +26,8 @@ export const levels: Record<(typeof levelIds)[number], Level> = {
   },
   N5: {
     scope: t('Isolamento total da Instituição', 'Full institutional isolation'),
-    trigger: t('O atacante controla identidades ou sistemas de gestão e continua a alastrar', 'The attacker controls identities or management systems and is still spreading'),
-    authority: role.leadAndExecutive, accountable: roles.executives.name, noReply: t('O segundo administrador executivo de turno substitui o primeiro, e o segundo responsável de turno do CSIRT substitui o seu. São sempre duas pessoas. Se nenhum administrador executivo atender, continue a ligar e use os níveis até N4 nas outras interfaces', 'The second on-duty executive replaces the first, and the second CSIRT on-duty lead replaces the first lead. Always two people. If no executive replies, keep calling and use the levels up to N4 on the other endpoints'), maxMinutes: 60,
+    trigger: t('O atacante controla identidades ou sistemas de gestão e continua a avançar', 'The attacker controls identities or management systems and is still spreading'),
+    authority: role.leadAndExecutive, accountable: roles.executives.name, noReply: t('O segundo administrador executivo de turno substitui o primeiro, e o segundo responsável de turno do CSIRT substitui o primeiro responsável. São sempre duas pessoas. Se nenhum administrador executivo atender, continue a ligar e use os níveis até N4 nas outras interfaces', 'The second on-duty executive replaces the first, and the second CSIRT on-duty lead replaces the first lead. Always two people. If no executive replies, keep calling and use the levels up to N4 on the other endpoints'), maxMinutes: 60,
   },
 };
 

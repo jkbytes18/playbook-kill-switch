@@ -1,8 +1,8 @@
 ---
 title: Quem notificar, quando e como
 summary: >-
-  Um corte pode iniciar um prazo de minutos.
-  Veja primeiro que relógio já está a contar. Depois, siga a lista por destinatário.
+  Um isolamento pode iniciar um prazo de minutos.
+  Veja primeiro que prazos já estão a contar. Depois, siga a lista por destinatário.
 ---
 
 import Section from '../../components/Section.astro';
@@ -13,14 +13,14 @@ import Notifications from '../../components/Notifications.astro';
 import Channels from '../../components/Channels.astro';
 import Sources from '../../components/Sources.astro';
 
-<Section id="relogios" title="Que relógio já está a contar">
+<Section id="relogios" title="Que prazos já estão a contar">
 
 <Label kind="legalDuty" lang="pt" />
 
-Anote já duas horas: **a da ocorrência** e **a do corte**. Os prazos contam de momentos diferentes.
+Registe de imediato dois momentos: **a hora da ocorrência** e **a hora do isolamento**. Os prazos contam de momentos diferentes.
 
-- **Parou um serviço de pagamentos?** O relógio conta desde o início da paragem, mesmo que tenha sido a Instituição a cortar. O texto oficial não prevê excepção para um corte deliberado.
-- **Há um incidente?** O relógio conta desde a ocorrência, não desde a detecção. Se detectou tarde, já perdeu tempo.
+- **Parou um serviço de pagamentos?** O prazo conta desde o início da indisponibilidade, mesmo que tenha sido a Instituição a suspender o serviço. O texto oficial não prevê excepção para uma suspensão deliberada.
+- **Há um incidente?** O prazo conta desde a ocorrência, não desde a detecção. Se a detecção foi tardia, já perdeu tempo.
 
 <NoticeTimeline lang="pt" />
 
@@ -28,7 +28,7 @@ Anote já duas horas: **a da ocorrência** e **a do corte**. Os prazos contam de
 
 <Label kind="recommendation" lang="pt" />
 
-Comece o relatório preliminar no minuto em que corta um serviço de pagamentos. Não espere para ver se a paragem ultrapassa o limite: sobra muito pouco tempo.
+Comece o relatório preliminar no minuto em que suspende um serviço de pagamentos. Não espere para ver se a indisponibilidade ultrapassa o limite: depois resta muito pouco tempo.
 
 </Section>
 <Section id="deveres-legais" title="Deveres legais">
@@ -47,9 +47,9 @@ Nenhum prazo desta lista vem da lei. Os contratos podem impor outros: confirme-o
 </Section>
 <Section id="csirts" title="Três CSIRTs diferentes">
 
-- **CSIRT Nacional, nCSIRT.Mz.** Funciona dentro do INTIC, o Instituto Nacional de Tecnologias de Informação e Comunicação. É a quem uma instituição financeira notifica.
+- **CSIRT Nacional, nCSIRT.Mz.** Funciona dentro do INTIC, o Instituto Nacional de Tecnologias de Informação e Comunicação. É este o CSIRT que uma instituição financeira notifica.
 - **CSIRT do Governo, CSIRT.GOV.** Serve a administração pública. Não é o canal de uma instituição privada.
-- **CSIRT do sector financeiro.** O artigo 36 da Lei n.º 13/2026 manda os reguladores sectoriais criar os CSIRTs sectoriais. O CSIRT Nacional indica como em criação um CSIRT do Banco de Moçambique e, à parte, um dos sectores das telecomunicações, energia e financeiro. <Label kind="toConfirm" lang="pt" /> Falta confirmar qual deles recebe as notificações, quando começa a funcionar e o seu contacto.
+- **CSIRT do sector financeiro.** O artigo 36 da Lei n.º 13/2026 determina que os reguladores sectoriais criem os CSIRTs sectoriais. O CSIRT Nacional indica como em criação um CSIRT do Banco de Moçambique e, à parte, um dos sectores das telecomunicações, energia e financeiro. <Label kind="toConfirm" lang="pt" /> Falta confirmar qual deles recebe as notificações, quando começa a funcionar e o seu contacto.
 
 <Sources ids={['L-07', 'L-08', 'L-14']} />
 

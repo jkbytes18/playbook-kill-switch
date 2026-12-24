@@ -49,7 +49,7 @@ test.describe('LANG-1 with an English browser', () => {
   test('the site still opens in Portuguese', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveURL('/');
-    await expect(page.locator('h1')).toHaveText('Cortar o ataque em minutos');
+    await expect(page.locator('h1')).toHaveText('Conter o ataque em minutos');
   });
 });
 

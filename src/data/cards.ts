@@ -8,9 +8,9 @@ import { t, type ShutdownCard } from './types.ts';
 export const cards: ShutdownCard[] = [
   {
     id: 'mobile-apis',
-    title: t('Cortar as APIs de mobile banking', 'Cut the mobile banking APIs'),
+    title: t('Suspender as APIs de mobile banking', 'Cut the mobile banking APIs'),
     summary: t(
-      'Trava o abuso das APIs móveis sem parar os outros canais. O corte é feito na gateway, com uma regra já preparada.',
+      'Contém o abuso das APIs móveis sem parar os outros canais. A suspensão é feita na gateway, com uma regra já preparada.',
       'Stops abuse of the mobile APIs without stopping the other channels. The cut is made on the gateway, with a rule prepared in advance.',
     ),
     trigger: [
@@ -19,17 +19,17 @@ export const cards: ShutdownCard[] = [
       t('Exploração confirmada de uma falha na API', 'Confirmed exploitation of an API flaw'),
     ],
     steps: [
-      t('Anote a hora de início e avise o responsável dos canais digitais por canal alternativo.', 'Write down the start time and warn the head of digital channels over an alternative channel.'),
-      t('Se só uma rota ou chave estiver a ser abusada, corte apenas essa e siga para o passo 5.', 'If only one route or key is being abused, cut only that one and go to step 5.'),
+      t('Anote a hora de início e avise o responsável pelos canais digitais por canal alternativo.', 'Write down the start time and warn the head of digital channels over an alternative channel.'),
+      t('Se o abuso atingir só uma rota ou chave, bloqueie apenas essa e siga para o passo 5.', 'If only one route or key is being abused, cut only that one and go to step 5.'),
       t('Active na gateway a regra preparada que recusa todas as rotas móveis.', 'Turn on the pre-staged gateway rule that refuses all mobile routes.'),
-      t('Revogue todas as sessões e chaves móveis activas.', 'Revoke all active mobile sessions and keys.'),
-      t('Confirme o corte a partir de uma rede móvel externa.', 'Confirm the cut from an outside mobile network.'),
+      t('Termine todas as sessões móveis e revogue as chaves activas.', 'Revoke all active mobile sessions and keys.'),
+      t('Confirme a suspensão a partir de uma rede móvel externa.', 'Confirm the cut from an outside mobile network.'),
       t('Se a regra falhar, bloqueie na firewall o endereço público da gateway móvel.', "If the rule fails, block the mobile gateway's public address on the firewall."),
-      t('Mostre na aplicação a mensagem de indisponibilidade aprovada, sem ligações.', 'Show the approved outage message in the app, with no links.'),
-      t('Registe a hora do corte e entregue a lista de pagamentos por reconciliar.', 'Record the time of the cut and hand over the list of payments to reconcile.'),
+      t('Mostre na aplicação a mensagem de indisponibilidade aprovada, sem links.', 'Show the approved outage message in the app, with no links.'),
+      t('Registe a hora da suspensão e entregue a lista de pagamentos por reconciliar.', 'Record the time of the cut and hand over the list of payments to reconcile.'),
     ],
     order: t(
-      'Corte antes da camada de integração. O internet banking usa outra rota: verifique-o logo a seguir, porque o atacante pode mudar de canal.',
+      'Comece por suspender estas APIs, e não pela camada de integração. O internet banking usa outra rota: verifique-o de seguida, porque o atacante pode mudar de canal.',
       'Cut before the integration layer. Internet banking uses another route: check it straight afterwards, because the attacker may switch channel.',
     ),
     evidenceFirst: [
@@ -37,13 +37,13 @@ export const cards: ShutdownCard[] = [
       t('Lista de sessões e chaves activas', 'List of active sessions and keys'),
       t('Pedidos suspeitos completos, com hora e origem', 'Complete suspicious requests, with time and origin'),
     ],
-    clientImpact: t('A aplicação móvel deixa de funcionar. O dinheiro e os outros canais não são afectados pelo corte.', 'The mobile app stops working. Money and the other channels are not affected by the cut.'),
+    clientImpact: t('A aplicação móvel deixa de funcionar. O dinheiro e os outros canais não são afectados pela suspensão.', 'The mobile app stops working. Money and the other channels are not affected by the cut.'),
   },
   {
     id: 'identity',
-    title: t('Cortar contas privilegiadas e o directório', 'Cut privileged accounts and the directory'),
+    title: t('Bloquear contas privilegiadas e o directório', 'Cut privileged accounts and the directory'),
     summary: t(
-      'Tira ao atacante as contas que lhe permitem alastrar. Comece pela conta comprometida e só alargue o corte se for preciso.',
+      'Retira ao atacante as contas que lhe permitem avançar para outros sistemas. Comece pela conta comprometida e só alargue o bloqueio se for necessário.',
       'Takes away the accounts that let the attacker spread. Start with the compromised account and widen the cut only if needed.',
     ),
     trigger: [
@@ -53,12 +53,12 @@ export const cards: ShutdownCard[] = [
     ],
     steps: [
       t('Entre com a conta de emergência, num posto limpo.', 'Log in with the break-glass account, on a clean workstation.'),
-      t('Desactive a conta comprometida e revogue todas as suas sessões.', 'Disable the compromised account and revoke all its sessions.'),
+      t('Desactive a conta comprometida e termine todas as suas sessões.', 'Disable the compromised account and revoke all its sessions.'),
       t('Renove os segredos das contas de serviço que essa conta podia ler.', 'Renew the secrets of the service accounts that account could read.'),
       t('Se houver outra conta afectada, termine todas as sessões do PAM e suspenda a entrega de credenciais.', 'If another account is affected, end all PAM sessions and suspend the issue of credentials.'),
       t('Se um controlador do directório estiver afectado, isole-o e mantenha um limpo.', 'If a directory controller is affected, isolate it and keep a clean one.'),
-      t('Confirme que as contas cortadas já não entram e que não surgiram contas novas.', 'Confirm that the accounts cut can no longer log in and that no new accounts have appeared.'),
-      t('Registe as horas e a lista de contas cortadas.', 'Record the times and the list of accounts cut.'),
+      t('Confirme que as contas bloqueadas já não iniciam sessão e que não surgiram contas novas.', 'Confirm that the accounts cut can no longer log in and that no new accounts have appeared.'),
+      t('Registe as horas e a lista de contas bloqueadas.', 'Record the times and the list of accounts cut.'),
     ],
     order: t(
       'Garanta primeiro a conta de emergência e a monitorização. Nunca desactive todos os administradores antes de confirmar que a conta de emergência funciona.',
@@ -69,7 +69,7 @@ export const cards: ShutdownCard[] = [
       t('Gravações das sessões do PAM', 'PAM session recordings'),
       t('Memória dos servidores onde a conta esteve activa', 'Memory of the servers where the account was active'),
     ],
-    clientImpact: t('Nenhum, se só forem cortadas contas de pessoas. Cortar uma conta de serviço pode parar o canal que a usa.', 'None if only personal accounts are cut. Cutting a service account may stop the channel that uses it.'),
+    clientImpact: t('Nenhum, se só forem bloqueadas contas de pessoas. Bloquear uma conta de serviço pode parar o canal que a usa.', 'None if only personal accounts are cut. Cutting a service account may stop the channel that uses it.'),
   },
   ...internetCards,
   ...clientCards,

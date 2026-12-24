@@ -64,7 +64,7 @@ test('NAV-1 search ignores accents and case, and puts titles first', () => {
   for (const s of ['İstanbul ﬁm Ação', 'a\u0301b', '😀 x']) expect(fold(s)).toHaveLength(s.length);
 });
 test('NAV-1 the snippet keeps the original text and marks the words', () => {
-  const text = `${'palavra '.repeat(40)}Acção de corte ${'fim '.repeat(60)}`;
+  const text = `${'palavra '.repeat(40)}Acção de isolamento ${'fim '.repeat(60)}`;
   const parts = snippet(text, 'accao');
   expect(parts.filter((p) => p.hit).map((p) => p.text)).toEqual(['Acção']);
   expect(parts.map((p) => p.text).join('').length).toBeLessThan(200);

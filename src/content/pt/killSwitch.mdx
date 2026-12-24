@@ -1,8 +1,8 @@
 ---
 title: Kill switch
 summary: >-
-  Cortar depressa, cortar pouco e poder voltar atrás.
-  Comece pelos registos: o que não está registado não se corta a tempo.
+  Isolar com rapidez, no menor âmbito possível e de forma reversível.
+  Comece pelos registos: o que não está registado não se isola a tempo.
 ---
 
 import Section from '../../components/Section.astro';
@@ -16,40 +16,40 @@ import PageSources from '../../components/PageSources.astro';
 
 <Label kind="recommendation" lang="pt" />
 
-Um kill switch é uma acção de corte que isola um serviço, uma interface, uma identidade ou um segmento de rede. Só merece o nome se for:
+Um kill switch é uma acção que isola um serviço, uma interface, uma identidade ou um segmento de rede. Só merece o nome se for:
 
-- **Aprovada de antemão:** ninguém pede autorização para a usar dentro do seu nível.
-- **Testada:** sabe-se quanto demora e o que pára.
-- **Reversível:** existe um caminho escrito para repor.
+- **Previamente aprovada:** ninguém pede autorização para a usar dentro do seu nível.
+- **Testada:** sabe-se quanto tempo demora e o que pára.
+- **Reversível:** existe um procedimento escrito para repor.
 
-As directrizes do Banco de Moçambique pedem medidas imediatas para conter um ataque, um plano para isolar a ameaça e alterações aprovadas de antemão. Não usam o termo "kill switch": o modelo desta página é uma recomendação.
+As directrizes do Banco de Moçambique pedem medidas imediatas para conter um ataque, um plano para isolar a ameaça e alterações previamente aprovadas. Não usam o termo "kill switch": o modelo desta página é uma recomendação.
 
 </Section>
-<Section id="menor-corte" title="O menor corte que trava o ataque">
+<Section id="menor-corte" title="O menor isolamento que contém o ataque">
 
 <Label kind="recommendation" lang="pt" />
 
-1. Corte primeiro a conta, o posto ou a chave.
-2. Se não chegar, corte a aplicação.
-3. Só depois corte o canal ou o segmento de rede.
+1. Primeiro, bloqueie a conta, isole o posto ou revogue a chave.
+2. Se não for suficiente, suspenda a aplicação.
+3. Só depois suspenda o canal ou isole o segmento de rede.
 4. Deixe o isolamento total para o fim.
 
-Um corte grande demais também faz mal: pára clientes, esconde o atacante e pode abrir um prazo de reporte.
+Um isolamento demasiado amplo também causa danos: interrompe o serviço aos clientes, esconde o atacante e pode dar início a um prazo de reporte.
 
-<div class="figure"><Picture name="illustration-network" alt="Instituições ligadas em rede. Uma está isolada: a ligação a ela foi cortada e as outras continuam ligadas." /></div>
+<div class="figure"><Picture name="illustration-network" alt="Instituições ligadas em rede. Uma está isolada: a ligação a ela foi interrompida e as outras continuam ligadas." /></div>
 
 </Section>
 <Section id="quando-nao" title="Quando não usar">
 
 <Label kind="recommendation" lang="pt" />
 
-- O sinal é fraco e pode ter outra explicação. Vigie e volte a avaliar.
-- O corte pára a monitorização, a comunicação ou o acesso de emergência da equipa.
+- O sinal é fraco e pode ter outra explicação. Monitorize e volte a avaliar.
+- O isolamento interrompe a monitorização, a comunicação ou o acesso de emergência da equipa.
 - Há pagamentos em curso e ninguém os tratou. Excepção: o atacante está a alterá-los agora.
-- Um corte mais pequeno resolve.
+- Um isolamento mais limitado é suficiente.
 - É uma avaria sem sinais de ataque. Use o plano de continuidade.
 
-**Se hesita entre dois cortes, faça já o mais pequeno** e prepare o maior.
+**Se hesita entre dois isolamentos, execute já o mais limitado** e prepare o mais amplo.
 
 </Section>
 <Section id="paginas" title="Tudo sobre o kill switch">
@@ -57,7 +57,7 @@ Um corte grande demais também faz mal: pára clientes, esconde o atacante e pod
 <KillSwitchPages lang="pt" />
 
 </Section>
-<Section id="fichas" title="Todas as fichas de corte">
+<Section id="fichas" title="Todas as fichas de isolamento">
 
 Cada ficha cabe numa página A4. Imprima as suas e guarde-as fora da rede.
 

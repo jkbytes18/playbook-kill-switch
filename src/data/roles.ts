@@ -108,7 +108,7 @@ export const roles = {
   },
   legal: {
     name: t('Jurídico', 'Legal'), line: 'support', answersFor: null,
-    does: t('Aconselha sobre deveres, contratos, provas e queixas', 'Advises on duties, contracts, evidence and complaints'),
+    does: t('Aconselha sobre deveres, contratos, provas e participações às autoridades', 'Advises on duties, contracts, evidence and complaints'),
     deputy: t('Advogado de reserva', 'Reserve lawyer'),
   },
   communications: {
@@ -129,7 +129,7 @@ export const roles = {
   },
   group: {
     name: t('Grupo, se existir', 'Group, if there is one'), line: 'external', answersFor: null,
-    does: t('Avalia o risco para outras entidades e isola as suas ligações', 'Assesses the risk to other entities and isolates its own links'),
+    does: t('Avalia o risco para outras entidades e interrompe as próprias ligações', 'Assesses the risk to other entities and isolates its own links'),
     deputy: null,
   },
   vendors: {

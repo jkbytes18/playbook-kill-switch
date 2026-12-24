@@ -1,8 +1,8 @@
 ---
 title: Restaurar com controlo
 summary: >-
-  Cortar é urgente. Repor não é.
-  Reponha por partes, pela ordem do registo, e pronto a cortar outra vez.
+  Isolar é urgente. Repor não é.
+  Reponha por partes, pela ordem do registo, e esteja pronto para isolar de novo.
 ---
 
 import Section from '../../components/Section.astro';
@@ -21,9 +21,9 @@ Só avance se todas as respostas forem "sim":
 - Sabe por onde entrou o atacante?
 - Essa entrada está fechada e testada?
 - Contas, chaves e segredos expostos foram renovados?
-- Os sistemas foram verificados ou reconstruídos de uma cópia limpa?
+- Os sistemas foram verificados ou reconstruídos a partir de uma cópia limpa?
 - As provas estão guardadas?
-- O corte pode voltar a ser feito em minutos?
+- O isolamento pode voltar a ser aplicado em minutos?
 - As condições de reposição da ficha estão cumpridas?
 
 </div>
@@ -33,12 +33,12 @@ Só avance se todas as respostas forem "sim":
 
 <Label kind="recommendation" lang="pt" />
 
-Quem corta não decide repor. São duas decisões diferentes:
+Quem isola não decide repor. São duas decisões diferentes:
 
-1. **O CSIRT** diz, por escrito, que risco fica e que vigilância é precisa.
-2. **O responsável de negócio** da interface aceita o risco que fica e decide repor, até N3.
-3. **Para N4, N5 e os [cortes que exigem duas pessoas](/kill-switch/decisao#duas-pessoas)**, decide o administrador executivo de turno, com o parecer escrito do CISO. O mesmo parecer é preciso se o responsável de negócio dirigir a equipa que cortou.
-4. **Se o risco passar da tolerância**, a decisão sobe à Comissão Executiva, com o parecer escrito do CISO. Acima do apetite, sobe ao Conselho de Administração.
+1. **O CSIRT** indica, por escrito, que risco residual existe e que monitorização é necessária.
+2. **O responsável de negócio** da interface aceita o risco residual e decide repor, até N3.
+3. **Para N4, N5 e os [isolamentos que exigem duas pessoas](/kill-switch/decisao#duas-pessoas)**, decide o administrador executivo de turno, com o parecer escrito do CISO. O mesmo parecer é necessário se o responsável de negócio dirigir a equipa que isolou.
+4. **Se o risco ultrapassar a tolerância**, a decisão sobe à Comissão Executiva, com o parecer escrito do CISO. Acima do apetite, sobe ao Conselho de Administração.
 5. **O CIO** responde pela reposição técnica.
 6. **O operador ou parceiro** confirma, se a ligação for dele.
 
@@ -52,8 +52,8 @@ Registe a decisão no [modelo de autorização](/modelos#m-restore-authorisation
 1. Confirme que a interface de que esta depende já está reposta.
 2. Faça um teste fechado, só com a equipa.
 3. Abra a poucos utilizadores, com limites baixos.
-4. Vigie e compare com um dia normal.
-5. Alargue aos poucos.
+4. Monitorize e compare com um dia normal.
+5. Alargue gradualmente.
 6. Volte aos limites normais e registe a hora.
 
 </Section>
@@ -66,7 +66,7 @@ A ordem vem dos registos de exemplo: cada interface só volta depois daquelas de
 <RestoreOrder lang="pt" />
 
 </Section>
-<Section id="vigilancia" title="Vigilância reforçada">
+<Section id="vigilancia" title="Monitorização reforçada">
 
 <Label kind="recommendation" lang="pt" />
 
@@ -80,25 +80,25 @@ A ordem vem dos registos de exemplo: cada interface só volta depois daquelas de
 
 <Label kind="recommendation" lang="pt" />
 
-1. Liste as transacções em curso no momento do corte.
+1. Liste as transacções em curso no momento do isolamento.
 2. Separe-as: concluídas, recusadas e sem resposta.
 3. Compare as sem resposta com o operador ou parceiro, uma a uma.
 4. Corrija duplicações e devolva o que foi cobrado a mais.
-5. Confirme que os saldos batem certo antes de abrir a todos.
-6. Contacte os clientes afectados, sem ligações na mensagem.
+5. Confirme que os saldos coincidem antes de abrir a todos.
+6. Contacte os clientes afectados, sem links na mensagem.
 
 </Section>
 <Section id="voltar-atras" title="Se o ataque voltar">
 
 <Label kind="recommendation" lang="pt" />
 
-Corte outra vez, sem nova reunião, se acontecer uma destas coisas:
+Isole de novo, sem outra reunião, se ocorrer uma destas situações:
 
 - Um indicador do ataque reaparece.
 - Surge uma conta ou permissão que ninguém pediu.
-- As transacções fogem ao normal e ninguém explica porquê.
+- As transacções apresentam desvios que ninguém consegue explicar.
 
-Depois do novo corte, volte ao início desta página. O critério que falhou precisa de mais provas.
+Depois do novo isolamento, volte ao início desta página. O critério que falhou precisa de mais provas.
 
 </Section>
 <Section id="fontes" title="Fontes">

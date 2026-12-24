@@ -21,7 +21,7 @@ const pt = {
   status: ['Activo', 'Contido', 'Resolvido'],
   endpoint: { external: 'externa', internal: 'interna' },
   actions: ['Bloquear os IOCs', 'Aplicar as correcções', 'Repor palavras-passe', 'Vigiar os registos', 'Alertar os clientes'],
-  labels: { incident: 'Incidente', affected: 'Afectado', interface: 'Interface', level: 'Corte', status: 'Estado', iocs: 'IOCs', act: 'Agir já', contact: 'Contacto' },
+  labels: { incident: 'Incidente', affected: 'Afectado', interface: 'Interface', level: 'Nível', status: 'Estado', iocs: 'IOCs', act: 'Agir já', contact: 'Contacto' },
   activated: 'activado em',
   noInstitution: '[Instituição]',
   noType: '[Tipo de incidente]',

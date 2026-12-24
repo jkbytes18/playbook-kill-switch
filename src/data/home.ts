@@ -7,9 +7,9 @@ export const home = {
   services: {
     title: t('Por onde começar', 'Where to start'),
     items: [
-      { page: 'killSwitch', icon: 'killSwitch', text: t('Cortar depressa, cortar pouco e poder voltar atrás.', 'Cut fast, cut little, and be able to go back.'), action: t('Ver como funciona', 'See how it works') },
+      { page: 'killSwitch', icon: 'killSwitch', text: t('Isolar com rapidez, no menor âmbito possível e de forma reversível.', 'Cut fast, cut little, and be able to go back.'), action: t('Ver como funciona', 'See how it works') },
       { page: 'response', icon: 'protection', text: t('Quatro fases, do trabalho antes do ataque às lições depois dele.', 'Four phases, from the work before the attack to the lessons after it.'), action: t('Ver as fases', 'See the phases') },
-      { page: 'notifications', icon: 'law', text: t('Quem notificar, quando e como. Um corte pode iniciar um prazo de minutos.', 'Who to notify, when and how. A shutdown can start a deadline of minutes.'), action: t('Ver os prazos', 'See the deadlines') },
+      { page: 'notifications', icon: 'law', text: t('Quem notificar, quando e como. Um isolamento pode dar início a um prazo de minutos.', 'Who to notify, when and how. A shutdown can start a deadline of minutes.'), action: t('Ver os prazos', 'See the deadlines') },
       { page: 'templates', icon: 'template', text: t('Relatórios e mensagens prontos a preencher.', 'Reports and messages ready to fill in.'), action: t('Abrir os modelos', 'Open the templates') },
     ] satisfies { page: PageId; icon: IconName; text: Text; action: Text }[],
   },
@@ -20,15 +20,15 @@ export const home = {
     items: [
       { icon: 'law', title: t('Banco de Moçambique', 'Banco de Moçambique'), text: t('Directrizes de resiliência cibernética e de reporte de incidentes. Os deveres legais estão marcados como tal.', 'Guidelines on cyber resilience and incident reporting. Legal duties are marked as such.') },
       { icon: 'protection', title: t('NIST CSF 2.0', 'NIST CSF 2.0'), text: t('Seis funções: governar, identificar, proteger, detectar, responder e recuperar.', 'Six Functions: govern, identify, protect, detect, respond and recover.') },
-      { icon: 'share', title: t('TLP 2.0', 'TLP 2.0'), text: t('Etiquetas que dizem com quem se pode partilhar cada informação.', 'Labels that say who each piece of information may be shared with.') },
+      { icon: 'share', title: t('TLP 2.0', 'TLP 2.0'), text: t('Etiquetas que indicam com quem se pode partilhar cada informação.', 'Labels that say who each piece of information may be shared with.') },
     ] satisfies { icon: IconName; title: Text; text: Text }[],
   },
   before: {
     title: t('Antes de usar', 'Before you use it'),
-    text: t('Este é um playbook de referência. Assenta num modelo de governação corporativa com um quadro de gestão do risco empresarial (ERMF). Cada Instituição tem de o adaptar à sua estrutura e aos seus sistemas, e testar os cortes antes de precisar deles.', 'This is a reference playbook. It rests on a corporate governance model with an enterprise risk management framework (ERMF). Each Institution must adapt it to its own structure and systems, and test the cuts before it needs them.'),
+    text: t('Este é um playbook de referência. Assenta num modelo de governação corporativa com um quadro de gestão do risco empresarial (ERMF). Cada instituição tem de o adaptar à sua estrutura e aos seus sistemas, e testar os isolamentos antes de precisar deles.', 'This is a reference playbook. It rests on a corporate governance model with an enterprise risk management framework (ERMF). Each Institution must adapt it to its own structure and systems, and test the cuts before it needs them.'),
     checks: {
       pt: [
-        'As equipas jurídica e de conformidade de cada Instituição devem validar o conteúdo antes de o adoptar.',
+        'As equipas jurídica e de conformidade de cada instituição devem validar o conteúdo antes de o adoptar.',
         'Mantenha internas as versões preenchidas, com contactos, sistemas, registos e limiares. Não as publique.',
       ],
       en: [
@@ -40,12 +40,12 @@ export const home = {
     image: t('Cadeado de metal escuro sobre uma placa de circuitos', 'Dark metal padlock on a circuit board'),
   },
   prepare: {
-    text: t('Num ataque rápido, só funciona o que já estava pronto: os registos preenchidos, quem pode decidir, os cortes testados e um canal alternativo.', 'In a fast attack, only what was already prepared works: completed registers, people who can decide, tested cuts and an alternative channel.'),
+    text: t('Num ataque rápido, só funciona o que já estava pronto: os registos preenchidos, quem pode decidir, os isolamentos testados e um canal alternativo.', 'In a fast attack, only what was already prepared works: completed registers, people who can decide, tested cuts and an alternative channel.'),
     action: t('Ver a preparação', 'See how to prepare'),
     image: t('Um interruptor num escudo, ligado a bancos, servidores e um telemóvel', 'A power switch on a shield, connected to banks, servers and a phone'),
   },
   closing: {
-    title: t('Comece com um registo, um corte e um teste', 'Start with one register, one cut and one test'),
-    text: t('Um plano em três etapas, uma versão mínima e um teste rápido para saber onde está.', 'A plan in three stages, a minimum version and a quick test to see where you stand.'),
+    title: t('Comece com um registo, um isolamento e um teste', 'Start with one register, one cut and one test'),
+    text: t('Um plano em três etapas, uma versão mínima e um teste rápido para saber em que ponto está.', 'A plan in three stages, a minimum version and a quick test to see where you stand.'),
   },
 };

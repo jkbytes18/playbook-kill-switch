@@ -35,7 +35,7 @@ export const vendor = {
 export const auth = {
   client: t('Palavra-passe e segundo factor', 'Password and second factor'),
   staff: t('Conta da Instituição e MFA resistente a phishing', "Institution's account and phishing-resistant MFA"),
-  mutual: t('Certificados dos dois lados', 'Certificates on both sides'),
+  mutual: t('Certificados de ambas as partes', 'Certificates on both sides'),
   key: t('Chave de API e certificado', 'API key and certificate'),
   pin: t('Cartão e PIN', 'Card and PIN'),
   none: t('Nenhuma, é público', 'None, it is public'),

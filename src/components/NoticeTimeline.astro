@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = strings(lang).clock;
 const over = duties['payment-outage']?.outageOver;
-const short = { pt: { p: 'Pagamentos: preliminar', i: 'Pagamentos: intermédio', s: 'Pagamentos instantâneos: avisar', n: 'Incidente: preliminar', x: 'Pagamentos: passa a contar', z: 'Início' }, en: { p: 'Payments: preliminary', i: 'Payments: interim', s: 'Instant payments: tell', n: 'Incident: preliminary', x: 'Payments: now reportable', z: 'Start' } }[lang];
+const short = { pt: { p: 'Pagamentos: preliminar', i: 'Pagamentos: intermédio', s: 'Pagamentos instantâneos: avisar', n: 'Incidente: preliminar', x: 'Pagamentos: já reportável', z: 'Início' }, en: { p: 'Payments: preliminary', i: 'Payments: interim', s: 'Instant payments: tell', n: 'Incident: preliminary', x: 'Payments: now reportable', z: 'Start' } }[lang];
 const instant = duties['instant-payments']?.outageOver;
 const min = strings(lang).register.minutes;
 const points = [

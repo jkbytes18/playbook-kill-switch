@@ -104,8 +104,13 @@ Governance model and Mozambican Portuguese, on the local branch `governance-pt-m
 - [x] New checks stop the build when a mandate, line, article or role is missing, when two segregated duties share a role, or when a template and the notification table name different people
 - [x] Two independent reviews: 33 and 20 findings, all fixed. Full test run afterwards: 1,426 passed. One earlier run at a higher load had 19 timeouts; they did not come back at the normal load. One sentence changed after the full run, on who does the monthly comparison; for it, only the build, checks and unit tests ran
 - [x] Table of changes and responsibility issues for the owner, kept outside this repository
-- [ ] STOP 1: the owner's review of Update 1
-- [ ] Update 2: review of all the Portuguese text. Until then "corte" and "isolamento" appear side by side
+- [x] STOP 1: the owner approved Update 1 and agreed with all 14 open choices, 24 December 2026
+- [x] Update 2, Mozambican Portuguese (LANG): all the Portuguese text read and revised, in pages, registers, cards, templates, client messages, maps, PDF, `README.md`, `DISCLAIMER.md` and `docs/PERSONALIZAR.md`. "Corte" is now "isolamento", and each verb fits its object (conter, isolar, suspender, bloquear, interromper). No legal deadline, figure, article or approver changed. The emergency page now gives the 5-minute limit that the decision page already had, instead of "a few minutes"
+- [x] Three independent readings of the result: 68 findings, all acted on, a few with other wording than the reader proposed. The English changed only where the same sentence could be misread there too: the payment trigger and the 5-minute limit on the emergency page, the N5 test, the client and regulator rule, read-only file shares, the outage page, "Where to act" in the sequence, and a few template and open-point lines
+- [x] Full test run afterwards: 1,426 passed, 0 failed. Secrets, neutrality and dependency scans passed. No sideways scroll on the 60 Portuguese pages at 320 and 1280 px
+- [ ] A native Mozambican reader confirms "isolamento", the client messages, "exercício de mesa", "regime de disponibilidade", "palavra de código", "contas de passagem", "contas usurpadas", "alvo" and "compilação"
+- [ ] Owner decides: the alert tool still says "Grave ou a alastrar" and "Vigiar os registos" (locked by REP-6), and its English label is still "Cut"
+- [ ] Owner decides: English still mixes "cut", "shutdown" and "isolation"
 - [ ] STOP 2, then version 0.2.0, the full gate and STOP 3 before publishing
 
 Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Published on 24 December 2026:

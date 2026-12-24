@@ -10,11 +10,11 @@ import Label from '../../components/Label.astro';
 
 <Section id="riscos" title="O que pode correr mal">
 
-- O atacante usa o corte para parar os serviços.
-- O atacante desliga o corte antes de atacar.
-- Alguém ordena um corte com uma voz ou um vídeo falsos.
-- Uma regra automática errada corta clientes legítimos.
-- A equipa fica sem acesso, porque a consola depende do que foi cortado.
+- O atacante usa o kill switch para parar os serviços.
+- O atacante desactiva o kill switch antes de atacar.
+- Alguém ordena um isolamento com uma voz ou um vídeo falsos.
+- Uma regra automática errada bloqueia clientes legítimos.
+- A equipa fica sem acesso, porque a consola depende do que foi isolado.
 
 </Section>
 <Section id="acesso" title="Acesso">
@@ -23,10 +23,10 @@ import Label from '../../components/Label.astro';
 
 <div class="checklist">
 
-- Contas próprias para o corte, diferentes das contas do dia-a-dia
+- Contas próprias para o isolamento, diferentes das contas do dia-a-dia
 - MFA resistente a phishing em todas
 - Só a partir de postos limpos e de uma rede de gestão separada
-- **Duas pessoas para N4, N5 e os cortes mais sensíveis**, cada uma com a sua conta
+- **Duas pessoas para N4, N5 e os isolamentos mais sensíveis**, cada uma com a sua conta
 - Contas de emergência em envelope selado ou cofre, com aviso sempre que são usadas
 - Acesso revisto todos os trimestres e retirado no dia em que alguém sai
 
@@ -37,12 +37,12 @@ import Label from '../../components/Label.astro';
 
 <Label kind="recommendation" lang="pt" />
 
-A consola de corte tem de funcionar quando o resto está parado.
+A consola de isolamento tem de funcionar quando o resto está parado.
 
 <div class="checklist">
 
 - Ligação separada da rede da Instituição
-- Sem depender do directório nem do correio da Instituição
+- Sem depender do directório nem do correio electrónico da Instituição
 - Fichas e contactos impressos, em dois locais
 - Teste semestral com a rede principal desligada
 
@@ -53,36 +53,36 @@ A consola de corte tem de funcionar quando o resto está parado.
 
 <Label kind="recommendation" lang="pt" />
 
-Uma voz conhecida ou uma cara em vídeo já não provam nada. Para qualquer ordem de corte ou de reposição:
+Uma voz conhecida ou um rosto em vídeo já não constituem prova. Para qualquer ordem de isolamento ou de reposição:
 
-1. Desligue a chamada.
-2. Ligue de volta para o número da escala, nunca para o número que ligou.
+1. Termine a chamada.
+2. Ligue de volta para o número da escala, nunca para o número que lhe ligou.
 3. Peça a palavra de código do mês.
 4. Se falhar um destes passos, trate o pedido como parte do ataque.
 
-A palavra de código combina-se em pessoa, muda todos os meses e nunca se envia por correio ou mensagem. Mude-a depois de cada incidente.
+A palavra de código é acordada pessoalmente, muda todos os meses e nunca é enviada por correio electrónico ou mensagem. Mude-a depois de cada incidente.
 
-A pressa não é razão para saltar a confirmação. Dentro do seu nível, o analista não precisa da ordem de ninguém para cortar.
+A urgência não justifica omitir a confirmação. Dentro do seu nível, o analista não precisa da ordem de ninguém para isolar.
 
 </Section>
-<Section id="registos" title="Registos que ninguém apaga">
+<Section id="registos" title="Registos que ninguém pode apagar">
 
 <Label kind="recommendation" lang="pt" />
 
-- Registe quem cortou, o quê, quando, de onde e porquê.
+- Registe quem isolou, o quê, quando, de onde e porquê.
 - Guarde os registos num local só de escrita, fora do alcance dos administradores.
 - Avise o SOC de cada uso da consola, mesmo em testes.
-- Todos os meses, o CISO compara os cortes feitos com os cortes autorizados.
+- Todos os meses, o CISO compara os isolamentos executados com os autorizados.
 
 </Section>
-<Section id="automaticos" title="Limites aos cortes automáticos">
+<Section id="automaticos" title="Limites aos isolamentos automáticos">
 
 <Label kind="recommendation" lang="pt" />
 
 - Só N1, e N2 já testado e aprovado. N3 ou mais exige sempre uma pessoa.
-- Número máximo de cortes por hora. Acima dele, a regra pára e chama uma pessoa.
-- Lista do que nunca se corta sozinho: monitorização, contas de emergência, último controlador do directório.
-- Um sistema de IA pode propor um corte. Só o executa se a regra tiver sido aprovada antes.
+- Número máximo de isolamentos por hora. Acima dele, a regra pára e chama uma pessoa.
+- Lista do que nunca se isola automaticamente: monitorização, contas de emergência, último controlador do directório.
+- Um sistema de IA pode propor um isolamento. Só o executa se a regra tiver sido previamente aprovada.
 - Quem escreve a regra não a aprova.
 
 </Section>
@@ -91,11 +91,11 @@ A pressa não é razão para saltar a confirmação. Dentro do seu nível, o ana
 <Label kind="recommendation" lang="pt" />
 
 1. Tente usar a consola com uma conta normal.
-2. Tente um corte N5 com uma só pessoa.
-3. Ligue ao turno a fingir ser um administrador executivo com pressa.
-4. Desligue o directório num ambiente de teste e veja se ainda consegue cortar.
+2. Num ambiente de teste, tente executar um isolamento N5 com uma só pessoa.
+3. Telefone ao turno como se fosse um administrador executivo com urgência.
+4. Desligue o directório num ambiente de teste e verifique se ainda consegue isolar.
 5. Anote as falhas e corrija-as antes do teste seguinte.
 
-Combine estes testes com o CIO, o CISO e quem está de turno a supervisionar. A Auditoria Interna pode observar.
+Acorde previamente estes testes com o CIO, o CISO e quem supervisiona o turno. A Auditoria Interna pode observar.
 
 </Section>

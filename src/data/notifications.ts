@@ -32,8 +32,8 @@ const infrastructure = t('Infra-estrutura', 'Infrastructure');
 const compliance = t('Conformidade', 'Compliance');
 const communications = t('Comunicação', 'Communications');
 const payments = t('Responsável pelos pagamentos', 'Head of payments');
-const contract = t('O que o contrato disser. Confirme o prazo antes de um incidente', 'Whatever the contract says. Check the deadline before an incident');
-const known = t('Contacto combinado antes, fora dos sistemas afectados', 'Contact agreed beforehand, outside the affected systems');
+const contract = t('O que o contrato indicar. Confirme o prazo antes de um incidente', 'Whatever the contract says. Check the deadline before an incident');
+const known = t('Contacto acordado previamente, fora dos sistemas afectados', 'Contact agreed beforehand, outside the affected systems');
 const practice = t('Boa prática', 'Good practice');
 
 export const legalNotifications: Notification[] = [
@@ -54,14 +54,14 @@ export const legalNotifications: Notification[] = [
     responsible: signoff.incident.prepares, approver: signoff.incident.approves,
     basis: t('Aviso n.º 8/GBM/2025, artigos 5 a 7, e Circular n.º 01/EFI/2026', 'Aviso n.º 8/GBM/2025, articles 5 to 7, and Circular n.º 01/EFI/2026'),
     sources: ['L-02', 'L-03'],
-    toConfirm: t('O Aviso n.º 2/GBM/2024 também pede reporte em 24 horas e não fala de níveis. Falta confirmar se inclui os incidentes cibernéticos de nível baixo.', 'Aviso n.º 2/GBM/2024 also asks for a report within 24 hours and does not mention levels. Whether it covers low-level cyber incidents is still to be confirmed.'),
+    toConfirm: t('O Aviso n.º 2/GBM/2024 também pede reporte em 24 horas e não menciona níveis. Falta confirmar se inclui os incidentes cibernéticos de nível baixo.', 'Aviso n.º 2/GBM/2024 also asks for a report within 24 hours and does not mention levels. Whether it covers low-level cyber incidents is still to be confirmed.'),
     templates: ['incident-preliminary', 'incident-interim', 'incident-final'],
   },
   {
     id: 'empresas-pagamentos', recipient: t('Banco de Moçambique e utilizadores: empresas de pagamentos', 'Banco de Moçambique and users: payment companies'),
     trigger: t('Incidente operacional ou de segurança de carácter severo. Só para empresas prestadoras de serviços de pagamentos', 'Severe operational or security incident. Only for payment service companies'),
     timing: { deadlines: ['payment-company'] },
-    channel: { suggested: t('O aviso não indica o canal. Combine-o com o regulador antes de um incidente', 'The notice does not name a channel. Agree it with the regulator before an incident') },
+    channel: { suggested: t('O aviso não indica o canal. Defina-o com o regulador antes de um incidente', 'The notice does not name a channel. Agree it with the regulator before an incident') },
     content: t('Ao regulador: o que aconteceu e o impacto. Aos utilizadores: o incidente e o que podem fazer para reduzir os efeitos', 'To the regulator: what happened and the impact. To users: the incident and what they can do to reduce its effects'),
     responsible: lead, approver: t(`${signoff.preliminary.approves.pt}. A parte para os utilizadores segue as regras das mensagens para clientes`, `${signoff.preliminary.approves.en}. The part for users follows the rules for client messages`),
     basis: t('Aviso n.º 1/GBM/2024, artigo 26', 'Aviso n.º 1/GBM/2024, article 26'),
@@ -73,7 +73,7 @@ export const legalNotifications: Notification[] = [
     timing: { deadlines: ['instant-outage'] }, channel: { suggested: t('Contacto operacional da entidade gestora. Para os clientes, os canais habituais', "The managing entity's operations contact. For clients, the usual channels") },
     content: t('Serviço parado, hora de início, alternativas e próxima actualização', 'Service down, start time, alternatives and next update'),
     responsible: signoff.instant.prepares, approver: signoff.instant.approves,
-    basis: t('Aviso n.º 1/GBM/2026, artigo 16. A manutenção programada avisa-se com 3 dias úteis de antecedência', 'Aviso n.º 1/GBM/2026, article 16. Planned maintenance is announced 3 working days before'),
+    basis: t('Aviso n.º 1/GBM/2026, artigo 16. A manutenção programada comunica-se com 3 dias úteis de antecedência', 'Aviso n.º 1/GBM/2026, article 16. Planned maintenance is announced 3 working days before'),
     sources: ['L-06'], toConfirm: null, templates: ['instant-notice', 'client-messages'],
   },
   {
@@ -83,7 +83,7 @@ export const legalNotifications: Notification[] = [
     content: t('Utilizadores afectados, duração, zona geográfica, gravidade e impacto. Junte os IOCs e o TLP', 'Users affected, duration, geographic area, severity and impact. Add the IOCs and the TLP'),
     responsible: signoff.csirts.prepares, approver: signoff.csirts.approves,
     basis: t('Lei n.º 13/2026, artigos 57 a 60. Notificar não aumenta a responsabilidade de quem notifica', 'Lei n.º 13/2026, articles 57 to 60. Notifying does not increase the liability of whoever notifies'),
-    sources: ['L-07', 'L-08'], toConfirm: t('Até haver um prazo publicado, notifique logo depois do relatório preliminar ao Banco de Moçambique. É uma recomendação.', 'Until a deadline is published, notify right after the preliminary report to Banco de Moçambique. This is a recommendation.'),
+    sources: ['L-07', 'L-08'], toConfirm: t('Até haver um prazo publicado, notifique imediatamente depois do relatório preliminar ao Banco de Moçambique. É uma recomendação.', 'Until a deadline is published, notify right after the preliminary report to Banco de Moçambique. This is a recommendation.'),
     templates: ['csirt-notification'],
   },
   {
@@ -97,8 +97,8 @@ export const legalNotifications: Notification[] = [
   },
   {
     id: 'bdm-centros-dados', recipient: t('Banco de Moçambique: centros de dados', 'Banco de Moçambique: data centres'),
-    trigger: t('O corte ou o incidente faz com que o centro de dados secundário deixe de equivaler ao primário', 'The shutdown or the incident means that the secondary data centre no longer matches the primary'),
-    timing: { deadlines: ['data-centre-parity'] }, channel: { suggested: t('O aviso não indica um canal. Combine-o antes com o Banco de Moçambique', 'The notice names no channel. Agree it with Banco de Moçambique beforehand') },
+    trigger: t('O isolamento ou o incidente faz com que o centro de dados secundário deixe de equivaler ao primário', 'The shutdown or the incident means that the secondary data centre no longer matches the primary'),
+    timing: { deadlines: ['data-centre-parity'] }, channel: { suggested: t('O aviso não indica um canal. Defina-o previamente com o Banco de Moçambique', 'The notice names no channel. Agree it with Banco de Moçambique beforehand') },
     content: t('O que deixou de estar equiparado, desde quando, riscos e medidas', 'What no longer matches, since when, risks and measures'),
     responsible: infrastructure, approver: t('CIO, depois da revisão da Conformidade', 'CIO, after review by compliance'),
     basis: t('Aviso n.º 6/GBM/2026, artigo 6', 'Aviso n.º 6/GBM/2026, article 6'), sources: ['L-11'], toConfirm: null, templates: ['situation-report'],
@@ -116,15 +116,15 @@ export const legalNotifications: Notification[] = [
 export const practiceNotifications: Notification[] = [
   {
     id: 'administracao', recipient: t('Comissão Executiva e Conselho de Administração', 'Executive committee and board'),
-    trigger: t('Qualquer corte N3 ou acima, um dos cortes mais sensíveis, ou incidente de nível alto ou crítico', 'Any cut at N3 or above, one of the most sensitive cuts, or an incident at high or critical level'),
-    timing: { suggested: t('Imediatamente para o administrador executivo de turno, o CIO e o CISO. O Conselho, na primeira hora, em N4, N5, nos cortes mais sensíveis ou num incidente crítico', 'Immediately for the on-duty executive, the CIO and the CISO. The board, within the first hour, for N4, N5, the most sensitive cuts or a critical incident'), from: t('Decisão de cortar', 'Decision to cut') },
-    channel: { suggested: known }, content: t('O que parou, impacto, decisões pedidas e relógios legais a correr', 'What stopped, impact, decisions needed and legal clocks running'),
-    responsible: t('Responsável de turno do CSIRT avisa os executivos. O administrador executivo de turno avisa o Conselho', 'CSIRT on-duty lead tells the executives. The on-duty executive tells the board'), approver: t('Não precisa de aprovação', 'No approval needed'), basis: practice, sources: [], toConfirm: null, templates: ['situation-report'],
+    trigger: t('Qualquer isolamento de nível N3 ou superior, qualquer dos isolamentos mais sensíveis, ou um incidente de nível alto ou crítico', 'Any cut at N3 or above, one of the most sensitive cuts, or an incident at high or critical level'),
+    timing: { suggested: t('Imediatamente para o administrador executivo de turno, o CIO e o CISO. O Conselho, na primeira hora, em N4, N5, nos isolamentos mais sensíveis ou num incidente crítico', 'Immediately for the on-duty executive, the CIO and the CISO. The board, within the first hour, for N4, N5, the most sensitive cuts or a critical incident'), from: t('Decisão de isolar', 'Decision to cut') },
+    channel: { suggested: known }, content: t('O que parou, impacto, decisões pedidas e prazos legais em curso', 'What stopped, impact, decisions needed and legal clocks running'),
+    responsible: t('O responsável de turno do CSIRT avisa os executivos. O administrador executivo de turno avisa o Conselho', 'CSIRT on-duty lead tells the executives. The on-duty executive tells the board'), approver: t('Não precisa de aprovação', 'No approval needed'), basis: practice, sources: [], toConfirm: null, templates: ['situation-report'],
   },
   {
     id: 'colaboradores', recipient: t('Colaboradores', 'Staff'),
-    trigger: t('O corte muda a forma de trabalhar, ou os colaboradores podem ser alvo', 'The shutdown changes how people work, or staff may be targets'),
-    timing: { suggested: t('Até 30 minutos. Balcões e centro de contacto antes dos clientes', 'Within 30 minutes. Branches and contact centre before clients'), from: t('Corte confirmado', 'Shutdown confirmed') },
+    trigger: t('O isolamento altera a forma de trabalhar, ou os colaboradores podem ser alvo', 'The shutdown changes how people work, or staff may be targets'),
+    timing: { suggested: t('Até 30 minutos. Balcões e centro de contacto antes dos clientes', 'Within 30 minutes. Branches and contact centre before clients'), from: t('Isolamento confirmado', 'Shutdown confirmed') },
     channel: { suggested: t('Canal alternativo, se o correio puder estar comprometido', 'Alternative channel, if email may be compromised') },
     content: t('O que não funciona, o que fazer, o que não fazer e a quem ligar', 'What does not work, what to do, what not to do and who to call'),
     responsible: signoff.staff.prepares, approver: signoff.staff.approves, basis: practice, sources: [], toConfirm: null, templates: ['staff-alert', 'staff-guidance', 'staff-closing'],
@@ -132,7 +132,7 @@ export const practiceNotifications: Notification[] = [
   {
     id: 'clientes', recipient: t('Clientes', 'Clients'),
     trigger: t('Um serviço que usam parou, ou os seus dados ou dinheiro foram afectados', 'A service they use has stopped, or their data or money was affected'),
-    timing: { suggested: t('Até 30 minutos. Depois, sempre à hora prometida', 'Within 30 minutes. After that, always at the promised time'), from: t('Corte confirmado', 'Shutdown confirmed') },
+    timing: { suggested: t('Até 30 minutos. Depois, sempre à hora prometida', 'Within 30 minutes. After that, always at the promised time'), from: t('Isolamento confirmado', 'Shutdown confirmed') },
     channel: { suggested: t('SMS, aplicação, sítio, redes sociais, balcões e centro de contacto', 'SMS, app, website, social media, branches and contact centre') },
     content: t('Que serviço parou, o que funciona, o que fazer e quando há mais informação', 'Which service stopped, what works, what to do and when there is more information'),
     responsible: signoff.clients.prepares, approver: signoff.clients.approves,
@@ -143,18 +143,18 @@ export const practiceNotifications: Notification[] = [
   {
     id: 'policia', recipient: t('Autoridades policiais e judiciais', 'Police and judicial authorities'),
     trigger: t('Indícios de crime, como acesso ilegítimo, fraude ou extorsão', 'Signs of a crime, such as unlawful access, fraud or extortion'),
-    timing: { suggested: t('Logo que o Jurídico confirme, sem atrasar o corte', 'As soon as legal confirms, without delaying the shutdown'), from: t('Indícios de crime', 'Signs of a crime') },
-    channel: { suggested: t('Queixa formal, através do Jurídico', 'Formal complaint, through legal') },
+    timing: { suggested: t('Logo que o Jurídico confirme, sem atrasar o isolamento', 'As soon as legal confirms, without delaying the shutdown'), from: t('Indícios de crime', 'Signs of a crime') },
+    channel: { suggested: t('Participação formal, através do Jurídico', 'Formal complaint, through legal') },
     content: t('Factos, horas, prejuízo e lista das provas guardadas', 'Facts, times, loss and a list of the evidence kept'),
     responsible: t('Jurídico', 'Legal'), approver: executive,
-    basis: t('Boa prática. O nCSIRT.Mz avisa que notificá-lo não substitui a queixa às autoridades', 'Good practice. nCSIRT.Mz warns that notifying it does not replace a complaint to the authorities'),
+    basis: t('Boa prática. O nCSIRT.Mz avisa que notificá-lo não substitui a participação às autoridades', 'Good practice. nCSIRT.Mz warns that notifying it does not replace a complaint to the authorities'),
     sources: ['L-08'], toConfirm: t('Não foi encontrado um dever geral de participar o crime. Confirme com o Jurídico.', 'No general duty to report the crime was found. Check with legal.'), templates: ['situation-report'],
   },
   {
     id: 'operadores-pagamentos', recipient: t('Operadores de pagamentos', 'Payment operators'),
-    trigger: t('O corte afecta uma ligação deles, ou o ataque pode passar por ela', 'The shutdown affects a connection of theirs, or the attack may travel through it'),
-    timing: { suggested: t('Antes de cortar, se não atrasar. Se atrasar, logo a seguir', 'Before cutting, if it causes no delay. If it does, right after'), from: t('Decisão de cortar', 'Decision to cut') },
-    channel: { suggested: known }, content: t('Ligação cortada, hora, operações pendentes e contacto', 'Connection cut, time, pending operations and contact'),
+    trigger: t('O isolamento afecta uma ligação destes operadores, ou o ataque pode passar por ela', 'The shutdown affects a connection of theirs, or the attack may travel through it'),
+    timing: { suggested: t('Antes de isolar, se não causar atraso. Se causar, imediatamente a seguir', 'Before cutting, if it causes no delay. If it does, right after'), from: t('Decisão de isolar', 'Decision to cut') },
+    channel: { suggested: known }, content: t('Ligação interrompida, hora, operações pendentes e contacto', 'Connection cut, time, pending operations and contact'),
     responsible: payments, approver: lead, basis: practice, sources: [], toConfirm: null, templates: ['situation-report'],
   },
   {
@@ -165,31 +165,31 @@ export const practiceNotifications: Notification[] = [
     responsible: payments, approver: cisoReviewed, basis: t('Contrato', 'Contract'), sources: [], toConfirm: null, templates: ['situation-report'],
   },
   {
-    id: 'telecomunicacoes', recipient: t('Operadoras de telecomunicações', 'Telecom operators'),
-    trigger: t('USSD, SMS ou ligações de dados cortados ou abusados; troca fraudulenta de cartões SIM', 'USSD, SMS or data links cut or abused; SIM swap fraud'),
-    timing: { suggested: t('Imediatamente, se forem precisas para o corte', 'Immediately, if they are needed for the shutdown'), from: t('Decisão de cortar', 'Decision to cut') },
-    channel: { suggested: known }, content: t('O que cortar ou filtrar, desde quando e quem confirma', 'What to cut or filter, since when and who confirms'),
+    id: 'telecomunicacoes', recipient: t('Operadores de telecomunicações', 'Telecom operators'),
+    trigger: t('USSD, SMS ou ligações de dados interrompidos ou usados de forma abusiva; troca fraudulenta de cartões SIM', 'USSD, SMS or data links cut or abused; SIM swap fraud'),
+    timing: { suggested: t('Imediatamente, se forem necessários para o isolamento', 'Immediately, if they are needed for the shutdown'), from: t('Decisão de isolar', 'Decision to cut') },
+    channel: { suggested: known }, content: t('O que suspender ou filtrar, desde quando e quem confirma', 'What to cut or filter, since when and who confirms'),
     responsible: infrastructure, approver: lead, basis: practice, sources: [], toConfirm: null, templates: ['situation-report'],
   },
   {
     id: 'fornecedores', recipient: t('Fornecedores', 'Vendors'),
-    trigger: t('O sistema afectado é deles, têm acesso remoto ou têm de executar o corte', 'The affected system is theirs, they have remote access or they must carry out the shutdown'),
-    timing: { suggested: t('Imediatamente, se tiverem de agir', 'Immediately, if they must act'), from: t('Decisão de cortar', 'Decision to cut') },
+    trigger: t('O sistema afectado pertence-lhes, têm acesso remoto ou têm de executar o isolamento', 'The affected system is theirs, they have remote access or they must carry out the shutdown'),
+    timing: { suggested: t('Imediatamente, se tiverem de agir', 'Immediately, if they must act'), from: t('Decisão de isolar', 'Decision to cut') },
     channel: { suggested: t('Linha de suporte 24/7 do contrato. Confirme a identidade com chamada de volta', '24/7 support line in the contract. Confirm identity by calling back') },
     content: t('Só o necessário para agirem', 'Only what they need in order to act'), responsible: infrastructure, approver: lead, basis: t('Contrato e boa prática', 'Contract and good practice'), sources: [], toConfirm: null, templates: ['situation-report'],
   },
   {
     id: 'seguradora', recipient: t('Seguradora', 'Insurer'),
     trigger: t('A apólice cobre incidentes cibernéticos, fraude ou interrupção do negócio', 'The policy covers cyber incidents, fraud or business interruption'),
-    timing: { suggested: contract, from: t('O que a apólice disser', 'Whatever the policy says') }, channel: { suggested: t('Contacto de sinistros da apólice', 'Claims contact in the policy') },
+    timing: { suggested: contract, from: t('O que a apólice indicar', 'Whatever the policy says') }, channel: { suggested: t('Contacto de sinistros da apólice', 'Claims contact in the policy') },
     content: t('Hora, serviços afectados e custos previstos. Pergunte antes de contratar peritos', 'Time, services affected and expected costs. Ask before hiring experts'),
     responsible: roles.risk.name, approver: t('Jurídico', 'Legal'), basis: t('Contrato', 'Contract'), sources: [], toConfirm: null, templates: ['situation-report'],
   },
   {
     id: 'grupo', recipient: t('Grupo, se aplicável', 'Group, if applicable'),
     trigger: t('A Instituição pertence a um grupo e partilha sistemas, redes ou marca', 'The Institution belongs to a group and shares systems, networks or a brand'),
-    timing: { suggested: t('Na primeira hora. Antes, se a rede partilhada estiver em risco', 'Within the first hour. Sooner, if the shared network is at risk'), from: t('Decisão de cortar', 'Decision to cut') },
-    channel: { suggested: known }, content: t('Relatório de situação e ligações partilhadas que foram cortadas', 'Situation report and shared connections that were cut'),
+    timing: { suggested: t('Na primeira hora. Antes, se a rede partilhada estiver em risco', 'Within the first hour. Sooner, if the shared network is at risk'), from: t('Decisão de isolar', 'Decision to cut') },
+    channel: { suggested: known }, content: t('Relatório de situação e ligações partilhadas que foram interrompidas', 'Situation report and shared connections that were cut'),
     responsible: lead, approver: executive, basis: practice, sources: [], toConfirm: null, templates: ['situation-report'],
   },
   {
@@ -204,7 +204,7 @@ export const practiceNotifications: Notification[] = [
     trigger: t('O mesmo ataque pode atingir outras instituições', 'The same attack may hit other institutions'),
     timing: { suggested: t('Logo que haja IOCs verificados', 'As soon as there are verified IOCs'), from: t('IOCs verificados', 'IOCs verified') },
     channel: { suggested: t('Grupo de CSIRTs, com a ferramenta de alerta deste sítio', 'CSIRT group, with the alert tool on this site') },
-    content: t('Tipo de ataque, IOCs e o que fazer já, com o TLP certo. Respeite o segredo bancário', 'Type of attack, IOCs and what to do now, with the right TLP. Respect bank secrecy'),
+    content: t('Tipo de ataque, IOCs e o que fazer de imediato, com o TLP adequado. Respeite o segredo bancário', 'Type of attack, IOCs and what to do now, with the right TLP. Respect bank secrecy'),
     responsible: lead, approver: t('Segundo responsável de turno do CSIRT, dentro do TLP', 'Second CSIRT on-duty lead, within the TLP'),
     basis: t('Boa prática. O segredo bancário continua a aplicar-se: Aviso n.º 8/GBM/2025, artigo 9', 'Good practice. Bank secrecy still applies: Aviso n.º 8/GBM/2025, article 9'), sources: ['L-02', 'F-08'], toConfirm: null, templates: [], link: 'shareAlert',
   },

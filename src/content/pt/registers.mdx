@@ -1,8 +1,8 @@
 ---
 title: Registos de interfaces
 summary: >-
-  Se uma interface não está no registo, a equipa não a consegue desligar depressa.
-  Os dois registos são a única fonte para as fichas e para a sequência de corte.
+  Se uma interface não está no registo, a equipa não a consegue isolar rapidamente.
+  Os dois registos são a única fonte para as fichas e para a sequência de isolamento.
 ---
 
 import Section from '../../components/Section.astro';
@@ -14,10 +14,10 @@ import TemplateDownload from '../../components/TemplateDownload.astro';
 
 - [Registo externo](/kill-switch/registos/externos): tudo o que é acessível de fora da Instituição.
 - [Registo interno](/kill-switch/registos/internos): tudo o que só é acessível de dentro.
-- [Sequência de corte](/kill-switch/sequencia): do registo à acção, e por que ordem.
+- [Sequência de isolamento](/kill-switch/sequencia): do registo à acção, e por que ordem.
 
 </Section>
-<Section id="mapa" title="Mapa das interfaces e dos cortes">
+<Section id="mapa" title="Mapa das interfaces e dos isolamentos">
 
 <Label kind="recommendation" lang="pt" />
 
@@ -36,22 +36,22 @@ Nenhuma fonte mostra tudo. Cruze várias:
 4. Liste os nomes no DNS e os certificados emitidos.
 5. Leia as regras das firewalls e das gateways de APIs.
 6. Reveja os contratos com fornecedores e parceiros.
-7. Junte tudo, retire repetidos e dê um responsável a cada linha.
+7. Junte tudo, elimine os repetidos e atribua um responsável a cada linha.
 
 **Encontrar shadow IT**, ou seja, serviços usados sem conhecimento da área de TI:
 
 - Procure pagamentos a serviços de nuvem nas despesas e nos cartões da Instituição.
 - Compare os destinos mais usados na saída para a Internet com a lista aprovada.
 - Reveja as aplicações autorizadas pelos utilizadores no início de sessão único.
-- Pergunte às equipas o que usam, sem castigar quem responde.
+- Pergunte às equipas o que usam, sem penalizar quem responde.
 
 </Section>
-<Section id="manter" title="Manter o registo actual">
+<Section id="manter" title="Manter o registo actualizado">
 
 <Label kind="recommendation" lang="pt" />
 
 - Nomeie uma pessoa responsável pelo registo e um substituto.
-- Nenhuma mudança fica concluída sem o registo actualizado.
+- Nenhuma mudança fica concluída sem actualizar o registo.
 - Todos os meses, compare o registo com uma nova descoberta da rede.
 - Todos os trimestres, os responsáveis aprovam as suas linhas.
 - Meça as interfaces encontradas fora do registo. O objectivo é zero.
@@ -65,13 +65,13 @@ Um registo preenchido é um mapa para atacantes.
 
 - Classifique-o como TLP:AMBER+STRICT ou mais restrito. Esta marca limita a partilha à própria Instituição.
 - Limite o acesso a quem responde a incidentes e guarde o histórico de acessos.
-- Mantenha uma cópia cifrada fora da rede. Teste se abre com a rede em baixo.
+- Mantenha uma cópia cifrada fora da rede. Teste se abre com a rede indisponível.
 - **Nunca introduza dados reais neste sítio.** Preencha o modelo só em equipamentos da Instituição.
 
 </Section>
 <Section id="modelo" title="Modelo em branco">
 
-O modelo traz os dois registos, com listas de opções e ajuda em cada campo.
+O modelo inclui os dois registos, com listas de opções e ajuda em cada campo.
 
 <TemplateDownload lang="pt" />
 

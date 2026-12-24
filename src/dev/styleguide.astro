@@ -27,16 +27,16 @@ const tokens = [...readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'u
 ---
 
 <Base lang="pt" title="Guia de estilo" description="Todos os componentes" page="home">
-  <Hero title="Cortar o ataque em minutos" text="Um kill switch é uma acção aprovada de antemão, testada e reversível, que isola um serviço, uma interface, uma identidade ou um segmento de rede."><a class="button primary" href="#cores">{t.findCard}</a></Hero>
+  <Hero title="Conter o ataque em minutos" text="Um kill switch é uma acção previamente aprovada, testada e reversível, que isola um serviço, uma interface, uma identidade ou um segmento de rede."><a class="button primary" href="#cores">{t.findCard}</a></Hero>
 
   <section id="cores"><h2>Cores</h2><ul class="grid sg-colours">{tokens.slice(0, 16).map((n) => <li><span class={`sg-chip sg${n}`}></span><code>{n}</code></li>)}</ul></section>
 
   <section id="texto">
     <h2>Tipografia</h2>
     <h3>Título de cartão</h3>
-    <p class="summary">Parágrafo de abertura. Prepare o corte antes de precisar dele.</p>
-    <p>Texto corrido: acção, detecção, protecção, directriz e telemóvel. <a href="#texto">Uma ligação</a> e um comando: <code>198.51.100.24</code>.</p>
-    <p><a class="text-link" href="#texto">Ligação com seta <Icon name="arrow" /></a></p>
+    <p class="summary">Parágrafo de abertura. Prepare o isolamento antes de precisar dele.</p>
+    <p>Texto corrido: acção, detecção, protecção, directriz e telemóvel. <a href="#texto">Um link</a> e um comando: <code>198.51.100.24</code>.</p>
+    <p><a class="text-link" href="#texto">Link com seta <Icon name="arrow" /></a></p>
   </section>
 
   <section id="botoes">
@@ -48,9 +48,9 @@ const tokens = [...readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'u
   <section id="servicos">
     <h2>Cartões de serviço</h2>
     <ul class="grid services">
-      <ServiceCard href="#servicos" icon="killSwitch" title="Kill switch" text="Cortar depressa, cortar pouco e poder voltar atrás." action="Ver os passos" />
+      <ServiceCard href="#servicos" icon="killSwitch" title="Kill switch" text="Isolar com rapidez, no menor âmbito possível e de forma reversível." action="Ver os passos" />
       <ServiceCard href="#servicos" icon="protection" title="Resposta a incidentes" text="As quatro fases, da preparação às lições." action="Ver as fases" />
-      <ServiceCard href="#servicos" icon="law" title="Notificações" text="Quem notificar, quando e como. Veja que relógio já está a contar." action="Ver os prazos" />
+      <ServiceCard href="#servicos" icon="law" title="Notificações" text="Quem notificar, quando e como. Veja que prazos já estão a contar." action="Ver os prazos" />
       <ServiceCard href="#servicos" icon="template" title="Modelos" text="Relatórios e mensagens prontos a preencher." action="Abrir modelos" />
     </ul>
   </section>
@@ -105,5 +105,5 @@ const tokens = [...readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'u
   </section>
 
   <section id="icones"><h2>Ícones</h2><ul class="grid sg-icons">{(Object.keys(icons) as IconName[]).map((n) => <li><span class="circle"><Icon name={n} fill /></span><span class="tile"><Icon name={n} fill /></span><Icon name={n} /><span>{n}</span></li>)}</ul></section>
-  <Banner slot="banner" title="Prepare antes do próximo ataque" text="Comece por um registo, um corte e um teste."><a class="button primary" href="#cores">Implementar em 90 dias</a></Banner>
+  <Banner slot="banner" title="Prepare antes do próximo ataque" text="Comece por um registo, um isolamento e um teste."><a class="button primary" href="#cores">Implementar em 90 dias</a></Banner>
 </Base>
