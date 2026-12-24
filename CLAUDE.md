@@ -55,6 +55,17 @@ Bilingual static website: a cyber incident response playbook centred on the kill
 - Write Portuguese first. No page is finished until its English version matches.
 - Short sentences, numbered steps, checklists.
 
+## Brand and design
+
+- **Read `REDESIGN_PROMPT.md` before any interface work.** It is the only source for visual design and mobile layout.
+- Build for phones first: 360 px, then tablet, then desktop. No page may scroll sideways from 320 px up.
+- Use only the colour tokens it defines. No raw hex values in components.
+- Use Jost for text, IBM Plex Mono only for real commands and addresses, and Phosphor for icons.
+- No emoji icons, neon glows, glass panels, gradient text or scroll animation.
+- No third-party requests for fonts, icons or images. Serve everything from this site.
+- Main artwork needs a separate phone version. Check every page in Portuguese and English.
+- The rules above on security, privacy, neutrality and release win over any design rule. Tell me when they conflict.
+
 ## Stack
 
 Astro (static output), TypeScript strict, MDX, plain CSS with custom properties, Playwright and axe for tests. Hosted on Vercel. `SPEC.md` section 11 has the details.
@@ -68,6 +79,7 @@ src/i18n/                        Interface text, pt and en
 src/components/  src/layouts/    UI
 src/tools/reportar/              WhatsApp alert tool
 scripts/                         Checks and download generation
+REDESIGN_PROMPT.md               Visual design and mobile layout
 tests/                           Unit, browser, security and privacy tests
 docs/                            PROGRESS, RESEARCH, DESIGN, THREAT-MODEL, SECURITY-REPORT
 vercel.json                      Security headers
@@ -97,5 +109,5 @@ Test security against `preview:secure`, not `dev`: the development server does n
 - Its requirement IDs are met and tested
 - `npm run check` and the relevant tests pass
 - Portuguese and English match
-- It works at 360 px, by keyboard, and in light and dark modes
+- It works at 320 px and 360 px, by keyboard, and with the device set to light or dark
 - `docs/PROGRESS.md` is updated
