@@ -69,12 +69,14 @@ Not tested on the reference: hold, double-click and zoom. Section 6 defines how 
 
   Adjust shades if needed for contrast, and keep them distinguishable for colour-blind users.
 
+  The level colours stay on this page, because they carry meaning. The page and toolbar around the map follow `REDESIGN_PROMPT.md`.
+
 - **MAP-8 Node:** lit core sphere, translucent halo, tilted ring. Rings rotate slowly on the focused node only.
 - **MAP-9 Status.** Colour shows level, so status needs its own signal: a small badge on the label with icon and text ("Em vigor", "Pendente", "Em criação", "Por confirmar", "Activo"). Nodes that are pending, being created or to be confirmed also have a dashed ring. Never use colour alone.
 - **MAP-10 Links:** curved lines, blending from parent to child colour. The path from the root to the focused node is brighter.
 - **MAP-11 Labels:** crisp at any zoom (the reference blurs), at least 13 px on screen when visible, always facing the viewer. Labels must not overlap: hide the lower-priority one, in order focused, hovered, ancestor, child, other. Wrap to two lines at most.
 - **MAP-12 Depth:** distant nodes fade slightly. Star field: up to 400 static points.
-- **MAP-13 Interface:** same fonts, buttons and icons as the rest of the site. The map area is always dark, including in light mode; the page around it follows the user's mode.
+- **MAP-13 Interface:** same fonts, buttons and icons as the rest of the site. The map area is dark, like the rest of the site.
 - **MAP-14 Exception to DES-4:** glow, stars and camera flight are allowed on this page only, because they support navigation. No sound, flashing or particles.
 
 ## 5. Page layout
@@ -105,8 +107,8 @@ Not tested on the reference: hold, double-click and zoom. Section 6 defines how 
   - "Saber mais" / "Learn more" button to the site page in the node's `page` field
   - parent, children and siblings as buttons
   - for a level 4 node without its own description, show the parent's description
-- **MAP-19 Phone:** the scene fills the screen below the map buttons, which scroll sideways. Legend is closed by default. Details open as a bottom sheet with a drag handle and a close button. The focused node stays visible above the sheet.
-- **MAP-20** Page scrolling must not get trapped. On phones, one finger rotates only after the user taps "Explorar em 3D" / "Explore in 3D"; an exit button is always visible.
+- **MAP-19 Phone:** the list shows first, with a button that opens the 3D map full screen. The 3D code loads only when that button is tapped. In the map, the scene fills the screen below the map buttons, which scroll sideways. Legend is closed by default. Details open as a bottom sheet with a drag handle and a close button. The focused node stays visible above the sheet.
+- **MAP-20** Page scrolling must not get trapped. On phones, one finger rotates only in the full-screen map; reset and close buttons of at least 44 px are always visible.
 
 ## 6. Interaction
 
@@ -140,7 +142,7 @@ All views share the same data, focus and details panel. Switching view keeps the
 
 - **MAP-29 2D view:** original SVG tree or radial map with the same colours and statuses. Used for printing and as a fallback.
 - **MAP-30 List view:** an accessible tree (`role="tree"`) with full keyboard support. It contains all the information in the 3D view and is the main route for screen readers.
-- **MAP-31 Automatic choice:** open in 3D by default. Open in 2D if WebGL is missing or fails, or if the user prefers reduced motion or reduced data. Say why in one short line and offer the 3D button where it can work.
+- **MAP-31 Automatic choice:** open in 3D by default from 768 px, and in the list on phones. Open in 2D if WebGL is missing or fails, or if the user prefers reduced motion or reduced data. Say why in one short line and offer the 3D button where it can work.
 - **MAP-32** If the graphics context is lost, recover or switch to 2D without losing the selected node.
 - **MAP-33 Reduced motion:** no flights, rotation or ring animation. Focus changes instantly.
 
@@ -180,7 +182,7 @@ interface MindMap { id: string; slug: Text; order: number; button: Text; root: M
 
 ### Corrections to `SPEC.md`
 
-- `csirt.gov.mz` is the **Government** CSIRT, for the public administration, run by ATDI. It remains the look-and-feel reference only.
+- `csirt.gov.mz` is the **Government** CSIRT, for the public administration, run by ATDI.
 - The **National** CSIRT is `ncsirt.mz`, within INTIC. Its incident form is `https://ncsirt.mz/formulario_ncsirt/inicio.php`. Update `/reportar`, `/notificacoes`, `/recursos` and templates to use the correct body.
 - Law 13/2026, article 36, gives sector regulators the task of creating sector CSIRTs. The National CSIRT lists one for Banco de Moçambique as being created.
 
