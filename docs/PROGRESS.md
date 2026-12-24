@@ -83,9 +83,9 @@ Milestone 8:
 
 **How to publish a change.** Run the gate, push to GitHub, then create the deployment from the owner's Vercel account. A push alone does not publish: the host refuses commits whose author it cannot match to an account, and ours are neutral on purpose.
 
-**How to roll back.** In Vercel: project, Deployments, open an earlier production deployment, "Instant Rollback". The first release has no earlier version. To take the site down, delete or pause the project; to clear the copies on devices first, use the off switch in section 6 of `THREAT-MODEL.md`.
+**How to roll back.** In Vercel: project, Deployments, open an earlier production deployment, "Instant Rollback". The version before the mind maps is commit `a046088`. To take the site down, delete or pause the project; to clear the copies on devices first, use the off switch in section 6 of `THREAT-MODEL.md`.
 
-Mind maps (`SPEC-MINDMAPS.md`). **Built and committed on this computer, not published.** The live site is still `a046088`:
+Mind maps (`SPEC-MINDMAPS.md`). **Published on 24 December 2026** from commit `28a19bd`:
 
 - [x] CSIRT corrections merged: `SPEC.md` 1.2, `/notificacoes`, `/modelos`, `/reportar`, `/recursos`. Article 36 read in the official text
 - [x] M1: data checked on every build (MAP-34), list view, details panel, page in both languages, menu and home card
@@ -94,7 +94,8 @@ Mind maps (`SPEC-MINDMAPS.md`). **Built and committed on this computer, not publ
 - [x] M5: facts and the 37 links checked on 23 December 2026, differences below settled
 - [x] Full test run: 1,382 passed, 0 failed, 143 skipped (tests that need another browser). The licence link of `three` was added afterwards, and the map, page and security tests were run again
 - [ ] The owner's review, including "it feels like the reference" (M2) and the phone test
-- [ ] Release gate and approval to publish
+- [x] Release gate: 1,382 passed, 0 failed, 143 skipped, all scans passed. Owner's approval given on 24 December 2026
+- [x] Protected preview, production and live check: see section 6 of `SECURITY-REPORT.md`
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
 

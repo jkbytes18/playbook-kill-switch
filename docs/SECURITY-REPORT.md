@@ -77,9 +77,9 @@ Totals of the full run after the fixes: 1,309 passed, 0 failed, 129 skipped (tes
 - Whether an official text really says what the site claims was checked during research, not again here
 - The security of WhatsApp, of the host and of the reader's device
 
-## 6. Mind maps, tested on this computer only
+## 6. Mind maps
 
-Date: 23 December 2026. Not published yet, so section 4 does not cover them.
+Tested on this computer on 23 December 2026. Published on 24 December 2026 from commit `28a19bd`; the live check is at the end of this section.
 
 | Check | Result |
 |---|---|
@@ -96,5 +96,17 @@ Found and fixed while testing:
 |---|---|---|---|
 | L-5 | Low | On a phone, a tap on the map also pressed whatever then opened under the finger, a link included | The map keeps its own taps. Touch test repeated 25 times |
 | I-9 | Info | Turning the map ran at half the screen's speed | The saving now applies only to the resting ring |
+
+Live check on 24 December 2026, `https://playbook-kill-switch.vercel.app`:
+
+| Check | Result |
+|---|---|
+| All 175 files compared with the tested build | Identical |
+| Security headers on every file, no cookies, no `noindex` | Passed |
+| HTTP goes to HTTPS; source, settings and repository files | Passed; 404 |
+| 88 map, navigation, alert and privacy tests, in Chromium and WebKit | Passed, 15 skipped (they need another browser) |
+| Offline copy | 166 files kept. Both map pages open in 3D without connection |
+
+The attack tests (`attacks.spec.ts`) ran on this computer only, on the same files.
 
 Not tested: real phones, a screen reader, Firefox, and Lighthouse for this page (MAP-50).
