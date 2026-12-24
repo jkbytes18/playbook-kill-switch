@@ -2,7 +2,7 @@
 
 Read this first in every session. Last updated: 24 December 2026.
 
-**Current state: published on 23 December 2026** at `https://playbook-kill-switch.vercel.app`, from commit `a046088`. The owner approved milestones 7 and 8, and then publishing, in chat.
+**Current state: redesign published on 24 December 2026** at `https://playbook-kill-switch.vercel.app`, from commit `5743adf`. First published on 23 December 2026 from commit `a046088`. The owner approved milestones 7 and 8, and then publishing, in chat.
 
 ## Done
 
@@ -113,8 +113,10 @@ Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not pu
 - [ ] Exception to TEC-7: SEO is 92 on `/reportar` and `/en/share-alert`. Lighthouse reads `robots.txt` from inside the page and `connect-src 'none'` blocks it (REP-7). The policy stays
 - [ ] `/en/emergency`: Lighthouse sees card buttons partly under the fixed bottom bar at one scroll position. They are 56 px high and scroll clear of it
 - [x] Private preview of commit `c4a7bfa`, 24 December 2026, approved by the owner: all 210 files match the tested build, headers present on every one, hidden from search engines, 3D map and alert text work
-- [ ] On the private preview only, search, the offline copy and the connection check do not work: they send no cookies, so the host's login refuses them. Check these three on the live site after publishing
-- [ ] Owner: review the redesign, and check it by hand on a real Android phone and iPhone. **STOP: no merge, push or publication before "aprovado"**
+- [ ] On the private preview only, search, the offline copy and the connection check do not work: they send no cookies, so the host's login refuses them. Checked on the live site after publishing: all three work
+- [x] Redesign published after the owner wrote "aprovado", 24 December 2026. Live check: 210 files match the tested build, headers present, no errors on nine pages, 3D map, alert text, search and offline copy work. To go back: Instant Rollback in Vercel to the deployment of commit `28a19bd`
+- [ ] Files under `/_astro/` are kept by browsers for a year, and the host sends the same rule with a 404. During the seconds of a release, a visitor can keep a missing stylesheet until the offline copy is saved or the browser data is cleared. Proposal: a shorter period. Needs a decision and a release
+- [ ] Owner: check the live site by hand on a real Android phone and iPhone, including opening it from WhatsApp
 
 Measured on this computer (Apple M2): 3D code 141 KB compressed, limit 250. 60 frames per second while turning, also at phone size with the processor slowed four times. That is a simulation, not a real phone. Graphics memory is the same after 20 changes of map. A focused node with nothing below it takes about 15% of the scene width; with children, about 11%, so that they fit too (MAP-21).
 
