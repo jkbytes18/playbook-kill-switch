@@ -1,20 +1,137 @@
 ---
 title: Funções e responsabilidades
 summary: >-
-  Cada função tem um nome, um substituto e um número que atende de noite. Uma pessoa pode ter várias funções.
+  Quem responde a nível executivo, quem executa e quem fiscaliza. Um modelo de governação corporativa
+  para cada instituição adaptar.
 ---
 
 import Section from '../../components/Section.astro';
 import Label from '../../components/Label.astro';
+import Governance from '../../components/Governance.astro';
 import Roles from '../../components/Roles.astro';
 import Raci from '../../components/Raci.astro';
 import PageSources from '../../components/PageSources.astro';
 
+<Section id="enquadramento" title="Como ler este modelo">
+
+<Label kind="proposal" lang="pt" />
+
+Este playbook é de referência. Assenta num modelo de governação corporativa com um **quadro de gestão do risco empresarial (ERMF)**: o risco cibernético é gerido como os outros riscos da Instituição, com apetite, limites e responsáveis definidos. Cada instituição adapta-o à sua dimensão e estrutura.
+
+Distingue três coisas:
+
+- **Responsabilização executiva:** quem responde pelo resultado perante a Comissão Executiva, o Conselho de Administração e o regulador. Não se delega.
+- **Responsabilidade operacional:** quem faz o trabalho, com autoridade delegada antes do incidente.
+- **Fiscalização:** quem orienta, acompanha e avalia, sem operar.
+
+Distingue também dois tipos de função:
+
+- **Função operacional:** executa e dirige o trabalho diário. É o caso do CIO, do comandante do incidente, do SOC, do CSIRT e das equipas técnicas.
+- **Função funcional:** define regras e métodos, dá parecer e acompanha, sem dar ordens de execução. É o caso do CISO, da Gestão de Risco e da Conformidade.
+
+Uma equipa pode ter as duas ligações. O SOC e o CSIRT têm **linha hierárquica** com o CIO, no trabalho diário, e **linha funcional** com o CISO, nos métodos, nas normas e no acesso aos dados.
+
+Os principais deveres de governação que a lei e o regulador impõem estão em [Deveres legais](#deveres). O modelo desta página é proposta nossa.
+
+</Section>
+<Section id="linhas" title="Três linhas de defesa">
+
+<Label kind="proposal" lang="pt" />
+
+O regulador exige que as responsabilidades das linhas de defesa estejam definidas (artigo 10 a), mas não diz quantas são nem quem as ocupa. Propomos três, a partir do modelo do Institute of Internal Auditors. Esse modelo inclui as funções de apoio na primeira linha. Aqui aparecem à parte, para maior clareza.
+
+<Governance part="lines" lang="pt" />
+
+</Section>
+<Section id="deveres" title="Deveres legais">
+
+<Label kind="legalDuty" lang="pt" />
+
+Sem outra indicação, os artigos são das directrizes aprovadas pelo Aviso n.º 2/GBM/2024, que se aplica a instituições de crédito e sociedades financeiras. A Lei n.º 13/2026 abrange a Administração Pública e o sector privado. Os deveres estão agrupados por quem o texto nomeia. Este resumo não é exaustivo e não substitui a leitura do texto oficial.
+
+<Governance part="duties" lang="pt" />
+
+O Aviso não usa os títulos CIO nem CISO, não pede uma matriz RACI e não fala em "responsável pelo risco". Essas escolhas são deste modelo.
+
+</Section>
+<Section id="conselho" title="Conselho de Administração neste modelo">
+
+<Label kind="proposal" lang="pt" />
+
+O Conselho orienta e fiscaliza. Não autoriza isolamentos. Para cumprir os deveres acima, neste modelo o Conselho:
+
+<Governance part="board" lang="pt" />
+
+</Section>
+<Section id="mandato-cio" title="Mandato do CIO">
+
+<Label kind="proposal" lang="pt" />
+
+O Director de Sistemas de Informação está na primeira linha. Responde pela tecnologia e pelo risco de a operar.
+
+<Governance part="cio" lang="pt" />
+
+</Section>
+<Section id="mandato-ciso" title="Mandato do CISO">
+
+<Label kind="proposal" lang="pt" />
+
+O Director de Segurança da Informação está na segunda linha. Reporta à Comissão Executiva no plano administrativo e ao Conselho de Administração no plano funcional, com acesso directo. Não reporta ao CIO.
+
+Propomos que seja o executivo sénior do artigo 14, que responde pela implementação da estratégia, e também o responsável pela segurança previsto na Lei n.º 13/2026, artigos 48 e 50. Confirme-o com o Jurídico.
+
+<Governance part="ciso" lang="pt" />
+
+O Aviso não proíbe expressamente que o CISO reporte ao CIO. No nosso entender, essa situação é difícil de conciliar com o artigo 16, n.º 1 j). Se for o caso da sua instituição, corrija-a, com o parecer do Jurídico e da Conformidade. O acesso directo ao órgão de administração já é exigido para o executivo sénior, no artigo 14, n.º 3 b).
+
+</Section>
 <Section id="funcoes" title="Quem faz o quê">
 
 <Label kind="proposal" lang="pt" />
 
+Cada função tem um nome, um substituto e um número que atende de noite. Uma pessoa pode ter várias funções, desde que respeite a [segregação](#segregacao).
+
 <Roles lang="pt" />
+
+</Section>
+<Section id="raci" title="Matriz RACI">
+
+<Label kind="proposal" lang="pt" />
+
+RACI diz quem faz (Responsible), quem responde pelo resultado (Accountable), quem é consultado (Consulted) e quem é informado (Informed). Só uma função responde por cada actividade. É sempre executiva, salvo nas do Conselho de Administração e da Auditoria Interna. Algumas actividades são [deveres legais](#deveres): a proposta é só a distribuição de funções.
+
+De N1 a N4, quem está de turno decide sem esperar, salvo nos [isolamentos mais sensíveis](/kill-switch/decisao#duas-pessoas), que precisam de um administrador executivo em qualquer nível. O CIO responde pelo resultado, porque a equipa actua com a autoridade que ele lhe delega, dentro do quadro aprovado pelo Conselho de Administração.
+
+<Raci lang="pt" />
+
+A lista de quem prepara e aprova cada aviso está em [Notificações](/notificacoes).
+
+</Section>
+<Section id="escalonamento" title="Escalonamento">
+
+<Label kind="proposal" lang="pt" />
+
+O artigo 33 exige um processo de escalonamento atempado das actividades suspeitas ou anómalas. Os casos, os destinatários e os momentos abaixo são proposta. Escalar serve para informar e pedir decisões: não suspende um isolamento já autorizado.
+
+<Governance part="escalation" lang="pt" />
+
+</Section>
+<Section id="segregacao" title="Segregação de funções">
+
+<Label kind="proposal" lang="pt" />
+
+Uma só pessoa não deve ter as duas responsabilidades de cada par:
+
+<Governance part="segregation" lang="pt" />
+
+</Section>
+<Section id="risco" title="Quem aceita o risco">
+
+<Label kind="proposal" lang="pt" />
+
+O responsável de negócio da interface é o responsável pelo risco (risk owner). Quem dá parecer não aceita o risco por ele. Até N3, basta o parecer técnico do CSIRT. O parecer escrito do CISO é preciso em N4, N5, nos isolamentos mais sensíveis, acima da tolerância e quando o responsável de negócio dirige a equipa que isolou. O Conselho de Administração fixa o apetite. A Comissão Executiva aprova a tolerância de cada serviço, dentro do apetite, e revê-a todos os anos.
+
+<Governance part="risk" lang="pt" />
 
 </Section>
 <Section id="turnos" title="Cobertura 24 horas">
@@ -25,12 +142,13 @@ Um ataque automático não espera pela manhã. Escolha o modelo que consegue man
 
 - **Turnos próprios:** alguém acordado a qualquer hora. É o mais rápido e o mais caro.
 - **Prevenção:** um analista e um técnico atendem em minutos, com acesso remoto seguro.
-- **SOC contratado:** um fornecedor vigia e corta em N1 e N2, com autorização escrita no contrato.
+- **SOC contratado:** um fornecedor vigia e corta em N1 e N2, com autorização escrita no contrato. O CIO continua a responder pelo resultado, e cada corte é comunicado de imediato ao responsável de turno.
 - **Partilhado:** várias instituições pequenas dividem um serviço. Os acessos e os registos ficam separados.
 
 <div class="checklist">
 
 - A escala tem titular e substituto para cada função crítica
+- Há sempre dois administradores executivos contactáveis, o titular e o segundo
 - Os números são testados todas as semanas, fora de horas
 - A escala está impressa e fora da rede
 - Feriados, férias e greves estão cobertos
@@ -39,43 +157,46 @@ Um ataque automático não espera pela manhã. Escolha o modelo que consegue man
 </div>
 
 </Section>
-<Section id="raci" title="Matriz RACI">
-
-<Label kind="proposal" lang="pt" />
-
-RACI diz quem faz (Responsible), quem responde pelo resultado (Accountable), quem é consultado (Consulted) e quem é informado (Informed). Só uma função responde por cada actividade.
-
-<Raci lang="pt" />
-
-A lista de quem prepara e aprova cada aviso está em [Notificações](/notificacoes).
-
-</Section>
 <Section id="pequenas" title="Instituições pequenas">
 
 <Label kind="recommendation" lang="pt" />
 
 Bastam quatro pessoas para começar, cada uma com substituto:
 
-1. **Quem dirige:** comandante, e ligação à administração.
-2. **Quem corta:** infra-estrutura e aplicações, com o apoio do fornecedor.
-3. **Quem reporta:** pagamentos, conformidade e jurídico.
+1. **Quem dirige:** comandante, e ligação à Comissão Executiva.
+2. **Quem corta:** infra-estrutura, aplicações e pagamentos, com o apoio do fornecedor.
+3. **Quem reporta:** conformidade e jurídico.
 4. **Quem fala:** clientes, colaboradores e imprensa.
 
 Quem dirige não deve ser quem corta. Uma pessoa a fazer as duas coisas perde a visão do conjunto.
 
+O papel de CISO é uma quinta função. Pode ficar com um administrador executivo de fora da informática, ou com uma pessoa partilhada ou contratada, mas nunca com quem dirige ou corta.
+
+Se não for possível separar tudo, compense:
+
+- Um administrador executivo revê, no dia útil seguinte, o que uma só pessoa decidiu e executou.
+- Uma pessoa de fora da equipa lê cada relatório antes do envio, ou no mesmo dia se for urgente.
+- A avaliação independente pode ser contratada, mas nunca a quem opera os sistemas.
+- O Conselho de Administração aprova por escrito cada acumulação de funções e revê-a todos os anos.
+
 </Section>
-<Section id="deveres" title="O que o regulador já exige">
+<Section id="adaptar" title="Adaptar à sua instituição">
 
-<Label kind="legalDuty" lang="pt" />
+<Label kind="recommendation" lang="pt" />
 
-Artigos das directrizes aprovadas pelo Aviso n.º 2/GBM/2024:
-
-- **Artigo 14:** um executivo sénior responsável, com independência e acesso directo ao órgão de administração.
-- **Artigo 31:** papéis e responsabilidades definidos para as operações de segurança.
-- **Artigo 40:** funções e responsabilidades definidas no plano de resposta.
+1. Substitua os títulos pelos da sua estrutura. Conserve as responsabilidades.
+2. Confirme que cada actividade da matriz tem uma só função que responde por ela.
+3. Nomeie, por escrito, o executivo sénior do artigo 14, o responsável pela segurança e o auditor interno da segurança cibernética da Lei n.º 13/2026, e os seus substitutos.
+4. Defina os limites de tolerância e de apetite, e quem decide acima de cada um.
+5. Verifique os pares da segregação com a escala de turnos real.
+6. Peça o parecer do Jurídico, da Conformidade e da Auditoria Interna.
+7. Indique o comité que acompanha o risco cibernético, com mandato escrito.
+8. Leve o quadro de delegações ao Conselho de Administração e marque a revisão anual.
 
 </Section>
 <Section id="fontes" title="Fontes">
+
+O modelo das três linhas e o quadro de gestão do risco empresarial são referências internacionais. Não criam obrigações legais em Moçambique.
 
 <PageSources page="roles" />
 

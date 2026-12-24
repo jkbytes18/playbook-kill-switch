@@ -4,7 +4,7 @@
 |---|---|
 | Portuguese name (default) | Playbook de Resposta a Incidentes Cibernéticos: Kill Switch |
 | English name | Cyber Incident Response Playbook: Kill Switch |
-| Spec version | 1.3, 24 December 2026 |
+| Spec version | 1.4, 24 December 2026 |
 | Content classification | TLP:CLEAR only |
 
 Requirement words: **must** is mandatory, **should** needs a stated reason to skip.
@@ -35,6 +35,8 @@ Requirement words: **must** is mandatory, **should** needs a stated reason to sk
 AI-enabled attacks can move from first access to impact faster than manual escalation. This site helps institutions prepare, and cut off an attacked service within minutes of detection.
 
 **Readers:** CSIRT/SOC analysts, CISOs, CIOs, and risk, compliance, legal and communications teams, in institutions from large banks to microbanks with small teams.
+
+**Framing:** this is a reference playbook. It is based on a corporate governance model with an Enterprise Risk Management Framework (ERMF), for each institution to adapt. The site says so on the home page, `/funcoes`, `/implementar` and in the README files. The model is generic and refers to no organisation (NEU-1).
 
 **The site succeeds if a reader can:**
 - find the right shutdown card from the home page in three taps or fewer
@@ -222,7 +224,7 @@ This section and section 6 should be about 40% of all content.
 | N5 | Full institutional isolation |
 
 - **KS-3 Shutdown cards:** one for every interface group in both registers, all in the same format: trigger, who authorises, who executes, primary method, alternative method, numbered steps, order and dependencies, how to confirm it is really off, evidence to preserve first, transactions in flight, impact on clients, continuity alternative, target time, reporting duties the shutdown triggers, conditions to restore. Steps must be technology-neutral but concrete enough to become a runbook. Each card must fit on one printed A4 page.
-- **KS-4 Decision:** the on-duty lead can act without waiting for executives. Cover confidence thresholds for automatic, human-approved and executive-approved action, a "no reply in X minutes" rule, and protection from blame for good-faith activation.
+- **KS-4 Decision:** on-duty staff act from N1 to N4 without waiting for executives, under authority delegated in advance. The CIO is accountable for N1 to N4 and the executive committee for N5 and the most sensitive isolations. At N5 and for the most sensitive isolations, one of the two people is an executive, and only a second on-duty executive may replace that person. Whoever authorises N4, N5 or a most sensitive isolation does not carry it out. Cover confidence thresholds for automatic, human-approved and executive-approved action, a "no reply in X minutes" rule, and protection from blame for good-faith activation.
 - **KS-5 Reducing time:** split into detect, triage, decide, execute, verify. For each, give a target, the usual cause of delay and the mechanism: current registers, SOAR, pre-approved emergency changes, pre-staged rules, a single activation console, break-glass accounts, out-of-band communication, on-call cover, vendor SLAs with shutdown clauses, drills. Compare targets with published attacker breakout times. Label targets as proposals to validate by testing.
 - **KS-6 Securing it:** dual control for N4 and N5, MFA, immutable logs, out-of-band access, call-back and code word against deepfake requests, limits on automated decisions.
 - **KS-7 Restoration:** criteria, order, approvals, heightened monitoring, transaction reconciliation, rollback if the attack resumes.
@@ -234,7 +236,16 @@ This section and section 6 should be about 40% of all content.
 - **PB-1 Four phases:** Preparação; Detecção e Análise; Contenção, Erradicação e Recuperação; Actividades Pós-Incidente. State that this model comes from NIST SP 800-61 Rev. 2, which Rev. 3 replaced in April 2025. Map each phase to the CSF 2.0 Functions: Govern, Identify, Protect, Detect, Respond, Recover.
 - **PB-2 Severity matrix** aligned with the regulator's classification.
 - **PB-3 Detection tools table**, generic categories with no vendor names: purpose, what it detects, can it trigger a kill switch, lower-cost alternative. Cover SIEM, SOAR, EDR/XDR, NDR, UEBA, WAF/API security, identity threat detection, PAM, email security, DLP, threat intelligence, fraud monitoring, attack surface management, deception, forensics.
-- **PB-4 Roles and RACI**, generic: incident commander, SOC/CSIRT, CISO, CIO, infrastructure, applications, digital channels, payments, fraud, risk, compliance, legal, communications, customer service, HR, executive committee, board, group (if applicable), vendors. Name a deputy role for each critical role and define 24/7 cover.
+- **PB-4 Roles and RACI**, generic, following GOV-1 to GOV-8: incident commander, SOC/CSIRT, CISO, CIO, business owner of the endpoint, internal audit, data protection owner, infrastructure, applications, digital channels, payments, fraud, risk, compliance, legal, communications, customer service, HR, executive committee, board, group (if applicable), vendors. Name a deputy role for each critical role and define 24/7 cover. One accountable role per activity: an executive one, except for the activities of the board and internal audit.
+- **GOV Corporate governance model** (added in version 1.4), on `/funcoes` and kept the same everywhere else. `src/data/governance.ts`, `roles.ts` and `signoff.ts` hold it, and the build stops if they disagree:
+  - **GOV-1** Framing: a reference model with an ERMF, for each institution to adapt. Separate executive accountability, operational responsibility and oversight.
+  - **GOV-2** Lines of defence: every role belongs to one line. Say that the regulator asks for lines of defence but does not say how many.
+  - **GOV-3** Board: the legal duties, each with its article and the subject that the text names, kept apart from what this model proposes. Never present a duty of the institution as a duty of the board.
+  - **GOV-4** CIO and CISO mandates under five headings: oversight, coordination, approval, reporting and escalation. For each, separate executive accountability from delegated execution. The CISO is in the second line, does not report to the CIO and is the proposed senior executive of article 14.
+  - **GOV-5** Who prepares and who approves each document is written once and read by the notification table and the templates.
+  - **GOV-6** Escalation: trigger, from, to and time. Times are proposals.
+  - **GOV-7** Segregation of duties: pairs that one person may not hold, each with a safeguard, and compensating controls for small institutions.
+  - **GOV-8** Risk ownership: the business owner owns the risk. Say who accepts it within tolerance, above tolerance and above appetite, and who gives an opinion. The CISO's written opinion is needed at N4, N5, for the most sensitive isolations, above tolerance, and when the business owner leads the team that isolated. Below that, the technical advice of the CSIRT is enough.
 - **PB-5 Notification table:** recipient, trigger, deadline, when the clock starts, channel, content, responsible, approver, legal basis or good practice. Cover Banco de Moçambique, sector CSIRT, National CSIRT, law enforcement, clients, staff, executives and board, group (if applicable), risk and compliance partners, payment operators, card schemes, telecoms, vendors, insurer, other CSIRTs, media. Separate legal duties from good practice. The table must also:
   - include the payment outage reports to Banco de Moçambique: for any electronic payment service unavailable for more than 10 minutes, preliminary within 15 minutes and interim within 60 minutes, both from the start. State that the text makes no exception for a deliberate shutdown
   - include the instant payments duty to tell the managing entity and clients about an unplanned outage longer than 30 minutes

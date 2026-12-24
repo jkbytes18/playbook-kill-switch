@@ -4,6 +4,8 @@
 
 Um sítio estático, em português e em inglês, que ajuda um CSIRT a parar um ataque informático depressa e com o menor corte possível. Foi escrito para instituições de Moçambique, sobretudo do sector financeiro, e pode ser copiado e adaptado por qualquer organização.
 
+É um playbook de referência. Assenta num modelo de governação corporativa com um quadro de gestão do risco empresarial (ERMF), para cada instituição adaptar.
+
 **Ver o sítio:** <https://playbook-kill-switch.vercel.app>
 
 > [!IMPORTANT]
@@ -23,7 +25,8 @@ Um sítio estático, em português e em inglês, que ajuda um CSIRT a parar um a
 | Registos | 42 interfaces de exemplo, 26 externas e 16 internas, com pesquisa, filtros e modelo em Excel |
 | Fichas de corte | 30 fichas, cada uma numa página A4: quando activar, passos, provas a guardar, confirmação e reposição |
 | Decisão | Cinco níveis de corte, sequência de S0 a S6 e regras de aprovação por duas pessoas |
-| Resposta a incidentes | Quatro fases, funções, exercícios e um plano de 90 dias |
+| Governação | Modelo corporativo com ERMF: três linhas de defesa, mandatos do CIO e do CISO, deveres do Conselho de Administração, RACI, escalonamento e segregação de funções |
+| Resposta a incidentes | Quatro fases, exercícios e um plano de 90 dias |
 | Notificações | Quem notificar em Moçambique, quando e como, com as fontes oficiais |
 | Modelos | 13 modelos em Word e mensagens para clientes em cinco situações |
 | Alerta para WhatsApp | Cria uma imagem e um texto no próprio dispositivo. Nada do que se escreve é enviado ou guardado pelo sítio |

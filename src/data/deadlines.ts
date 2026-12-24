@@ -2,7 +2,7 @@ import { t, type Text } from './types.ts';
 
 /**
  * Every reporting deadline set by law or by the regulator, in the order the clocks start.
- * This is the only place where they are written: pages, templates and downloads read them from here.
+ * The yearly self-assessment, which is not a report of an incident, is with the governance duties in governance.ts. For all others, this is the only place where they are written: pages, templates and downloads read them from here.
  * The build compares them with the clocks in duties.ts. Facts from docs/RESEARCH.md.
  */
 export interface Deadline {

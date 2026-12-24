@@ -29,8 +29,9 @@ test('PB-1 to PB-8 the real data is valid', () => { expect(pageProblems(good)).t
 const faults: [string, Partial<PageData>, RegExp][] = [
   ['term twice', { glossary: [...glossary, first(glossary)] }, /glossary: used twice/],
   ['missing English', { glossary: [{ ...first(glossary), meaning: { pt: 'a' } as never }, ...glossary.slice(1)] }, /glossary\.0\.meaning: text missing/],
-  ['role missing from the matrix', { roles: { ...roles, extra: { name: { pt: 'a', en: 'a' }, does: { pt: 'a', en: 'a' }, deputy: null } } }, /role extra: not in the RACI/],
+  ['role missing from the matrix', { roles: { ...roles, extra: { name: { pt: 'a', en: 'a' }, does: { pt: 'a', en: 'a' }, deputy: null, line: 'first', answersFor: null } } }, /role extra: not in the RACI/],
   ['unknown role', { raci: [{ ...first(raci), a: 'nobody' }, ...raci.slice(1)] }, /unknown role nobody/],
+  ['activity that nobody does', { raci: [{ ...first(raci), r: [] }, ...raci.slice(1)] }, /nobody does the work/],
   ['role twice in one activity', { raci: [{ ...first(raci), r: ['board'] }, ...raci.slice(1)] }, /board appears twice/],
   ['unknown card', { scenarios: [{ ...first(scenarios), cards: ['x'] }, ...scenarios.slice(1)] }, /unknown card x/],
   ['unknown attack', { scenarios: [{ ...first(scenarios), threats: ['x'] }, ...scenarios.slice(1)] }, /unknown attack x/],

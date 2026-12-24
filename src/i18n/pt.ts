@@ -106,7 +106,13 @@ export const pt = {
   },
   severity: { outage: 'Indisponibilidade', clients: 'Clientes afectados', resources: 'Para resolver', reputation: 'Reputação', loss: 'Perda financeira', report: 'Reporta-se ao Banco de Moçambique?' },
   tool: { purpose: 'Para que serve', detects: 'O que detecta', cut: 'Pode accionar um corte?', cheaper: 'Alternativa mais barata' },
-  role: { does: 'O que faz', deputy: 'Substituto', noDeputy: 'Não é preciso nas primeiras horas', a: 'Responde pelo resultado (A)', r: 'Faz (R)', c: 'É consultado (C)', i: 'É informado (I)' },
+  role: { more: 'Ver detalhes', line: 'Linha', answersFor: 'Responde por', noAnswer: 'Não tem: executa ou aconselha', does: 'O que faz', deputy: 'Substituto', noDeputy: 'Não é preciso nas primeiras horas', a: 'Responde pelo resultado (A)', r: 'Faz (R)', own: 'A própria função', c: 'É consultado (C)', i: 'É informado (I)' },
+  governance: {
+    see: 'Ver os deveres', roles: 'Funções', executive: 'Responsabilização executiva', delegated: 'Execução delegada',
+    oversight: 'Supervisão', coordination: 'Coordenação', approval: 'Aprovação', reporting: 'Reporte', escalation: 'Escalonamento',
+    from: 'Quem avisa', to: 'Quem é avisado', when: 'Quando',
+    not: 'Não pode ser da mesma pessoa', safeguard: 'Salvaguarda', decides: 'Quem aceita', opinion: 'Quem dá parecer', record: 'Onde fica registado',
+  },
   threat: { what: 'O que é', signs: 'Sinais de alerta', first: 'Por onde cortar', cards: 'Fichas a abrir' },
   exercise: { kind: 'Tipo', what: 'O que fazer', who: 'Quem', timeline: 'O que acontece', questions: 'Perguntas para a equipa', good: 'Uma boa resposta', cards: 'Fichas a usar', minute: 'Minuto' },
   plan: { result: 'No fim', read: 'Ver' },
@@ -201,6 +207,7 @@ export const pt = {
   level: {
     trigger: 'Quando',
     authority: 'Quem autoriza',
+    accountable: 'Quem responde a nível executivo',
     noReply: 'Se não responder',
     maximum: 'Tempo máximo para cortar',
     sample: 'No registo de exemplo',

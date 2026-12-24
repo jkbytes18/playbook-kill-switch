@@ -99,24 +99,36 @@ Annex 3 also has a reputational column. The annex does not say whether one crite
 
 | Provision (L-01 directrizes) | Use on the site |
 |---|---|
-| Art. 24: a process to identify, assess and approve emergency changes, with a review afterwards | Basis for pre-approved emergency changes (KS-5) |
-| Art. 25: policies that prohibit changes that were not pre-approved | A kill switch must be approved in advance, not improvised (KS-1, KS-4) |
+| Art. 24: a process to identify, assess and approve emergency changes, with a review afterwards. It does not mention approval in advance | Emergency changes (KS-5). Pre-approval is our recommendation, helped by art. 25 |
+| Art. 25: policies that prohibit changes and patches that were not pre-approved | We infer that a kill switch should be approved in advance (KS-1, KS-4). The article does not say so |
 | Art. 30 n.º 5 and 34 n.º 2: detect early enough to allow proactive containment, and isolate the point of compromise | KS-1, KS-5 |
 | Art. 35 n.º 2: take immediate measures to contain | KS-1 |
 | Art. 38: a clear strategy for telling affected clients, including alternatives; excluding clickable links is given as an example | CC-1, CC-2, CC-8 |
 | Art. 40: a plan to isolate and neutralise a threat promptly and restore services safely | KS-1, KS-7 |
 | Art. 41: test response plans regularly | PB-7 |
-| Art. 13 and 14: board and senior executive responsibilities | PB-4 |
+| Art. 5: self-assessment as at 31 December, with the remediation plan, sent by 31 March of the following year | GOV-3, institution |
+| Art. 9 n.º 1: cyber risk is part of organisational risk management | GOV-1, institution |
+| Art. 10 a), b) and c): responsibilities of all management and oversight functions, "incluindo as linhas de defesa", and committees; cyber risk built into governance structures, including direct reporting lines to the board; a cyber security function with resources, authority and access to the board, "sempre que aplicável" | GOV-2, institution. The number of lines is not stated |
+| Art. 11 n.º 1 and 2 e): strategy approved by the board, including cyber risk appetite. Art. 11 n.º 3: strategy reviewed at least yearly. Art. 12 n.º 1 and 2: tolerance at least yearly, and measures for technical and executive reports. Annex rr) defines cyber risk tolerance | GOV-3 (strategy, board) and GOV-8 (tolerance, institution) |
+| Art. 13: "Responsabilidades do órgão de administração": ultimately responsible for compliance; oversees, and may delegate to a committee; five further duties in n.º 2 | GOV-3, board |
+| Art. 14: "Responsabilidades da gestão de topo": a senior executive responsible for implementation, independent, with direct access to the board; a written report to the board at least yearly | GOV-4, top management, not the board. The text does not use the title CISO |
+| Art. 16 n.º 1 j): governance and oversight of cyber security independent of operations in its reporting, to segregate duties | GOV-7. It does not expressly forbid a CISO from reporting to a CIO, but creates a conflict to resolve |
+| Art. 31 n.º 1 b), 33 and 40 n.º 4: roles for security operations, timely escalation, functions in the response plan | GOV-5, GOV-6, institution |
+| Art. 60 to 66: outsourcing. Art. 63 a): contracts define each party's roles on access to data | GOV-7, institution |
 | Art. 30 to 33: detection, continuous monitoring, alerts, escalation | PB-1, PB-3 |
 | Art. 42: analyse causes and feed them into the plans | PB-1 |
 | Art. 45: continuous training for staff, education for clients | PB-1 |
-| Art. 53: tell the board about gaps that cannot be fixed in time | PB-7 |
+| Art. 53: tell the board about test results that show control deficiencies which cannot be corrected in time. It does not cover every gap | PB-7, GOV-3 |
 | Art. 55: vulnerability assessments at least quarterly (domestic systemically important institutions) or half-yearly (others) | PB-7 |
 | Art. 56: scenario-based exercise every year | PB-7 |
 | Art. 57: penetration tests at least yearly, or after material changes | PB-7 |
 | Art. 48: take part in information-sharing groups | Purpose of `/reportar` |
 
-These are duties to plan, contain and test. **None of them requires a "kill switch" by name.** Levels N1 to N5, the S0 to S6 sequence and all target times must be labelled as recommendations.
+These are duties to plan, contain and test. **None of them requires a "kill switch" by name**, and none uses the words CISO, CIO, RACI, risk owner or three lines. Read in full on 24 December 2026.
+
+Lei n.º 13/2026, read on the same day in the official gazette: art. 48 n.º 1 i), 2 and 3 i) (a person responsible for information security, with authority), art. 50 n.º 2 (the person in charge of the administrative area appoints the person responsible for cyber security and its internal auditor) and n.º 4 (an institutional CSIRT). Used in GOV-3.
+
+ Levels N1 to N5, the S0 to S6 sequence and all target times must be labelled as recommendations.
 
 ### Lei n.º 14/2026: evidence
 
@@ -203,6 +215,9 @@ These are duties to plan, contain and test. **None of them requires a "kill swit
 | F-05 | MITRE ATT&CK | v20.1, from 13 October 2026 | CONFIRMED | https://attack.mitre.org/resources/versions/ |
 | F-06 | MITRE D3FEND | 1.6.0 | PAGE ONLY | https://d3fend.mitre.org/ |
 | F-07 | MITRE ATLAS | Data release v2026.11, 27 November 2026 | PAGE ONLY | https://atlas.mitre.org/ |
+| F-18 | Three Lines Model | The Institute of Internal Auditors, Statement of Position, 2026 | CONFIRMED, read 24 Dec 2026. It replaces the 2020 paper, which is not cited. First line owns the risk, second line supports and challenges, third line gives independent assurance; outsourcing does not change accountability | https://www.theiia.org/globalassets/site/resources/statements-of-position/tlm_assurance_advice_support_effective_gov_en.pdf |
+| F-19 | COSO ERM, Executive Summary | June 2017 | CONFIRMED, read 24 Dec 2026. Board risk oversight and risk appetite | https://www.coso.org/_files/ugd/3059fc_61ea5985b03c4293960642fdce408eaa.pdf |
+| n/a | ISO 31000 | n/a | The publisher's page could not be opened. Not cited | n/a |
 | F-08 | FIRST TLP | 2.0, authoritative from August 2022 | CONFIRMED | https://www.first.org/tlp/ |
 | F-09 | CISA incident and vulnerability response playbooks | Date not checked | PAGE ONLY | https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks |
 | F-10 | SANS Incident Handler's Handbook | Date not checked | PAGE ONLY | https://www.sans.org/white-papers/33901 |

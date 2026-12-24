@@ -1,3 +1,4 @@
+import { roles } from './roles.ts';
 import { t } from './types.ts';
 
 /** Wording shared by many fictional entries. Roles, never people. */
@@ -5,9 +6,8 @@ export const role = {
   csirtLead: t('Responsável de turno do CSIRT', 'CSIRT on-duty lead'),
   soc: t('Analista de turno do SOC', 'SOC on-duty analyst'),
   leads: t('Dois responsáveis de turno: CSIRT e infra-estrutura', 'Two on-duty leads: CSIRT and infrastructure'),
-  leadAndExecutive: t('Responsável de turno do CSIRT e administrador de turno', 'CSIRT on-duty lead and on-duty executive'),
-  security: t('Responsável pela segurança da informação', 'Head of information security'),
-  it: t('Director de sistemas de informação', 'Chief information officer'),
+  leadAndExecutive: t('Responsável de turno do CSIRT e administrador executivo de turno', 'CSIRT on-duty lead and on-duty executive'),
+  it: roles.cio.name,
   digital: t('Responsável pelos canais digitais', 'Head of digital channels'),
   payments: t('Responsável pelos pagamentos', 'Head of payments'),
   cards: t('Responsável pelos cartões', 'Head of cards'),

@@ -88,6 +88,8 @@ Every text exists in Portuguese and English. In the data files it is written as 
 | Levels, maximum times and cuts that need two people | `src/data/levels.ts` |
 | Sequence S0 to S6 | `src/data/sequence.ts` |
 | Roles and responsibility matrix | `src/data/roles.ts` and `src/data/vocabulary.ts` |
+| Mandates, duties, lines of defence, escalation and segregation | `src/data/governance.ts` |
+| Who prepares and who approves each document | `src/data/signoff.ts` |
 | Minute-by-minute examples | `src/data/examples.ts` |
 | Exercises and 90-day plan | `src/data/exercises.ts` |
 | Client messages | `src/data/client-messages.ts` |
@@ -97,6 +99,8 @@ Every text exists in Portuguese and English. In the data files it is written as 
 | Page text | `src/content/pt/` and `src/content/en/` |
 
 **Add an interface.** Copy a register entry and give it a new number, `EXT-` or `INT-`. Set its type, level, target time, dependencies and restoration order. Each type of interface needs a shutdown card. The build names anything missing or inconsistent, such as a time above the maximum for the level.
+
+**Adapt the governance.** Change the titles in `roles.ts` and keep the keys (`cio`, `ciso`, `owner`). The build stops if an activity does not have exactly one accountable role, if part of a mandate is missing, if the same role is on both sides of a segregated pair, or if a template and the notification table name different people. Do not change the legal duties without reading the article.
 
 **The levels, times and approvals are proposals.** Validate them with tests in your environment before adopting them.
 

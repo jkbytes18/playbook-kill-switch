@@ -1,4 +1,5 @@
 ---
+import { lines } from '../data/governance.ts';
 import { roles } from '../data/roles.ts';
 import { strings, type Lang } from '../i18n/index.ts';
 interface Props {
@@ -8,4 +9,21 @@ const { lang } = Astro.props;
 const t = strings(lang).role;
 ---
 
-<ul class="groups">{Object.values(roles).map((r) => <li><h3>{r.name[lang]}</h3><dl class="two"><div><dt>{t.does}</dt><dd>{r.does[lang]}</dd></div><div><dt>{t.deputy}</dt><dd>{r.deputy?.[lang] ?? t.noDeputy}</dd></div></dl></li>)}</ul>
+<ul class="groups">
+  {
+    Object.values(roles).map((r) => (
+      <li>
+        <h3>{r.name[lang]}</h3>
+        <p>{r.does[lang]}.</p>
+        <details class="fold">
+          <summary>{t.more}<span class="sr">: {r.name[lang]}</span></summary>
+        <dl>
+          <div><dt>{t.line}</dt><dd>{lines[r.line].name[lang]}</dd></div>
+          <div><dt>{t.answersFor}</dt><dd>{r.answersFor?.[lang] ?? t.noAnswer}</dd></div>
+          <div><dt>{t.deputy}</dt><dd>{r.deputy?.[lang] ?? t.noDeputy}</dd></div>
+        </dl>
+        </details>
+      </li>
+    ))
+  }
+</ul>

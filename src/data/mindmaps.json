@@ -2688,12 +2688,12 @@
               {
                 "id": "inst-adm",
                 "label": {
-                  "pt": "Administração",
+                  "pt": "Conselho de Administração",
                   "en": "Board"
                 },
                 "description": {
-                  "pt": "Define a direcção e responde pelo risco.",
-                  "en": "Sets direction and is accountable for risk."
+                  "pt": "Aprova a estratégia, fiscaliza e responde em última instância.",
+                  "en": "Approves the strategy, oversees and is ultimately accountable."
                 },
                 "children": []
               },
@@ -3244,8 +3244,8 @@
               "en": "Inside the Institution"
             },
             "description": {
-              "pt": "Administração, jurídico, conformidade, risco, comunicação e trabalhadores.",
-              "en": "Board, legal, compliance, risk, communications and staff."
+              "pt": "Conselho de Administração, Comissão Executiva, jurídico, conformidade, risco, comunicação e trabalhadores.",
+              "en": "Board, executive committee, legal, compliance, risk, communications and staff."
             },
             "page": "/funcoes",
             "children": []

@@ -106,7 +106,13 @@ export const en: Strings = {
   },
   severity: { outage: 'Outage', clients: 'Clients affected', resources: 'To resolve it', reputation: 'Reputation', loss: 'Financial loss', report: 'Reported to Banco de Moçambique?' },
   tool: { purpose: 'What it is for', detects: 'What it detects', cut: 'Can it trigger a cut?', cheaper: 'Lower-cost alternative' },
-  role: { does: 'What they do', deputy: 'Deputy', noDeputy: 'Not needed in the first hours', a: 'Accountable (A)', r: 'Responsible (R)', c: 'Consulted (C)', i: 'Informed (I)' },
+  role: { more: 'See details', line: 'Line', answersFor: 'Accountable for', noAnswer: 'None: carries out or advises', does: 'What they do', deputy: 'Deputy', noDeputy: 'Not needed in the first hours', a: 'Accountable (A)', r: 'Responsible (R)', own: 'The same role', c: 'Consulted (C)', i: 'Informed (I)' },
+  governance: {
+    see: 'See the duties', roles: 'Roles', executive: 'Executive accountability', delegated: 'Delegated execution',
+    oversight: 'Oversight', coordination: 'Coordination', approval: 'Approval', reporting: 'Reporting', escalation: 'Escalation',
+    from: 'Who tells', to: 'Who is told', when: 'When',
+    not: 'May not be the same person', safeguard: 'Safeguard', decides: 'Who accepts it', opinion: 'Who gives an opinion', record: 'Where it is recorded',
+  },
   threat: { what: 'What it is', signs: 'Warning signs', first: 'Where to cut', cards: 'Cards to open' },
   exercise: { kind: 'Type', what: 'What to do', who: 'Who', timeline: 'What happens', questions: 'Questions for the team', good: 'A good answer', cards: 'Cards to use', minute: 'Minute' },
   plan: { result: 'By the end', read: 'See' },
@@ -201,6 +207,7 @@ export const en: Strings = {
   level: {
     trigger: 'When',
     authority: 'Who authorises',
+    accountable: 'Who is accountable at executive level',
     noReply: 'If they do not reply',
     maximum: 'Maximum time to cut',
     sample: 'In the sample register',

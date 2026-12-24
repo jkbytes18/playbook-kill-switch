@@ -1,14 +1,14 @@
+import { signoff } from '../signoff.ts';
 import { t } from '../types.ts';
 import { checks, f, fields, h, list, numbered, p, pick, type Template } from './types.ts';
 
-const lead = t('Responsável de turno do CSIRT', 'CSIRT on-duty lead');
 const never = t('Nunca dê palavras-passe, PIN ou códigos, nem a quem diga ser da equipa técnica.', 'Never give out passwords, PINs or codes, not even to someone who says they are from the technical team.');
 
 export const csirtNotification: Template = {
   title: t('CSIRT Nacional e sectorial: notificação técnica', 'National and sector CSIRT: technical notification'),
   file: t('notificacao-tecnica-csirt.docx', 'csirt-technical-notification.docx'),
   use: t('Incidente cibernético com impacto significativo. Envie cifrado sempre que tiver informação sensível.', 'Cyber incident with a significant impact. Send it encrypted whenever it holds sensitive information.'),
-  prepares: t('Analista do CSIRT', 'CSIRT analyst'), approves: lead,
+  ...signoff.csirts,
   sharing: t('O TLP que escolher. Sem escolha, TLP:AMBER', 'The TLP you choose. If none is chosen, TLP:AMBER'), deadlines: ['csirt-notice', 'csirt-monthly'], channel: 'national',
   blocks: [
     pickRow('TLP desta notificação', 'TLP of this notification', 'TLP:RED|TLP:AMBER+STRICT|TLP:AMBER|TLP:GREEN|TLP:CLEAR'),
@@ -65,7 +65,7 @@ export const staffAlert: Template = {
   title: t('Colaboradores: alerta imediato', 'Staff: immediate alert'),
   file: t('colaboradores-alerta-imediato.docx', 'staff-immediate-alert.docx'),
   use: t('Logo que o corte esteja confirmado. Envie primeiro aos balcões e ao centro de contacto.', 'As soon as the shutdown is confirmed. Send it first to branches and the contact centre.'),
-  prepares: t('Recursos Humanos, com a Comunicação', 'Human resources, with communications'), approves: lead,
+  ...signoff.staff,
   sharing: t('Só colaboradores. TLP:AMBER+STRICT', 'Staff only. TLP:AMBER+STRICT'), deadlines: [],
   blocks: [
     p('Assunto: [SERVIÇO] suspenso desde as [HORA]. Leia agora', 'Subject: [SERVICE] suspended since [TIME]. Please read now'),
@@ -95,7 +95,7 @@ export const staffGuidance: Template = {
   title: t('Colaboradores: o que fazer e não fazer', 'Staff: what to do and not do'),
   file: t('colaboradores-fazer-e-nao-fazer.docx', 'staff-do-and-do-not.docx'),
   use: t('Uma página para afixar ou enviar enquanto durar o incidente.', 'One page to display or send while the incident lasts.'),
-  prepares: t('CSIRT, com os Recursos Humanos', 'CSIRT, with human resources'), approves: lead,
+  ...signoff.staff,
   sharing: t('Só colaboradores. TLP:AMBER+STRICT', 'Staff only. TLP:AMBER+STRICT'), deadlines: [],
   blocks: [
     h('Faça', 'Do'),
@@ -123,7 +123,7 @@ export const staffClosing: Template = {
   title: t('Colaboradores: mensagem de encerramento', 'Staff: closing message'),
   file: t('colaboradores-encerramento.docx', 'staff-closing-message.docx'),
   use: t('Só depois de a reposição estar autorizada e confirmada.', 'Only after the restoration is authorised and confirmed.'),
-  prepares: t('Recursos Humanos, com a Comunicação', 'Human resources, with communications'), approves: lead,
+  ...signoff.staff,
   sharing: t('Só colaboradores. TLP:AMBER+STRICT', 'Staff only. TLP:AMBER+STRICT'), deadlines: [],
   blocks: [
     p('Assunto: [SERVIÇO] reposto', 'Subject: [SERVICE] restored'),
@@ -147,10 +147,10 @@ export const staffClosing: Template = {
 };
 
 export const situationReport: Template = {
-  title: t('Administração, grupo, risco e conformidade: relatório de situação', 'Executives, group, risk and compliance: situation report'),
+  title: t('Comissão Executiva, grupo, risco e conformidade: relatório de situação', 'Executive committee, group, risk and compliance: situation report'),
   file: t('relatorio-de-situacao.docx', 'situation-report.docx'),
   use: t('Uma página, à mesma hora, com o mesmo formato. Marque o que está confirmado e o que é suposição.', 'One page, at the same time, in the same format. Mark what is confirmed and what is assumed.'),
-  prepares: lead, approves: t('Administrador de turno, se sair da Instituição', 'On-duty executive, if it leaves the Institution'),
+  ...signoff.situation,
   sharing: t('Quem precisa de decidir. TLP:AMBER+STRICT', 'Those who need to decide. TLP:AMBER+STRICT'), deadlines: [],
   blocks: [
     fields(
@@ -194,7 +194,7 @@ export const activationRecord: Template = {
   title: t('Kill switch: registo de activação', 'Kill switch: activation record'),
   file: t('kill-switch-registo-de-activacao.docx', 'kill-switch-activation-record.docx'),
   use: t('Uma folha por corte. Preencha durante o corte, à mão se for preciso. Não espere pelo registo para cortar.', 'One sheet per shutdown. Fill it in during the shutdown, by hand if needed. Do not wait for the record before cutting.'),
-  prepares: t('Quem executa o corte', 'Whoever carries out the shutdown'), approves: t('Quem tem autoridade para o nível. Assina depois, se for urgente', 'Whoever has authority for the level. Signs afterwards, if urgent'),
+  ...signoff.activation,
   sharing: t('Só a equipa de resposta. TLP:RED. Guarde como prova', 'Response team only. TLP:RED. Keep it as evidence'), deadlines: ['outage-preliminary', 'incident-preliminary'],
   blocks: [
     h('1. Motivo', '1. Reason'),
@@ -219,7 +219,7 @@ export const activationRecord: Template = {
       f('Provas guardadas antes', 'Evidence kept beforehand', '[O QUÊ E ONDE] ou "não, para não atrasar"', '[WHAT AND WHERE] or "no, to avoid delay"'),
       f('Início do corte', 'Shutdown started', '[HH:MM:SS]', '[HH:MM:SS]'),
       f('Método', 'Method', '☐ Principal ☐ Alternativo: [PORQUÊ]', '☐ Primary ☐ Alternative: [WHY]'),
-      f('Executado por', 'Carried out by', '[NOME, FUNÇÃO]', '[NAME, ROLE]'),
+      f('Executado por: em N4, N5 e nos isolamentos mais sensíveis, não quem autorizou', 'Carried out by: at N4, N5 and for the most sensitive isolations, not whoever authorised', '[NOME, FUNÇÃO]', '[NAME, ROLE]'),
       f('Corte confirmado', 'Shutdown confirmed', 'De fora: [HH:MM]. De dentro: [HH:MM]. Por: [NOME]', 'From outside: [HH:MM]. From inside: [HH:MM]. By: [NAME]'),
       f('Efeitos inesperados', 'Unexpected effects', '[EFEITOS] ou "nenhum"', '[EFFECTS] or "none"'),
     ),
@@ -238,7 +238,7 @@ export const restoreAuthorisation: Template = {
   title: t('Kill switch: autorização de reposição', 'Kill switch: restoration authorisation'),
   file: t('kill-switch-autorizacao-de-reposicao.docx', 'kill-switch-restoration-authorisation.docx'),
   use: t('Antes de repor cada interface. Se uma resposta for "não", não reponha.', 'Before restoring each endpoint. If any answer is "no", do not restore.'),
-  prepares: t('CSIRT', 'CSIRT'), approves: t('Responsável de negócio da interface. Em N4 e N5, a administração', 'Business owner of the endpoint. At N4 and N5, the executives'),
+  ...signoff.restore,
   sharing: t('Só a equipa de resposta. TLP:RED. Guarde como prova', 'Response team only. TLP:RED. Keep it as evidence'), deadlines: [],
   blocks: [
     fields(
@@ -263,15 +263,20 @@ export const restoreAuthorisation: Template = {
       f('Parecer', 'Advice', '☐ Repor ☐ Repor com limites: [LIMITES] ☐ Não repor', '☐ Restore ☐ Restore with limits: [LIMITS] ☐ Do not restore'),
       f('Assinatura', 'Signature', '[NOME, FUNÇÃO, DATA E HORA]', '[NAME, ROLE, DATE AND TIME]'),
     ),
-    h('3. Decisão', '3. Decision'),
+    h('3. Parecer do CISO, em N4, N5, nos isolamentos mais sensíveis, acima da tolerância e se quem decide dirigir a equipa que isolou', '3. Opinion of the CISO, at N4, N5, for the most sensitive isolations, above tolerance and if the decision-maker leads the team that isolated'),
+    fields(
+      f('Parecer', 'Opinion', '☐ Favorável ☐ Favorável com condições: [CONDIÇÕES] ☐ Desfavorável', '☐ In favour ☐ In favour with conditions: [CONDITIONS] ☐ Against'),
+      f('Assinatura', 'Signature', '[NOME, FUNÇÃO, DATA E HORA]', '[NAME, ROLE, DATE AND TIME]'),
+    ),
+    h('4. Decisão', '4. Decision'),
     fields(
       f('Decisão', 'Decision', '☐ Autorizo ☐ Não autorizo: [RAZÃO]', '☐ Authorised ☐ Not authorised: [REASON]'),
       f('Quem decide', 'Who decides', '[NOME, FUNÇÃO, DATA E HORA]', '[NAME, ROLE, DATE AND TIME]'),
-      f('Segunda pessoa, em N4 e N5', 'Second person, at N4 and N5', '[NOME, FUNÇÃO, DATA E HORA]', '[NAME, ROLE, DATE AND TIME]'),
+      f('Risco residual aceite', 'Residual risk accepted', '☐ Dentro da tolerância ☐ Acima: decidido por [FUNÇÃO]', '☐ Within tolerance ☐ Above: decided by [ROLE]'),
       f('Parceiro ou operador, se a ligação for dele', 'Partner or operator, if the connection is theirs', '[NOME, ENTIDADE, DATA E HORA]', '[NAME, ORGANISATION, DATE AND TIME]'),
       f('Identidade confirmada', 'Identity confirmed', '☐ Chamada de volta ☐ Palavra de código', '☐ Call back ☐ Code word'),
     ),
-    h('4. Reposição', '4. Restoration'),
+    h('5. Reposição', '5. Restoration'),
     fields(
       f('Teste fechado', 'Closed test', '[HH:MM], resultado [RESULTADO]', '[HH:MM], result [RESULT]'),
       f('Aberta a poucos utilizadores', 'Opened to a few users', '[HH:MM], limites [LIMITES]', '[HH:MM], limits [LIMITS]'),

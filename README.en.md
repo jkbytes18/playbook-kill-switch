@@ -4,6 +4,8 @@
 
 A static website, in Portuguese and English, that helps a CSIRT stop a cyber attack quickly with the smallest cut possible. It was written for institutions in Mozambique, mainly in the financial sector, and any organisation can copy and adapt it.
 
+It is a reference playbook. It rests on a corporate governance model with an enterprise risk management framework (ERMF), for each institution to adapt.
+
 **See the site:** <https://playbook-kill-switch.vercel.app/en/>
 
 > [!IMPORTANT]
@@ -23,7 +25,8 @@ It is an action approved in advance, tested and reversible, that isolates a serv
 | Registers | 42 example interfaces, 26 external and 16 internal, with search, filters and an Excel template |
 | Shutdown cards | 30 cards, each on one A4 page: when to activate, steps, evidence to keep, confirmation and restoration |
 | Decision | Five levels of cut, a sequence from S0 to S6, and two-person approval rules |
-| Incident response | Four phases, roles, exercises and a 90-day plan |
+| Governance | Corporate model with an ERMF: three lines of defence, CIO and CISO mandates, board duties, RACI, escalation and segregation of duties |
+| Incident response | Four phases, exercises and a 90-day plan |
 | Notifications | Who to notify in Mozambique, when and how, with the official sources |
 | Templates | 13 Word templates, and client messages for five situations |
 | WhatsApp alert | Creates an image and a text on the device itself. The site neither sends nor stores what you type |

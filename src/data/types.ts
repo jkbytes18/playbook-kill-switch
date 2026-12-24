@@ -112,6 +112,8 @@ export interface Level {
   scope: Text;
   trigger: Text;
   authority: Text;
+  /** Executive accountability (GOV-4). Whoever decides acts under authority delegated in advance. */
+  accountable: Text;
   /** Who steps in when that person does not reply. */
   noReply: Text;
   maxMinutes: number;

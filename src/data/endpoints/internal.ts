@@ -37,7 +37,7 @@ export const internal: EndpointInput[] = [
   },
   {
     ...base, id: 'INT-003', group: 'identity', name: t('Gestão de acessos privilegiados (PAM)', 'Privileged access management (PAM)'),
-    address: 'pam.instituicao.invalid', businessOwner: role.security, technicalOwner: role.identity, vendor: vendor.b,
+    address: 'pam.instituicao.invalid', businessOwner: role.it, technicalOwner: role.identity, vendor: vendor.b,
     exposure: t('Só administradores', 'Administrators only'), authentication: auth.staff,
     dataSensitivity: 'critical', criticality: 'critical', aiAttacks: ['credential-attacks', 'autonomous-agents'], reportingDuties: incident, needs: ['INT-002'],
     inFlight: t('As sessões de administração terminam a meio da tarefa', 'Admin sessions end in the middle of the task'), level: 'N3', sequence: 'S3',
@@ -180,7 +180,7 @@ export const internal: EndpointInput[] = [
   },
   {
     ...base, id: 'INT-014', group: 'monitoring', name: t('Monitorização e registos de eventos', 'Monitoring and event logs'),
-    address: 'monitorizacao.instituicao.invalid', businessOwner: role.security, technicalOwner: role.soc,
+    address: 'monitorizacao.instituicao.invalid', businessOwner: role.it, technicalOwner: role.soc,
     exposure: t('Recebe eventos de todos os sistemas', 'Receives events from all systems'), authentication: auth.staff,
     dataSensitivity: 'high', criticality: 'critical', aiAttacks: ['autonomous-agents', 'credential-attacks'], reportingDuties: [], needs: [],
     inFlight: t('Os eventos continuam a ser guardados', 'Events keep being stored'), level: 'N1', sequence: 'S0',
@@ -206,7 +206,7 @@ export const internal: EndpointInput[] = [
   },
   {
     ...base, id: 'INT-016', group: 'identity', name: t('Contas de serviço', 'Service accounts'),
-    address: 'contas-servico.instituicao.invalid', businessOwner: role.security, technicalOwner: role.identity,
+    address: 'contas-servico.instituicao.invalid', businessOwner: role.it, technicalOwner: role.identity,
     exposure: t('Aplicações e tarefas automáticas', 'Applications and automated tasks'), authentication: auth.service,
     dataSensitivity: 'critical', criticality: 'critical', aiAttacks: ['credential-attacks', 'autonomous-agents', 'ai-system-attacks'], reportingDuties: incident, needs: ['INT-002'],
     inFlight: t('A aplicação que usa a conta pára até receber um segredo novo', 'The application that uses the account stops until it gets a new secret'), level: 'N1', sequence: 'S1',

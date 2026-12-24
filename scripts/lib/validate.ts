@@ -53,7 +53,7 @@ function levelProblems(d: Data): string[] {
   for (const id of d.twoPersonCuts.endpoints) if (!d.endpoints.some((e) => e.id === id)) problems.push(`two-person cuts: unknown endpoint ${id}`);
   let previous = 0;
   for (const [id, x] of Object.entries(d.levels)) {
-    if (![x.scope, x.trigger, x.authority, x.noReply].every((v) => textSchema.safeParse(v).success)) problems.push(`level ${id}: text missing`);
+    if (![x.scope, x.trigger, x.authority, x.accountable, x.noReply].every((v) => textSchema.safeParse(v).success)) problems.push(`level ${id}: text missing`);
     if (x.maxMinutes < previous) problems.push(`level ${id}: maximum is below the level before`);
     previous = x.maxMinutes;
   }
@@ -162,6 +162,8 @@ export function validateData(d: Data): string[] {
     if (expected.join() !== e.neededBy.join()) problems.push(`${e.id}: neededBy does not match the dependencies`);
     const untested = e.testResult === 'not-tested';
     if (untested !== (e.measuredMinutes === null) || untested !== (e.lastTest === null)) problems.push(`${e.id}: test date, time and result disagree`);
+    // Whoever owns the business risk decides to restore, so they may not be the one who isolates (GOV-7).
+    if (e.executes.pt === e.businessOwner.pt) problems.push(`${e.id}: the business owner also carries out the shutdown`);
     if (e.measuredMinutes !== null) {
       if (e.testResult === 'pass' && e.measuredMinutes > e.targetMinutes) problems.push(`${e.id}: passed but slower than the target`);
       if (e.testResult === 'partial' && e.measuredMinutes <= e.targetMinutes) problems.push(`${e.id}: marked late but within the target`);

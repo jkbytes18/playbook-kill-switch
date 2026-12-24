@@ -88,6 +88,8 @@ Cada texto existe em português e em inglês. Nos ficheiros de dados escreve-se 
 | Níveis, tempos máximos e cortes que exigem duas pessoas | `src/data/levels.ts` |
 | Sequência S0 a S6 | `src/data/sequence.ts` |
 | Funções e matriz de responsabilidades | `src/data/roles.ts` e `src/data/vocabulary.ts` |
+| Mandatos, deveres, linhas de defesa, escalonamento e segregação | `src/data/governance.ts` |
+| Quem prepara e quem aprova cada documento | `src/data/signoff.ts` |
 | Exemplos minuto a minuto | `src/data/examples.ts` |
 | Exercícios e plano de 90 dias | `src/data/exercises.ts` |
 | Mensagens para clientes | `src/data/client-messages.ts` |
@@ -97,6 +99,8 @@ Cada texto existe em português e em inglês. Nos ficheiros de dados escreve-se 
 | Texto das páginas | `src/content/pt/` e `src/content/en/` |
 
 **Acrescentar uma interface.** Copie uma entrada do registo e dê-lhe um número novo, `EXT-` ou `INT-`. Indique o tipo, o nível, o tempo alvo, de que depende e a ordem de reposição. Cada tipo de interface precisa de uma ficha de corte. A construção indica o que faltar ou não bater certo, por exemplo um tempo acima do máximo do nível.
+
+**Adaptar a governação.** Mude os títulos em `roles.ts` e conserve as chaves (`cio`, `ciso`, `owner`). A construção pára se uma actividade não tiver uma só função que responda por ela, se faltar uma parte de um mandato, se a mesma função estiver dos dois lados de um par segregado, ou se um modelo e a tabela de notificações indicarem pessoas diferentes. Não altere os deveres legais sem ler o artigo.
 
 **Os níveis, tempos e aprovações são propostas.** Valide-os com testes no seu ambiente antes de os adoptar.
 

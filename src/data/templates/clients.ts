@@ -1,4 +1,5 @@
 import { approvals, messageFields, sayThis, situations } from '../client-messages.ts';
+import { signoff } from '../signoff.ts';
 import { t, type Text } from '../types.ts';
 import { checks, h, list, numbered, p, sub, type Template, type TextBlock } from './types.ts';
 
@@ -9,7 +10,7 @@ export const clientMessages: Template = {
   title: t('Clientes: mensagens para cinco situações', 'Clients: messages for five situations'),
   file: t('mensagens-para-clientes.docx', 'client-messages.docx'),
   use: t('Aprove os textos antes de um incidente. No dia, só se preenchem os campos.', 'Approve the texts before an incident. On the day, only the fields are filled in.'),
-  prepares: t('Comunicação', 'Communications'), approves: t('Jurídico e Conformidade', 'Legal and compliance'),
+  ...signoff.clients,
   sharing: t('Interno até ser aprovado. Depois, público', 'Internal until approved. Public afterwards'), deadlines: ['instant-outage'],
   blocks: [
     h('Aprovação', 'Approval'),

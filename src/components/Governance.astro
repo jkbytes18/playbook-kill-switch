@@ -1,0 +1,81 @@
+---
+/** The corporate governance model (GOV-1 to GOV-8). One block per section of the roles page. */
+import { boardModel, dutyHolders, escalation, legalDuties, lines, mandateParts, mandates, riskAcceptance, segregation } from '../data/governance.ts';
+import { lineIds, roles, type RoleId } from '../data/roles.ts';
+import { strings, type Lang } from '../i18n/index.ts';
+interface Props {
+  part: 'lines' | 'duties' | 'board' | 'cio' | 'ciso' | 'escalation' | 'segregation' | 'risk';
+  lang: Lang;
+}
+const { part, lang } = Astro.props;
+const t = strings(lang).governance;
+const names = (ids: RoleId[]) => ids.map((id) => roles[id].name[lang]).join('; ');
+const holders = Object.keys(dutyHolders) as (keyof typeof dutyHolders)[];
+const mandate = part === 'cio' || part === 'ciso' ? mandates[part] : null;
+---
+
+{part === 'lines' && (
+  <ul class="groups">
+    {lineIds.map((id) => (
+      <li>
+        <h3>{lines[id].name[lang]}</h3>
+        <p>{lines[id].does[lang]}.</p>
+        <dl class="two"><div class="wide"><dt>{t.roles}</dt><dd><ul class="parts inline">{Object.values(roles).filter((r) => r.line === id).map((r) => <li>{r.name[lang]}</li>)}</ul></dd></div></dl>
+      </li>
+    ))}
+  </ul>
+)}
+{part === 'duties' && (
+  <ul class="groups">
+    {holders.map((h) => (
+      <li>
+        <h3>{dutyHolders[h][lang]}</h3>
+        <details class="fold">
+          <summary>{t.see}<span class="sr">: {dutyHolders[h][lang]}</span></summary>
+          <dl class="two">{legalDuties.filter((d) => d.holder === h).map((d) => <div><dt>{d.article[lang]}</dt><dd>{d.duty[lang]}</dd></div>)}</dl>
+        </details>
+      </li>
+    ))}
+  </ul>
+)}
+{part === 'board' && <ul>{boardModel.map((x) => <li>{x[lang]}.</li>)}</ul>}
+{mandate && (
+  <ol class="groups">
+    {mandateParts.map((p) => (
+      <li>
+        <h3>{t[p]}</h3>
+        <dl class="two"><div><dt>{t.executive}</dt><dd>{mandate[p].executive[lang]}</dd></div><div><dt>{t.delegated}</dt><dd>{mandate[p].delegated[lang]}</dd></div></dl>
+      </li>
+    ))}
+  </ol>
+)}
+{part === 'escalation' && (
+  <ol class="groups">
+    {escalation.map((e) => (
+      <li>
+        <h3>{e.trigger[lang]}</h3>
+        <dl><div><dt>{t.from}</dt><dd>{roles[e.from].name[lang]}</dd></div><div><dt>{t.when}</dt><dd>{e.when[lang]}</dd></div><div><dt>{t.to}</dt><dd>{names(e.to)}</dd></div></dl>
+      </li>
+    ))}
+  </ol>
+)}
+{part === 'segregation' && (
+  <ul class="groups">
+    {segregation.map((s) => (
+      <li>
+        <h3>{s.one[lang]}</h3>
+        <dl class="two"><div><dt>{t.not}</dt><dd>{s.other[lang]}</dd></div><div><dt>{t.safeguard}</dt><dd>{s.safeguard[lang]}</dd></div></dl>
+      </li>
+    ))}
+  </ul>
+)}
+{part === 'risk' && (
+  <ol class="groups">
+    {riskAcceptance.map((r) => (
+      <li>
+        <h3>{r.risk[lang]}</h3>
+        <dl><div><dt>{t.decides}</dt><dd><strong>{roles[r.decides].name[lang]}</strong></dd></div><div><dt>{t.opinion}</dt><dd>{names(r.opinion)}</dd></div><div><dt>{t.record}</dt><dd>{r.record[lang]}</dd></div></dl>
+      </li>
+    ))}
+  </ol>
+)}

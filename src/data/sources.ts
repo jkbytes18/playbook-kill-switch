@@ -78,6 +78,16 @@ export const sources: Record<string, Source> = {
     publisher: 'FIRST', date: '2022-08', checked,
     url: 'https://www.first.org/tlp/',
   },
+  'F-18': {
+    title: 'Statement of Position on the Three Lines Model',
+    publisher: 'The Institute of Internal Auditors', date: '2026', checked,
+    url: 'https://www.theiia.org/globalassets/site/resources/statements-of-position/tlm_assurance_advice_support_effective_gov_en.pdf',
+  },
+  'F-19': {
+    title: 'Enterprise Risk Management: Integrating with Strategy and Performance. Executive Summary',
+    publisher: 'COSO', date: '2017-06', checked,
+    url: 'https://www.coso.org/_files/ugd/3059fc_61ea5985b03c4293960642fdce408eaa.pdf',
+  },
   'T-01': {
     title: 'GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold',
     publisher: 'Google Threat Intelligence Group', date: '2026-11-17', checked,

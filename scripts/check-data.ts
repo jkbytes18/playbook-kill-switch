@@ -10,19 +10,22 @@ import { duties } from '../src/data/duties.ts';
 import { examples } from '../src/data/examples.ts';
 import { calendar, plan, results, scenarios, selfAssessment } from '../src/data/exercises.ts';
 import { furtherReading } from '../src/data/further.ts';
+import * as governance from '../src/data/governance.ts';
 import { glossary } from '../src/data/glossary.ts';
 import { groups } from '../src/data/groups.ts';
 import { levels, twoPersonCuts } from '../src/data/levels.ts';
-import { legalNotifications, practiceNotifications } from '../src/data/notifications.ts';
+import { legalNotifications, notifications, practiceNotifications } from '../src/data/notifications.ts';
 import { openPoints } from '../src/data/open-points.ts';
 import { endpoints } from '../src/data/registers.ts';
 import { incidentFlow, phases, severity, tools } from '../src/data/response.ts';
 import { raci, roles } from '../src/data/roles.ts';
 import { pageIds, routes } from '../src/data/routes.ts';
+import { ownTemplates } from '../src/data/signoff.ts';
 import { sources } from '../src/data/sources.ts';
 import { stages } from '../src/data/stages.ts';
-import { templateIds } from '../src/data/templates/index.ts';
+import { templateIds, templates } from '../src/data/templates/index.ts';
 import { threats } from '../src/data/threats.ts';
+import { governanceProblems, pairDocuments } from './lib/governance.ts';
 import { listFiles, report, root } from './lib/files.ts';
 import { writtenDeadlines } from './lib/deadlines.ts';
 import { messageProblems } from './lib/messages.ts';
@@ -60,6 +63,9 @@ report('Deadlines in the text', listFiles(content).flatMap((f) => writtenDeadlin
 
 report('Glossary, roles, exercises and threats', pageProblems({ glossary, roles, raci: [...raci], scenarios, calendar, plan, selfAssessment, results, openPoints, phases, incidentFlow, severity, tools, furtherReading, threats, cardIds: cards.map((c) => c.id) }),
   `${glossary.length} terms, ${Object.keys(roles).length} roles, ${scenarios.length} scenarios, ${openPoints.length} open points`);
+
+report('Governance model', governanceProblems({ ...governance, roles, raci, sourceIds: Object.keys(sources), documents: pairDocuments(ownTemplates, notifications, templates) }),
+  `${governance.legalDuties.length} legal duties, ${governance.escalation.length} escalations, ${governance.segregation.length} segregated pairs`);
 
 const mapProblems = mindmapProblems(mindmaps);
 report('Mind maps', mapProblems.length > 0 ? mapProblems : deadlineProblems(mindmaps), `${maps.length} maps, ${maps.reduce((n, m) => n + indexMap(m).items.length, 0)} nodes`);

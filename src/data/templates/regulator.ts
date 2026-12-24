@@ -1,3 +1,4 @@
+import { signoff } from '../signoff.ts';
 import { t } from '../types.ts';
 import { f, fields, h, p, pick, type Template } from './types.ts';
 
@@ -26,8 +27,7 @@ export const outageReport: Template = {
   title: t('Banco de Moçambique: indisponibilidade de pagamentos', 'Banco de Moçambique: payment outage'),
   file: t('reporte-indisponibilidade-pagamentos.docx', 'payment-outage-report.docx'),
   use: t('Comece a preencher no minuto do corte. Aos 10 minutos de paragem, restam só 5 para enviar o preliminar.', 'Start filling it in the minute you cut. Once the outage reaches 10 minutes, only 5 are left to send the preliminary report.'),
-  prepares: t('Responsável pelos pagamentos', 'Head of payments'),
-  approves: t('Responsável de turno do CSIRT, com autorização dada antes do incidente', 'CSIRT on-duty lead, authorised before the incident'),
+  ...signoff.outage,
   sharing, deadlines: ['outage-preliminary', 'outage-interim'], channel: 'bdm-outage',
   blocks: [
     official,
@@ -64,7 +64,7 @@ export const incidentPreliminary: Template = {
   title: t('Banco de Moçambique: relatório preliminar do incidente', 'Banco de Moçambique: preliminary incident report'),
   file: t('incidente-relatorio-preliminar.docx', 'incident-preliminary-report.docx'),
   use: t('Incidentes de nível médio, alto ou crítico. Escreva só o que está confirmado e diga o que falta apurar.', 'Incidents at medium, high or critical level. Write only what is confirmed, and say what is still unknown.'),
-  prepares: t('Responsável de turno do CSIRT', 'CSIRT on-duty lead'), approves: t('Conformidade', 'Compliance'),
+  ...signoff.preliminary,
   sharing, deadlines: ['incident-preliminary'], channel: 'bdm-incident',
   blocks: [
     official,
@@ -84,7 +84,7 @@ export const incidentInterim: Template = {
   title: t('Banco de Moçambique: relatório intermédio do incidente', 'Banco de Moçambique: interim incident report'),
   file: t('incidente-relatorio-intermedio.docx', 'incident-interim-report.docx'),
   use: t('Descrição detalhada do incidente e do impacto. Volte a enviar se houver informação nova relevante.', 'Detailed description of the incident and its impact. Send it again if there is relevant new information.'),
-  prepares: t('Responsável de turno do CSIRT', 'CSIRT on-duty lead'), approves: t('Conformidade', 'Compliance'),
+  ...signoff.interim,
   sharing, deadlines: ['incident-interim', 'incident-short'], channel: 'bdm-incident',
   blocks: [
     official,
@@ -121,7 +121,7 @@ export const incidentFinal: Template = {
   title: t('Banco de Moçambique: relatório final do incidente', 'Banco de Moçambique: final incident report'),
   file: t('incidente-relatorio-final.docx', 'incident-final-report.docx'),
   use: t('Causa raiz, resultado da investigação, remediação e lições. Se o incidente não estiver resolvido, envie também um plano de acção no mesmo prazo.', 'Root cause, result of the investigation, remediation and lessons. If the incident is not resolved, also send an action plan by the same deadline.'),
-  prepares: t('Responsável de turno do CSIRT', 'CSIRT on-duty lead'), approves: t('Conformidade e administrador responsável', 'Compliance and the executive responsible'),
+  ...signoff.final,
   sharing, deadlines: ['incident-final', 'incident-short'], channel: 'bdm-incident',
   blocks: [
     official,
@@ -168,7 +168,7 @@ export const instantNotice: Template = {
   title: t('Entidade gestora: pagamentos instantâneos parados', 'Managing entity: instant payments down'),
   file: t('aviso-pagamentos-instantaneos.docx', 'instant-payments-notice.docx'),
   use: t('Indisponibilidade imprevista por mais de 30 minutos. Só para participantes no sistema de pagamentos instantâneos.', 'Unplanned outage of more than 30 minutes. Only for participants in the instant payment system.'),
-  prepares: t('Responsável pelos pagamentos', 'Head of payments'), approves: t('Responsável de turno do CSIRT', 'CSIRT on-duty lead'),
+  ...signoff.instant,
   sharing: t('Entidade gestora. TLP:AMBER', 'Managing entity. TLP:AMBER'), deadlines: ['instant-outage'],
   blocks: [
     fields(

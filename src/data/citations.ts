@@ -15,8 +15,8 @@ export const citations: Partial<Record<PageId, string[]>> = {
   detectionAnalysis: ['L-02', 'L-01'],
   containment: ['L-02', 'L-01', 'P-02'],
   postIncident: ['L-01', 'L-02', 'L-03'],
-  roles: ['L-01'],
+  roles: ['L-01', 'L-02', 'L-07', 'F-18', 'F-19'],
   exercises: ['L-01'],
-  implement: ['L-13', 'L-01'],
+  implement: ['L-13', 'L-01', 'F-19'],
   examples: ['L-02', 'L-04', 'L-05'],
 };

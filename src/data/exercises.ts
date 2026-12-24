@@ -7,7 +7,7 @@ export const calendar: { when: Text; kind: Text; what: Text; who: Text }[] = [
   { when: t('Todos os meses', 'Every month'), kind: t('Técnico', 'Technical'), what: t('Corte e reponha uma interface N1 ou N2 em ambiente de teste, com a ficha e um cronómetro', 'Cut and restore one N1 or N2 endpoint in a test environment, with the card and a stopwatch'), who: t('SOC e dono técnico', 'SOC and technical owner') },
   { when: t('Todos os trimestres', 'Every quarter'), kind: t('De mesa', 'Tabletop'), what: t('Discuta um cenário em 60 a 90 minutos, com os relógios de reporte à vista', 'Discuss one scenario in 60 to 90 minutes, with the reporting clocks in view'), who: t('CSIRT, pagamentos, conformidade, jurídico, comunicação', 'CSIRT, payments, compliance, legal, communications') },
   { when: t('Todos os semestres', 'Every six months'), kind: t('Real, limitado', 'Live, limited'), what: t('Corte uma interface real de baixo risco, em janela anunciada, e teste o acesso fora da rede', 'Cut one real, low-risk endpoint in an announced window, and test out-of-band access'), who: t('CSIRT, infra-estrutura e fornecedor', 'CSIRT, infrastructure and vendor') },
-  { when: t('Todos os anos', 'Every year'), kind: t('Completo', 'Full'), what: t('Simule um ataque do alerta à reposição, com N4 ou N5 simulado e a administração presente', 'Simulate an attack from alert to restoration, with a simulated N4 or N5 and executives present'), who: t('Todas as funções', 'All roles') },
+  { when: t('Todos os anos', 'Every year'), kind: t('Completo', 'Full'), what: t('Simule um ataque do alerta à reposição, com N4 ou N5 simulado, a Comissão Executiva presente e um membro do Conselho de Administração', 'Simulate an attack from alert to restoration, with a simulated N4 or N5, the executive committee present and a board member'), who: t('Todas as funções. A Auditoria Interna observa', 'All roles. Internal audit observes') },
 ];
 
 /** Three AI-attack scenarios (PB-7). Fictional. They describe what the team sees, never how to attack. */
@@ -26,7 +26,7 @@ export const scenarios: Scenario[] = [
     id: 'cenario-voz', title: t('A voz do administrador', "The executive's voice"),
     start: t('Sexta-feira, 17h40. O analista de turno está sozinho.', 'Friday, 17:40. The on-duty analyst is alone.'),
     events: [
-      { minute: 0, text: t('Uma chamada com a voz de um administrador pede para reabrir o acesso remoto de um fornecedor, cortado de manhã.', 'A call in the voice of an executive asks to reopen the remote access of a vendor, cut that morning.') },
+      { minute: 0, text: t('Uma chamada com a voz de um administrador executivo pede para reabrir o acesso remoto de um fornecedor, cortado de manhã.', 'A call in the voice of an executive asks to reopen the remote access of a vendor, cut that morning.') },
       { minute: 4, text: t('Chega uma mensagem com a "autorização" em imagem e muita pressa.', 'A message arrives with the "authorisation" as an image, and great urgency.') },
       { minute: 9, text: t('A tesouraria conta que recebeu uma videochamada parecida, a pedir uma transferência.', 'Treasury says it received a similar video call, asking for a transfer.') },
       { minute: 20, text: t('O número da escala do administrador atende: não fez nenhum pedido.', "The executive's number on the rota answers: no such request was made.") },
@@ -56,7 +56,7 @@ export const scenarios: Scenario[] = [
       t('A camada de integração exige duas pessoas: quem são, a esta hora?', 'The integration layer needs two people: who are they, at this hour?'),
       t('Que relógios de reporte começam, e em que minuto?', 'Which reporting clocks start, and at which minute?'),
     ],
-    good: t('O analista passa a N2 e corta as APIs públicas com a regra preparada. Chama o substituto, corta a conta de serviço e começa o relatório preliminar no minuto do corte.', 'The analyst moves to N2 and cuts the public APIs with the pre-staged rule. The analyst calls the deputy, cuts the service account and starts the preliminary report the minute of the cut.'),
+    good: t('O analista passa a N2 e corta as APIs públicas com a regra preparada. Chama o substituto do responsável de turno e o administrador executivo de turno, que autorizam o corte da conta de serviço, e começa o relatório preliminar no minuto do corte.', "The analyst moves to N2 and cuts the public APIs with the pre-staged rule. The analyst calls the lead's deputy and the on-duty executive, who authorise cutting the service account, and starts the preliminary report the minute of the cut."),
     cards: ['public-apis', 'integration', 'identity'], threats: ['autonomous-agents', 'vulnerability-exploitation'],
   },
   {
@@ -85,9 +85,9 @@ export const plan: { id: string; title: Text; result: Text; steps: { text: Text;
     id: 'd30', title: t('Dias 1 a 30: ver e poder cortar', 'Days 1 to 30: see and be able to cut'),
     result: t('As 10 interfaces mais críticas podem ser cortadas a qualquer hora.', 'The 10 most critical endpoints can be cut at any hour.'),
     steps: [
-      { text: t('Nomeie um responsável e um substituto, com mandato escrito da administração.', 'Name an owner and a deputy, with a written mandate from the executives.') },
+      { text: t('Nomeie um responsável e um substituto, com mandato escrito da Comissão Executiva. Diga quem é o CIO, o CISO e o responsável de negócio de cada interface.', 'Name an owner and a deputy, with a written mandate from the executive committee. Say who is the CIO, the CISO and the business owner of each endpoint.'), page: 'roles' },
       { text: t('Registe as 10 interfaces mais críticas, externas e internas.', 'Register the 10 most critical endpoints, external and internal.'), page: 'registers' },
-      { text: t('Aprove quem corta em N1, N2 e N3 sem pedir licença.', 'Approve who cuts at N1, N2 and N3 without asking permission.'), page: 'decision' },
+      { text: t('Leve ao Conselho de Administração o quadro de delegações: quem corta em cada nível sem pedir licença.', 'Take the delegation framework to the board: who cuts at each level without asking permission.'), page: 'decision' },
       { text: t('Imprima as fichas dessas interfaces e a página de emergência.', 'Print the cards for those endpoints and the emergency page.'), page: 'emergency' },
       { text: t('Crie o canal alternativo e a palavra de código.', 'Create the alternative channel and the code word.'), page: 'protect' },
       { text: t('Teste o envio de um relatório ao regulador, fora de horas.', 'Test sending a report to the regulator, out of hours.'), page: 'notifications' },
@@ -109,9 +109,9 @@ export const plan: { id: string; title: Text; result: Text; steps: { text: Text;
     result: t('Um exercício completo mostra o tempo real, do alerta ao corte confirmado.', 'A full exercise shows the real time, from alert to confirmed cut.'),
     steps: [
       { text: t('Faça um corte real de baixo risco e reponha-o.', 'Make one real, low-risk cut and restore it.'), page: 'restore' },
-      { text: t('Faça um exercício de mesa com a administração.', 'Hold a tabletop exercise with the executives.'), page: 'exercises' },
+      { text: t('Faça um exercício de mesa com a Comissão Executiva.', 'Hold a tabletop exercise with the executive committee.'), page: 'exercises' },
       { text: t('Ligue os alertas às fichas e automatize só o N1.', 'Link alerts to the cards and automate N1 only.'), page: 'reduceTime' },
-      { text: t('Apresente os indicadores e as falhas ao conselho de administração.', 'Present the measures and the gaps to the board.') },
+      { text: t('Apresente os indicadores e as falhas ao Conselho de Administração, com o parecer do CISO.', 'Present the measures and the gaps to the board, with the opinion of the CISO.'), page: 'roles' },
       { text: t('Marque a revisão trimestral dos registos e o calendário do ano.', 'Schedule the quarterly review of the registers and the calendar for the year.') },
     ],
   },

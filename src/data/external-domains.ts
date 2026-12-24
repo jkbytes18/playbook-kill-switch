@@ -13,6 +13,8 @@ export const externalDomains: readonly string[] = [
   // Not official: shown as such next to every link
   'leiciber.co.mz',
   'www.first.org',
+  'www.theiia.org',
+  'www.coso.org',
   'csrc.nist.gov',
   'www.nist.gov',
   'attack.mitre.org',

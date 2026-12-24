@@ -1,12 +1,14 @@
 ---
-import { levels } from '../data/levels.ts';
+import { levels, twoPersonCuts } from '../data/levels.ts';
 import { levelIds } from '../data/types.ts';
 import { pathOf, strings, type Lang } from '../i18n/index.ts';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const two = { pt: 'Cortes mais sensíveis, em qualquer nível', en: 'Most sensitive cuts, at any level' };
+const list = { pt: 'Ver a lista', en: 'See the list' };
 ---
 
-<dl class="kpis">{levelIds.map((id) => <div><dt>{id}: {levels[id].scope[lang]}</dt><dd>{levels[id].authority[lang]}</dd></div>)}</dl>
+<dl class="kpis">{levelIds.map((id) => <div><dt>{id}: {levels[id].scope[lang]}</dt><dd>{levels[id].authority[lang]}</dd></div>)}<div><dt>{two[lang]}</dt><dd>{twoPersonCuts.authority[lang]}. <a href={`${pathOf('decision', lang)}#duas-pessoas`}>{list[lang]}</a></dd></div></dl>
 <p><a href={pathOf('decision', lang)}>{strings(lang).pages.decision}</a></p>

@@ -25,7 +25,7 @@ export const home = {
   },
   before: {
     title: t('Antes de usar', 'Before you use it'),
-    text: t('Este playbook é um ponto de partida. Cada Instituição tem de o adaptar aos seus sistemas e testar os cortes antes de precisar deles.', 'This playbook is a starting point. Each Institution must adapt it to its own systems and test the cuts before it needs them.'),
+    text: t('Este é um playbook de referência. Assenta num modelo de governação corporativa com um quadro de gestão do risco empresarial (ERMF). Cada Instituição tem de o adaptar à sua estrutura e aos seus sistemas, e testar os cortes antes de precisar deles.', 'This is a reference playbook. It rests on a corporate governance model with an enterprise risk management framework (ERMF). Each Institution must adapt it to its own structure and systems, and test the cuts before it needs them.'),
     checks: {
       pt: [
         'As equipas jurídica e de conformidade de cada Instituição devem validar o conteúdo antes de o adoptar.',

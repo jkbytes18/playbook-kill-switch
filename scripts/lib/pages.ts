@@ -5,13 +5,14 @@ import type { glossary } from '../../src/data/glossary.ts';
 import type { openPoints } from '../../src/data/open-points.ts';
 import type { incidentFlow, phases, severity, tools } from '../../src/data/response.ts';
 import { pageIds, type PageId } from '../../src/data/routes.ts';
-import { textSchema, type Text, type Threat } from '../../src/data/types.ts';
+import type { Activity, Role } from '../../src/data/roles.ts';
+import { textSchema, type Threat } from '../../src/data/types.ts';
 
 /** Data behind the pages of milestone 6. */
 export interface PageData {
   glossary: typeof glossary;
-  roles: Record<string, { name: Text; does: Text; deputy: Text | null }>;
-  raci: { activity: Text; a: string; r: string[]; c: string[]; i: string[] }[];
+  roles: Record<string, Role>;
+  raci: (Omit<Activity, 'a' | 'r' | 'c' | 'i'> & { a: string; r: string[]; c: string[]; i: string[] })[];
   scenarios: typeof scenarios;
   calendar: typeof calendar;
   plan: typeof plan;
@@ -57,7 +58,7 @@ export function pageProblems(d: PageData): string[] {
     const at = `raci "${x.activity.en}"`;
     for (const id of all) { used.add(id); if (!Object.hasOwn(d.roles, id)) problems.push(`${at}: unknown role ${id}`); }
     for (const id of repeated(all)) problems.push(`${at}: ${id} appears twice`);
-    if (x.r.length === 0) problems.push(`${at}: nobody does the work`);
+    if ((x.r.length === 0) !== (x.own === true)) problems.push(`${at}: nobody does the work`);
   }
   for (const id of Object.keys(d.roles)) if (!used.has(id)) problems.push(`role ${id}: not in the RACI matrix`);
 

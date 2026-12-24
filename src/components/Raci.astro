@@ -9,4 +9,21 @@ const t = strings(lang).role;
 const names = (ids: RoleId[]) => ids.map((id) => roles[id].name[lang]).join('; ');
 ---
 
-<ol class="groups">{raci.map((x) => <li><h3>{x.activity[lang]}</h3><dl class="two"><div><dt>{t.a}</dt><dd><strong>{names([x.a])}</strong></dd></div><div><dt>{t.r}</dt><dd>{names(x.r)}</dd></div><div><dt>{t.c}</dt><dd>{names(x.c)}</dd></div><div><dt>{t.i}</dt><dd>{names(x.i)}</dd></div></dl></li>)}</ol>
+<ol class="groups">
+  {
+    raci.map((x) => (
+      <li>
+        <h3>{x.activity[lang]}</h3>
+        <p>{t.a}: <strong>{roles[x.a].name[lang]}</strong></p>
+        <details class="fold">
+          <summary>{t.more}<span class="sr">: {x.activity[lang]}</span></summary>
+          <dl>
+            <div><dt>{t.r}</dt><dd>{x.own ? t.own : names(x.r)}</dd></div>
+            <div><dt>{t.c}</dt><dd>{names(x.c)}</dd></div>
+            <div><dt>{t.i}</dt><dd>{names(x.i)}</dd></div>
+          </dl>
+        </details>
+      </li>
+    ))
+  }
+</ol>

@@ -97,7 +97,18 @@ Mind maps (`SPEC-MINDMAPS.md`). **Published on 24 December 2026** from commit `2
 - [x] Release gate: 1,382 passed, 0 failed, 143 skipped, all scans passed. Owner's approval given on 24 December 2026
 - [x] Protected preview, production and live check: see section 6 of `SECURITY-REPORT.md`
 
-Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Not published:
+Governance model and Mozambican Portuguese, on the local branch `governance-pt-mz`. Plan approved by the owner on 24 December 2026. Not published:
+
+- [x] Update 1, corporate governance model: `SPEC.md` 1.4 (GOV-1 to GOV-8, KS-4, PB-4). `/funcoes` has the framing, lines of defence, legal duties with their articles, board, CIO and CISO mandates, 22 roles, RACI, escalation, segregation of duties and risk ownership. The other pages, registers, templates, examples and maps follow it
+- [x] Aviso n.º 2/GBM/2024 and Lei n.º 13/2026 reread for this. `RESEARCH.md` corrected and extended. Two sources read and added: F-18 (IIA) and F-19 (COSO)
+- [x] New checks stop the build when a mandate, line, article or role is missing, when two segregated duties share a role, or when a template and the notification table name different people
+- [x] Two independent reviews: 33 and 20 findings, all fixed. Full test run afterwards: 1,426 passed. One earlier run at a higher load had 19 timeouts; they did not come back at the normal load. One sentence changed after the full run, on who does the monthly comparison; for it, only the build, checks and unit tests ran
+- [x] Table of changes and responsibility issues for the owner, kept outside this repository
+- [ ] STOP 1: the owner's review of Update 1
+- [ ] Update 2: review of all the Portuguese text. Until then "corte" and "isolamento" appear side by side
+- [ ] STOP 2, then version 0.2.0, the full gate and STOP 3 before publishing
+
+Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Published on 24 December 2026:
 
 - [x] `SPEC.md`, `CLAUDE.md` and `SPEC-MINDMAPS.md` agree with the brief. The maps keep their level colours; phones open the list first
 - [x] Section 1: screenshots of every page in both languages in `design/before/` (kept out of git, 136 MB) and the written audit
@@ -195,6 +206,8 @@ How the differences between the first data file and the official texts were sett
 | 2026-12-23 | `three` 0.187.0, exact (MAP-41). 0.188.0 was two days old. Our own short type file is used, because `@types/three` would bring more packages |
 | 2026-12-23 | On a phone the 2D view is one indented column, because a two-sided tree is too wide |
 | 2026-12-23 | A click acts at once. A second click on the same spot opens the search, so nobody waits for the difference (MAP-23) |
+| 2026-12-24 | Update 1: neutral corporate model with an ERMF, for each institution to adapt. The CISO is in the second line, independent of the CIO, and the proposed senior executive of article 14. N1 to N4 stay fast, under delegated authority and with the CIO accountable; only a second on-duty executive replaces the first at N5. This replaces the 2026-12-23 rule that a second on-duty lead could replace the executive |
+| 2026-12-24 | Update 2: the noun "corte" becomes "isolamento", and the home title "Conter o ataque em minutos" |
 
 ## Conditions for milestone 1
 
@@ -230,10 +243,11 @@ How the differences between the first data file and the official texts were sett
 | 15 | Client messages, and who prepares and approves each template | Communication, legal and compliance staff |
 | 16 | Circular n.º 03/EFI/2025, of 19 November, on cyber risk self-assessment: the regulator's page was read, but not the full text or the submission dates | Banco de Moçambique |
 | 17 | Payment service companies: what a "severe" incident is, and which channel to use (L-12 art. 26) | Banco de Moçambique |
-| 18 | Roles, RACI matrix, calendar, scenarios and 90-day plan are proposals | Someone with operational experience |
+| 18 | Roles, mandates, lines of defence, RACI matrix, escalation times, risk limits, calendar, scenarios and 90-day plan are proposals | Someone with operational experience, legal and compliance |
 | 19 | Who oversees INCM and ATDI. Shown as "Por confirmar" on the map | MCTD, INTIC |
 | 20 | Whether the Conselho Nacional de Segurança Cibernética already works. The law creates it | INTIC |
 | 21 | Whether Mozambique has ratified the UN convention against cybercrime. INTIC mentions efforts to do so | INTIC, Boletim da República |
+| 22 | Whether the regulator accepts one person as both the senior executive of article 14 and the person responsible for security under Lei n.º 13/2026, articles 48 and 50 | Legal counsel, Banco de Moçambique, INTIC |
 
 ## Not done, stated plainly
 
