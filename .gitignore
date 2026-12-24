@@ -20,3 +20,6 @@ dist/
 test-results/
 playwright-report/
 *.log
+
+# Screenshots of the redesign: large, kept on this computer only
+/design/
