@@ -79,7 +79,7 @@ export const roles = {
   },
   ciso: {
     name: t('Director de Segurança da Informação (CISO)', 'Chief information security officer (CISO)'), line: 'second',
-    answersFor: t('Implementação da estratégia e do quadro de gestão do risco cibernético, supervisão independente, direcção do CSIRT e do SOC, regras de segurança e relatórios de incidente ao regulador', 'Implementation of the cyber risk strategy and framework, independent oversight, leadership of the CSIRT and SOC, security rules and incident reports to the regulator'),
+    answersFor: t('Implementação da estratégia e do quadro de gestão do risco cibernético, supervisão independente, direcção do CSIRT, que inclui o SOC, regras de segurança e relatórios de incidente ao regulador', 'Implementation of the cyber risk strategy and framework, independent oversight, leadership of the CSIRT, which includes the SOC, security rules and incident reports to the regulator'),
     does: t('Propõe a estratégia e as políticas, dá parecer e questiona. Dirige o CSIRT, que inclui o SOC. Não comanda o incidente nem opera os sistemas de tecnologia', 'Proposes the strategy and policies, gives opinions and challenges. Heads the CSIRT, which includes the SOC. Does not command the incident or run the technology systems'),
     deputy: t('CISO adjunto, que não está na escala do CSIRT', 'Deputy CISO, who is not on the CSIRT rota'),
   },
