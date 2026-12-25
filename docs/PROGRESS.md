@@ -118,6 +118,11 @@ Governance model and Mozambican Portuguese, on the branch `governance-pt-mz`. Pl
 - [x] Version 0.2.0 prepared and merged into local `main`. Full gate passed on 24 December 2026 at commit `2d5c850`: 1,158 browser and unit tests, 268 security tests, scans and release check. Tests now run on half the cores, after click time limits failed under load. See section 7 of `SECURITY-REPORT.md`
 - [x] STOP 3: the owner wrote "aprovado" on 24 December 2026. Published from commit `6c9eb77`; live check passed. To go back: Instant Rollback to the deployment of commit `92ded16`
 
+Reporting lines on the roles page, approved by the owner on 25 December 2026 (GOV-2, GOV-4, PB-4):
+
+- [x] The CSIRT, which includes the SOC, reports to the CISO. CIO and CISO both report to senior management, with independent access to the board on cyber security. RACI: the CISO answers for detection, escalation and the contracted SOC; the CIO still answers for N1 to N4 isolations. Only the roles page and the PDFs that contain it changed. Page tests, checks and scan run; security tests not run, at the owner's request
+- [ ] `[A CONFIRMAR]` with legal: the CISO both leads the CSIRT and oversees cyber risk, against article 16, n.º 1 j) of Aviso n.º 2/GBM/2024 (oversight independent of operations)
+
 Redesign (`REDESIGN_PROMPT.md`), on the local branch `redesign/brand-v1`. Published on 24 December 2026:
 
 - [x] `SPEC.md`, `CLAUDE.md` and `SPEC-MINDMAPS.md` agree with the brief. The maps keep their level colours; phones open the list first

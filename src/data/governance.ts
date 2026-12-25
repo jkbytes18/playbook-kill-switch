@@ -76,6 +76,7 @@ export const boardModel: Text[] = [
   t('Recebe todos os trimestres os indicadores e as acções em atraso', 'Receives the indicators and the overdue actions every quarter'),
   t('É informado na primeira hora de um isolamento N4, N5 ou dos mais sensíveis, ou de um incidente crítico', 'Is informed, within the first hour, of an N4, N5 or most sensitive isolation, or of a critical incident'),
   t('Ouve o CISO e a Auditoria Interna sem a presença do CIO, pelo menos uma vez por ano', 'Hears the CISO and internal audit without the CIO present, at least once a year'),
+  t('Dá ao CIO e ao CISO acesso directo e independente ao Conselho em matéria de segurança cibernética', 'Gives both the CIO and the CISO direct and independent access to the board on cyber security'),
   t('Participa num exercício por ano', 'Takes part in one exercise a year'),
 ];
 
@@ -100,7 +101,7 @@ export const mandates: { cio: Mandate; ciso: Mandate } = {
       delegated: t('O pessoal de turno decide de N1 a N4, cada um no seu nível, sem esperar pelo CIO. Os isolamentos mais sensíveis precisam de um administrador executivo', 'On-duty staff decide from N1 to N4, each at their own level, without waiting for the CIO. The most sensitive isolations need an executive'),
     },
     reporting: {
-      executive: t('Responde pelo relatório de indisponibilidade de pagamentos. Informa a Comissão Executiva sobre serviço e continuidade', 'Is accountable for the payment outage report. Informs the executive committee about service and continuity'),
+      executive: t('Reporta directamente à Comissão Executiva sobre serviço e continuidade, e tem acesso independente ao Conselho de Administração em matéria de segurança cibernética. Responde pelo relatório de indisponibilidade de pagamentos', 'Reports directly to the executive committee on service and continuity, with independent access to the board on cyber security. Is accountable for the payment outage report'),
       delegated: t('Os Pagamentos preparam o relatório. O responsável de turno do CSIRT envia-o, com autorização prévia', 'Payments prepares the report. The CSIRT on-duty lead sends it, with prior authorisation'),
     },
     escalation: {
@@ -115,14 +116,14 @@ export const mandates: { cio: Mandate; ciso: Mandate } = {
     },
     coordination: {
       executive: t('Responde pela implementação da estratégia e do quadro de gestão do risco cibernético. Coordena os exercícios e a relação com o regulador e os CSIRTs', 'Is accountable for implementing the cyber risk strategy and framework. Coordinates the exercises and the relationship with the regulator and the CSIRTs'),
-      delegated: t('O CSIRT segue os métodos e as normas do CISO. As equipas do CIO aplicam os controlos e asseguram a operação diária', "The CSIRT follows the CISO's methods and standards. The CIO's teams apply the controls and run daily operations"),
+      delegated: t('O CSIRT, que inclui o SOC, reporta ao CISO, no trabalho diário e nos métodos e normas. As equipas do CIO aplicam os controlos e asseguram a operação diária', "The CSIRT, which includes the SOC, reports to the CISO, in daily work and in methods and standards. The CIO's teams apply the controls and run daily operations"),
     },
     approval: {
       executive: t('Propõe a estratégia e as políticas. Aprova as regras de segurança e os relatórios de incidente', 'Proposes the strategy and policies. Approves security rules and incident reports'),
       delegated: t('O CSIRT escreve as regras. O parecer do CISO sobre N4, N5 e a reposição é escrito e nunca atrasa um isolamento', "The CSIRT writes the rules. The CISO's opinion on N4, N5 and restoration is in writing and never delays an isolation"),
     },
     reporting: {
-      executive: t('Reporta directamente ao Conselho de Administração sobre o estado do risco cibernético', 'Reports directly to the board on the state of cyber risk'),
+      executive: t('Reporta directamente à Comissão Executiva e, com acesso independente, ao Conselho de Administração sobre o estado do risco cibernético', 'Reports directly to the executive committee and, with independent access, to the board on the state of cyber risk'),
       delegated: t('O responsável de turno prepara os relatórios de incidente. A Conformidade revê-os e controla os prazos', 'The on-duty lead prepares the incident reports. Compliance reviews them and tracks deadlines'),
     },
     escalation: {
@@ -172,7 +173,7 @@ export const segregation: { one: Text; oneRoles: RoleId[]; other: Text; otherRol
   {
     one: t('Operar sistemas e responder ao incidente', 'Run systems and respond to the incident'), oneRoles: ['cio', 'commander', 'csirt', 'infrastructure', 'applications'],
     other: t('Supervisionar o risco', 'Oversee the risk'), otherRoles: ['ciso', 'risk', 'compliance'],
-    safeguard: t('O CISO não reporta ao CIO e não entra na escala do CSIRT. Responde pela implementação da estratégia, mas são as equipas do CIO que aplicam os controlos', "The CISO does not report to the CIO and is not on the CSIRT rota. The CISO is accountable for implementing the strategy, but the CIO's teams apply the controls"),
+    safeguard: t('O CISO não reporta ao CIO e não entra na escala do CSIRT. São as equipas do CIO que aplicam os controlos. Como o CSIRT, que inclui o SOC, reporta ao CISO, a Gestão de Risco e a Auditoria Interna avaliam o seu trabalho com independência', "The CISO does not report to the CIO and is not on the CSIRT rota. The CIO's teams apply the controls. Because the CSIRT, which includes the SOC, reports to the CISO, risk management and internal audit assess its work independently"),
   },
   {
     one: t('Aceitar o risco', 'Accept the risk'), oneRoles: ['owner'],

@@ -26,10 +26,10 @@ It separates three things:
 
 It also separates two types of role:
 
-- **Operational role:** carries out and directs the daily work. This is the role of the CIO, the incident commander, the SOC, the CSIRT and the technical teams.
-- **Functional role:** sets rules and methods, advises and monitors, without giving operational orders. This is the role of the CISO, risk management and compliance.
+- **Operational role:** carries out and directs the daily work. This is the role of the CIO, the incident commander, the CSIRT (including the SOC) and the technical teams, and of the CISO towards the CSIRT.
+- **Functional role:** sets rules and methods, advises and monitors, without giving operational orders. This is the role of the CISO towards other teams, and of risk management and compliance.
 
-One team may have both links. The SOC and the CSIRT have a **hierarchical line** to the CIO, for daily work, and a **functional line** to the CISO, for methods, standards and access to data.
+One team may have both links. The CSIRT, which includes the SOC, has both to the CISO: a **hierarchical line**, for daily work, and a **functional line**, for methods, standards and access to data.
 
 The main governance duties imposed by the law and the regulator are in [Legal duties](#deveres). The model on this page is our proposal.
 
@@ -67,7 +67,7 @@ The board directs and oversees. It does not authorise isolations. To meet the du
 
 <Label kind="proposal" lang="en" />
 
-The chief information officer is in the first line. The CIO answers for technology and for the risk of running it.
+The chief information officer is in the first line. The CIO answers for technology and for the risk of running it. The CIO reports directly to senior management (the executive committee) and has direct and independent access to the board on cyber security.
 
 <Governance part="cio" lang="en" />
 
@@ -76,7 +76,7 @@ The chief information officer is in the first line. The CIO answers for technolo
 
 <Label kind="proposal" lang="en" />
 
-The chief information security officer is in the second line. The CISO reports to the executive committee administratively and to the board functionally, with direct access. The CISO does not report to the CIO.
+The chief information security officer is in the second line. The CISO reports directly to senior management (the executive committee) and has direct and independent access to the board on cyber security. The CSIRT, which includes the SOC, reports to the CISO. The CISO does not report to the CIO.
 
 We propose the CISO as the senior executive of article 14, who answers for implementing the strategy, and also as the person responsible for security under Lei n.º 13/2026, articles 48 and 50. Confirm this with the legal team.
 
@@ -100,7 +100,7 @@ Every role has a name, a deputy and a phone number that is answered at night. On
 
 RACI shows who does the work (Responsible), who answers for the result (Accountable), who is consulted (Consulted) and who is informed (Informed). Only one role answers for each activity. It is always an executive role, except for those of the board and internal audit. Some activities are [legal duties](#deveres): only the split of roles is a proposal.
 
-From N1 to N4, on-duty staff decide without waiting, except for the [most sensitive isolations](/en/kill-switch/decision#duas-pessoas), which need an executive, whatever the level. The CIO answers for the result, because the team acts with authority delegated by the CIO, within the framework approved by the board.
+From N1 to N4, on-duty staff decide without waiting, except for the [most sensitive isolations](/en/kill-switch/decision#duas-pessoas), which need an executive, whatever the level. The CIO answers for the result of the isolation, because whoever isolates, the CSIRT included, acts with authority delegated by the CIO, within the framework approved by the board.
 
 <Raci lang="en" />
 
@@ -142,7 +142,7 @@ An automated attack does not wait for the morning. Choose the model you can sust
 
 - **Own shifts:** someone is on duty at any hour. The fastest and the most expensive.
 - **On call:** an analyst and an engineer respond within minutes, with secure remote access.
-- **Contracted SOC:** a vendor monitors and isolates at N1 and N2, except the most sensitive isolations, with written authority in the contract. The CIO still answers for the result, and every isolation is reported to the on-duty lead at once.
+- **Contracted SOC:** a vendor monitors and isolates at N1 and N2, except the most sensitive isolations, with written authority in the contract. The CISO answers for the SOC's work and the CIO for the result of the isolations. Every isolation is reported to the on-duty lead at once.
 - **Shared:** several small institutions split one service. Access and logs stay separate.
 
 <div class="checklist">

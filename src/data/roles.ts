@@ -48,8 +48,8 @@ export const roles = {
     deputy: t('Segundo responsável de turno do CSIRT', 'Second CSIRT on-duty lead'),
   },
   csirt: {
-    name: t('SOC e CSIRT', 'SOC and CSIRT'), line: 'first', answersFor: null,
-    does: t('Detectam, avaliam, isolam e guardam as provas. Reportam ao CIO no dia-a-dia e ao CISO nos métodos e nas normas', 'Detect, triage, isolate and keep the evidence. They report to the CIO day to day, and to the CISO on methods and standards'),
+    name: t('CSIRT (inclui o SOC)', 'CSIRT (including the SOC)'), line: 'first', answersFor: null,
+    does: t('Detectam, avaliam, isolam e guardam as provas. Reportam ao CISO, no plano hierárquico e no plano funcional', 'Detect, triage, isolate and keep the evidence. They report to the CISO, both hierarchically and functionally'),
     deputy: t('Analista de reserva', 'Reserve analyst'),
   },
   infrastructure: {
@@ -79,8 +79,8 @@ export const roles = {
   },
   ciso: {
     name: t('Director de Segurança da Informação (CISO)', 'Chief information security officer (CISO)'), line: 'second',
-    answersFor: t('Implementação da estratégia e do quadro de gestão do risco cibernético, supervisão independente, regras de segurança e relatórios de incidente ao regulador', 'Implementation of the cyber risk strategy and framework, independent oversight, security rules and incident reports to the regulator'),
-    does: t('Propõe a estratégia e as políticas, dá parecer e questiona. Não comanda o incidente nem opera sistemas', 'Proposes the strategy and policies, gives opinions and challenges. Does not command the incident or run systems'),
+    answersFor: t('Implementação da estratégia e do quadro de gestão do risco cibernético, supervisão independente, direcção do CSIRT e do SOC, regras de segurança e relatórios de incidente ao regulador', 'Implementation of the cyber risk strategy and framework, independent oversight, leadership of the CSIRT and SOC, security rules and incident reports to the regulator'),
+    does: t('Propõe a estratégia e as políticas, dá parecer e questiona. Dirige o CSIRT, que inclui o SOC. Não comanda o incidente nem opera os sistemas de tecnologia', 'Proposes the strategy and policies, gives opinions and challenges. Heads the CSIRT, which includes the SOC. Does not command the incident or run the technology systems'),
     deputy: t('CISO adjunto, que não está na escala do CSIRT', 'Deputy CISO, who is not on the CSIRT rota'),
   },
   risk: {
@@ -159,10 +159,11 @@ export const raci: Activity[] = [
   { activity: t('Definir e rever todos os anos a tolerância ao risco de cada serviço', 'Set and review the risk tolerance of each service every year'), a: 'executives', r: ['risk', 'owner'], c: ['ciso', 'cio', 'compliance'], i: ['board', 'audit'] },
   { activity: t('Aprovar os níveis e as fichas de isolamento', 'Approve the levels and the isolation cards'), a: 'executives', r: ['ciso', 'cio'], c: ['owner', 'risk', 'legal', 'compliance', 'payments'], i: ['csirt', 'group', 'vendors', 'audit'] },
   { activity: t('Aprovar regras de isolamento automático', 'Approve automatic isolation rules'), a: 'ciso', r: ['csirt'], c: ['cio', 'applications', 'owner'], i: ['commander', 'audit'] },
-  { activity: t('Supervisionar fornecedores e SOC contratado', 'Oversee vendors and the contracted SOC'), a: 'cio', r: ['infrastructure', 'csirt'], c: ['ciso', 'legal', 'compliance', 'risk'], i: ['vendors', 'owner', 'audit'] },
-  { activity: t('Detectar e avaliar', 'Detect and triage'), a: 'cio', r: ['commander', 'csirt', 'fraud'], c: ['infrastructure', 'applications'], i: ['ciso'] },
+  { activity: t('Supervisionar fornecedores', 'Oversee vendors'), a: 'cio', r: ['infrastructure', 'csirt'], c: ['ciso', 'legal', 'compliance', 'risk'], i: ['vendors', 'owner', 'audit'] },
+  { activity: t('Supervisionar o SOC contratado', 'Oversee the contracted SOC'), a: 'ciso', r: ['csirt'], c: ['cio', 'legal', 'compliance', 'risk'], i: ['vendors', 'owner', 'audit'] },
+  { activity: t('Detectar e avaliar', 'Detect and triage'), a: 'ciso', r: ['commander', 'csirt', 'fraud'], c: ['infrastructure', 'applications'], i: ['cio'] },
   { activity: t('Classificar a gravidade', 'Classify the severity'), a: 'ciso', r: ['commander'], c: ['risk', 'compliance', 'owner'], i: ['cio', 'executives'] },
-  { activity: t('Escalar no momento certo', 'Escalate at the right time'), a: 'cio', r: ['commander', 'csirt', 'vendors'], c: ['compliance'], i: ['ciso', 'executives', 'owner'] },
+  { activity: t('Escalar no momento certo', 'Escalate at the right time'), a: 'ciso', r: ['commander', 'csirt', 'vendors'], c: ['compliance'], i: ['cio', 'executives', 'owner'] },
   { activity: t('Decidir e executar um isolamento N1 ou N2', 'Decide and carry out an N1 or N2 isolation'), a: 'cio', r: ['csirt', 'infrastructure', 'applications', 'vendors'], c: ['digital', 'payments'], i: ['commander', 'owner', 'ciso', 'service'] },
   { activity: t('Decidir e executar um isolamento N3', 'Decide and carry out an N3 isolation'), a: 'cio', r: ['commander', 'csirt', 'infrastructure', 'applications', 'vendors'], c: ['owner', 'digital', 'payments'], i: ['ciso', 'executives', 'service', 'communications'] },
   { activity: t('Decidir e executar um isolamento N4', 'Decide and carry out an N4 isolation'), a: 'cio', r: ['commander', 'infrastructure', 'csirt', 'vendors'], c: ['ciso', 'payments', 'owner'], i: ['executives', 'board', 'risk', 'compliance', 'service', 'communications', 'group'] },
